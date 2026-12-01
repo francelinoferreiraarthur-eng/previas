@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lorraine Costa · Micropigmentação fio a fio em Maringá</title>
+<meta name="theme-color" content="#FAF6F3">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="sites-incriveis.css">
+<script src="sites-incriveis.js" defer></script>
+<style>
+:root{--bg:#FAF6F3;--bg2:#F2E9E4;--ink:#1E1716;--muted:#5E514D;--line:#E6DAD3;--line-strong:#A08F88;--accent:#1E1716;--accent-hover:#3A2E2C;--on-accent:#fff;--nude:#C99482;--nude-txt:#8A4F3F;--display:"Manrope",system-ui,sans-serif;--sans:"Manrope",system-ui,sans-serif;--radius:999px;--star:#B7791F}
+.marca{display:flex;flex-direction:column;line-height:1.05}.marca small{font:600 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:56px 0 88px}
+.hero .lead{margin:20px 0 28px}
+.hero .cap{color:var(--nude-txt);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12px}
+.retrato{aspect-ratio:4/5;border-radius:200px 200px 24px 24px;max-height:640px;width:min(100%,500px);justify-self:center}
+.retrato img{object-position:50% 18%}
+@media (max-width:860px){.hero{grid-template-columns:1fr;gap:32px;padding:40px 0 64px}.retrato{max-height:520px}}
+/* cena: fio a fio */
+.fio-cena{width:min(1150px,100% - 40px);display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:center}
+.passo{font:800 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--nude-txt)}
+.fio-cena .fx-etapa h2{margin-top:10px}.fio-cena .fx-etapa p{margin-top:12px}
+.pele{border-radius:28px;background:radial-gradient(120% 100% at 35% 25%,#F6E6DB 0%,#EBCFBF 60%,#E2C0AD 100%);box-shadow:inset 0 0 60px rgba(150,90,70,.12)}
+.pele svg{width:100%;height:auto}
+.guia{fill:none;stroke:#A8705F;stroke-width:1.6;stroke-dasharray:6 7;opacity:.75;transition:opacity .5s ease}
+#fio[data-etapa="3"] .guia{opacity:0}
+.fio{fill:none;stroke:var(--cor,#4A3328);stroke-width:2.6;stroke-linecap:round;opacity:.78}
+#fio .fio{stroke-dasharray:1;stroke-dashoffset:clamp(0,calc(1 - ((var(--progresso,1) - .3) / .42 - var(--t)) * 9),1)}
+#fio .fios{opacity:.7;transition:opacity .6s ease}#fio[data-etapa="3"] .fios{opacity:1}
+@media (max-width:860px){.fio-cena{grid-template-columns:minmax(0,1fr);gap:18px}.fio-cena .fx-etapa p{font-size:16px}.pele{border-radius:20px}}
+/* monte a sua */
+.monte{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;margin-top:36px;align-items:start}
+.monte .pele{position:sticky;top:96px}
+.box{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px}
+fieldset{border:0;padding:0;margin:0 0 22px}
+legend{font-weight:800;font-size:15px;margin-bottom:10px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills label{position:relative}.pills input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.pills span{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1.5px solid var(--line-strong);border-radius:999px;font-weight:700;font-size:15px;transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+.pills label:active span{transform:scale(.97)}
+.pills input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+.pills input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
+.pills i{width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1.5px rgba(255,255,255,.7)}
+.box .btn{width:100%;margin-top:6px}
+#monte-svg .fios{transition:opacity .25s ease}#monte-svg .fios.troca{opacity:0}
+@media (max-width:860px){.monte{grid-template-columns:minmax(0,1fr)}.monte .pele{position:static}.box{padding:22px}}
+/* avaliações */
+.nuvem{list-style:none;margin:32px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:baseline}
+.nuvem li{font:800 calc(14px + var(--n) * 3px)/1.15 var(--display);letter-spacing:-.02em;padding:8px 16px;border-radius:999px;background:#fff;border:1px solid var(--line)}
+.nuvem small{font:600 13px var(--sans);color:var(--muted);letter-spacing:0;margin-left:4px}
+.falas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.fala{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px}
+.fala p{font-size:18px;line-height:1.45;font-weight:600}
+.fala span{display:block;margin-top:12px;font-size:14px;color:var(--muted)}
+@media (max-width:860px){.falas{grid-template-columns:1fr}.nuvem li{font-size:calc(13px + var(--n) * 2px)}}
+/* serviços */
+.serv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
+.serv article{border-top:2px solid var(--ink);padding-top:18px}
+.serv .n{font:800 13px var(--sans);letter-spacing:.14em;color:var(--nude-txt)}
+.serv h3{margin-top:8px;font-size:22px}
+.serv p{margin-top:8px;color:var(--muted)}
+@media (max-width:760px){.serv{grid-template-columns:1fr;gap:24px}}
+</style>
+</head>
+<body>
+<div class="previa">Prévia de proposta feita para a <b>Lorraine Costa Estética Avançada</b> · não é o site oficial</div>
+<header class="top"><div class="wrap">
+  <a class="marca" href="#">Lorraine Costa<small>Estética Avançada</small></a>
+  <nav class="nav"><a href="#fio">Fio a fio</a><a href="#monte">Monte a sua</a><a href="#avaliacoes">Avaliações</a><a href="#contato">Contato</a></nav>
+  <a class="btn btn-p btn-sm" href="https://wa.me/5544991550482?text=Ol%C3%A1%2C%20Lorraine!%20Vi%20o%20site%20e%20quero%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">Agendar avaliação</a>
+</div></header>
+
+<main>
+<div class="wrap hero">
+  <div>
+    <p class="cap" data-fx="surgir">Micropigmentação · Zona 07 · Maringá</p>
+    <h1 style="margin-top:14px" data-fx="palavras">Sobrancelha fio a fio, com cara de natural.</h1>
+    <p class="lead" data-fx="subir" data-fx-atraso="250">Micropigmentação, preenchimento labial e toxina botulínica. Nota 5,0 com 168 avaliações no Google, e a palavra que mais aparece nelas é “perfeição”.</p>
+    <div class="acoes" data-fx="subir" data-fx-atraso="350">
+      <a class="btn btn-p" href="https://wa.me/5544991550482?text=Ol%C3%A1%2C%20Lorraine!%20Vi%20o%20site%20e%20quero%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Agendar avaliação</a>
+      <a class="btn btn-s" href="#fio">Ver como é feito</a>
+    </div>
+    <p class="nota" style="margin-top:20px"><svg class="estrela" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><b>5,0</b> · 168 avaliações no Google</p>
+  </div>
+  <div class="quadro retrato" data-fx="crescer"><img src="https://lh3.googleusercontent.com/grass-cs/AABkmLcWZdecCdRTsUUrzzPa31SAoR3Yj3_ulJ6V-Vj9QfWVvDihlRayG2Zj4SQteftk2Ii0zCGORN0X063awU9MwOUIrpRMR5DL4HVq-uElUJ2ja7bUsKjfm7jnQbWLVcDfa6hXlug=w900-h1200-k-no" alt="Lorraine Costa de jaleco preto e luvas" width="900" height="1200" fetchpriority="high"></div>
+</div>
+
+<section id="fio" class="sunken" data-fx-fixa data-fx-altura="4.5" data-fx-etapas="3">
+  <div class="fx-palco">
+    <div class="fio-cena">
+      <div class="empilha">
+        <div class="fx-etapa"><p class="passo">1 · Desenho</p><h2>Primeiro, o formato do seu rosto.</h2><p class="lead">Antes de qualquer pigmento, a sobrancelha é medida e desenhada na pele. Você vê e aprova.</p></div>
+        <div class="fx-etapa"><p class="passo">2 · Fio a fio</p><h2>Cada traço imita um fio.</h2><p class="lead">Os traços seguem a direção dos seus pelos: mais em pé no começo, deitados na ponta. É o que deixa natural.</p></div>
+        <div class="fx-etapa"><p class="passo">3 · Retoque</p><h2>A cor assenta com o tempo.</h2><p class="lead">É comum um retoque depois da cicatrização para acertar falhas e tom. O prazo do seu caso você combina com a Lorraine.</p></div>
+      </div>
+      <div class="pele"><svg viewBox="0 30 600 180" role="img" aria-label="Sobrancelha sendo desenhada fio a fio"><path class="guia" id="guia"/><g class="fios" id="fios"></g></svg></div>
+    </div>
+  </div>
+</section>
+
+<section id="monte">
+  <div class="wrap">
+    <h2 data-fx="subir">Monte a sua e mande para a Lorraine</h2>
+    <p class="lead" style="margin-top:12px" data-fx="subir" data-fx-atraso="80">Escolha o formato e o tom que você gosta. A mensagem já vai pronta para o WhatsApp.</p>
+    <div class="monte">
+      <div class="pele"><svg id="monte-svg" viewBox="0 30 600 180" role="img" aria-label="Prévia da sobrancelha escolhida"><g class="fios" id="fios2"></g></svg></div>
+      <form class="box" id="fm" onsubmit="return false">
+        <fieldset><legend>Formato</legend><div class="pills">
+          <label><input type="radio" name="arco" value="0.3"><span>Reta</span></label>
+          <label><input type="radio" name="arco" value="0.75" checked><span>Arco suave</span></label>
+          <label><input type="radio" name="arco" value="1.2"><span>Arqueada</span></label>
+        </div></fieldset>
+        <fieldset><legend>Tom dos fios</legend><div class="pills">
+          <label><input type="radio" name="tom" value="#8C6A55|castanho claro"><span><i style="--c:#8C6A55"></i>Castanho claro</span></label>
+          <label><input type="radio" name="tom" value="#5A3E2F|castanho" checked><span><i style="--c:#5A3E2F"></i>Castanho</span></label>
+          <label><input type="radio" name="tom" value="#33241D|castanho escuro"><span><i style="--c:#33241D"></i>Castanho escuro</span></label>
+          <label><input type="radio" name="tom" value="#3A3A3C|grafite"><span><i style="--c:#3A3A3C"></i>Grafite</span></label>
+        </div></fieldset>
+        <a class="btn btn-p" id="env" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Mandar meu estilo</a>
+        <p class="cap" style="margin-top:14px">Formato e cor finais são definidos na avaliação, olhando o seu rosto e os seus fios.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="avaliacoes" class="sunken">
+  <div class="wrap">
+    <h2 data-fx="subir">O que as clientes mais escrevem no Google</h2>
+    <p class="lead" style="margin-top:12px" data-fx="subir" data-fx-atraso="80">Palavras que o Google destaca nas 168 avaliações, com quantas vezes aparecem.</p>
+    <ul class="nuvem" data-fx="subir" data-fx-atraso="120">
+      <li style="--n:7">perfeição<small>7</small></li><li style="--n:6">profissional<small>6</small></li><li style="--n:6">sobrancelha<small>6</small></li><li style="--n:6">ambiente<small>6</small></li><li style="--n:5">preenchimento labial<small>5</small></li><li style="--n:4">fio<small>4</small></li><li style="--n:4">botox<small>4</small></li><li style="--n:3">naturalidade<small>3</small></li><li style="--n:3">simpática<small>3</small></li><li style="--n:3">competente<small>3</small></li>
+    </ul>
+    <div class="falas">
+      <div class="fala" data-fx="subir"><p>“Fiz micropigmentação fio a fio nas sobrancelhas sem dor… ambiente limpíssimo.”</p><span>Claudia F., no Google</span></div>
+      <div class="fala" data-fx="subir" data-fx-atraso="100"><p>“Trabalho impecável, desde a recepção até o procedimento!”</p><span>Avaliação no Google</span></div>
+      <div class="fala" data-fx="subir" data-fx-atraso="180"><p>“Excelente profissional, estou amando meu preenchimento.”</p><span>Debora A., no Google</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 data-fx="subir">Procedimentos</h2>
+    <div class="serv">
+      <article data-fx="subir"><p class="n">01</p><h3>Micropigmentação de sobrancelha</h3><p>Fio a fio, desenhada no formato do seu rosto. É o procedimento mais citado nas avaliações.</p></article>
+      <article data-fx="subir" data-fx-atraso="100"><p class="n">02</p><h3>Preenchimento labial</h3><p>Contorno e volume nos lábios, com a naturalidade que as clientes citam.</p></article>
+      <article data-fx="subir" data-fx-atraso="180"><p class="n">03</p><h3>Toxina botulínica</h3><p>Suaviza as linhas de expressão da testa e ao redor dos olhos.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="contato" class="sunken">
+  <div class="wrap">
+    <h2 style="margin-bottom:32px" data-fx="subir">Agende sua avaliação</h2>
+    <div class="contato" data-fx="subir" data-fx-atraso="100">
+      <div><h4>Endereço</h4><p>Av. João Paulino Vieira Filho, 1060<br>Zona 07, Maringá-PR</p></div>
+      <div><h4>Atendimento</h4><p>Com horário marcado<br>pelo WhatsApp</p></div>
+      <div><h4>WhatsApp</h4><p><a href="https://wa.me/5544991550482" target="_blank" rel="noopener">(44) 99155-0482</a></p></div>
+    </div>
+    <div class="acoes" style="margin-top:28px"><a class="btn btn-p" href="https://wa.me/5544991550482?text=Ol%C3%A1%2C%20Lorraine!%20Vi%20o%20site%20e%20quero%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">Chamar no WhatsApp</a><a class="btn btn-s" href="https://www.google.com/maps/search/?api=1&query=Lorraine%20Costa%20Est%C3%A9tica%20Avan%C3%A7ada%20Maring%C3%A1" target="_blank" rel="noopener">Como chegar</a></div>
+  </div>
+</section>
+</main>
+<footer class="rodape"><div class="wrap">Lorraine Costa Estética Avançada · Maringá-PR · Prévia de site feita para apresentação<br><span class="credito">Foto do perfil da Lorraine Costa no Google. A sobrancelha desenhada na página é ilustração, não foto de cliente.</span></div></footer>
+<div class="fixo"><a class="btn btn-p" href="https://wa.me/5544991550482?text=Ol%C3%A1%2C%20Lorraine!%20Vi%20o%20site%20e%20quero%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">Agendar avaliação</a></div>
+<script>
+const NS='http://www.w3.org/2000/svg';
+function forma(arco){
+  const pico=.62,x=u=>70+u*460;
+  const sobe=u=>u<pico?Math.sin(u/pico*Math.PI/2):Math.cos((u-pico)/(1-pico)*Math.PI/2*.88);
+  const esp=u=>u<pico?50-16*(u/pico):34-27*((u-pico)/(1-pico));
+  const low=u=>[x(u),160-46*arco*sobe(u)];
+  const up=u=>{const l=low(u);return[l[0]+(u<.08?-5*(1-u/.08):0),l[1]-esp(u)]};
+  return{low,up,pico};
+}
+function pinta(g,arco,seed){
+  let s=seed;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+  const f=forma(arco),n=120,hs=[];
+  for(let i=0;i<n;i++){
+    const u=Math.min(1,Math.max(0,(i+r()*.9)/n));
+    const v=r()*.72,lo=f.low(u),hi=f.up(u);
+    const p=[lo[0]+(hi[0]-lo[0])*v,lo[1]+(hi[1]-lo[1])*v];
+    let a=u<.1?-84+u/.1*26:u<f.pico?-58+(u-.1)/(f.pico-.1)*40:-18+(u-f.pico)/(1-f.pico)*30;
+    a=(a-6*(arco-.75)*(u<f.pico?1:-1))*Math.PI/180;
+    const L=(u<.1?30:u<f.pico?40:40-18*(u-f.pico)/(1-f.pico))*(.8+.35*r());
+    const e=[p[0]+L*Math.cos(a),p[1]+L*Math.sin(a)],b=a-.22;
+    const c=[p[0]+.55*L*Math.cos(b),p[1]+.55*L*Math.sin(b)];
+    hs.push({u,d:`M${p[0].toFixed(1)} ${p[1].toFixed(1)}Q${c[0].toFixed(1)} ${c[1].toFixed(1)} ${e[0].toFixed(1)} ${e[1].toFixed(1)}`});
+  }
+  hs.sort((a,b)=>a.u-b.u);g.replaceChildren();
+  hs.forEach((h,i)=>{const p=document.createElementNS(NS,'path');p.setAttribute('d',h.d);p.setAttribute('pathLength','1');p.setAttribute('class','fio');p.style.setProperty('--t',(i/n).toFixed(3));g.appendChild(p)});
+  return f;
+}
+// cena presa: guia + fios desenhados pela rolagem
+const f1=pinta(document.getElementById('fios'),.8,11);
+let d='';for(let i=0;i<=40;i++){const p=f1.low(i/40);d+=(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)}
+for(let i=40;i>=0;i--){const p=f1.up(i/40);d+='L'+p[0].toFixed(1)+' '+p[1].toFixed(1)}
+document.getElementById('guia').setAttribute('d',d+'Z');
+// monte a sua
+const fm=document.getElementById('fm'),g2=document.getElementById('fios2'),env=document.getElementById('env'),calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function up(){const arco=parseFloat(fm.arco.value),[cor,tom]=fm.tom.value.split('|'),nome=fm.querySelector('input[name=arco]:checked+span').textContent.toLowerCase();
+g2.style.setProperty('--cor',cor);pinta(g2,arco,23);
+env.href='https://wa.me/5544991550482?text='+encodeURIComponent(`Olá, Lorraine! Vi o site e quero avaliar micropigmentação fio a fio. Gosto de sobrancelha ${nome}, tom ${tom}.`)}
+fm.addEventListener('change',()=>{if(calmo){up();return}g2.classList.add('troca');setTimeout(()=>{up();g2.classList.remove('troca')},180)});up();
+</script>
+</body>
+</html>

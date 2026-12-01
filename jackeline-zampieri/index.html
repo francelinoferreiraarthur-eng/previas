@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jackeline Zampieri Estética Avançada · Maringá</title>
+<meta name="theme-color" content="#FBF8F4">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="sites-incriveis.css">
+<script src="sites-incriveis.js" defer></script>
+<style>
+:root{--bg:#FBF8F4;--bg2:#F2EBE2;--ink:#2A221B;--muted:#6A5E53;--line:#E7DDD1;--line-strong:#A39486;--accent:#8A6233;--accent-hover:#74522A;--ouro:#C9A15A;--on-accent:#fff;--display:"Onest",system-ui,sans-serif;--sans:"Onest",system-ui,sans-serif;--radius:14px}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding:56px 0 80px}
+.hero .lead{margin:20px 0 28px}
+.hero .quadro{aspect-ratio:4/5;border-radius:28px;max-height:640px;justify-self:center;width:min(100%,520px)}
+.hero .quadro img{object-position:50% 20%}
+/* identidade: monograma dourado JZ, caramelo e branco */
+.marca{display:flex;align-items:center;gap:10px;color:var(--ink)}
+.marca img{width:44px;height:44px;border-radius:50%;border:1px solid var(--line)}
+.hero .cap{color:var(--accent);font-weight:600}
+.hero h1{font-weight:700}
+@media (max-width:860px){.hero{grid-template-columns:1fr;gap:32px;padding:40px 0 56px}.hero .quadro{aspect-ratio:4/5;max-height:520px}}
+/* agendador + celular */
+.agenda{display:grid;grid-template-columns:1.15fr .85fr;gap:32px;margin-top:36px;align-items:center}
+.box{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px}
+fieldset{border:0;padding:0;margin:0 0 22px}
+legend{font-weight:700;font-size:15px;margin-bottom:10px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills label{position:relative}
+.pills input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.pills span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid var(--line-strong);border-radius:999px;font-weight:600;font-size:15px;transition:transform 160ms cubic-bezier(.23,1,.32,1),background-color 160ms ease}
+.pills label:active span{transform:scale(.97)}
+.pills input:checked+span{background:var(--accent);border-color:var(--accent);color:#fff}
+.pills input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.pills input:disabled+span{opacity:.35;text-decoration:line-through}
+.box input[type=text]{width:100%;font:500 16px var(--sans);padding:12px 14px;border:1.5px solid var(--line-strong);border-radius:10px;background:var(--bg);color:var(--ink)}
+.fone{width:min(320px,100%);margin-inline:auto;border:10px solid #2A221B;border-radius:40px;overflow:hidden;background:#EAE4DA;box-shadow:0 24px 60px rgba(42,34,27,.18)}
+.fone .bar{background:var(--accent);color:#fff;padding:16px 18px;display:flex;align-items:center;gap:12px}
+.fone .av{width:36px;height:36px;border-radius:50%;background:#fff;overflow:hidden;flex-shrink:0}.fone .av img{width:100%;height:100%;object-fit:cover}
+.fone .bar b{font-size:15px;display:block}.fone .bar small{font-size:12px;opacity:.85}
+.chat{min-height:250px;padding:18px 14px;display:flex;flex-direction:column;justify-content:flex-end}
+.bolha{align-self:flex-end;max-width:88%;background:#D9FDD3;border-radius:14px 14px 4px 14px;padding:10px 12px;font-size:15px;line-height:1.45;color:#111;box-shadow:0 1px 1px rgba(0,0,0,.08);min-height:44px}
+.bolha.digitando::after{content:"|";margin-left:1px;animation:pisca .8s steps(2,jump-none) infinite}
+@keyframes pisca{50%{opacity:0}}
+.fone .env{display:flex;margin:0 12px 14px;width:calc(100% - 24px)}
+@media (max-width:860px){.agenda{grid-template-columns:minmax(0,1fr)}.box{padding:22px}}
+/* horários */
+.semana{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:32px}
+.dia{text-align:center;font-size:14px}
+.dia b{display:block;margin-bottom:8px}
+.barra{height:180px;background:var(--bg);border:1px solid var(--line);border-radius:12px;position:relative;overflow:hidden}
+.barra i{position:absolute;left:0;right:0;top:0;height:100%;background:var(--accent);border-radius:10px;transform-origin:top;transform:scaleY(0);transition:transform .9s cubic-bezier(.22,1,.36,1);transition-delay:var(--d,0ms)}
+.semana.viu .barra i{transform:scaleY(var(--h,1))}
+.dia small{display:block;margin-top:8px;color:var(--muted)}
+@media (max-width:560px){.semana{gap:4px}.dia small{font-size:11px}}
+@media (prefers-reduced-motion:reduce){.barra i{transition:none}}
+.bom{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:center}
+.bom .quadro{aspect-ratio:4/3}
+@media (max-width:760px){.bom{grid-template-columns:1fr;gap:24px}}
+</style>
+</head>
+<body>
+<div class="previa">Prévia de proposta feita para a <b>Jackeline Zampieri Estética Avançada</b> · não é o site oficial</div>
+<header class="top"><div class="wrap">
+  <a class="marca" href="#"><img src="https://lh3.googleusercontent.com/a/ACg8ocJism2PcU6kYDp6ddtqPVYPCwJvAE8K0gwjMCbam7QluM_jI2k" alt="" width="44" height="44">Jackeline Zampieri</a>
+  <nav class="nav"><a href="#agendar">Agendar</a><a href="#horarios">Horários</a><a href="#contato">Contato</a></nav>
+  <a class="btn btn-p btn-sm" href="#agendar">Agendar horário</a>
+</div></header>
+
+<main>
+<div class="wrap hero">
+  <div>
+    <p class="cap" data-fx="surgir">R. Néo Alves Martins, 184, sala 301 · Zona 03 · Maringá</p>
+    <h1 style="margin-top:12px" data-fx="palavras">Drenagem e relaxamento no horário que cabe na sua semana.</h1>
+    <p class="lead" data-fx="subir" data-fx-atraso="250">Estética avançada com 262 avaliações 5,0 no Google. Muitas citam a equipe que se ajusta ao horário da cliente. Monte seu pedido e mande pelo WhatsApp.</p>
+    <div class="acoes" data-fx="subir" data-fx-atraso="350"><a class="btn btn-p" href="#agendar">Montar meu pedido</a></div>
+    <p class="nota" style="margin-top:20px"><svg class="estrela" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><b>5,0</b> · 262 avaliações no Google</p>
+  </div>
+  <div class="quadro" data-fx="crescer"><img src="https://lh3.googleusercontent.com/gXJgOB2b7lG4WWwy9Y1r_DPeY9h2xUI-49-PHQlyFJD4KyTyY3qLQwb8m0ffPgPXiWY-utWBiqWhjy2QDg=s0" alt="Jackeline Zampieri na clínica" width="853" height="1280" fetchpriority="high"></div>
+</div>
+
+<section id="agendar" class="sunken">
+  <div class="wrap">
+    <h2 data-fx="subir">Monte seu pedido de horário</h2>
+    <p class="lead" style="margin-top:12px" data-fx="subir" data-fx-atraso="80">Escolha e veja a mensagem pronta no celular. Um toque e ela vai para o WhatsApp da clínica.</p>
+    <div class="agenda">
+      <form class="box" id="ag" onsubmit="return false">
+        <fieldset><legend>O que você quer fazer?</legend><div class="pills">
+          <label><input type="radio" name="serv" value="drenagem linfática" checked><span>Drenagem linfática</span></label>
+          <label><input type="radio" name="serv" value="massagem relaxante"><span>Massagem relaxante</span></label>
+          <label><input type="radio" name="serv" value="uma avaliação"><span>Outro / avaliação</span></label>
+        </div></fieldset>
+        <fieldset><legend>Qual dia é melhor?</legend><div class="pills">
+          <label><input type="radio" name="dia" value="segunda-feira" checked><span>Seg</span></label>
+          <label><input type="radio" name="dia" value="terça-feira"><span>Ter</span></label>
+          <label><input type="radio" name="dia" value="quarta-feira"><span>Qua</span></label>
+          <label><input type="radio" name="dia" value="quinta-feira"><span>Qui</span></label>
+          <label><input type="radio" name="dia" value="sexta-feira"><span>Sex</span></label>
+          <label><input type="radio" name="dia" value="sábado"><span>Sáb</span></label>
+        </div></fieldset>
+        <fieldset><legend>Qual período?</legend><div class="pills">
+          <label><input type="radio" name="per" value="pela manhã" checked><span>Manhã</span></label>
+          <label><input type="radio" name="per" value="à tarde"><span>Tarde</span></label>
+          <label><input type="radio" name="per" value="no fim do dia, até 19h30"><span>Fim do dia</span></label>
+        </div></fieldset>
+        <label for="nome" style="display:block;font-weight:700;font-size:15px;margin-bottom:8px">Seu nome (opcional)</label>
+        <input type="text" id="nome" autocomplete="given-name" placeholder="Como você quer ser chamada">
+      </form>
+      <div class="fone" data-fx="direita">
+        <div class="bar"><span class="av"><img src="https://lh3.googleusercontent.com/a/ACg8ocJism2PcU6kYDp6ddtqPVYPCwJvAE8K0gwjMCbam7QluM_jI2k" alt="" width="36" height="36"></span><span><b>Jackeline Zampieri</b><small>Estética Avançada</small></span></div>
+        <div class="chat"><p class="bolha" id="msg" aria-live="polite"></p></div>
+        <a class="btn btn-p env" id="env" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Enviar pelo WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="horarios">
+  <div class="wrap">
+    <h2 data-fx="subir">Horários de atendimento</h2>
+    <div class="semana" id="sem" role="img" aria-label="Segunda a sexta das 8h às 19h30, sábado das 8h às 12h, domingo fechado">
+      <div class="dia"><b>Seg</b><div class="barra"><i style="--d:0ms"></i></div><small>8h–19h30</small></div>
+      <div class="dia"><b>Ter</b><div class="barra"><i style="--d:70ms"></i></div><small>8h–19h30</small></div>
+      <div class="dia"><b>Qua</b><div class="barra"><i style="--d:130ms"></i></div><small>8h–19h30</small></div>
+      <div class="dia"><b>Qui</b><div class="barra"><i style="--d:180ms"></i></div><small>8h–19h30</small></div>
+      <div class="dia"><b>Sex</b><div class="barra"><i style="--d:220ms"></i></div><small>8h–19h30</small></div>
+      <div class="dia"><b>Sáb</b><div class="barra"><i style="--d:250ms;--h:.35"></i></div><small>8h–12h</small></div>
+      <div class="dia"><b>Dom</b><div class="barra"></div><small>Fechado</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="sunken">
+  <div class="wrap bom">
+    <div class="quadro" data-fx="esquerda"><img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=900&q=70" alt="Frasco de óleo de massagem" width="900" height="675" loading="lazy"></div>
+    <div>
+      <h2 data-fx="subir">Bom saber antes de ir</h2>
+      <p class="lead" style="margin-top:12px" data-fx="subir" data-fx-atraso="80">Quantas sessões de drenagem fazer depende do seu objetivo e é definido na avaliação. Vá com roupa confortável e beba água ao longo do dia.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contato">
+  <div class="wrap">
+    <h2 style="margin-bottom:32px" data-fx="subir">Onde fica a clínica</h2>
+    <div class="contato" data-fx="subir" data-fx-atraso="100">
+      <div><h4>Endereço</h4><p>R. Néo Alves Martins, 184, sala 301<br>Zona 03, Maringá-PR</p></div>
+      <div><h4>Horário</h4><p>Segunda a sexta, 8h às 19h30<br>Sábado, 8h às 12h</p></div>
+      <div><h4>WhatsApp</h4><p><a href="https://wa.me/5544988677281" target="_blank" rel="noopener">(44) 98867-7281</a></p></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="rodape"><div class="wrap">Jackeline Zampieri Estética Avançada · Maringá-PR · Prévia de site feita para apresentação<br><span class="credito">Monograma e foto da capa do perfil da clínica no Google. Foto da seção “Bom saber” ilustrativa (Unsplash).</span></div></footer>
+<div class="fixo"><a class="btn btn-p" href="#agendar">Agendar horário</a></div>
+<script>
+const f=document.getElementById('ag'),m=document.getElementById('msg'),e=document.getElementById('env'),calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;let tmr;
+function digitar(t){clearInterval(tmr);if(calmo){m.textContent=t;return}let i=0;m.classList.add('digitando');const passo=Math.max(1,Math.ceil(t.length/40));tmr=setInterval(()=>{i+=passo;m.textContent=t.slice(0,i);if(i>=t.length){clearInterval(tmr);m.classList.remove('digitando')}},16)}
+function up(){const sab=f.dia.value==='sábado';
+f.querySelectorAll('input[name=per]').forEach(i=>{if(i.value!=='pela manhã'){i.disabled=sab;if(sab&&i.checked)f.per[0].checked=true}});
+const n=f.nome.value.trim();const t='Olá, Jackeline! '+(n?'Sou '+n+'. ':'')+'Quero agendar '+f.serv.value+' para '+f.dia.value+', '+f.per.value+'. Tem horário?';
+digitar(t);e.href='https://wa.me/5544988677281?text='+encodeURIComponent(t)}
+f.addEventListener('change',up);f.nome.addEventListener('input',up);up();
+new IntersectionObserver((x,o)=>{if(x[0].isIntersecting){document.getElementById('sem').classList.add('viu');o.disconnect()}},{threshold:.4}).observe(document.getElementById('sem'));
+</script>
+</body>
+</html>

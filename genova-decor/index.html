@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gênova Decor · Estofados e planejados em Maringá</title>
+<meta name="theme-color" content="#F3EFEC">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="sites-incriveis.css">
+<script src="sites-incriveis.js" defer></script>
+<style>
+:root{--bg:#F3EFEC;--bg2:#E9E2DC;--ink:#151B35;--muted:#545869;--line:#DED5CD;--line-strong:#8F8A88;--accent:#151B35;--accent-hover:#252D52;--on-accent:#fff;--areia:#CDAE92;--display:"DM Sans",system-ui,sans-serif;--sans:"DM Sans",system-ui,sans-serif;--radius:4px;--h-weight:700}
+/* identidade Gênova: azul-marinho + areia, botões retos */
+.top .wrap{min-height:76px}
+.marca img{display:block;height:58px;width:auto}
+.hero .cap,.caminho .cap,.card.intro .cap{color:var(--ink);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12px}
+.hero .cap::before{content:"";display:inline-block;width:28px;height:2px;background:var(--areia);vertical-align:middle;margin-right:10px}
+.rodape .logo-rod{display:block;height:52px;width:auto;margin-bottom:12px}
+.lojas h4 small{display:block;font:500 13px var(--sans);color:var(--muted);margin-top:2px}
+.hero{padding:72px 0 40px}
+.hero .lead{margin:20px 0 0}
+.caminhos{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding-bottom:96px}
+.caminho{display:block;text-decoration:none;background:#fff;border:1.5px solid var(--line);border-radius:6px;overflow:hidden;transition:border-color 160ms ease,transform 160ms cubic-bezier(.23,1,.32,1)}
+.caminho:active{transform:scale(.98)}
+.caminho .foto{aspect-ratio:16/10;overflow:hidden}
+.caminho .foto img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.22,1,.36,1)}
+@media (hover:hover) and (pointer:fine){.caminho:hover{border-color:var(--accent)}.caminho:hover .foto img{transform:scale(1.04)}}
+.caminho .txt{padding:24px 28px 28px}
+.caminho h2{font-size:clamp(24px,2.8vw,34px)}
+.caminho .ir{display:inline-flex;margin-top:16px;font-weight:700;color:var(--accent)}
+@media (max-width:760px){.caminhos{grid-template-columns:1fr;padding-bottom:64px}.caminho .txt{padding:20px}}
+/* ferramenta do sofá */
+.ferr{display:grid;grid-template-columns:.8fr 1.2fr;gap:24px;margin-top:36px}
+.painel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px}
+.painel label.t,.painel legend{display:block;font-weight:700;font-size:15px;margin-bottom:8px}
+.painel input[type=text]{width:100%;min-width:0;font:600 18px var(--sans);padding:12px 14px;border:1.5px solid var(--line-strong);border-radius:10px;background:var(--bg);color:var(--ink)}
+fieldset{border:0;padding:0;margin:22px 0 0}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills label{position:relative}.pills input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.pills span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid var(--line-strong);border-radius:999px;font-weight:700;font-size:15px;transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+.pills label:active span{transform:scale(.97)}
+.pills input:checked+span{background:var(--accent);border-color:var(--accent);color:#fff}
+.pills input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.chk{display:flex;gap:10px;align-items:center;margin-top:22px;font-weight:600;cursor:pointer}.chk input{width:22px;height:22px;accent-color:var(--accent)}
+.vista{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.sala{position:relative;height:220px;margin:0 6%}
+.parede{position:absolute;left:0;right:0;top:0;height:10px;background:var(--ink);border-radius:3px}
+.cota{position:absolute;left:0;right:0;top:20px;text-align:center;font-size:13px;font-weight:700;color:var(--muted)}
+.sofa{position:absolute;top:44px;left:50%;transform:translateX(-50%);width:calc(var(--r,.6) * 100%);height:96px;display:flex;transition:width .6s cubic-bezier(.22,1,.36,1)}
+.sofa i{background:var(--accent);border-radius:10px}
+.sofa .br{width:12%;max-width:28px;flex-shrink:0}.sofa .as{flex:1;margin:0 3px;border-radius:8px;background:var(--areia);display:grid;place-items:center;color:#151B35;font-weight:700;font-size:14px;font-style:normal}
+.lat{position:absolute;top:56px;width:44px;height:44px;border-radius:8px;background:var(--bg2);border:1.5px solid var(--line-strong);opacity:0;transition:opacity .3s ease,left .6s cubic-bezier(.22,1,.36,1)}
+.ferr.com-lat .lat{opacity:1}
+.ferr.nao .sofa i{background:#B42318}.ferr.nao .sofa .as{background:#D14B3D}
+.veredito strong{display:block;font:800 26px/1.2 var(--display)}
+.ferr.nao .veredito strong{color:#B42318}
+@media (max-width:860px){.ferr{grid-template-columns:minmax(0,1fr)}.painel,.vista{padding:20px}.sala{margin:0 4%}}
+/* planejados: trilho */
+.trilho-w{width:100%;padding-left:max(20px,calc((100% - 1200px)/2));align-items:flex-start}
+#planejados .fx-palco{flex-direction:column;align-items:stretch;justify-content:center}
+[data-fx="trilho"]{gap:20px;padding-right:20px}
+.card{flex:0 0 min(380px,78vw);background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.card .foto{aspect-ratio:16/10;overflow:hidden}.card .foto img{width:100%;height:100%;object-fit:cover}
+.card .txt{padding:22px}
+.card .n{font-weight:800;color:var(--accent);border-top:2px solid var(--areia);display:inline-block;padding-top:6px}
+.card.intro{background:transparent;border:0;padding:0 8px 0 0;display:flex;flex-direction:column;justify-content:center}
+</style>
+</head>
+<body>
+<div class="previa">Prévia de proposta feita para a <b>Gênova Decor</b> · não é o site oficial</div>
+<header class="top"><div class="wrap">
+  <a class="marca" href="#"><img src="https://genovadecor.com.br/assets/img/brand/logo-vertical.webp" alt="Gênova Decor" width="79" height="58"></a>
+  <nav class="nav"><a href="#sofas">Sofás</a><a href="#planejados">Planejados</a><a href="#contato">Contato</a></nav>
+  <a class="btn btn-p btn-sm" href="tel:+554433463446">Ligar para a loja</a>
+</div></header>
+
+<main>
+<div class="wrap hero">
+  <p class="cap" data-fx="surgir">3 lojas · Maringá e Paranavaí</p>
+  <h1 style="margin-top:12px" data-fx="palavras">Sofá ou planejado? Comece por aqui.</h1>
+  <p class="lead" data-fx="subir" data-fx-atraso="250">Estofados, guarda-roupas e planejados em Maringá e Paranavaí. Escolha o que você procura e chegue na loja com as medidas certas.</p>
+</div>
+<div class="wrap caminhos">
+  <a class="caminho" href="#sofas" data-fx="esquerda"><div class="foto"><img src="https://genovadecor.com.br/uploads/about_image-261013-715eb4c170.webp" alt="Sofá retrátil claro da Gênova Decor" width="700" height="700" fetchpriority="high"></div><div class="txt"><p class="cap">Sofás e estofados</p><h2 style="margin-top:6px">Quero um sofá que caiba e dure.</h2><span class="ir">Testar na minha parede →</span></div></a>
+  <a class="caminho" href="#planejados" data-fx="direita" data-fx-atraso="120"><div class="foto"><img src="https://genovadecor.com.br/uploads/p75-261031-52571da2d9.webp" alt="Roupeiro Madri 6 portas da Gênova Decor" width="1000" height="1000"></div><div class="txt"><p class="cap">Guarda-roupas e planejados</p><h2 style="margin-top:6px">Quero aproveitar cada centímetro.</h2><span class="ir">Ver como funciona →</span></div></a>
+</div>
+
+<section id="sofas" class="sunken">
+  <div class="wrap">
+    <h2 data-fx="subir">Esse sofá cabe na sua parede?</h2>
+    <p class="lead" style="margin-top:12px" data-fx="subir" data-fx-atraso="100">Coloque a largura da parede e escolha o tamanho. O sofá se ajusta na hora.</p>
+    <div class="ferr" id="fs">
+      <form class="painel" onsubmit="return false">
+        <label class="t" for="pw">Largura da parede (m)</label>
+        <input type="text" id="pw" inputmode="decimal" value="3,20">
+        <fieldset><legend>Tamanho do sofá</legend><div class="pills">
+          <label><input type="radio" name="tam" value="1.6"><span>2 lugares</span></label>
+          <label><input type="radio" name="tam" value="2.1" checked><span>3 lugares</span></label>
+          <label><input type="radio" name="tam" value="2.6"><span>4 lugares</span></label>
+        </div></fieldset>
+        <label class="chk"><input type="checkbox" id="ml">Mesa lateral dos dois lados</label>
+        <p class="cap" style="margin-top:18px">Larguras comuns de mercado: 2 lugares ≈ 1,60 m, 3 lugares ≈ 2,10 m, 4 lugares ≈ 2,60 m. Cada modelo varia; confirme na loja.</p>
+      </form>
+      <div class="vista" aria-live="polite">
+        <div class="sala" aria-hidden="true">
+          <div class="parede"></div><div class="cota" id="cota">Parede: 3,20 m</div>
+          <span class="lat" id="le"></span><span class="lat" id="ld"></span>
+          <div class="sofa" id="sf"><i class="br"></i><i class="as" id="sm">2,10 m</i><i class="br"></i></div>
+        </div>
+        <div class="veredito"><strong id="v1">Cabe com folga</strong><p class="muted" id="v2" style="margin-top:6px">Sobram 55 cm de cada lado.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="planejados" data-fx-fixa data-fx-altura="3.5">
+  <div class="fx-palco">
+    <div class="trilho-w">
+      <div data-fx="trilho">
+        <div class="card intro"><p class="cap">Planejados</p><h2 style="margin-top:8px">Como costuma funcionar</h2><p class="muted" style="margin-top:12px">Cada etapa e prazo você confirma com a Gênova Decor.</p></div>
+        <article class="card"><div class="foto"><img src="https://genovadecor.com.br/uploads/about_image_2-261013-d25aecf058.webp" alt="Showroom da Gênova Decor com mesa de jantar" width="700" height="816" loading="lazy"></div><div class="txt"><p class="n">01</p><h3>Medição no local</h3><p class="muted small" style="margin-top:6px">Paredes, tomadas, janelas e o que já existe no ambiente.</p></div></article>
+        <article class="card"><div class="foto"><img src="https://genovadecor.com.br/uploads/p74-261031-6863453d3b.webp" alt="Roupeiro Madri 2 portas da Gênova Decor" width="1000" height="1000" loading="lazy"></div><div class="txt"><p class="n">02</p><h3>Projeto</h3><p class="muted small" style="margin-top:6px">Divisões internas, portas e acabamento definidos com você.</p></div></article>
+        <article class="card"><div class="foto"><img src="https://genovadecor.com.br/uploads/p97-261106-8818a227e4.webp" alt="Sofá Agatha 2,16 m em ambiente da Gênova Decor" width="1312" height="1600" loading="lazy"></div><div class="txt"><p class="n">03</p><h3>Aprovação</h3><p class="muted small" style="margin-top:6px">Confira medidas e valores por escrito antes de fechar.</p></div></article>
+        <article class="card"><div class="foto"><img src="https://images.unsplash.com/photo-1618236444721-4a8dba415c15?auto=format&fit=crop&w=900&q=70" alt="Estante planejada de madeira branca" width="900" height="563" loading="lazy"></div><div class="txt"><p class="n">04</p><h3>Produção e instalação</h3><p class="muted small" style="margin-top:6px">O móvel é feito sob medida e instalado no ambiente.</p></div></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contato" class="sunken">
+  <div class="wrap">
+    <h2 style="margin-bottom:32px" data-fx="subir">Ligue ou venha a uma das lojas.</h2>
+    <div class="contato" data-fx="subir" data-fx-atraso="100">
+      <div class="lojas"><h4>Maringá<small>Zona 07</small></h4><p>Av. Colombo, 5458<br><a href="tel:+554433463446">(44) 3346-3446</a></p></div>
+      <div class="lojas"><h4>Maringá<small>Zona 02</small></h4><p>Av. Cerro Azul, 198<br><a href="tel:+554430283921">(44) 3028-3921</a></p></div>
+      <div class="lojas"><h4>Paranavaí<small>Centro</small></h4><p>Av. Distrito Federal, 855<br><a href="tel:+554439002020">(44) 3900-2020</a></p></div>
+    </div>
+    <p class="muted" style="margin-top:16px">Loja da Av. Colombo: segunda a sexta, 9h às 18h · sábado, 9h às 13h.</p>
+    <div class="acoes" style="margin-top:28px"><a class="btn btn-p" href="tel:+554433463446">Ligar para a loja</a><a class="btn btn-s" href="https://www.google.com/maps/search/?api=1&query=G%C3%AAnova%20Decor%20Av.%20Colombo%205458%20Maring%C3%A1" target="_blank" rel="noopener">Como chegar</a></div>
+  </div>
+</section>
+</main>
+<footer class="rodape sunken"><div class="wrap"><img class="logo-rod" src="https://genovadecor.com.br/assets/img/brand/logo-vertical.webp" alt="" width="71" height="52">Gênova Decor · Maringá e Paranavaí · Prévia de site feita para apresentação<br><span class="credito">Logo, cores e fotos do site da Gênova Decor. Último card ilustrativo (Unsplash).</span></div></footer>
+<div class="fixo"><a class="btn btn-p" href="tel:+554433463446">Ligar para a loja</a></div>
+<script>
+const fs=document.getElementById('fs'),n=v=>parseFloat(String(v).replace(',','.'))||0,f=v=>v.toFixed(2).replace('.',',');
+function up(){const p=n(document.getElementById('pw').value),s=n(fs.querySelector('input[name=tam]:checked').value),lat=document.getElementById('ml').checked;
+const tot=s+(lat?1.1:0),sobra=(p-tot)/2,r=p>0?Math.min(s/p,1.25):0;
+fs.style.setProperty('--r',r.toFixed(3));fs.classList.toggle('com-lat',lat);fs.classList.toggle('nao',p>0&&sobra<0);
+document.getElementById('cota').textContent='Parede: '+f(p)+' m';document.getElementById('sm').textContent=f(s)+' m';
+const half=r*50;document.getElementById('le').style.left='calc('+(50-half)+'% - 52px)';document.getElementById('ld').style.left='calc('+(50+half)+'% + 8px)';
+const v1=document.getElementById('v1'),v2=document.getElementById('v2');
+if(!p){v1.textContent='Informe a parede';v2.textContent='';return}
+if(sobra<0){v1.textContent='Não cabe';v2.textContent='Faltam '+Math.round(-sobra*200)+' cm. Tente um tamanho menor ou sem mesa lateral.'}
+else if(sobra<0.2){v1.textContent='Cabe, mas justo';v2.textContent='Sobram '+Math.round(sobra*100)+' cm de cada lado. Confira a medida exata do modelo na loja.'}
+else{v1.textContent='Cabe com folga';v2.textContent='Sobram '+Math.round(sobra*100)+' cm de cada lado.'}}
+fs.addEventListener('input',up);fs.addEventListener('change',up);up();
+</script>
+</body>
+</html>

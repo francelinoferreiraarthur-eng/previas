@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Caroline Pagnan · Harmonização facial em Maringá</title>
+<meta name="theme-color" content="#FBF9F6">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="sites-incriveis.css">
+<script src="sites-incriveis.js" defer></script>
+<style>
+:root{--bg:#FBF9F6;--bg2:#ECE5DD;--ink:#26302A;--muted:#545454;--line:#E2DAD0;--line-strong:#9A948C;--accent:#335E43;--accent-hover:#284B35;--on-accent:#fff;--ouro:#B8955A;--display:"League Spartan",system-ui,sans-serif;--sans:"Quicksand",system-ui,sans-serif;--radius:999px;--h-weight:700;--star:#B8955A}
+body{font-weight:500}
+h1,h2{letter-spacing:-.02em}
+.marca img{display:block;height:46px;width:auto}
+.cap{font-weight:600}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:56px 0 88px}
+.hero .cap{color:var(--accent);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:12px}
+.hero .lead{margin:20px 0 28px}
+.hero .quadro{aspect-ratio:4/5;max-height:640px;width:min(100%,500px);justify-self:center;border-radius:28px}
+.hero .quadro img{object-position:50% 15%}
+.hero .quadro::after{content:"";position:absolute;inset:12px;border:1px solid rgba(255,255,255,.7);border-radius:20px;pointer-events:none}
+@media (max-width:860px){.hero{grid-template-columns:1fr;gap:32px;padding:40px 0 64px}.hero .quadro{max-height:520px}}
+/* mapa do rosto */
+.mapa{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:center;margin-top:36px}
+.rosto{position:relative;width:min(100%,400px);aspect-ratio:400/480;margin-inline:auto}
+.rosto svg{position:absolute;inset:0;width:100%;height:100%}
+.traco{fill:none;stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ponto{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;border:0;padding:0;background:transparent;cursor:pointer;touch-action:manipulation;display:grid;place-items:center;-webkit-user-select:none;user-select:none}
+.ponto::before{content:"";width:18px;height:18px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(255,255,255,.92),0 2px 10px rgba(0,0,0,.18);transition:transform 200ms cubic-bezier(.23,1,.32,1),background-color 200ms ease}
+.ponto::after{content:"";position:absolute;left:15px;top:15px;width:18px;height:18px;border-radius:50%;border:2px solid var(--accent);animation:pulsa 2.2s ease-out infinite}
+.ponto[aria-pressed=true]::before{background:var(--ouro);transform:scale(1.3)}
+.ponto[aria-pressed=true]::after{border-color:var(--ouro)}
+.ponto:active::before{transform:scale(.9)}
+.ponto:focus-visible{outline:2px solid var(--accent);outline-offset:0;border-radius:50%}
+@keyframes pulsa{from{transform:scale(1);opacity:.6}to{transform:scale(2.3);opacity:0}}
+.regioes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.regioes button{font:700 14px var(--sans);min-height:42px;padding:0 15px;border-radius:999px;border:1.5px solid var(--line-strong);background:transparent;color:var(--ink);cursor:pointer;touch-action:manipulation;transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+.regioes button:active{transform:scale(.97)}
+.regioes button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.ficha{background:#fff;border:1px solid var(--line);border-radius:24px;padding:30px}
+.ficha .corpo{transition:opacity .18s ease,transform .18s ease}.ficha .corpo.troca{opacity:0;transform:translateY(4px)}
+.ficha h3{font:700 clamp(26px,3vw,34px)/1.1 var(--display);margin-top:6px}
+.ficha .txt{margin-top:12px;font-size:18px}
+.ficha dl{margin:18px 0 22px;padding-top:16px;border-top:1px solid var(--line)}.ficha dt{font-size:13px;font-weight:700;color:var(--muted)}.ficha dd{margin:4px 0 0}
+@media (max-width:860px){.mapa{grid-template-columns:minmax(0,1fr);gap:20px}.rosto{width:min(100%,260px)}.ficha{padding:22px}}
+@media (prefers-reduced-motion:reduce){.ponto::after{animation:none;opacity:0}}
+/* formação (cena presa) */
+.form-cena{width:min(1100px,100% - 40px);display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}
+.form-cena .quadro{aspect-ratio:4/5;max-height:72vh;border-radius:24px}
+.form-cena .quadro img{object-position:50% 20%}
+.linha{position:relative;list-style:none;margin:24px 0 0;padding:0 0 0 34px}
+.linha::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.linha::after{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:var(--accent);transform-origin:top;transform:scaleY(var(--progresso,1))}
+.linha li{position:relative;padding:14px 0;opacity:.32;transition:opacity .4s ease}
+.linha li::before{content:"";position:absolute;left:-34px;top:20px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--line-strong);transition:background-color .3s ease,border-color .3s ease;z-index:1}
+.linha h3{font:700 clamp(22px,2.4vw,28px)/1.15 var(--display)}
+.linha p{margin-top:4px;color:var(--muted)}
+#formacao[data-etapa="1"] .linha li:nth-child(-n+1),#formacao[data-etapa="2"] .linha li:nth-child(-n+2),#formacao[data-etapa="3"] .linha li:nth-child(-n+3),#formacao[data-etapa="4"] .linha li{opacity:1}
+#formacao[data-etapa="1"] .linha li:nth-child(-n+1)::before,#formacao[data-etapa="2"] .linha li:nth-child(-n+2)::before,#formacao[data-etapa="3"] .linha li:nth-child(-n+3)::before,#formacao[data-etapa="4"] .linha li::before{background:var(--accent);border-color:var(--accent)}
+@media (max-width:860px){.form-cena{grid-template-columns:minmax(0,1fr);gap:0;padding:60px 0 72px}.form-cena .quadro{display:none}.form-cena h2{font-size:28px}.linha{margin-top:16px}.linha li{padding:7px 0}.linha li::before{top:12px}.linha h3{font-size:20px}.linha p{font-size:15px;margin-top:2px}}
+@media (max-width:860px) and (max-height:640px){.linha p{display:none}}
+/* depoimentos */
+.falas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
+.fala{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px}
+.fala p{font-size:18px;line-height:1.5;font-weight:600}
+.fala span{display:block;margin-top:14px;font-size:14px;color:var(--muted)}
+@media (max-width:860px){.falas{grid-template-columns:1fr}}
+/* clube */
+.clube{display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center;background:var(--bg2);border-radius:28px;padding:44px}
+.clube ul{margin:16px 0 0;padding:0;list-style:none}.clube li{padding:8px 0 8px 28px;position:relative}.clube li::before{content:"";position:absolute;left:0;top:15px;width:14px;height:8px;border-left:2.5px solid var(--accent);border-bottom:2.5px solid var(--accent);transform:rotate(-45deg)}
+@media (max-width:760px){.clube{grid-template-columns:1fr;padding:26px}}
+.rodape .logo-rod{display:block;height:40px;width:auto;margin-bottom:12px}
+</style>
+</head>
+<body>
+<div class="previa">Prévia de proposta feita para a <b>Caroline Pagnan Estética Avançada</b> · não é o site oficial</div>
+<header class="top"><div class="wrap">
+  <a class="marca" href="#"><img src="https://carolinepagnan.com.br/wp-content/uploads/2025/08/Logo-sofisticada-estetica-avancada-verde-8-e1755983973131.png" alt="Caroline Pagnan Estética Avançada" width="162" height="46"></a>
+  <nav class="nav"><a href="#mapa">Procedimentos</a><a href="#formacao">Formação</a><a href="#clube">Clube VIP</a><a href="#contato">Contato</a></nav>
+  <a class="btn btn-p btn-sm" href="https://wa.me/5544991227293?text=Ol%C3%A1%2C%20Caroline!%20Vi%20o%20site%20e%20quero%20agendar%20uma%20consulta." target="_blank" rel="noopener">Agendar consulta</a>
+</div></header>
+
+<main>
+<div class="wrap hero">
+  <div>
+    <p class="cap" data-fx="surgir">Biomédica esteta · CRBM-PR 7200 · Zona 01</p>
+    <h1 style="margin-top:14px" data-fx="palavras">Harmonização facial que respeita o seu rosto.</h1>
+    <p class="lead" data-fx="subir" data-fx-atraso="250">Formada pela UEM e mestre em Ciências da Saúde. Cada tratamento é planejado para realçar, com segurança e naturalidade.</p>
+    <div class="acoes" data-fx="subir" data-fx-atraso="350">
+      <a class="btn btn-p" href="https://wa.me/5544991227293?text=Ol%C3%A1%2C%20Caroline!%20Vi%20o%20site%20e%20quero%20agendar%20uma%20consulta." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Agendar consulta</a>
+      <a class="btn btn-s" href="#mapa">Ver o mapa do rosto</a>
+    </div>
+    <p class="nota" style="margin-top:20px"><svg class="estrela" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><b>5,0</b> · 21 avaliações no Google</p>
+  </div>
+  <div class="quadro" data-fx="crescer"><img src="https://carolinepagnan.com.br/wp-content/uploads/2025/08/CAROLINE_NUNES_34847-683x1024.jpeg" alt="Caroline Pagnan sorrindo, de blazer branco" width="683" height="1024" fetchpriority="high"></div>
+</div>
+
+<section id="mapa" class="sunken">
+  <div class="wrap">
+    <h2 data-fx="subir">Toque no rosto e veja o que costuma ser indicado</h2>
+    <p class="lead" style="margin-top:12px" data-fx="subir" data-fx-atraso="80">Cada região tem um procedimento mais comum. A Caroline explica tudo antes de começar.</p>
+    <div class="mapa">
+      <div class="rosto">
+        <svg viewBox="0 0 400 480" aria-hidden="true">
+          <path d="M200 26 C 108 26 58 104 62 204 C 66 300 56 384 30 480 L 370 480 C 344 384 334 300 338 204 C 342 104 292 26 200 26 Z" fill="#E3D8CC"/>
+          <path d="M150 380 C 154 420 150 446 112 480 L 288 480 C 250 446 246 420 250 380 Z" fill="#F6EFE7"/>
+          <path d="M200 56 C 288 56 318 136 314 214 C 310 300 272 372 200 400 C 128 372 90 300 86 214 C 82 136 112 56 200 56 Z" fill="#F9F3EC"/>
+          <path class="traco" d="M200 56 C 288 56 318 136 314 214 C 310 300 272 372 200 400 C 128 372 90 300 86 214 C 82 136 112 56 200 56 Z"/>
+          <path class="traco" d="M152 386 C 155 420 150 446 118 476 M248 386 C 245 420 250 446 282 476"/>
+          <path class="traco" d="M122 182 C 140 168 168 168 184 176 M216 176 C 232 168 260 168 278 182"/>
+          <path class="traco" d="M130 210 C 146 222 168 222 182 210 M218 210 C 232 222 254 222 270 210"/>
+          <path class="traco" d="M200 204 C 199 236 194 258 186 270 C 194 279 206 279 214 270"/>
+          <path class="traco" d="M166 318 C 181 307 193 307 200 313 C 207 307 219 307 234 318 C 219 336 181 336 166 318 Z M166 318 C 186 322 214 322 234 318"/>
+        </svg>
+        <button class="ponto" data-r="testa" style="left:50%;top:24%" aria-label="Testa" aria-pressed="true"></button>
+        <button class="ponto" data-r="nariz" style="left:50%;top:51%" aria-label="Nariz" aria-pressed="false"></button>
+        <button class="ponto" data-r="labios" style="left:50%;top:66.5%" aria-label="Lábios" aria-pressed="false"></button>
+        <button class="ponto" data-r="firmeza" style="left:30%;top:59%" aria-label="Contorno e firmeza" aria-pressed="false"></button>
+        <button class="ponto" data-r="pele" style="left:70%;top:59%" aria-label="Textura da pele" aria-pressed="false"></button>
+      </div>
+      <div>
+        <div class="regioes" role="group" aria-label="Regiões do rosto">
+          <button type="button" data-r="testa" aria-pressed="true">Testa</button><button type="button" data-r="nariz" aria-pressed="false">Nariz</button><button type="button" data-r="labios" aria-pressed="false">Lábios</button><button type="button" data-r="firmeza" aria-pressed="false">Firmeza</button><button type="button" data-r="pele" aria-pressed="false">Pele</button>
+        </div>
+        <div class="ficha" aria-live="polite"><div class="corpo" id="corpo">
+          <p class="cap" id="f-reg"></p><h3 id="f-nome"></h3><p class="txt" id="f-txt"></p>
+          <dl><dt>Costuma ser indicado para</dt><dd id="f-ind"></dd></dl>
+          <a class="btn btn-p" id="f-zap" href="#" target="_blank" rel="noopener"></a>
+          <p class="cap" style="margin-top:12px">A indicação certa sai da avaliação com a Caroline.</p>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="formacao" data-fx-fixa data-fx-altura="4" data-fx-etapas="4">
+  <div class="fx-palco">
+    <div class="form-cena">
+      <div class="quadro"><img src="https://carolinepagnan.com.br/wp-content/uploads/2025/08/CAROLINE_NUNES_34825-683x1024.jpeg" alt="Caroline Pagnan segurando uma seringa de preenchimento" width="683" height="1024" loading="lazy"></div>
+      <div>
+        <p class="cap" style="color:var(--accent);letter-spacing:.1em;text-transform:uppercase;font-size:12px">Quem vai cuidar do seu rosto</p>
+        <h2 style="margin-top:8px">Formação antes do procedimento.</h2>
+        <ol class="linha">
+          <li><h3>Biomedicina na UEM</h3><p>Graduação pela Universidade Estadual de Maringá.</p></li>
+          <li><h3>Mestrado em Ciências da Saúde</h3><p>A base científica por trás de cada escolha.</p></li>
+          <li><h3>Especialização em Biomedicina Estética</h3><p>Foco em harmonização facial e corporal.</p></li>
+          <li><h3>CRBM-PR 7200</h3><p>Registro no Conselho Regional de Biomedicina.</p></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sunken">
+  <div class="wrap">
+    <h2 data-fx="subir">O que as pacientes escrevem</h2>
+    <div class="falas">
+      <div class="fala" data-fx="subir"><p>“A Carol é uma excelente profissional que te passa transparência e tranquilidade.”</p><span>Gabriela G., no Google</span></div>
+      <div class="fala" data-fx="subir" data-fx-atraso="100"><p>“Cada vez que vou à clínica, me sinto muito acolhida.”</p><span>Bruna R., no Google</span></div>
+      <div class="fala" data-fx="subir" data-fx-atraso="180"><p>“Ela é muito paciente, o espaço é confortável, e o resultado nem se fala.”</p><span>Evelyn C., no Google</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="clube">
+  <div class="wrap">
+    <div class="clube" data-fx="subir">
+      <div><h2>Clube VIP</h2><p class="lead" style="margin-top:10px">A lista exclusiva de pacientes da Caroline.</p>
+        <ul><li>Conteúdos sobre procedimentos</li><li>Vagas de atendimento preferenciais</li><li>Promoções e brindes exclusivos</li></ul></div>
+      <div><a class="btn btn-p" style="width:100%" href="https://wa.me/5544991227293?text=Ol%C3%A1%2C%20Caroline!%20Quero%20entrar%20no%20Clube%20VIP." target="_blank" rel="noopener">Quero entrar no Clube VIP</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="contato" class="sunken">
+  <div class="wrap">
+    <h2 style="margin-bottom:32px" data-fx="subir">Agende sua consulta</h2>
+    <div class="contato" data-fx="subir" data-fx-atraso="100">
+      <div><h4>Endereço</h4><p>R. Arthur Thomas, 235<br>Edifício Cristo Redentor<br>Zona 01, Maringá-PR</p></div>
+      <div><h4>Horário</h4><p>Segunda a sábado<br>8h às 19h</p></div>
+      <div><h4>WhatsApp e Instagram</h4><p><a href="https://wa.me/5544991227293" target="_blank" rel="noopener">(44) 99122-7293</a><br><a href="https://www.instagram.com/caroline.pagnan/" target="_blank" rel="noopener">@caroline.pagnan</a></p></div>
+    </div>
+    <div class="acoes" style="margin-top:28px"><a class="btn btn-p" href="https://wa.me/5544991227293?text=Ol%C3%A1%2C%20Caroline!%20Vi%20o%20site%20e%20quero%20agendar%20uma%20consulta." target="_blank" rel="noopener">Chamar no WhatsApp</a><a class="btn btn-s" href="https://www.google.com/maps/search/?api=1&query=Caroline%20Pagnan%20Est%C3%A9tica%20Avan%C3%A7ada%20Maring%C3%A1" target="_blank" rel="noopener">Como chegar</a></div>
+  </div>
+</section>
+</main>
+<footer class="rodape"><div class="wrap"><img class="logo-rod" src="https://carolinepagnan.com.br/wp-content/uploads/2025/08/Logo-sofisticada-estetica-avancada-verde-8-e1755983973131.png" alt="" width="141" height="40">Caroline Pagnan Estética Avançada · Maringá-PR · Prévia de site feita para apresentação<br><span class="credito">Logo, cores e fotos do site da Caroline Pagnan. O desenho do rosto é ilustração.</span></div></footer>
+<div class="fixo"><a class="btn btn-p" href="https://wa.me/5544991227293?text=Ol%C3%A1%2C%20Caroline!%20Vi%20o%20site%20e%20quero%20agendar%20uma%20consulta." target="_blank" rel="noopener">Agendar consulta</a></div>
+<script>
+const D={
+ testa:['Testa, entre as sobrancelhas e olhos','Toxina botulínica','Relaxa os músculos que marcam as rugas de expressão. O rosto continua se mexendo, só que sem vincar.','Linhas na testa, entre as sobrancelhas e pés de galinha.'],
+ nariz:['Nariz','Rinomodelação','Ajuste do contorno do nariz com preenchedor, sem cirurgia e sem cortes.','Pequenas irregularidades no dorso ou ponta do nariz caída.'],
+ labios:['Lábios','Preenchimento labial','Contorno, volume e hidratação com ácido hialurônico, na medida do seu rosto.','Lábios finos, sem contorno definido ou assimétricos.'],
+ firmeza:['Contorno e firmeza','Bioestimulador de colágeno','Estimula a pele a produzir o próprio colágeno. O resultado aparece aos poucos, com mais firmeza.','Flacidez e perda de firmeza do rosto.'],
+ pele:['Textura da pele','Microagulhamento e peelings','Renovam a pele, ajudando em textura, poros e manchas.','Pele sem viço, poros aparentes, manchas e marcas de acne.']};
+const $=id=>document.getElementById(id),corpo=$('corpo'),calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;let atual='';
+function mostra(r){const d=D[r];$('f-reg').textContent=d[0];$('f-nome').textContent=d[1];$('f-txt').textContent=d[2];$('f-ind').textContent=d[3];
+$('f-zap').textContent='Perguntar sobre '+d[1].toLowerCase().replace(' e peelings','');$('f-zap').href='https://wa.me/5544991227293?text='+encodeURIComponent(`Olá, Caroline! Vi o site e quero saber mais sobre ${d[1].toLowerCase()}.`)}
+function escolhe(r){if(r===atual)return;atual=r;document.querySelectorAll('[data-r]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===r));
+if(calmo||!corpo.textContent.trim()){mostra(r);return}corpo.classList.add('troca');setTimeout(()=>{mostra(r);corpo.classList.remove('troca')},170)}
+document.querySelectorAll('[data-r]').forEach(b=>b.addEventListener('click',()=>{escolhe(b.dataset.r);
+if(b.classList.contains('ponto')){const f=document.querySelector('.ficha'),t=f.getBoundingClientRect().top;if(t>innerHeight-140)f.scrollIntoView({block:'nearest',behavior:calmo?'auto':'smooth'})}}));escolhe('testa');
+</script>
+</body>
+</html>

@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stella Decor · Mesas e jogos de jantar sob encomenda em Maringá</title>
+<meta name="theme-color" content="#F7F3EE">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="sites-incriveis.css">
+<script src="sites-incriveis.js" defer></script>
+<style>
+:root{--bg:#F7F3EE;--bg2:#EFE8DF;--ink:#2A211C;--muted:#64574D;--line:#E2D8CC;--line-strong:#9C8F84;--accent:#9A4A2B;--accent-hover:#833C21;--on-accent:#fff;--display:"Bitter",Georgia,serif;--sans:"Figtree",system-ui,sans-serif;--radius:999px}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:56px 0 88px}
+.hero .lead{margin:20px 0 28px}
+.hero .quadro{aspect-ratio:4/5;max-height:640px}
+@media (max-width:860px){.hero{grid-template-columns:1fr;gap:32px;padding:40px 0 64px}.hero .quadro{aspect-ratio:4/3}}
+/* cena: a mesa cresce */
+.lug{display:grid;grid-template-columns:.85fr 1.15fr;gap:48px;align-items:center;width:min(1200px,100% - 40px)}
+.lug .num{font:800 clamp(64px,10vw,120px)/.9 var(--display);color:var(--accent);letter-spacing:-.03em}
+.lug .fx-etapa p{margin-top:12px}
+.pontos{display:flex;gap:8px;margin-top:28px}.pontos i{width:28px;height:4px;border-radius:4px;background:var(--line);transition:background-color .3s ease}
+#lugares[data-etapa="1"] .pontos i:nth-child(-n+1),#lugares[data-etapa="2"] .pontos i:nth-child(-n+2),#lugares[data-etapa="3"] .pontos i:nth-child(-n+3),#lugares[data-etapa="4"] .pontos i{background:var(--accent)}
+.planta{background:#fff;border:1px solid var(--line);border-radius:24px;padding:20px}
+.planta text{font:600 15px var(--sans);fill:var(--muted)}
+.mesa{transform-box:fill-box;transform-origin:center;transition:transform .7s cubic-bezier(.22,1,.36,1)}
+#lugares[data-etapa="1"] .mesa{transform:scaleX(.5)}#lugares[data-etapa="2"] .mesa{transform:scaleX(.69)}#lugares[data-etapa="3"] .mesa{transform:scaleX(.85)}
+.cad,.med{opacity:0;transition:opacity .35s ease}
+#lugares[data-etapa="1"] :is(.c1,.m1),#lugares[data-etapa="2"] :is(.c2,.m2),#lugares[data-etapa="3"] :is(.c3,.m3),#lugares[data-etapa="4"] :is(.c4,.m4){opacity:1}
+@media (max-width:860px){.lug{grid-template-columns:1fr;gap:20px}.lug .num{font-size:64px}.pontos{margin-top:16px}}
+/* calculadora */
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.calc .lead{margin-top:12px}
+.painel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:20px}
+.painel label{display:block;font-size:15px;font-weight:600;margin-bottom:6px}
+.painel input{width:100%;min-width:0;font:500 18px var(--sans);padding:12px 14px;border:1.5px solid var(--line-strong);border-radius:10px;background:var(--bg);color:var(--ink)}
+.campos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.res{background:var(--bg2);border-radius:14px;padding:20px}
+.res strong{display:block;font:800 30px/1.15 var(--display);margin:4px 0 8px}
+.painel .btn{text-align:center;line-height:1.25;padding-block:10px}
+#teste{padding-bottom:40px}
+@media (max-width:860px){.calc{grid-template-columns:minmax(0,1fr);gap:24px}.painel{padding:20px}}
+/* vitrine 3D: seção inteira só da mesa e das cadeiras */
+.vitrine{padding:24px 0 72px;background:radial-gradient(70% 55% at 50% 64%,#fff 0%,rgba(255,255,255,0) 72%),var(--bg)}
+.v-topo{text-align:center}.v-topo>*{margin-inline:auto}.v-topo h2{margin-top:8px}
+.palco3d{position:relative;height:clamp(420px,72svh,720px);margin-top:8px}
+.palco3d canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.palco3d canvas:active{cursor:grabbing}
+.guia{position:absolute;left:50%;top:12px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;width:max-content;max-width:calc(100% - 32px);padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.94);border:1px solid var(--line);font-size:14px;line-height:1.35;color:var(--ink);box-shadow:0 6px 24px rgba(42,33,28,.08);pointer-events:none;transition:opacity .35s ease,transform .35s ease}
+.guia.sumiu{opacity:0;transform:translateX(-50%) translateY(-6px)}
+.guia svg{width:24px;height:24px;flex-shrink:0;color:var(--accent);animation:mao 1.5s ease-in-out infinite alternate}
+@keyframes mao{from{transform:translateX(-5px) rotate(-6deg)}to{transform:translateX(5px) rotate(6deg)}}
+.zoom{position:absolute;right:max(16px,calc((100% - 1200px)/2));bottom:16px;display:flex;flex-direction:column;gap:10px}
+.zoom button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line-strong);background:rgba(255,255,255,.94);color:var(--ink);font:600 26px/1 var(--sans);cursor:pointer;display:grid;place-items:center;touch-action:manipulation;box-shadow:0 4px 16px rgba(42,33,28,.08);transition:transform .12s ease,background-color .15s ease,opacity .2s ease}
+.zoom button:active{transform:scale(.94)}
+@media (hover:hover) and (pointer:fine){.zoom button:hover{background:#fff}}
+.zoom button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.zoom button:disabled{opacity:.4;cursor:default;transform:none}
+.v-nota{text-align:center;max-width:640px;margin:4px auto 0;font-size:13px}
+@media (max-width:760px){.palco3d{height:clamp(340px,54svh,470px)}.guia{font-size:13px;top:8px;padding:8px 14px}.zoom{bottom:12px}}
+@media (prefers-reduced-motion:reduce){.guia svg{animation:none}}
+/* comprar de longe */
+.longe{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.longe .quadro{aspect-ratio:4/5}
+.passos{list-style:none;padding:0;margin:32px 0 0;display:grid;gap:28px;counter-reset:p}
+.passos li{border-top:2px solid var(--ink);padding-top:14px}
+.passos li::before{counter-increment:p;content:"0" counter(p);font:800 15px var(--display);color:var(--accent);display:block;margin-bottom:6px}
+.prova{margin-top:28px;font-size:18px;border-left:3px solid var(--accent);padding-left:16px}
+@media (max-width:860px){.longe{grid-template-columns:1fr;gap:32px}.longe .quadro{aspect-ratio:4/3}}
+</style>
+</head>
+<body>
+<div class="previa">Prévia de proposta feita para a <b>Stella Decor</b> · não é o site oficial</div>
+<header class="top"><div class="wrap">
+  <a class="marca" href="#">Stella Decor</a>
+  <nav class="nav"><a href="#lugares">Quantos lugares</a><a href="#teste">Mesa na sua sala</a><a href="#longe">Comprar de longe</a><a href="#contato">Contato</a></nav>
+  <a class="btn btn-p btn-sm" href="https://wa.me/5544988128897?text=Ol%C3%A1%2C%20Stella%20Decor!%20Quero%20um%20or%C3%A7amento%20de%20mesa%20de%20jantar." target="_blank" rel="noopener">Pedir orçamento</a>
+</div></header>
+
+<main>
+<div class="wrap hero">
+  <div>
+    <p class="cap" data-fx="surgir">Av. Brasil, 4340 · Centro · Maringá</p>
+    <h1 data-fx="palavras">A mesa de jantar do tamanho da sua família.</h1>
+    <p class="lead" data-fx="subir" data-fx-atraso="250">Mesas, cadeiras e jogos de jantar feitos sob encomenda. Role a página e veja quantos lugares cabem na sua sala.</p>
+    <div class="acoes" data-fx="subir" data-fx-atraso="380">
+      <a class="btn btn-p" href="https://wa.me/5544988128897?text=Ol%C3%A1%2C%20Stella%20Decor!%20Quero%20um%20or%C3%A7amento%20de%20mesa%20de%20jantar." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Pedir orçamento</a>
+      <a class="btn btn-s" href="#teste">Ver a mesa na minha sala</a>
+    </div>
+    <p class="nota" style="margin-top:20px"><svg class="estrela" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><b>5,0</b> · 53 avaliações no Google</p>
+  </div>
+  <div class="quadro" data-fx="crescer"><img data-fx-paralaxe="0.12" src="https://images.unsplash.com/photo-1604578762246-41134e37f9cc?auto=format&fit=crop&w=1100&q=70" alt="Mesa de jantar de madeira com cadeiras" width="1100" height="1375" fetchpriority="high"></div>
+</div>
+
+<section id="lugares" class="sunken" data-fx-fixa data-fx-altura="4.5" data-fx-etapas="4">
+  <div class="fx-palco">
+    <div class="lug">
+      <div>
+        <p class="cap">Quantos lugares cabem?</p>
+        <div class="empilha" style="margin-top:8px">
+          <div class="fx-etapa"><p class="num">4</p><h2>lugares</h2><p class="muted">Retangular de 1,20 a 1,40 m. Redonda de 1,00 a 1,10 m.</p></div>
+          <div class="fx-etapa"><p class="num">6</p><h2>lugares</h2><p class="muted">Retangular de 1,60 a 1,80 m. Redonda de 1,20 a 1,30 m.</p></div>
+          <div class="fx-etapa"><p class="num">8</p><h2>lugares</h2><p class="muted">Retangular de 2,00 a 2,20 m. Redonda a partir de 1,50 m.</p></div>
+          <div class="fx-etapa"><p class="num">10</p><h2>lugares</h2><p class="muted">Retangular de 2,40 a 2,60 m. Aqui a retangular funciona melhor.</p></div>
+        </div>
+        <div class="pontos" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <p class="cap" style="margin-top:16px">Medidas de referência do mercado. Deixe de 75 cm a 1 m livre em volta.</p>
+      </div>
+      <div class="planta">
+        <svg viewBox="0 0 600 330" role="img" aria-label="Planta vista de cima: a mesa cresce de 4 para 10 lugares">
+          <g fill="#EFE8DF" stroke="#9C8F84" stroke-width="1.5">
+            <g class="cad c1"><rect x="203" y="62" width="64" height="44" rx="10"/><rect x="333" y="62" width="64" height="44" rx="10"/><rect x="203" y="234" width="64" height="44" rx="10"/><rect x="333" y="234" width="64" height="44" rx="10"/></g>
+            <g class="cad c2"><rect x="148" y="62" width="64" height="44" rx="10"/><rect x="268" y="62" width="64" height="44" rx="10"/><rect x="388" y="62" width="64" height="44" rx="10"/><rect x="148" y="234" width="64" height="44" rx="10"/><rect x="268" y="234" width="64" height="44" rx="10"/><rect x="388" y="234" width="64" height="44" rx="10"/></g>
+            <g class="cad c3"><rect x="103" y="62" width="64" height="44" rx="10"/><rect x="213" y="62" width="64" height="44" rx="10"/><rect x="323" y="62" width="64" height="44" rx="10"/><rect x="433" y="62" width="64" height="44" rx="10"/><rect x="103" y="234" width="64" height="44" rx="10"/><rect x="213" y="234" width="64" height="44" rx="10"/><rect x="323" y="234" width="64" height="44" rx="10"/><rect x="433" y="234" width="64" height="44" rx="10"/></g>
+            <g class="cad c4"><rect x="60" y="62" width="64" height="44" rx="10"/><rect x="164" y="62" width="64" height="44" rx="10"/><rect x="268" y="62" width="64" height="44" rx="10"/><rect x="372" y="62" width="64" height="44" rx="10"/><rect x="476" y="62" width="64" height="44" rx="10"/><rect x="60" y="234" width="64" height="44" rx="10"/><rect x="164" y="234" width="64" height="44" rx="10"/><rect x="268" y="234" width="64" height="44" rx="10"/><rect x="372" y="234" width="64" height="44" rx="10"/><rect x="476" y="234" width="64" height="44" rx="10"/></g>
+          </g>
+          <rect class="mesa" x="40" y="120" width="520" height="100" rx="8" fill="#9A4A2B"/>
+          <text class="med m1" x="300" y="312" text-anchor="middle">1,20 a 1,40 m</text>
+          <text class="med m2" x="300" y="312" text-anchor="middle">1,60 a 1,80 m</text>
+          <text class="med m3" x="300" y="312" text-anchor="middle">2,00 a 2,20 m</text>
+          <text class="med m4" x="300" y="312" text-anchor="middle">2,40 a 2,60 m</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="teste">
+  <div class="wrap calc">
+    <div>
+      <h2 data-fx="subir">Veja a mesa na sua sala</h2>
+      <p class="lead" data-fx="subir" data-fx-atraso="100">Coloque a medida do espaço onde a mesa vai ficar. A mesa em 3D logo abaixo muda de tamanho e de número de cadeiras com a sua medida.</p>
+    </div>
+    <div class="painel" data-fx="subir" data-fx-atraso="150">
+      <div class="campos">
+        <div><label for="c">Comprimento (m)</label><input id="c" inputmode="decimal" value="3,60"></div>
+        <div><label for="l">Largura (m)</label><input id="l" inputmode="decimal" value="2,80"></div>
+      </div>
+      <div class="res" aria-live="polite">
+        <span class="cap">Cabe uma mesa de até</span>
+        <strong id="r1">1,80 × 1,00 m</strong>
+        <p id="r2" class="muted small">Até 6 lugares, deixando 90 cm de circulação em volta.</p>
+      </div>
+      <a class="btn btn-p" id="zap" href="#" target="_blank" rel="noopener">Pedir orçamento com essa medida</a>
+    </div>
+  </div>
+</section>
+
+<section id="mesa3d" class="vitrine" aria-labelledby="t3d">
+  <div class="wrap v-topo">
+    <p class="cap">Peça da loja em 3D</p>
+    <h2 id="t3d">Gire a mesa e veja cada detalhe</h2>
+  </div>
+  <div class="palco3d">
+    <canvas id="c3d" role="img" aria-label="Mesa de tampo escuro com base de ripas torcida e cadeiras com encosto curvo, em 3D"></canvas>
+    <p class="guia" id="guia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-4 0v5"/><path d="M14 10V4a2 2 0 0 0-4 0v2"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg><span><b>Arraste para os lados</b> para girar a mesa. Toque em <b>+</b> para ver de perto.</span></p>
+    <div class="zoom"><button type="button" id="zmais" aria-label="Aproximar">+</button><button type="button" id="zmenos" aria-label="Afastar">−</button></div>
+  </div>
+  <div class="wrap"><p class="credito v-nota">Modelo feito a partir de uma mesa da própria Stella Decor: tampo escuro, base de ripas torcida e cadeiras com encosto curvo. O tamanho e as cadeiras seguem a medida que você colocou acima.</p></div>
+</section>
+
+<section id="longe" class="sunken">
+  <div class="wrap longe">
+    <div class="quadro" data-fx="esquerda"><img data-fx-paralaxe="0.1" src="https://images.unsplash.com/photo-1606788075819-9574a6edfab3?auto=format&fit=crop&w=1000&q=70" alt="Família reunida à mesa de jantar" width="1000" height="1250" loading="lazy"></div>
+    <div>
+      <h2 data-fx="subir">Mora longe? Dá para comprar daqui.</h2>
+      <ol class="passos">
+        <li data-fx="subir" data-fx-atraso="0"><h3>Mande a medida e uma foto</h3><p class="muted" style="margin-top:6px">Pelo WhatsApp, do espaço onde a mesa vai ficar.</p></li>
+        <li data-fx="subir" data-fx-atraso="110"><h3>Escolha modelo e acabamento</h3><p class="muted" style="margin-top:6px">Por fotos e vídeos das peças, sem precisar vir até a loja.</p></li>
+        <li data-fx="subir" data-fx-atraso="190"><h3>Combine pagamento e entrega</h3><p class="muted" style="margin-top:6px">Direto com a Stella Decor, tudo por escrito na conversa.</p></li>
+      </ol>
+      <p class="prova" data-fx="surgir" data-fx-atraso="250">Tem cliente que comprou pelo Instagram morando a 200 km de Maringá, segundo as avaliações no Google.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contato">
+  <div class="wrap">
+    <h2 style="margin-bottom:32px" data-fx="subir">Venha ver as peças ou chame no WhatsApp.</h2>
+    <div class="contato" data-fx="subir" data-fx-atraso="100">
+      <div><h4>Endereço</h4><p>Av. Brasil, 4340<br>Centro, Maringá-PR</p></div>
+      <div><h4>Horário</h4><p>Segunda a sexta, 9h às 19h<br>Sábado, 9h às 15h</p></div>
+      <div><h4>WhatsApp</h4><p><a href="https://wa.me/5544988128897" target="_blank" rel="noopener">(44) 98812-8897</a></p></div>
+    </div>
+    <div class="acoes" style="margin-top:28px"><a class="btn btn-p" href="https://wa.me/5544988128897?text=Ol%C3%A1%2C%20Stella%20Decor!%20Quero%20um%20or%C3%A7amento%20de%20mesa%20de%20jantar." target="_blank" rel="noopener">Pedir orçamento</a></div>
+  </div>
+</section>
+</main>
+<footer class="rodape"><div class="wrap">Stella Decor · Maringá-PR · Prévia de site feita para apresentação<br><span class="credito">Fotos ilustrativas de banco de imagens (Unsplash). Na versão final, fotos das peças da loja.</span></div></footer>
+<div class="fixo"><a class="btn btn-p" href="https://wa.me/5544988128897?text=Ol%C3%A1%2C%20Stella%20Decor!%20Quero%20um%20or%C3%A7amento%20de%20mesa%20de%20jantar." target="_blank" rel="noopener">Pedir orçamento pelo WhatsApp</a></div>
+
+<script>
+const n=v=>parseFloat(String(v).replace(',','.'))||0,f=v=>v.toFixed(2).replace('.',',');
+function calc(){const c=n(document.getElementById('c').value),l=n(document.getElementById('l').value);
+const mc=Math.min(c-1.8,2.8),ml=Math.min(l-1.8,1.1),r1=document.getElementById('r1'),r2=document.getElementById('r2');let m;
+if(mc<0.9||ml<0.7){r1.textContent='Espaço apertado';r2.textContent='Uma mesa redonda pequena ou encostada na parede pode resolver. Mande a medida que a loja sugere.';m={c,l,mc:0,ml:0,lug:0}}
+else{const lug=Math.max(2,Math.floor(mc/0.6)*2);r1.textContent=f(mc)+' × '+f(ml)+' m';r2.textContent='Até '+lug+' lugares, deixando 90 cm de circulação em volta.';m={c,l,mc,ml,lug}}
+document.getElementById('zap').href='https://wa.me/5544988128897?text='+encodeURIComponent('Olá, Stella Decor! Minha sala tem '+f(c)+' × '+f(l)+' m. Quero um orçamento de mesa de jantar.');
+window.mesaAtual=m;dispatchEvent(new CustomEvent('mesa'))}
+document.querySelectorAll('.painel input').forEach(i=>i.addEventListener('input',calc));calc();
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const cv=document.getElementById('c3d'),palco=cv.parentElement,guia=document.getElementById('guia'),calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let r;try{r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){document.getElementById('mesa3d').hidden=true}
+if(r){
+r.setPixelRatio(Math.min(devicePixelRatio,1.75));r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
+const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,.05,100);
+const pm=new THREE.PMREMGenerator(r);sc.environment=pm.fromScene(new RoomEnvironment(),.04).texture;pm.dispose();
+sc.add(new THREE.HemisphereLight(0xffffff,0xd9cbbb,.5));
+const sol=new THREE.DirectionalLight(0xfff4e8,1.6);sol.position.set(2.4,5,2.2);sol.castShadow=true;const sm=innerWidth<700?1024:2048;sol.shadow.mapSize.set(sm,sm);sol.shadow.bias=-.0005;sol.shadow.normalBias=.02;sc.add(sol);
+/* chão invisível: só recebe a sombra */
+const chao=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.ShadowMaterial({opacity:.22}));chao.rotation.x=-Math.PI/2;chao.receiveShadow=true;sc.add(chao);
+/* sombra de contato suave debaixo da mesa */
+const tx=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d'),gr=g.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'rgba(70,45,30,.5)');gr.addColorStop(.55,'rgba(70,45,30,.18)');gr.addColorStop(1,'rgba(70,45,30,0)');g.fillStyle=gr;g.fillRect(0,0,128,128);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t})();
+const mancha=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:tx,transparent:true,depthWrite:false}));mancha.rotation.x=-Math.PI/2;mancha.position.y=.004;mancha.renderOrder=1;sc.add(mancha);
+const M=(c,ro,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:ro,envMapIntensity:.55},o));
+/* cores da foto da loja: tampo escuro brilhante, ripas e estrutura em madeira clara, couro caramelo por fora e marrom-escuro por dentro */
+const mTampo=M(0x17110e,.1,{envMapIntensity:1}),mRipa=M(0xC4834F,.55),mMadeira=M(0xC98C59,.5),mAssento=M(0x3b2a21,.65),mFora=M(0xB27A4E,.5),mDentro=M(0x3b2a21,.65,{side:THREE.BackSide});
+const cubo=new THREE.BoxGeometry(1,1,1);
+const peca=(m,w,h,d,x,y,z,g)=>{const o=new THREE.Mesh(cubo,m);o.scale.set(w,h,d);o.position.set(x,y,z);o.castShadow=true;g.add(o);return o};
+const V=(x,y,z)=>new THREE.Vector3(x,y,z),_X=V(),_Y=V(),_Z=V(),_m=new THREE.Matrix4();
+function barra(m,a,b,w,t,g,fora){const o=new THREE.Mesh(cubo,m);_Y.subVectors(b,a);const len=_Y.length();_Y.normalize();
+_Z.copy(fora||V(1,0,0));_Z.addScaledVector(_Y,-_Z.dot(_Y));if(_Z.lengthSq()<1e-6)_Z.set(0,0,1);_Z.normalize();_X.crossVectors(_Y,_Z);
+_m.makeBasis(_X,_Y,_Z);o.quaternion.setFromRotationMatrix(_m);o.scale.set(w,len,t);o.position.addVectors(a,b).multiplyScalar(.5);o.castShadow=true;g.add(o);return o}
+/* cadeira da foto: estrutura em A, assento escuro, encosto curvo tipo concha */
+const cadeira=new THREE.Group();
+peca(mAssento,.46,.07,.44,0,.47,0,cadeira);peca(mMadeira,.5,.05,.46,0,.41,0,cadeira);
+for(const s of[-1,1]){const x=s*.255;
+barra(mMadeira,V(x,0,.25),V(x,.64,.13),.045,.045,cadeira);barra(mMadeira,V(x,0,-.25),V(x,.64,-.11),.045,.045,cadeira);
+barra(mMadeira,V(x,.655,-.17),V(x,.655,.2),.035,.065,cadeira);barra(mMadeira,V(x,.2,-.2),V(x,.2,.2),.03,.03,cadeira)}
+{const L=Math.PI*1.08,i0=Math.PI-L/2,h=.29,y=.66;
+const add=(geo,m)=>{const o=new THREE.Mesh(geo,m);o.position.y=y;o.castShadow=true;cadeira.add(o);return o};
+add(new THREE.CylinderGeometry(.28,.265,h,28,1,true,i0,L),mFora);add(new THREE.CylinderGeometry(.266,.251,h,28,1,true,i0,L),mDentro);
+add(new THREE.CylinderGeometry(.282,.282,.018,28,1,true,i0,L),mAssento).position.y=y+h/2}
+/* base de ripas torcida (ampulheta) */
+function base(rx,rz,H){const g=new THREE.Group(),n=18,phi=2.6;for(let i=0;i<n;i++){const a=i/n*Math.PI*2,b=a+phi;
+const p=V(rx*Math.cos(a),H,rz*Math.sin(a)),q=V(rx*Math.cos(b),0,rz*Math.sin(b)),meio=V((p.x+q.x)/2,0,(p.z+q.z)/2);
+barra(mRipa,p,q,.05,.014,g,meio.lengthSq()>1e-6?meio:V(1,0,0))}return g}
+const mesa=new THREE.Group();sc.add(mesa);let geoTampo=null,tampo=null,bases=[],cadeiras=[],R=2,dBase=6,mexeu=false,entrou=calmo,anim=null;
+palco.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)e.stopPropagation()},{capture:true}); /* rolar a página não dá zoom; pinça do trackpad dá */
+const ctl=new OrbitControls(cam,cv);ctl.enablePan=false;ctl.enableDamping=true;ctl.dampingFactor=.08;ctl.zoomSpeed=1.2;ctl.minPolarAngle=.7;ctl.maxPolarAngle=1.25;ctl.autoRotateSpeed=.5;ctl.target.set(0,.42,0);cv.style.touchAction='pan-y';
+const zm=document.getElementById('zmais'),zn=document.getElementById('zmenos');let alvo=null;
+const dist=()=>cam.position.distanceTo(ctl.target);
+function estado(){const d=alvo??dist();zm.disabled=d<=ctl.minDistance+.02;zn.disabled=d>=ctl.maxDistance-.02}
+function usou(){if(mexeu)return;mexeu=true;ctl.autoRotate=false;setTimeout(()=>guia.classList.add('sumiu'),1400)}
+ctl.addEventListener('start',usou);
+function zoom(f){usou();ctl.autoRotate=false;alvo=THREE.MathUtils.clamp((alvo??dist())*f,ctl.minDistance,ctl.maxDistance);estado();pedir()}
+zm.addEventListener('click',()=>zoom(.7));zn.addEventListener('click',()=>zoom(1/.7));
+function enquadrar(){const tv=Math.tan(THREE.MathUtils.degToRad(cam.fov)/2),th=tv*cam.aspect,el=Math.PI/2-PO;dBase=Math.max(R/th*1.04,(R*Math.sin(el)+.42*Math.cos(el))/tv*1.04);
+ctl.minDistance=Math.max(1.5,R*.8);ctl.maxDistance=dBase*1.35}
+const AZ=.7,PO=1.0;
+function posicionar(d,az,po){cam.position.setFromSphericalCoords(d,po,az).add(ctl.target);cam.lookAt(ctl.target)}
+const azAtual=()=>Math.atan2(cam.position.x-ctl.target.x,cam.position.z-ctl.target.z);
+function montar(){const m=window.mesaAtual||{};const w=m.mc||1.2,p=m.mc?m.ml:.8,lug=m.mc?m.lug:4;
+mesa.clear();bases=[];cadeiras=[];
+const ch=Math.min(.09,p*.1),s=new THREE.Shape();
+s.moveTo(-w/2+ch,-p/2);s.lineTo(w/2-ch,-p/2);s.lineTo(w/2,-p/2+ch);s.lineTo(w/2,p/2-ch);s.lineTo(w/2-ch,p/2);s.lineTo(-w/2+ch,p/2);s.lineTo(-w/2,p/2-ch);s.lineTo(-w/2,-p/2+ch);s.closePath();
+if(geoTampo)geoTampo.dispose();geoTampo=new THREE.ExtrudeGeometry(s,{depth:.035,bevelEnabled:false});
+tampo=new THREE.Mesh(geoTampo,mTampo);tampo.rotation.x=-Math.PI/2;tampo.position.y=.74;tampo.castShadow=true;mesa.add(tampo);
+const rx=Math.min(.3,w*.16),rz=Math.min(.11,p*.12),xs=w<1.3?[0]:[-w*.27,w*.27];
+for(const x of xs){const b=base(rx,rz,.74);b.position.x=x;mesa.add(b);bases.push(b)}
+const n=lug/2,e=w/n;for(let i=0;i<n;i++)for(const sd of[1,-1]){const c=cadeira.clone();c.position.set(-w/2+e*(i+.5),0,sd*(p/2+.2));c.rotation.y=sd>0?Math.PI:0;c.userData.z=c.position.z;c.userData.s=sd;mesa.add(c);cadeiras.push(c)}
+cadeiras.sort((a,b)=>a.position.x-b.position.x||b.userData.s-a.userData.s);
+mancha.scale.set(w+1.5,p+1.7,1);
+const sb=Math.max(w,p)/2+1.6,cs=sol.shadow.camera;cs.left=-sb;cs.right=sb;cs.top=sb;cs.bottom=-sb;cs.near=.5;cs.far=14;cs.updateProjectionMatrix();
+R=Math.hypot(w/2+.62,p/2+.7);enquadrar();
+if(!mexeu){posicionar(dBase,entrou&&anim===null?azAtual():AZ,PO);ctl.update()}else{alvo=THREE.MathUtils.clamp(dist(),ctl.minDistance,ctl.maxDistance)}
+if(!entrou)quadro(0);estado();pedir()}
+/* entrada: a base cresce do chão, o tampo pousa, as cadeiras encostam uma a uma e a câmera gira até o lugar */
+const ease=x=>{x=Math.min(Math.max(x,0),1);return 1-Math.pow(1-x,3)};
+function quadro(t){bases.forEach((b,i)=>{b.scale.y=Math.max(ease((t-i*.1)/.7),.001)});
+const kt=ease((t-.4)/.6);tampo.visible=t>.4;tampo.position.y=.74+(1-kt)*.4;
+cadeiras.forEach((c,j)=>{const k=ease((t-.8-j*.06*(1-j*.02))/.6);c.visible=k>0;c.position.z=c.userData.z+c.userData.s*(1-k)*.55});
+mancha.material.opacity=ease(t/.9);
+const kc=ease(t/1.9);posicionar(dBase*(1+(1-kc)*.22),AZ+(1-kc)*1.1,PO-(1-kc)*.18)}
+function entrar(){if(entrou)return;entrou=true;ctl.enabled=false;anim=performance.now();pedir()}
+let vis=false,raf=0;const pedir=()=>{if(!raf)raf=requestAnimationFrame(loop)};
+function loop(now){raf=0;
+if(anim!==null){const t=(now-anim)/1000;quadro(t);if(t>=2.2){anim=null;quadro(9);ctl.enabled=true;ctl.update();ctl.autoRotate=!mexeu}}
+else{if(alvo!==null){const d=dist(),nd=calmo?alvo:d+(alvo-d)*.18;cam.position.sub(ctl.target).setLength(nd).add(ctl.target);if(Math.abs(nd-alvo)<.004)alvo=null;estado()}ctl.update()}
+r.render(sc,cam);if(vis&&(anim!==null||ctl.autoRotate||alvo!==null||mexeu))pedir()}
+new ResizeObserver(()=>{const w=palco.clientWidth,h=palco.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();enquadrar();if(!mexeu&&anim===null&&entrou){posicionar(dBase,azAtual(),PO);ctl.update()}estado();pedir()}).observe(palco);
+new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis)pedir()}).observe(palco);
+new IntersectionObserver(e=>{if(e[0].isIntersecting)entrar()},{threshold:.45}).observe(palco);
+ctl.addEventListener('change',()=>{if(alvo===null&&anim===null)estado();pedir()});addEventListener('mesa',montar);montar()}
+</script>
+</body>
+</html>

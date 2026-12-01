@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grupo Bethânia Lima · Estética facial em Maringá</title>
+<meta name="theme-color" content="#F8F4F6">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="sites-incriveis.css">
+<script src="sites-incriveis.js" defer></script>
+<style>
+:root{--bg:#F8F4F6;--bg2:#EFE6EB;--ink:#24171F;--muted:#5D4C56;--line:#E4D7DE;--line-strong:#977F8C;--accent:#6B3B5A;--accent-hover:#562E48;--on-accent:#fff;--display:"Outfit",system-ui,sans-serif;--sans:"Outfit",system-ui,sans-serif;--radius:999px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;padding:56px 0 88px}
+.hero .lead{margin:20px 0 28px}
+.hero .quadro{aspect-ratio:4/5;border-radius:200px 200px 24px 24px}
+@media (max-width:860px){.hero{grid-template-columns:1fr;gap:32px;padding:40px 0 64px}.hero .quadro{aspect-ratio:4/3;border-radius:120px 120px 20px 20px}}
+/* abas com foto */
+.queixas{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:stretch;margin-top:28px}
+.abas{display:flex;gap:8px;flex-wrap:wrap}
+.abas button{font:600 16px var(--sans);min-height:48px;padding:0 22px;border-radius:999px;border:1.5px solid var(--line-strong);background:transparent;color:var(--ink);cursor:pointer;touch-action:manipulation;transition:transform 160ms cubic-bezier(.23,1,.32,1),background-color 160ms ease}
+.abas button:active{transform:scale(.97)}
+.abas button[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.painel{margin-top:20px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:32px;animation:entra .35s cubic-bezier(.22,1,.36,1)}
+@keyframes entra{from{opacity:0;transform:translateY(8px)}}
+.painel ul{margin:12px 0 0;padding-left:20px}.painel li+li{margin-top:8px}
+.bom{background:var(--bg2);border-radius:16px;padding:18px;margin-top:20px}
+.fotos{border-radius:24px;overflow:hidden;min-height:420px;position:relative}
+.fotos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .5s ease,transform .8s cubic-bezier(.22,1,.36,1)}
+.fotos img.on{opacity:1;transform:none}
+@media (max-width:860px){.queixas{grid-template-columns:1fr}.fotos{min-height:240px;order:-1}.painel{padding:22px}}
+@media (prefers-reduced-motion:reduce){.painel{animation:none}}
+/* cena: primeira visita */
+.visita{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center;width:min(1100px,100% - 40px)}
+.grande{font:800 clamp(140px,22vw,280px)/.8 var(--display);color:var(--accent);letter-spacing:-.05em}
+.visita .fx-etapa p{margin-top:12px}
+.trilha{display:flex;gap:8px;margin-top:28px}.trilha i{flex:1;height:4px;border-radius:4px;background:var(--line);transition:background-color .3s ease}
+#visita[data-etapa="1"] .trilha i:nth-child(-n+1),#visita[data-etapa="2"] .trilha i:nth-child(-n+2),#visita[data-etapa="3"] .trilha i{background:var(--accent)}
+@media (max-width:760px){.visita{grid-template-columns:1fr;gap:8px}.grande{font-size:140px}}
+</style>
+</head>
+<body>
+<div class="previa">Prévia de proposta feita para o <b>Grupo Bethânia Lima</b> · não é o site oficial</div>
+<header class="top"><div class="wrap">
+  <a class="marca" href="#">Grupo Bethânia Lima</a>
+  <nav class="nav"><a href="#queixas">Tratamentos</a><a href="#visita">Primeira visita</a><a href="#contato">Contato</a></nav>
+  <a class="btn btn-p btn-sm" href="https://wa.me/5544991380581?text=Ol%C3%A1!%20Quero%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">Agendar avaliação</a>
+</div></header>
+
+<main>
+<div class="wrap hero">
+  <div>
+    <p class="cap" data-fx="surgir">Av. Adv. Horácio Raccanello Filho, 5350, sala 3 · Zona 02 · Maringá</p>
+    <h1 style="margin-top:12px" data-fx="palavras">Cuidar da pele começa por entender o que ela precisa.</h1>
+    <p class="lead" data-fx="subir" data-fx-atraso="250">Limpeza de pele, tratamento de acne e harmonização facial. Escolha o que incomoda você e veja como é o primeiro atendimento.</p>
+    <div class="acoes" data-fx="subir" data-fx-atraso="350">
+      <a class="btn btn-p" href="https://wa.me/5544991380581?text=Ol%C3%A1!%20Quero%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Agendar avaliação</a>
+      <a class="btn btn-s" href="#queixas">Ver tratamentos</a>
+    </div>
+    <p class="nota" style="margin-top:20px"><svg class="estrela" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><b>5,0</b> · 164 avaliações no Google</p>
+  </div>
+  <div class="quadro" data-fx="crescer"><img data-fx-paralaxe="0.12" src="https://images.unsplash.com/photo-1552693673-1bf958298935?auto=format&fit=crop&w=1000&q=70" alt="Profissional fazendo tratamento facial em uma cliente" width="1000" height="1250" fetchpriority="high"></div>
+</div>
+
+<section id="queixas" class="sunken">
+  <div class="wrap">
+    <h2 data-fx="subir">O que incomoda você hoje?</h2>
+    <div class="queixas">
+      <div>
+        <div class="abas" role="tablist" aria-label="Tratamentos">
+          <button role="tab" aria-selected="true" aria-controls="p1" id="t1">Acne</button>
+          <button role="tab" aria-selected="false" aria-controls="p2" id="t2">Limpeza de pele</button>
+          <button role="tab" aria-selected="false" aria-controls="p3" id="t3">Harmonização</button>
+        </div>
+        <div class="painel" role="tabpanel" id="p1" aria-labelledby="t1">
+          <h3>Acne tem causa diferente em cada pessoa</h3><p class="muted" style="margin-top:8px">Por isso o tratamento começa pela avaliação. Nela, a profissional olha:</p>
+          <ul><li>Tipo e quantidade de lesões</li><li>Marcas e manchas que ficaram</li><li>Os produtos que você já usa</li></ul>
+          <div class="bom"><b>Bom saber:</b> <span class="muted">evite espremer as espinhas antes da consulta. Isso inflama a pele e pode deixar marca.</span></div>
+        </div>
+        <div class="painel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+          <h3>Limpeza que respeita o seu tipo de pele</h3><p class="muted" style="margin-top:8px">Remove cravos e impurezas. Antes de começar, a profissional confere:</p>
+          <ul><li>Se a pele é oleosa, seca ou mista</li><li>Pontos de sensibilidade</li><li>O intervalo indicado entre uma sessão e outra</li></ul>
+          <div class="bom"><b>Bom saber:</b> <span class="muted">nos dias seguintes, use protetor solar e evite sol forte.</span></div>
+        </div>
+        <div class="painel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+          <h3>Harmonização planejada, não no impulso</h3><p class="muted" style="margin-top:8px">O procedimento é definido depois de entender:</p>
+          <ul><li>As proporções do seu rosto</li><li>O que incomoda você, nas suas palavras</li><li>Seu histórico de saúde e procedimentos anteriores</li></ul>
+          <div class="bom"><b>Bom saber:</b> <span class="muted">resultado natural depende de planejamento. Leve todas as suas dúvidas para a avaliação.</span></div>
+        </div>
+      </div>
+      <div class="fotos" aria-hidden="true">
+        <img class="on" data-p="p1" src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=900&q=70" alt="" loading="lazy">
+        <img data-p="p2" src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=900&q=70" alt="" loading="lazy">
+        <img data-p="p3" src="https://images.unsplash.com/photo-1515027037286-7da2d06130cf?auto=format&fit=crop&w=900&q=70" alt="" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="visita" data-fx-fixa data-fx-altura="4" data-fx-etapas="3">
+  <div class="fx-palco">
+    <div class="visita">
+      <div class="empilha" aria-hidden="true"><p class="grande fx-etapa">1</p><p class="grande fx-etapa">2</p><p class="grande fx-etapa">3</p></div>
+      <div>
+        <p class="cap">Como é a primeira visita</p>
+        <div class="empilha" style="margin-top:8px">
+          <div class="fx-etapa"><h2>Escolha o horário</h2><p class="lead">Pelo WhatsApp, de segunda a sexta, das 8h às 18h.</p></div>
+          <div class="fx-etapa"><h2>Avaliação da pele</h2><p class="lead">Conversa sobre a sua queixa e análise do rosto, com calma.</p></div>
+          <div class="fx-etapa"><h2>Indicação explicada</h2><p class="lead">Você entende o tratamento indicado e decide sem pressa.</p></div>
+        </div>
+        <div class="trilha" aria-hidden="true"><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contato" class="sunken">
+  <div class="wrap">
+    <h2 style="margin-bottom:32px" data-fx="subir">Agende sua avaliação.</h2>
+    <div class="contato" data-fx="subir" data-fx-atraso="100">
+      <div><h4>Endereço</h4><p>Av. Adv. Horácio Raccanello Filho, 5350, sala 3<br>Zona 02, Maringá-PR</p></div>
+      <div><h4>Horário</h4><p>Segunda a sexta, 8h às 18h</p></div>
+      <div><h4>WhatsApp</h4><p><a href="https://wa.me/5544991380581" target="_blank" rel="noopener">(44) 99138-0581</a></p></div>
+    </div>
+    <div class="acoes" style="margin-top:28px"><a class="btn btn-p" href="https://wa.me/5544991380581?text=Ol%C3%A1!%20Quero%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">Agendar avaliação</a></div>
+  </div>
+</section>
+</main>
+<footer class="rodape sunken"><div class="wrap">Grupo Bethânia Lima · Maringá-PR · Prévia de site feita para apresentação<br><span class="credito">Fotos ilustrativas de banco de imagens (Unsplash). Na versão final, fotos da clínica e da equipe.</span></div></footer>
+<div class="fixo"><a class="btn btn-p" href="https://wa.me/5544991380581?text=Ol%C3%A1!%20Quero%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">Agendar avaliação</a></div>
+<script>
+const tabs=[...document.querySelectorAll('[role=tab]')],fotos=[...document.querySelectorAll('.fotos img')];
+tabs.forEach(t=>t.addEventListener('click',()=>{const id=t.getAttribute('aria-controls');tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);document.getElementById(x.getAttribute('aria-controls')).hidden=!on});fotos.forEach(f=>f.classList.toggle('on',f.dataset.p===id))}));
+</script>
+</body>
+</html>

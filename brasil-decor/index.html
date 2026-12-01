@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Brasil Decor Móveis · Fabricação própria em Maringá</title>
+<meta name="theme-color" content="#F7F9F6">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Domine:wght@700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="sites-incriveis.css">
+<script src="sites-incriveis.js" defer></script>
+<style>
+:root{--bg:#F7F9F6;--bg2:#E9F0E8;--ink:#1F2A20;--muted:#536055;--line:#D8E2D6;--line-strong:#8B9A8C;--accent:#3F7445;--accent-hover:#33603A;--verde:#729D76;--on-accent:#fff;--display:"Domine",Georgia,serif;--sans:"Hanken Grotesk",system-ui,sans-serif;--radius:10px;--h-weight:700}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding:56px 0 80px}
+.hero .lead{margin:20px 0 28px}
+.hero .quadro{aspect-ratio:5/6}
+/* identidade Brasil Decor: verde da marca, nome em serifa grossa */
+.marca{color:var(--accent);font-weight:700}
+.hero .cap{color:var(--accent);font-weight:600}
+.hero .quadro::after{content:"";position:absolute;inset:auto 0 0 0;height:8px;background:var(--verde)}
+@media (max-width:860px){.hero{grid-template-columns:1fr;gap:32px;padding:40px 0 56px}.hero .quadro{aspect-ratio:4/3}}
+/* porta */
+.porta{display:grid;grid-template-columns:.85fr 1.15fr;gap:24px;margin-top:36px}
+.painel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px}
+.painel h3{font-family:var(--sans);font-size:16px;margin:18px 0 10px}.painel h3:first-child{margin-top:0}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.painel label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:4px}
+.painel input[type=text]{width:100%;min-width:0;font:600 17px var(--sans);padding:11px 12px;border:1.5px solid var(--line-strong);border-radius:10px;background:var(--bg);color:var(--ink)}
+.pre{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.pre button{font:600 14px var(--sans);min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line-strong);background:transparent;color:var(--ink);cursor:pointer;touch-action:manipulation;transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+.pre button:active{transform:scale(.97)}.pre button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.painel .btn{width:100%;margin-top:18px}
+.cena{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:16px}
+.cena svg{width:100%;height:auto;background:linear-gradient(#FDFBF6 0 86%,#EDE5D3 86%);border-radius:12px}
+#mv{transform-box:fill-box;transform-origin:center}
+.res strong{display:block;font:700 24px/1.25 var(--display)}
+.res.ok strong{color:#1E6B3A}.res.nao strong{color:#B42318}
+@media (max-width:860px){.porta{grid-template-columns:minmax(0,1fr)}.painel{padding:20px}}
+/* lista */
+.lista{background:#fff;border:1px solid var(--line);border-radius:18px;padding:8px 28px 24px;margin-top:32px}
+.prog{display:flex;align-items:center;gap:16px;padding:20px 0;border-bottom:1px solid var(--line);position:sticky;top:68px;background:#fff;z-index:2}
+.barra{flex:1;height:8px;background:var(--bg2);border-radius:99px;overflow:hidden}
+.barra i{display:block;height:100%;width:100%;background:var(--accent);border-radius:99px;transform-origin:left;transform:scaleX(0);transition:transform .4s cubic-bezier(.23,1,.32,1)}
+.lista label{display:grid;grid-template-columns:28px 1fr;gap:14px;align-items:start;padding:18px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.lista label:last-child{border-bottom:0}
+.lista input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--accent)}
+.lista input:checked+span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line-strong)}
+.lista small{display:block;color:var(--muted);font-size:15px;margin-top:2px}
+.grupo{font:600 13px var(--sans);color:var(--accent);padding-top:20px}
+.aviso{display:grid;grid-template-columns:120px 1fr;gap:20px;align-items:center;margin-top:28px}
+.aviso .quadro{aspect-ratio:1;border-radius:14px}
+@media (max-width:760px){.lista{padding:4px 18px 16px}}
+</style>
+</head>
+<body>
+<div class="previa">Prévia de proposta feita para a <b>Brasil Decor Móveis</b> · não é o site oficial</div>
+<header class="top"><div class="wrap">
+  <a class="marca" href="#">Brasil Decor Móveis</a>
+  <nav class="nav"><a href="#porta">Passa na porta?</a><a href="#lista">Lista de entrega</a><a href="#contato">Contato</a></nav>
+  <a class="btn btn-p btn-sm" href="https://wa.me/5544998722958?text=Ol%C3%A1%2C%20Brasil%20Decor!%20Vi%20o%20site%20e%20quero%20atendimento." target="_blank" rel="noopener">WhatsApp</a>
+</div></header>
+
+<main>
+<div class="wrap hero">
+  <div>
+    <p class="cap" data-fx="surgir">Av. São Paulo, 173 · Zona 07 · Maringá</p>
+    <h1 style="margin-top:12px" data-fx="palavras">Móvel novo chegando? Prepare a casa antes.</h1>
+    <p class="lead" data-fx="subir" data-fx-atraso="250">Fabricação própria e entrega atenciosa, segundo quem já comprou. Teste aqui se o seu móvel passa pela porta e deixe tudo pronto para a entrega.</p>
+    <div class="acoes" data-fx="subir" data-fx-atraso="350">
+      <a class="btn btn-p" href="#porta">Testar a minha porta</a>
+      <a class="btn btn-s" href="https://wa.me/5544998722958?text=Ol%C3%A1%2C%20Brasil%20Decor!%20Vi%20o%20site%20e%20quero%20atendimento." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Chamar no WhatsApp</a>
+    </div>
+    <p class="nota" style="margin-top:20px"><svg class="estrela" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><b>4,9</b> · 46 avaliações no Google</p>
+  </div>
+  <div class="quadro" data-fx="crescer"><img data-fx-paralaxe="0.12" src="https://images.unsplash.com/photo-1594809512566-021e8369702a?auto=format&fit=crop&w=1100&q=70" alt="Sala com móveis de madeira e sofá" width="1100" height="1320" fetchpriority="high"></div>
+</div>
+
+<section id="porta" class="sunken">
+  <div class="wrap">
+    <h2 data-fx="subir">Seu móvel passa pela porta?</h2>
+    <p class="lead" style="margin-top:12px" data-fx="subir" data-fx-atraso="100">Coloque as medidas e veja o móvel tentar entrar. É o teste que evita a maior dor de cabeça da entrega.</p>
+    <div class="porta">
+      <form class="painel" id="fp" onsubmit="return false">
+        <h3>O móvel</h3>
+        <div class="pre" role="group" aria-label="Exemplos">
+          <button type="button" data-m="180,200,55" aria-pressed="true">Guarda-roupa</button>
+          <button type="button" data-m="210,90,95">Sofá 3 lugares</button>
+          <button type="button" data-m="120,90,50">Cômoda</button>
+        </div>
+        <div class="trio"><div><label for="ma">Largura (cm)</label><input type="text" id="ma" inputmode="numeric" value="180"></div><div><label for="mb">Altura (cm)</label><input type="text" id="mb" inputmode="numeric" value="200"></div><div><label for="mc">Profund. (cm)</label><input type="text" id="mc" inputmode="numeric" value="55"></div></div>
+        <h3>A porta</h3>
+        <div class="duo"><div><label for="pa">Largura (cm)</label><input type="text" id="pa" inputmode="numeric" value="80"></div><div><label for="pb">Altura (cm)</label><input type="text" id="pb" inputmode="numeric" value="210"></div></div>
+        <button class="btn btn-p" id="tst" type="button">Testar passagem</button>
+      </form>
+      <div class="cena">
+        <svg viewBox="0 0 600 330" aria-hidden="true">
+          <g id="porta-g"><rect id="pf" x="380" y="80" width="90" height="236" fill="#EDE5D3"/><path id="pm" d="" fill="none" stroke="#26200F" stroke-width="8" stroke-linejoin="round"/></g>
+          <g id="mv"><rect id="mr" x="40" y="100" width="60" height="216" rx="4" fill="#7A5200"/><path id="mlinhas" d="" stroke="#5C3E00" stroke-width="2"/></g>
+          <path id="pm2" d="" fill="none" stroke="#26200F" stroke-width="8"/>
+        </svg>
+        <div class="res" id="res" aria-live="polite"><strong id="r1">Passa de lado</strong><p class="muted" id="r2" style="margin-top:6px"></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="lista">
+  <div class="narrow">
+    <h2 data-fx="subir">Lista para receber seu móvel</h2>
+    <p class="lead" style="margin-top:12px" data-fx="subir" data-fx-atraso="100">Vá marcando. A lista fica salva neste aparelho.</p>
+    <div class="lista" data-fx="subir" data-fx-atraso="150">
+      <div class="prog"><div class="barra"><i id="b"></i></div><b id="t">0 de 8</b></div>
+      <p class="grupo">Antes de comprar</p>
+      <label><input type="checkbox"><span>Medi a porta de entrada<small>Largura e altura, com a porta aberta.</small></span></label>
+      <label><input type="checkbox"><span>Medi a porta do elevador<small>Ela costuma ser mais estreita que a cabine.</small></span></label>
+      <label><input type="checkbox"><span>Conferi a escada<small>Curvas, patamares e altura do teto pesam mais que a largura.</small></span></label>
+      <label><input type="checkbox"><span>Anotei a medida do móvel montado<small>Altura, largura e profundidade, por escrito.</small></span></label>
+      <p class="grupo">No dia da entrega</p>
+      <label><input type="checkbox"><span>Avisei a portaria ou o síndico<small>Alguns prédios têm horário para mudança.</small></span></label>
+      <label><input type="checkbox"><span>Liberei o caminho até o cômodo<small>Tapetes, vasos e móveis fora da passagem.</small></span></label>
+      <label><input type="checkbox"><span>Conferi o móvel antes de assinar<small>Se tiver qualquer dano, fotografe na hora.</small></span></label>
+      <label><input type="checkbox"><span>Guardei a nota e as conversas<small>Tudo que foi combinado, por escrito.</small></span></label>
+    </div>
+    <div class="aviso" data-fx="subir"><div class="quadro"><img src="https://images.unsplash.com/photo-1543499459-d1460946bdc6?auto=format&fit=crop&w=400&q=70" alt="Entregador carregando caixas" width="400" height="400" loading="lazy"></div><p>Se o móvel não passar pela porta, o içamento pela janela ou sacada pode ser uma saída. Pergunte à loja antes de fechar a compra.</p></div>
+  </div>
+</section>
+
+<section id="contato" class="sunken">
+  <div class="wrap">
+    <h2 style="margin-bottom:32px" data-fx="subir">Ficou alguma dúvida de medida? Chame a loja.</h2>
+    <div class="contato" data-fx="subir" data-fx-atraso="100">
+      <div><h4>Endereço</h4><p>Av. São Paulo, 173<br>Zona 07, Maringá-PR</p></div>
+      <div><h4>Horário</h4><p>Segunda a sexta, 9h às 18h<br>Sábado, 9h às 13h</p></div>
+      <div><h4>WhatsApp e telefone</h4><p><a href="https://wa.me/5544998722958?text=Ol%C3%A1%2C%20Brasil%20Decor!%20Vi%20o%20site%20e%20quero%20atendimento." target="_blank" rel="noopener">(44) 99872-2958</a> · WhatsApp<br><a href="tel:+554433468532">(44) 3346-8532</a> · loja<br><a href="https://www.instagram.com/brasil_decor_moveis_maringa/" target="_blank" rel="noopener">@brasil_decor_moveis_maringa</a></p></div>
+    </div>
+    <div class="acoes" style="margin-top:28px"><a class="btn btn-p" href="https://wa.me/5544998722958?text=Ol%C3%A1%2C%20Brasil%20Decor!%20Vi%20o%20site%20e%20quero%20atendimento." target="_blank" rel="noopener">Chamar no WhatsApp</a><a class="btn btn-s" href="https://www.google.com/maps/search/?api=1&query=Brasil%20Decor%20M%C3%B3veis%20Av.%20S%C3%A3o%20Paulo%20173%20Maring%C3%A1" target="_blank" rel="noopener">Como chegar</a></div>
+  </div>
+</section>
+</main>
+<footer class="rodape sunken"><div class="wrap">Brasil Decor Móveis · Maringá-PR · Prévia de site feita para apresentação<br><span class="credito">Cores com base no site da Brasil Decor Móveis. Fotos ilustrativas de banco de imagens (Unsplash). Na versão final, fotos dos móveis da fábrica.</span></div></footer>
+<div class="fixo"><a class="btn btn-p" href="https://wa.me/5544998722958?text=Ol%C3%A1%2C%20Brasil%20Decor!%20Vi%20o%20site%20e%20quero%20atendimento." target="_blank" rel="noopener">Chamar no WhatsApp</a></div>
+<script>
+const $=id=>document.getElementById(id),n=v=>parseFloat(String(v).replace(',','.'))||0,calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let anim;
+function testar(animar){const d=[n($('ma').value),n($('mb').value),n($('mc').value)].sort((a,b)=>a-b),pw=n($('pa').value),ph=n($('pb').value);
+if(!d[0]||!pw||!ph)return;
+const passa=d[0]<=pw-2&&d[1]<=ph-2,k=236/Math.max(ph,d[1],120),chao=316;
+// porta
+const dw=pw*k,dh=ph*k,dx=420-dw/2;$('pf').setAttribute('x',dx);$('pf').setAttribute('y',chao-dh);$('pf').setAttribute('width',dw);$('pf').setAttribute('height',dh);
+$('pm').setAttribute('d',`M${dx} ${chao}V${chao-dh}H${dx+dw}V${chao}`);$('pm2').setAttribute('d',`M${dx+dw} ${chao}V${chao-dh}`);
+// móvel (frente = as duas menores medidas)
+const mw=d[0]*k,mh=d[1]*k,mx=60;$('mr').setAttribute('x',mx);$('mr').setAttribute('y',chao-mh);$('mr').setAttribute('width',mw);$('mr').setAttribute('height',mh);
+let l='';for(let y=chao-mh+mh/3;y<chao-4;y+=mh/3)l+=`M${mx+4} ${y}H${mx+mw-4}`;$('mlinhas').setAttribute('d',l);
+const alvo=passa?(420-mw/2)-mx:Math.max(0,dx-mx-mw-4);
+const res=$('res');res.className='res '+(passa?'ok':'nao');
+$('r1').textContent=passa?'Passa pela porta':'Não passa pela porta';
+$('r2').textContent=passa?`Vire o móvel com ${d[0]} × ${d[1]} cm de frente para a porta. Corredor e curva também contam.`:`A menor face do móvel é ${d[0]} × ${d[1]} cm e a porta tem ${pw} × ${ph} cm. Pergunte à loja se desmonta ou se dá para içar.`;
+const mv=$('mv');if(anim)anim.cancel();
+if(!animar||calmo){mv.style.transform=`translateX(${alvo}px)`;mv.style.opacity=passa?.35:1;return}
+mv.style.transform='';mv.style.opacity=1;
+const fr=passa?[{transform:'translateX(0)',opacity:1},{transform:`translateX(${alvo}px)`,opacity:1,offset:.7},{transform:`translateX(${alvo}px) scale(.94)`,opacity:.35}]
+:[{transform:'translateX(0)'},{transform:`translateX(${alvo}px)`,offset:.72},{transform:`translateX(${alvo-10}px)`,offset:.82},{transform:`translateX(${alvo-3}px)`,offset:.9},{transform:`translateX(${alvo-6}px)`}];
+anim=mv.animate(fr,{duration:1300,easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards'})}
+document.querySelectorAll('.pre button').forEach(b=>b.addEventListener('click',()=>{const[a,h,p]=b.dataset.m.split(',');$('ma').value=a;$('mb').value=h;$('mc').value=p;document.querySelectorAll('.pre button').forEach(x=>x.setAttribute('aria-pressed',x===b));testar(true)}));
+$('tst').addEventListener('click',()=>testar(true));$('fp').addEventListener('input',()=>{document.querySelectorAll('.pre button').forEach(x=>x.setAttribute('aria-pressed',false));testar(false)});
+testar(false);new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){testar(true);o.disconnect()}},{threshold:.5}).observe($('mv').closest('svg'));
+// lista
+const cx=[...document.querySelectorAll('.lista input')],K='bd-lista';let s=[];try{s=JSON.parse(localStorage.getItem(K))||[]}catch(e){}
+cx.forEach((c,i)=>{c.checked=!!s[i];c.addEventListener('change',up)});
+function up(){const v=cx.map(c=>c.checked),q=v.filter(Boolean).length;$('b').style.transform='scaleX('+(q/cx.length)+')';$('t').textContent=q===cx.length?'Tudo pronto':q+' de '+cx.length;try{localStorage.setItem(K,JSON.stringify(v))}catch(e){}}
+up();
+</script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Casa Arcore · Móveis de fabricação própria em Maringá</title>
+<meta name="theme-color" content="#F3F4F6">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="sites-incriveis.css">
+<script src="sites-incriveis.js" defer></script>
+<style>
+:root{--bg:#F3F4F6;--bg2:#E6E9EE;--ink:#151B26;--muted:#4E5767;--line:#D6DBE3;--line-strong:#828B9A;--accent:#1F3A5F;--accent-hover:#162C49;--on-accent:#fff;--display:"Schibsted Grotesk",system-ui,sans-serif;--sans:"Schibsted Grotesk",system-ui,sans-serif;--radius:8px;--h-weight:900}
+.hero{display:grid;grid-template-columns:1.3fr .7fr;gap:48px;align-items:end;padding:72px 0 48px}
+.hero h1{font-size:clamp(42px,7vw,84px);line-height:.98}
+.selo{border:2px solid var(--ink);border-radius:8px;padding:24px}
+.selo strong{display:block;font:900 64px/1 var(--display);letter-spacing:-.03em}
+.oficina{aspect-ratio:21/8;border-radius:12px;margin-bottom:96px}
+@media (max-width:860px){.hero{grid-template-columns:1fr;padding:44px 0 36px}.oficina{aspect-ratio:4/3;margin-bottom:64px}}
+/* cena: a resposta vira */
+.versus{width:min(1100px,100% - 40px)}
+.versus .topo{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.cont{font-weight:700;color:var(--muted);font-size:15px}
+.linhas{margin-top:32px;border-top:2px solid var(--ink)}
+.lc{display:grid;grid-template-columns:.8fr 1fr 1fr;gap:24px;padding:24px 0;border-bottom:1px solid var(--line);align-items:center}
+.lc .q{font-weight:800;font-size:18px}
+.lc .rev{color:var(--ink);transition:color .4s ease,opacity .4s ease;text-decoration:line-through;text-decoration-color:transparent;text-decoration-thickness:2px}
+.lc .fab{font-weight:700;color:var(--accent);font-size:19px;opacity:0;transform:translateX(18px);transition:opacity .45s ease,transform .6s cubic-bezier(.22,1,.36,1)}
+.lc .fab::before{content:"✓ ";}
+.rot{font-size:12px;font-weight:700;color:var(--muted);display:block;margin-bottom:2px;text-decoration:none}
+#diferenca[data-etapa="1"] .l1 .rev,#diferenca[data-etapa="2"] :is(.l1,.l2) .rev,#diferenca[data-etapa="3"] :is(.l1,.l2,.l3) .rev{color:var(--muted);opacity:.6;text-decoration-color:var(--line-strong)}
+#diferenca[data-etapa="1"] .l1 .fab,#diferenca[data-etapa="2"] :is(.l1,.l2) .fab,#diferenca[data-etapa="3"] :is(.l1,.l2,.l3) .fab{opacity:1;transform:none}
+@media (max-width:760px){.lc{grid-template-columns:1fr 1fr;gap:6px 16px;padding:16px 0}.lc .q{grid-column:1/-1;font-size:16px}.lc .fab{font-size:16px}.linhas{margin-top:20px}}
+/* dicas */
+.dicas-w{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.dicas-w .quadro{aspect-ratio:4/5;border-radius:12px}
+.dicas{display:grid;gap:24px;margin-top:28px}
+.dicas div{border-top:4px solid var(--accent);padding-top:14px}
+@media (max-width:860px){.dicas-w{grid-template-columns:1fr;gap:32px}.dicas-w .quadro{aspect-ratio:4/3}}
+</style>
+</head>
+<body>
+<div class="previa">Prévia de proposta feita para a <b>Casa Arcore</b> · não é o site oficial</div>
+<header class="top"><div class="wrap">
+  <a class="marca" href="#">Casa Arcore</a>
+  <nav class="nav"><a href="#diferenca">Por que fábrica</a><a href="#negociar">Como comprar</a><a href="#contato">Contato</a></nav>
+  <a class="btn btn-p btn-sm" href="https://wa.me/5544991589164?text=Ol%C3%A1%2C%20Casa%20Arcore!%20Quero%20conversar%20sobre%20um%20m%C3%B3vel." target="_blank" rel="noopener">Falar com a fábrica</a>
+</div></header>
+
+<main>
+<div class="wrap hero">
+  <div>
+    <p class="cap" style="margin-bottom:16px" data-fx="surgir">Av. Paraná, 491 · Centro · Maringá</p>
+    <h1 data-fx="palavras">Quem fabrica o móvel é quem atende você.</h1>
+    <p class="lead" style="margin:24px 0 28px" data-fx="subir" data-fx-atraso="250">A Casa Arcore tem fabricação própria. Você tira dúvida de material e acabamento com quem faz, e conversa as condições direto com a loja.</p>
+    <div class="acoes" data-fx="subir" data-fx-atraso="350">
+      <a class="btn btn-p" href="https://wa.me/5544991589164?text=Ol%C3%A1%2C%20Casa%20Arcore!%20Quero%20conversar%20sobre%20um%20m%C3%B3vel." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Falar com a fábrica</a>
+      <a class="btn btn-s" href="#diferenca">Ver a diferença</a>
+    </div>
+  </div>
+  <div class="selo" data-fx="direita" data-fx-atraso="200">
+    <strong><span data-fx="contar" data-fx-fim="5" data-fx-decimais="1">5,0</span></strong>
+    <p style="margin-top:8px"><b><span data-fx="contar" data-fx-fim="42">42</span> avaliações no Google.</b> Os clientes citam a fabricação própria e a negociação flexível.</p>
+  </div>
+</div>
+<div class="wrap"><div class="quadro oficina" data-fx="crescer"><img data-fx-paralaxe="0.15" src="https://images.unsplash.com/photo-1641893979088-87d4d9604c36?auto=format&fit=crop&w=1600&q=70" alt="Marceneiro trabalhando a madeira na oficina" width="1600" height="900" fetchpriority="high"></div></div>
+
+<section id="diferenca" class="sunken" data-fx-fixa data-fx-altura="4" data-fx-etapas="3">
+  <div class="fx-palco">
+    <div class="versus">
+      <div class="topo"><h2>Revenda ou fábrica?</h2><span class="cont">Role e veja a resposta mudar</span></div>
+      <div class="linhas" role="table" aria-label="Comparação entre loja que só revende e fabricação própria">
+        <div class="lc l1" role="row"><div class="q" role="rowheader">Dúvida sobre o material</div><div class="rev" role="cell"><span class="rot">Loja que só revende</span>Depende do catálogo do fornecedor</div><div class="fab" role="cell"><span class="rot">Casa Arcore</span>Responde quem faz o móvel</div></div>
+        <div class="lc l2" role="row"><div class="q" role="rowheader">Condições de compra</div><div class="rev" role="cell"><span class="rot">Loja que só revende</span>Tabela fechada</div><div class="fab" role="cell"><span class="rot">Casa Arcore</span>Conversa direto com a loja</div></div>
+        <div class="lc l3" role="row"><div class="q" role="rowheader">Medida e acabamento</div><div class="rev" role="cell"><span class="rot">Loja que só revende</span>O que veio pronto</div><div class="fab" role="cell"><span class="rot">Casa Arcore</span>Pergunte o que dá para ajustar</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="negociar">
+  <div class="wrap dicas-w">
+    <div class="quadro" data-fx="esquerda"><img data-fx-paralaxe="0.1" src="https://images.unsplash.com/photo-1577140917170-285929fb55b7?auto=format&fit=crop&w=1000&q=70" alt="Conjunto de mesa e cadeiras de madeira" width="1000" height="1250" loading="lazy"></div>
+    <div>
+      <h2 data-fx="subir">Para fechar o melhor negócio</h2>
+      <div class="dicas">
+        <div data-fx="subir" data-fx-atraso="80"><h3>Leve a medida</h3><p class="muted" style="margin-top:6px">Largura da parede e da porta por onde o móvel vai passar.</p></div>
+        <div data-fx="subir" data-fx-atraso="160"><h3>Mostre uma foto</h3><p class="muted" style="margin-top:6px">Do ambiente ou de um modelo que você gostou. Ajuda a fábrica a entender o que você quer.</p></div>
+        <div data-fx="subir" data-fx-atraso="220"><h3>Pergunte as condições</h3><p class="muted" style="margin-top:6px">Forma de pagamento e prazo são conversados direto com a Casa Arcore.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contato" class="sunken">
+  <div class="wrap">
+    <h2 style="margin-bottom:32px" data-fx="subir">Venha conhecer ou chame no WhatsApp.</h2>
+    <div class="contato" data-fx="subir" data-fx-atraso="100">
+      <div><h4>Endereço</h4><p>Av. Paraná, 491<br>Centro, Maringá-PR</p></div>
+      <div><h4>Horário</h4><p>Segunda a sexta, 9h às 18h<br>Sábado, 9h às 13h</p></div>
+      <div><h4>WhatsApp</h4><p><a href="https://wa.me/5544991589164" target="_blank" rel="noopener">(44) 99158-9164</a></p></div>
+    </div>
+    <div class="acoes" style="margin-top:28px"><a class="btn btn-p" href="https://wa.me/5544991589164?text=Ol%C3%A1%2C%20Casa%20Arcore!%20Quero%20conversar%20sobre%20um%20m%C3%B3vel." target="_blank" rel="noopener">Falar com a fábrica</a></div>
+  </div>
+</section>
+</main>
+<footer class="rodape sunken"><div class="wrap">Casa Arcore · Maringá-PR · Prévia de site feita para apresentação<br><span class="credito">Fotos ilustrativas de banco de imagens (Unsplash). Na versão final, fotos da fábrica e dos móveis.</span></div></footer>
+<div class="fixo"><a class="btn btn-p" href="https://wa.me/5544991589164?text=Ol%C3%A1%2C%20Casa%20Arcore!%20Quero%20conversar%20sobre%20um%20m%C3%B3vel." target="_blank" rel="noopener">Falar com a fábrica</a></div>
+</body>
+</html>
