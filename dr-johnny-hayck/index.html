@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Dr. Johnny Hayck · Cirurgião plástico em Belo Horizonte (prévia)</title>
+<meta name="description" content="Prévia de proposta de site para o Dr. Johnny Hayck, cirurgião plástico em Belo Horizonte. CRM-MG 50742 · RQE 36804.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2386663B'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='26' font-weight='700' fill='white' text-anchor='middle'%3EJH%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F4F0; --card:#FFFFFF; --ink:#1B2230; --ink2:#4A5260; --ink3:#6B7280;
+  --line:#E2DCD2; --bronze:#86663B; --bronze-d:#6E522E; --bronze-soft:#F0E8DB;
+  --raio:14px; --hdr:64px;
+  --t:'Outfit',system-ui,sans-serif; --f:'Figtree',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hdr) + 12px);-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--f);-webkit-font-smoothing:antialiased}
+main{overflow-x:clip}
+.so-cel{display:none}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{text-wrap:balance;font-family:var(--t);font-weight:600;line-height:1.12;letter-spacing:-.015em;margin:0}
+p{margin:0}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+:focus-visible{outline:3px solid var(--bronze);outline-offset:3px;border-radius:6px}
+
+/* faixa de prévia */
+.faixa{background:var(--ink);color:#F3EEE6;font-size:13px;line-height:1.4;text-align:center;padding:8px 16px}
+
+/* cabeçalho */
+.hdr{position:sticky;top:0;z-index:30;background:rgba(246,244,240,.94);backdrop-filter:saturate(1.2) blur(6px);border-bottom:1px solid transparent;transition:border-color .2s,box-shadow .2s}
+.hdr.rolou{border-color:var(--line);box-shadow:0 6px 18px -14px rgba(27,34,48,.35)}
+.hdr .wrap{height:var(--hdr);display:flex;align-items:center;gap:20px}
+.marca{display:flex;flex-direction:column;justify-content:center;min-height:44px;text-decoration:none;margin-right:auto}
+.marca b{font:600 19px/1.1 var(--t);letter-spacing:-.01em}
+.marca small{font-size:12px;color:var(--ink3);letter-spacing:.01em}
+.nav{display:flex;gap:4px}
+.nav a{font-size:15px;color:var(--ink2);text-decoration:none;padding:10px 12px;border-radius:10px;transition:background .15s,color .15s}
+.nav a:hover{background:#ECE7DE;color:var(--ink)}
+@media (max-width:900px){.nav{display:none}}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:12px;font:600 16px/1.2 var(--f);text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:background .15s,transform .12s,border-color .15s}
+.btn:active{transform:scale(.97)}
+.btn-p{background:var(--bronze);color:#fff}
+.btn-p:hover{background:var(--bronze-d)}
+.btn-s{background:transparent;color:var(--ink);border-color:#CFC6B8}
+.btn-s:hover{border-color:var(--ink)}
+.hdr .btn{min-height:44px;padding:10px 16px;font-size:15px}
+@media (max-width:640px){.btn-hdr{display:none}.so-pc{display:none}.so-cel{display:inline!important}.marca small{white-space:nowrap}:root{--hdr:60px}}
+
+/* topo */
+.topo{padding:56px 0 64px}
+.topo .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:center}
+.olho{font-size:14px;font-weight:600;color:var(--bronze);letter-spacing:.02em;margin-bottom:16px}
+.topo h1{font-size:clamp(34px,5.2vw,56px);max-width:15ch}
+.topo .lead{font-size:18px;color:var(--ink2);margin-top:20px;max-width:56ch}
+.acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.provas{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:32px;padding-top:24px;border-top:1px solid var(--line);font-size:15px;color:var(--ink2)}
+.provas b{color:var(--ink);font-weight:600}
+.estrela{color:#B8862F}
+.retrato{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 18px 16px;justify-self:end;width:100%;max-width:330px}
+.retrato img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:12px;background:#fff}
+.retrato p{margin-top:12px;font-size:14px;color:var(--ink2);line-height:1.45}
+.retrato p b{display:block;color:var(--ink);font:600 17px/1.3 var(--t)}
+@media (max-width:860px){
+  .topo{padding:32px 0 44px}
+  .topo .wrap{grid-template-columns:1fr;gap:0}
+  .topo-txt{display:contents}
+  .olho{order:1}.topo h1{order:2}.topo .lead{order:3}.retrato{order:4;margin-top:22px!important}.acoes{order:5}.provas{order:6}
+  .retrato{justify-self:stretch;display:flex;gap:16px;align-items:center;max-width:none;padding:16px}
+  .retrato img{width:112px;height:140px;aspect-ratio:auto;flex:none;object-position:50% 20%}
+  .retrato p{margin:0}
+}
+
+/* seções */
+.sec{padding:80px 0}
+.sec-h{max-width:640px;margin-bottom:36px}
+.sec-h h2{font-size:clamp(28px,3.6vw,40px)}
+.sec-h p{margin-top:14px;color:var(--ink2);font-size:17px}
+@media (max-width:860px){.sec{padding:56px 0}}
+
+/* cirurgias */
+.areas{border-top:1px solid var(--line)}
+.area{display:grid;grid-template-columns:220px 1fr auto;gap:12px 32px;align-items:baseline;padding:24px 0;border-bottom:1px solid var(--line)}
+.area h3{font-size:22px}
+.area p{color:var(--ink2)}
+.area a{font-size:15px;font-weight:600;color:var(--bronze);text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px}
+.area a:hover{text-decoration:underline;text-underline-offset:4px}
+@media (max-width:760px){.area{grid-template-columns:1fr;gap:6px;padding:20px 0}.area a{min-height:40px}}
+
+/* confira (assinatura) */
+.confira-box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:36px;display:grid;grid-template-columns:.8fr 1.2fr;gap:44px}
+.confira-box .sec-h{margin:0}
+.placar{margin-top:28px}
+.placar-txt{font-size:15px;color:var(--ink2)}
+.placar-txt b{font:600 28px/1 var(--t);color:var(--ink);margin-right:4px}
+.barra{height:8px;border-radius:99px;background:#EDE7DD;margin-top:12px;overflow:hidden}
+.barra i{display:block;height:100%;width:0;background:var(--bronze);border-radius:99px;transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.fim-conf{margin-top:24px;padding:18px;border-radius:14px;background:var(--bronze-soft);display:none}
+.fim-conf.on{display:block;animation:entra .35s cubic-bezier(.2,.8,.2,1)}
+.fim-conf p{font-weight:600;margin-bottom:12px}
+@keyframes entra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.lista-conf{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.lista-conf details{border:1px solid var(--line);border-radius:14px;background:#FCFBF9;transition:border-color .2s,background .2s}
+.lista-conf details[open]{border-color:#CDBB9C;background:#fff}
+.lista-conf summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:16px 18px;min-height:56px;font-weight:600;font-size:17px;border-radius:14px}
+.lista-conf summary::-webkit-details-marker{display:none}
+.lista-conf summary:hover{background:#F7F3EC}
+.ck{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid #C9BFAF;display:grid;place-items:center;transition:background .2s,border-color .2s}
+.ck svg{width:14px;height:14px;opacity:0;transform:scale(.5);transition:opacity .2s,transform .25s cubic-bezier(.2,.8,.2,1)}
+.lista-conf li.ok .ck{background:var(--bronze);border-color:var(--bronze)}
+.lista-conf li.ok .ck svg{opacity:1;transform:none}
+.mais{margin-left:auto;flex:none;width:12px;height:12px;border-right:2px solid var(--ink3);border-bottom:2px solid var(--ink3);transform:rotate(45deg) translateY(-3px);transition:transform .2s}
+details[open] .mais{transform:rotate(-135deg) translateY(-2px)}
+.corpo{padding:0 18px 18px 58px;display:grid;gap:12px}
+.corpo .como{color:var(--ink2);font-size:16px}
+.corpo .dele{font-size:16px;background:var(--bronze-soft);border-radius:10px;padding:12px 14px}
+.corpo .dele b{color:var(--bronze-d)}
+.corpo a{color:var(--bronze-d);font-weight:600;text-underline-offset:3px;display:inline-block;padding:6px 0}
+@media (max-width:860px){.confira-box{grid-template-columns:1fr;gap:28px;padding:24px 18px}.corpo{padding:0 16px 16px 16px}}
+
+/* caminho (cena presa) */
+.caminho{position:relative;height:290svh;background:var(--ink);color:#F3EEE6}
+.palco{position:sticky;top:var(--hdr);height:calc(100svh - var(--hdr));display:flex;align-items:center}
+.palco .wrap{display:grid;grid-template-columns:1fr 300px;gap:56px;align-items:center}
+.palco h2{font-size:clamp(26px,3.4vw,38px);color:#fff;max-width:20ch}
+.passos{position:relative;margin-top:36px;min-height:250px}
+.passo{position:absolute;inset:0 0 auto 0;opacity:0;transform:translateY(14px);transition:opacity .4s ease,transform .5s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.passo.on{opacity:1;transform:none;pointer-events:auto}
+.passo .n{font:600 72px/1 var(--t);color:#D6B98A;letter-spacing:-.03em}
+.passo h3{font-size:26px;color:#fff;margin-top:14px}
+.passo p{color:#C9CDD4;margin-top:10px;max-width:50ch;font-size:17px}
+.trilho{list-style:none;margin:0;padding:0 0 0 22px;border-left:2px solid #3A4352;display:grid;gap:22px}
+.trilho li{position:relative;color:#8D96A4;font-weight:600;transition:color .3s}
+.trilho li::before{content:"";position:absolute;left:-29px;top:6px;width:12px;height:12px;border-radius:50%;background:#3A4352;transition:background .3s,transform .3s}
+.trilho li.on{color:#fff}
+.trilho li.on::before{background:#D6B98A;transform:scale(1.25)}
+.trilho li.feito::before{background:#8F7A58}
+@media (max-width:860px){
+  .caminho{height:240svh}
+  .palco .wrap{grid-template-columns:1fr;gap:0}
+  .trilho{display:flex;gap:6px;border:0;padding:0;margin-top:28px;order:3}
+  .trilho li{flex:1;height:4px;border-radius:99px;background:#3A4352;font-size:0}
+  .trilho li::before{display:none}
+  .trilho li.on,.trilho li.feito{background:#D6B98A}
+  .passos{min-height:220px;margin-top:24px}
+  .passo .n{font-size:56px}
+  .passo h3{font-size:23px}
+}
+.caminho.estatico{height:auto}
+.caminho.estatico .palco{position:static;height:auto;padding:64px 0}
+.caminho.estatico .passos{min-height:0;display:grid;gap:32px}
+.caminho.estatico .passo{position:static;opacity:1;transform:none}
+.caminho.estatico .trilho{display:none}
+
+/* bariátrica */
+.bari{background:var(--bronze-soft);border-radius:20px;padding:40px;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.bari h2{font-size:clamp(26px,3.2vw,36px)}
+.bari p{color:var(--ink2)}
+.bari p+p{margin-top:12px}
+.bari a.link{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;font-weight:600;color:var(--bronze-d);text-underline-offset:4px}
+@media (max-width:760px){.bari{grid-template-columns:1fr;padding:26px 20px;gap:16px}}
+
+/* pedido de avaliação */
+.pedido{display:grid;grid-template-columns:1.05fr .95fr;gap:32px;align-items:start}
+.form{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;display:grid;gap:22px}
+.campo label,.campo .lbl{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
+.campo small{font-weight:400;color:var(--ink3)}
+.campo input[type=text],.campo input[type=email]{width:100%;min-height:50px;padding:12px 14px;border:1.5px solid #D5CCBE;border-radius:12px;background:#FCFBF9;font:400 16px/1.3 var(--f);color:var(--ink);transition:border-color .15s,background .15s}
+.campo input:focus{outline:none;border-color:var(--bronze);background:#fff}
+.campo.erro input{border-color:#B4432F}
+.msg-erro{display:none;color:#B4432F;font-size:14px;margin-top:6px}
+.campo.erro .msg-erro{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:10px 16px;border-radius:99px;border:1.5px solid #D5CCBE;background:#FCFBF9;font:500 15px/1.2 var(--f);color:var(--ink);cursor:pointer;transition:background .15s,border-color .15s,color .15s,transform .12s}
+.chip:hover{border-color:var(--ink2)}
+.chip:active{transform:scale(.97)}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.conv{margin-top:10px;display:none}
+.conv.on{display:block}
+.previa-msg{position:sticky;top:calc(var(--hdr) + 20px);background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px}
+.previa-msg h3{font-size:18px}
+.previa-msg .sub{font-size:14px;color:var(--ink3);margin-top:4px}
+.bolha{margin-top:16px;background:#EFF6EC;border-radius:14px 14px 4px 14px;padding:16px;font-size:15px;line-height:1.55;white-space:pre-wrap;color:#1F2A1E;min-height:180px}
+.bolha .vazio{color:#8A938A}
+.previa-msg .btn{width:100%;margin-top:16px}
+.previa-msg .ou{font-size:14px;color:var(--ink3);margin-top:12px;text-align:center}
+.previa-msg .ou a{color:var(--ink);font-weight:600;display:inline-block;padding:8px 2px}
+@media (max-width:860px){.pedido{grid-template-columns:1fr}.form{padding:20px 16px}.previa-msg{position:static}}
+
+/* contato */
+.contato{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
+.contato > div{padding:28px 28px 28px 0;border-bottom:1px solid var(--line)}
+.contato > div + div{padding-left:28px;border-left:1px solid var(--line)}
+.contato h3{font-size:18px;margin-bottom:10px}
+.contato p{color:var(--ink2);font-size:16px}
+.contato a{color:var(--ink);font-weight:600;text-underline-offset:3px;display:inline-block;padding:6px 0}
+@media (max-width:860px){.contato{grid-template-columns:1fr}.contato > div,.contato > div + div{padding:22px 0;border-left:0}}
+
+/* rodapé */
+.rodape{padding:36px 0 48px;font-size:14px;color:var(--ink3);border-top:1px solid var(--line)}
+.rodape .wrap{display:grid;gap:8px}
+.rodape b{color:var(--ink2)}
+
+/* CTA fixo no celular */
+.fixo{display:none}
+@media (max-width:860px){
+  .fixo{display:block;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(246,244,240,.96);border-top:1px solid var(--line);transition:transform .25s ease}
+  .fixo .btn{width:100%}
+  .fixo.some{transform:translateY(110%)}
+  body{padding-bottom:76px}
+}
+</style>
+</head>
+<body id="topo">
+<div class="faixa">Prévia de proposta feita para o Dr. Johnny Hayck · não é o site oficial</div>
+
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a class="marca" href="#topo" aria-label="Dr. Johnny Hayck, voltar ao topo">
+      <b>Dr. Johnny Hayck</b>
+      <small><span class="so-pc">Cirurgião plástico · </span>CRM-MG 50742 · RQE 36804</small>
+    </a>
+    <nav class="nav" aria-label="Seções">
+      <a href="#cirurgias">Cirurgias</a>
+      <a href="#confira">Antes de escolher</a>
+      <a href="#caminho">Como funciona</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a class="btn btn-p btn-hdr" href="#avaliacao">Pedir avaliação</a>
+  </div>
+</header>
+
+<main>
+  <section class="topo">
+    <div class="wrap">
+      <div class="topo-txt">
+        <p class="olho">Cirurgião plástico em Belo Horizonte · Av. do Contorno, 4747</p>
+        <h1>Cirurgia plástica com quem também forma cirurgiões plásticos.</h1>
+        <p class="lead"><span class="so-pc">O Dr. Johnny Hayck é especialista em cirurgia plástica e preceptor da residência médica em cirurgia plástica do Hospital Universitário Ciências Médicas, em BH. Opera rosto, mamas e contorno do corpo, e faz a cirurgia reparadora de quem passou pela bariátrica.</span><span class="so-cel">Preceptor da residência de cirurgia plástica do Hospital Universitário Ciências Médicas. Opera rosto, mamas, contorno do corpo e faz a reparadora pós‑bariátrica.</span></p>
+        <div class="acoes">
+          <a class="btn btn-p" href="#avaliacao">Pedir avaliação</a>
+          <a class="btn btn-s" href="tel:+553132737489">Ligar (31) 3273-7489</a>
+        </div>
+        <div class="provas">
+          <span><span class="estrela" aria-hidden="true">★</span> <b>4,9 no Google</b> · 132 avaliações</span>
+          <span><b>96 opiniões</b> no Doctoralia</span>
+          <span><b>Consulta de avaliação:</b> seg 15h–17h · qua 10h–17h</span>
+          <span><b>Ed. Lifecenter</b> · salas 1607 a 1612</span>
+        </div>
+      </div>
+      <figure class="retrato" style="margin:0">
+        <img src="https://bhariatrica.com.br/wp-content/uploads/2024/05/Dr.-Johnny-Hayck.png" alt="Retrato do Dr. Johnny Hayck" width="500" height="500" loading="eager">
+        <p><b>Dr. Johnny Hayck</b>Cirurgião plástico<span class="so-pc"><br>CRM-MG 50742 · RQE 36804</span></p>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec" id="cirurgias" style="padding-top:24px">
+    <div class="wrap">
+      <div class="sec-h">
+        <h2>O que o Dr. Johnny opera</h2>
+        <p>Toda cirurgia começa por uma avaliação presencial no consultório, às segundas à tarde e às quartas.</p>
+      </div>
+      <div class="areas">
+        <div class="area"><h3>Rosto</h3><p>Lifting facial (ritidoplastia), pálpebras (blefaroplastia), testa (frontoplastia) e nariz (rinoplastia).</p><a href="#avaliacao" data-area="Rosto">Perguntar sobre isso →</a></div>
+        <div class="area"><h3>Mamas</h3><p>Levantamento das mamas (mastopexia), com ou sem prótese, e mamoplastia.</p><a href="#avaliacao" data-area="Mamas">Perguntar sobre isso →</a></div>
+        <div class="area"><h3>Abdome e contorno</h3><p>Abdominoplastia, lipoaspiração, lipoabdominoplastia e enxerto de glúteo.</p><a href="#avaliacao" data-area="Abdome e contorno">Perguntar sobre isso →</a></div>
+        <div class="area"><h3>Depois da bariátrica</h3><p>Cirurgia reparadora do abdome, dos braços (braquioplastia) e das mamas, para o excesso de pele que fica depois de emagrecer.</p><a href="#avaliacao" data-area="Pós-bariátrica">Perguntar sobre isso →</a></div>
+        <div class="area"><h3>Sem cirurgia</h3><p>Toxina botulínica e preenchimento.</p><a href="#avaliacao" data-area="Toxina ou preenchimento">Perguntar sobre isso →</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="confira" style="padding-top:0">
+    <div class="wrap">
+      <div class="confira-box">
+        <div>
+          <div class="sec-h">
+            <h2>Antes de escolher quem vai operar você, confira 5 coisas.</h2>
+            <p>Vale para qualquer cirurgião. Toque em cada item para ver como conferir e o que o Dr. Johnny tem em cada um.</p>
+          </div>
+          <div class="placar" aria-live="polite">
+            <p class="placar-txt"><b id="nConf">0</b>de 5 conferidos</p>
+            <div class="barra"><i id="barra"></i></div>
+          </div>
+          <div class="fim-conf" id="fimConf">
+            <p>Conferido. O próximo passo é a avaliação com ele.</p>
+            <a class="btn btn-p" href="#avaliacao">Pedir avaliação</a>
+          </div>
+        </div>
+        <ol class="lista-conf" id="listaConf">
+          <li><details><summary><span class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>É médico com registro ativo?<span class="mais" aria-hidden="true"></span></summary>
+            <div class="corpo"><p class="como">Todo médico tem CRM. Você confere o nome e a situação no portal do Conselho Federal de Medicina.</p><p class="dele"><b>Dr. Johnny:</b> CRM-MG 50742.<br><a href="https://portal.cfm.org.br/busca-medicos/" target="_blank" rel="noopener">Abrir a busca de médicos do CFM ↗</a></p></div></details></li>
+          <li><details><summary><span class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>É especialista em cirurgia plástica?<span class="mais" aria-hidden="true"></span></summary>
+            <div class="corpo"><p class="como">Especialista tem RQE, o Registro de Qualificação de Especialista. Ele aparece na mesma busca do CFM, ao lado do nome.</p><p class="dele"><b>Dr. Johnny:</b> RQE 36804, em cirurgia plástica.</p></div></details></li>
+          <li><details><summary><span class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>Onde se formou na especialidade?<span class="mais" aria-hidden="true"></span></summary>
+            <div class="corpo"><p class="como">No Brasil, a residência em cirurgia plástica vem depois da faculdade de medicina e de uma residência em cirurgia.</p><p class="dele"><b>Dr. Johnny:</b> medicina na UFMG, cirurgia geral na FHEMIG e cirurgia plástica no Hospital Universitário Ciências Médicas, onde hoje é preceptor da residência.</p></div></details></li>
+          <li><details><summary><span class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>Você vai ser avaliado por ele, pessoalmente?<span class="mais" aria-hidden="true"></span></summary>
+            <div class="corpo"><p class="como">Desconfie de indicação de cirurgia feita só por foto ou por mensagem. Ela sai de uma avaliação presencial, com exame.</p><p class="dele"><b>Dr. Johnny:</b> avaliações no consultório da Av. do Contorno, às segundas, das 15h às 17h, e às quartas, das 10h às 17h.</p></div></details></li>
+          <li><details><summary><span class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>O que dizem os pacientes dele?<span class="mais" aria-hidden="true"></span></summary>
+            <div class="corpo"><p class="como">Leia avaliações em mais de um lugar, de pessoas que já operaram.</p><p class="dele"><b>Dr. Johnny:</b> nota 4,9 no Google, com 132 avaliações, e 96 opiniões no Doctoralia. Os pacientes citam a segurança, o acolhimento e a atenção antes e depois da cirurgia.</p></div></details></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="caminho" id="caminho">
+    <div class="palco">
+      <div class="wrap">
+        <div>
+          <h2>Do primeiro contato ao pós‑operatório</h2>
+          <div class="passos">
+            <div class="passo on"><div class="n">01</div><h3>Você manda a mensagem</h3><p>Com nome completo, e-mail e se é convênio ou particular. A equipe responde e marca a sua avaliação.</p></div>
+            <div class="passo"><div class="n">02</div><h3>Avaliação com o Dr. Johnny</h3><p>No consultório da Av. do Contorno. Ele examina, ouve o que você quer mudar e explica o que é possível no seu caso.</p></div>
+            <div class="passo"><div class="n">03</div><h3>Exames e planejamento</h3><p>Se a cirurgia for indicada, vêm os exames pré-operatórios e o plano: técnica, data, recuperação e cuidados.</p></div>
+            <div class="passo"><div class="n">04</div><h3>Cirurgia e pós-operatório</h3><p>Depois da cirurgia, os retornos acompanham a recuperação. A atenção no pós é um dos pontos mais citados pelos pacientes nas avaliações.</p></div>
+          </div>
+        </div>
+        <ol class="trilho" aria-hidden="true">
+          <li class="on">Mensagem</li><li>Avaliação</li><li>Exames e plano</li><li>Cirurgia e pós</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="bariatrica">
+    <div class="wrap">
+      <div class="bari">
+        <div><h2>Emagreceu muito depois da bariátrica?</h2></div>
+        <div>
+          <p>O excesso de pele no abdome, nos braços e nas mamas tem tratamento cirúrgico, e costuma ser a última etapa de quem fez a bariátrica.</p>
+          <p>O Dr. Johnny também atende na Bhariátrica – Instituto de Obesidade e Cirurgia, em BH, onde faz a cirurgia plástica reparadora desses pacientes.</p>
+          <a class="link" href="#avaliacao" data-area="Pós-bariátrica">Perguntar sobre a cirurgia pós‑bariátrica →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="avaliacao" style="padding-top:16px">
+    <div class="wrap">
+      <div class="sec-h">
+        <h2>Peça sua avaliação</h2>
+        <p>A equipe do Dr. Johnny pede nome completo, e-mail e se é convênio ou particular. Preencha aqui e a mensagem já chega completa no WhatsApp.</p>
+      </div>
+      <div class="pedido">
+        <form class="form" id="form" novalidate onsubmit="return false">
+          <div class="campo" id="cNome">
+            <label for="nome">Nome completo</label>
+            <input type="text" id="nome" autocomplete="name" placeholder="Como está no documento">
+            <p class="msg-erro">Escreva seu nome completo para a equipe marcar a avaliação.</p>
+          </div>
+          <div class="campo">
+            <label for="email">E-mail <small>(opcional)</small></label>
+            <input type="email" id="email" autocomplete="email" inputmode="email" placeholder="seuemail@exemplo.com">
+          </div>
+          <div class="campo">
+            <span class="lbl" id="lPag">Convênio ou particular</span>
+            <div class="chips" role="group" aria-labelledby="lPag" data-grupo="pag" data-unico>
+              <button type="button" class="chip" aria-pressed="false" data-v="Particular">Particular</button>
+              <button type="button" class="chip" aria-pressed="false" data-v="Convênio">Convênio</button>
+            </div>
+            <div class="conv" id="convBox"><input type="text" id="conv" placeholder="Qual convênio?" aria-label="Qual convênio?"></div>
+          </div>
+          <div class="campo">
+            <span class="lbl" id="lArea">O que você quer avaliar <small>(pode marcar mais de um)</small></span>
+            <div class="chips" role="group" aria-labelledby="lArea" data-grupo="area">
+              <button type="button" class="chip" aria-pressed="false" data-v="Rosto">Rosto</button>
+              <button type="button" class="chip" aria-pressed="false" data-v="Mamas">Mamas</button>
+              <button type="button" class="chip" aria-pressed="false" data-v="Abdome e contorno">Abdome e contorno</button>
+              <button type="button" class="chip" aria-pressed="false" data-v="Pós-bariátrica">Pós-bariátrica</button>
+              <button type="button" class="chip" aria-pressed="false" data-v="Toxina ou preenchimento">Toxina ou preenchimento</button>
+              <button type="button" class="chip" aria-pressed="false" data-v="Ainda não sei">Ainda não sei</button>
+            </div>
+          </div>
+          <div class="campo">
+            <span class="lbl" id="lDia">Dia que prefere para a avaliação</span>
+            <div class="chips" role="group" aria-labelledby="lDia" data-grupo="dia" data-unico>
+              <button type="button" class="chip" aria-pressed="false" data-v="segunda, das 15h às 17h">Segunda, 15h–17h</button>
+              <button type="button" class="chip" aria-pressed="false" data-v="quarta, das 10h às 17h">Quarta, 10h–17h</button>
+              <button type="button" class="chip" aria-pressed="false" data-v="qualquer um dos dois">Tanto faz</button>
+            </div>
+          </div>
+        </form>
+        <aside class="previa-msg" aria-live="polite">
+          <h3>Sua mensagem</h3>
+          <p class="sub">Vai para o WhatsApp da equipe: <span style="white-space:nowrap">(31) 99449-2468</span></p>
+          <div class="bolha" id="bolha"></div>
+          <a class="btn btn-p" id="enviar" href="https://wa.me/5531994492468" target="_blank" rel="noopener">Pedir avaliação no WhatsApp</a>
+          <p class="ou">Prefere ligar? <a href="tel:+553132737489">(31) 3273-7489</a></p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="contato" style="padding-top:16px">
+    <div class="wrap">
+      <div class="sec-h"><h2>Onde fica o consultório</h2></div>
+      <div class="contato">
+        <div>
+          <h3>Endereço</h3>
+          <p>Av. do Contorno, 4747, salas 1607 a 1612<br>Ed. Lifecenter · Serra<br>Belo Horizonte – MG</p>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Dr%20Johnny%20Hayck%20Cirurgiao%20Plastico&amp;query_place_id=ChIJlx1PpruZpgARQWb7hnfVumM" target="_blank" rel="noopener">Abrir no Google Maps ↗</a>
+        </div>
+        <div>
+          <h3>Horários</h3>
+          <p>Consultas de avaliação: segunda, 15h às 17h, e quarta, 10h às 17h.<br>Equipe: segunda a quinta, 8h às 18h; sexta, 8h às 17h.</p>
+        </div>
+        <div>
+          <h3>Fale com a equipe</h3>
+          <p>WhatsApp: <a href="https://wa.me/5531994492468" target="_blank" rel="noopener">(31) 99449-2468</a><br>
+          Telefone: <a href="tel:+553132737489">(31) 3273-7489</a><br>
+          E-mail: <a href="mailto:dr.johnnyhayck@gmail.com">dr.johnnyhayck@gmail.com</a><br>
+          Instagram: <a href="https://www.instagram.com/drjohnnyhayck/" target="_blank" rel="noopener">@drjohnnyhayck</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <p><b>Dr. Johnny Hayck</b> · Cirurgião plástico · CRM-MG 50742 · RQE 36804 · Belo Horizonte – MG</p>
+    <p>As informações desta página não substituem a consulta médica. A indicação de qualquer procedimento depende de avaliação individual.</p>
+    <p>Prévia de proposta, não é o site oficial. Retrato do Dr. Johnny: site da Bhariátrica. Dados do perfil no Google, do Doctoralia e do próprio atendimento (dezembro de 2026).</p>
+  </div>
+</footer>
+
+<div class="fixo" id="fixo"><a class="btn btn-p" href="#avaliacao">Pedir avaliação</a></div>
+
+<script>
+(function(){
+  // cabeçalho com sombra ao rolar
+  var hdr=document.getElementById('hdr');
+  var onScrollHdr=function(){hdr.classList.toggle('rolou',window.scrollY>8)};
+  window.addEventListener('scroll',onScrollHdr,{passive:true});onScrollHdr();
+
+  // confira: cada item aberto fica conferido
+  var itens=[].slice.call(document.querySelectorAll('#listaConf li'));
+  var nConf=document.getElementById('nConf'),barra=document.getElementById('barra'),fim=document.getElementById('fimConf');
+  itens.forEach(function(li){
+    li.querySelector('details').addEventListener('toggle',function(e){
+      if(e.target.open){li.classList.add('ok');}
+      var n=itens.filter(function(x){return x.classList.contains('ok')}).length;
+      nConf.textContent=n;barra.style.width=(n/itens.length*100)+'%';
+      fim.classList.toggle('on',n===itens.length);
+    });
+  });
+
+  // cena presa "como funciona"
+  var cam=document.getElementById('caminho');
+  var passos=[].slice.call(cam.querySelectorAll('.passo')),marcos=[].slice.call(cam.querySelectorAll('.trilho li'));
+  var reduz=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduz){cam.classList.add('estatico');}
+  else{
+    var atual=0,pend=false;
+    var mostra=function(i){
+      if(i===atual)return;atual=i;
+      passos.forEach(function(p,k){p.classList.toggle('on',k===i)});
+      marcos.forEach(function(m,k){m.classList.toggle('on',k===i);m.classList.toggle('feito',k<i)});
+    };
+    var calc=function(){
+      pend=false;
+      var r=cam.getBoundingClientRect(),total=cam.offsetHeight-window.innerHeight;
+      var p=Math.min(1,Math.max(0,-r.top/Math.max(1,total)));
+      mostra(Math.min(passos.length-1,Math.floor(p*passos.length*0.999)));
+    };
+    window.addEventListener('scroll',function(){if(!pend){pend=true;requestAnimationFrame(calc)}},{passive:true});
+    calc();
+  }
+
+  // pedido de avaliação: monta a mensagem no formato que a equipe pede
+  var nome=document.getElementById('nome'),email=document.getElementById('email'),conv=document.getElementById('conv');
+  var convBox=document.getElementById('convBox'),bolha=document.getElementById('bolha'),enviar=document.getElementById('enviar'),cNome=document.getElementById('cNome');
+  var sel=function(g){return [].slice.call(document.querySelectorAll('[data-grupo="'+g+'"] .chip[aria-pressed="true"]')).map(function(b){return b.dataset.v})};
+  var esc=function(s){return s.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})};
+  var linha=function(rot,val,ph){return '• '+rot+': '+(val?esc(val):'<span class="vazio">'+ph+'</span>')};
+  function monta(){
+    var pag=sel('pag')[0]||'',area=sel('area'),dia=sel('dia')[0]||'';
+    convBox.classList.toggle('on',pag==='Convênio');
+    var pagTxt=pag==='Convênio'&&conv.value.trim()?'Convênio ('+conv.value.trim()+')':pag;
+    var html='Olá! Gostaria de agendar uma avaliação com o Dr. Johnny Hayck.\n\n'+
+      linha('Nome completo',nome.value.trim(),'seu nome')+'\n'+
+      linha('E-mail',email.value.trim(),'opcional')+'\n'+
+      linha('Convênio ou particular',pagTxt,'a escolher')+'\n'+
+      linha('Quero avaliar',area.join(', '),'a escolher')+'\n'+
+      linha('Prefiro',dia,'a escolher');
+    bolha.innerHTML=html;
+    var txt=bolha.textContent.replace(/• E-mail: opcional\n/,'');
+    enviar.href='https://wa.me/5531994492468?text='+encodeURIComponent(txt);
+  }
+  document.querySelectorAll('.chips').forEach(function(g){
+    g.addEventListener('click',function(e){
+      var b=e.target.closest('.chip');if(!b)return;
+      var on=b.getAttribute('aria-pressed')!=='true';
+      if(g.hasAttribute('data-unico'))g.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed','false')});
+      b.setAttribute('aria-pressed',String(on));monta();
+    });
+  });
+  [nome,email,conv].forEach(function(i){i.addEventListener('input',function(){if(i===nome&&nome.value.trim())cNome.classList.remove('erro');monta()})});
+  enviar.addEventListener('click',function(e){
+    if(!nome.value.trim()){e.preventDefault();cNome.classList.add('erro');nome.focus({preventScroll:true});nome.scrollIntoView({block:'center',behavior:reduz?'auto':'smooth'});}
+  });
+  // "Perguntar sobre isso" já marca a área no formulário
+  document.querySelectorAll('[data-area]').forEach(function(a){
+    a.addEventListener('click',function(){
+      var b=document.querySelector('[data-grupo="area"] .chip[data-v="'+a.dataset.area+'"]');
+      if(b&&b.getAttribute('aria-pressed')!=='true'){b.setAttribute('aria-pressed','true');monta();}
+    });
+  });
+  monta();
+
+  // botão fixo some quando o formulário está na tela
+  var fixo=document.getElementById('fixo'),vis={};
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){vis[e.target.id||'acoes']=e.isIntersecting});
+      fixo.classList.toggle('some',!!(vis.acoes||vis.avaliacao));
+    },{threshold:0.15});
+    io.observe(document.getElementById('avaliacao'));io.observe(document.querySelector('.topo .acoes'));
+  }
+})();
+</script>
+</body>
+</html>
