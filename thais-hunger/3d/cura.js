@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -40,7 +41,9 @@ function celulaGeo(seed) {
 }
 
 function bolhaGeo() {
-  const g = new THREE.IcosahedronGeometry(1, 5), p = g.attributes.position, v = new THREE.Vector3();
+  // vértices unidos: normais suaves (sem cara de cristal facetado)
+  const g0 = new THREE.IcosahedronGeometry(1, 5); g0.deleteAttribute('normal'); g0.deleteAttribute('uv');
+  const g = mergeVertices(g0), p = g.attributes.position, v = new THREE.Vector3();
   for (let i = 0; i < p.count; i++) {
     v.fromBufferAttribute(p, i).normalize();
     const h = 1 + .09 * Math.sin(v.x * 4.1 + 1) * Math.sin(v.y * 3.3 + 2) + .06 * Math.sin(v.z * 6.7 + v.x * 3.1) + .03 * Math.sin(v.y * 11 + v.z * 9);
@@ -115,10 +118,12 @@ export async function iniciar(reduz) {
     float cone = smoothstep(.885, .965, dot(dd, normalize(uDir)) + (rui(vP * 46.0) - .5) * .05);
     float alc = 1.0 - smoothstep(uTear * .32 - .04, uTear * .32, rr);
     float rasgo = cone * alc * step(.001, uTear);
-    diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.6, .09, .07), rasgo * .95);`, 'totalEmissiveRadiance += vec3(.8, .13, .06) * rasgo + diffuseColor.rgb * .3 * dentro;');
+    float bordaR = rasgo * (1.0 - smoothstep(.93, .99, dot(dd, normalize(uDir)) + (rui(vP * 46.0) - .5) * .05));
+    diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.42, .70, .90), rasgo);
+    diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.24, .30, .38), bordaR * .8);`, 'totalEmissiveRadiance += vec3(.22, .42, .58) * rasgo * .5 + diffuseColor.rgb * .3 * dentro;');
   const discoOutros = discoMat(), discoTampa = discoMat();
-  const gel = new THREE.MeshPhysicalMaterial({ color: '#d9eef8', emissive: '#5d9fc4', emissiveIntensity: .32, roughness: .16, clearcoat: 1, clearcoatRoughness: .1, sheen: .6, sheenColor: new THREE.Color('#e9f7ff') });
-  const nucleoMat = gel.clone();
+  const gel = new THREE.MeshPhysicalMaterial({ color: '#6fa9d4', emissive: '#2f6f9e', emissiveIntensity: .3, roughness: .22, clearcoat: 1, clearcoatRoughness: .12, sheen: .3, sheenColor: new THREE.Color('#e9f7ff') });
+  const nucleoMat = gel.clone(); nucleoMat.clippingPlanes = [cortaSecao];
   const nervoMat = () => new THREE.MeshPhysicalMaterial({ color: '#efc35a', roughness: .42, sheen: .7, sheenColor: new THREE.Color('#fff3b8'), clippingPlanes: [cortaCima, cortaDisco], side: THREE.DoubleSide });
   const nervo = nervoMat(), nervoTampa = nervoMat();
   // nervo acima de L3 some aos poucos (sem ponta cortada reta)
@@ -132,7 +137,7 @@ export async function iniciar(reduz) {
     float topo = smoothstep(.5, .7, vP.y); diffuseColor.a *= 1.0 - topo;
     float pul = pow(.5 + .5 * sin(vP.y * 13.0 + uT * 5.5), 7.0);`, 'totalEmissiveRadiance += vec3(1.0, .24, .1) * uDor * (.28 + .9 * pul);', apagaTopo);
   const musculo = new THREE.MeshPhysicalMaterial({ color: '#b44c40', roughness: .5, sheen: .9, sheenRoughness: .45, sheenColor: new THREE.Color('#ff9f8f'), clearcoat: .35, clearcoatRoughness: .4, emissive: '#ff5a44', emissiveIntensity: 0, transparent: true, opacity: 0, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
-  comPos(musculo, {}, 'float topo = smoothstep(.54, .86, vP.y); diffuseColor.a *= 1.0 - topo;', '', apagaTopo);
+  comPos(musculo, {}, 'float topo = smoothstep(.655, .705, vP.y); diffuseColor.a *= 1.0 - topo;', '', apagaTopo);
   { // músculo um pouco inflado para cobrir onde o osso atravessa a malha
     const ob = musculo.onBeforeCompile;
     musculo.onBeforeCompile = sh => { ob(sh); sh.vertexShader = sh.vertexShader.replace('vP = position;', 'vP = position;\ntransformed += objectNormal * .02;'); };
@@ -141,7 +146,7 @@ export async function iniciar(reduz) {
 
   const tampa = new THREE.Group(), base = new THREE.Group(); S.add(base); base.add(tampa);
   const qual = n => /^(L3|L4)$/.test(n) ? ossoTampa : /^(L5|Sacro)$/.test(n) ? ossoFixo : n === 'DiscoL4L5' ? discoAlvo : n === 'DiscoL3L4' ? discoTampa : /^Disco/.test(n) ? discoOutros
-    : n === 'Nucleo' ? nucleoMat : /^(RaizL5E|PonteE|CiaticoE)$/.test(n) ? dor : /^(RaizL3|RaizL4)$/.test(n) ? nervoTampa : /Raiz|Tronco|Ciatico/.test(n) ? nervo : /Multifido/.test(n) ? musculo : fantasma;
+    : n === 'Nucleo' ? nucleoMat : /^(RaizL5E|PonteE|CiaticoE)$/.test(n) ? dor : /^(RaizL3|RaizL4)$/.test(n) ? nervoTampa : /Raiz|Tronco|Ciatico|Plexo/.test(n) ? nervo : /Multifido/.test(n) ? musculo : fantasma;
   for (const n in P) { const o = P[n]; o.material = qual(n); o.renderOrder = /Disco/.test(n) ? 2 : 0; (/^(L3|L4|DiscoL3L4|RaizL3|RaizL4)$/.test(n) ? tampa : base).attach(o); }
 
   // ---------- pontos de referência a partir da geometria real
@@ -159,22 +164,28 @@ export async function iniciar(reduz) {
   // tampa do corte: seção limpa do disco (anéis, gel no centro, fissura), desenhada só onde o disco cortado existe (stencil)
   const stOp = (lado, op) => new THREE.MeshBasicMaterial({ side: lado, clippingPlanes: [cortaSecao], colorWrite: false, depthWrite: false, depthTest: false,
     stencilWrite: true, stencilFunc: THREE.AlwaysStencilFunc, stencilFail: op, stencilZFail: op, stencilZPass: op });
-  for (const [lado, op] of [[THREE.BackSide, THREE.IncrementWrapStencilOp], [THREE.FrontSide, THREE.DecrementWrapStencilOp]]) {
-    const m = new THREE.Mesh(P.DiscoL4L5.geometry, stOp(lado, op)); m.renderOrder = 2.1; P.DiscoL4L5.add(m);
+  for (const o of [P.DiscoL4L5, P.Nucleo]) for (const [lado, op] of [[THREE.BackSide, THREE.IncrementWrapStencilOp], [THREE.FrontSide, THREE.DecrementWrapStencilOp]]) {
+    const m = new THREE.Mesh(o.geometry, stOp(lado, op)); m.renderOrder = 2.1; o.add(m);
   }
   const nb = caixaDe(P.Nucleo);
   const capMat = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: .5, stencilWrite: true, stencilRef: 0, stencilFunc: THREE.NotEqualStencilFunc,
     stencilFail: THREE.ReplaceStencilOp, stencilZFail: THREE.ReplaceStencilOp, stencilZPass: THREE.ReplaceStencilOp });
-  comPos(capMat, { uTear: U.uTear, uDir: U.uDir, uNuc: { value: new THREE.Vector2(nucC.x, nucC.z) }, uNucR: { value: new THREE.Vector2((nb.max.x - nb.min.x) * .5, (nb.max.z - nb.min.z) * .5) } }, `
+  comPos(capMat, { uTear: U.uTear, uDir: U.uDir, uDiss: U.uDiss, uNuc: { value: new THREE.Vector2(nucC.x, nucC.z) }, uNucR: { value: new THREE.Vector2((nb.max.x - nb.min.x) * .5, (nb.max.z - nb.min.z) * .5) } }, `
     vec2 q = vP.xz; float rr = length(q);
     float lam = pow(sin(rr * 210.0 + rui(vP * 18.0) * 1.6) * .5 + .5, 1.4);
-    vec3 cor = mix(vec3(.50, .62, .70), vec3(.93, .96, .97), lam);
+    vec3 cor = mix(vec3(.42, .52, .60), vec3(.86, .90, .93), lam);
     float nuc = 1.0 - smoothstep(.8, 1.15, length((q - uNuc) / uNucR) + (rui(vP * 30.0) - .5) * .18);
-    cor = mix(cor, vec3(.74, .88, .96), nuc);
-    float cone = smoothstep(.885, .965, dot(normalize(q - uNuc + 1e-5), normalize(uDir)) + (rui(vP * 46.0) - .5) * .05);
+    cor = mix(cor, vec3(.42, .70, .90), nuc);
+    float ang = dot(normalize(q - uNuc + 1e-5), normalize(uDir)) + (rui(vP * 46.0) - .5) * .05;
+    float cone = smoothstep(.885, .965, ang);
     float alc = 1.0 - smoothstep(uTear * .32 - .04, uTear * .32, length(q - uNuc));
     float rasgo = cone * alc * step(.001, uTear) * (1.0 - nuc);
-    diffuseColor.rgb = mix(cor, vec3(.6, .09, .07), rasgo * .95);`, 'totalEmissiveRadiance += diffuseColor.rgb * .26 + vec3(.8, .13, .06) * rasgo + vec3(.22, .42, .58) * nuc * .5;');
+    float bordaR = rasgo * (1.0 - smoothstep(.93, .99, ang));
+    float cic = smoothstep(.2, 1.0, uDiss);
+    vec3 gelR = mix(vec3(.42, .70, .90), vec3(.66, .70, .74), cic);
+    cor = mix(cor, gelR, rasgo);
+    cor = mix(cor, vec3(.24, .30, .38), bordaR * .8 * (1.0 - .5 * cic));
+    diffuseColor.rgb = cor * .62;`, 'totalEmissiveRadiance += diffuseColor.rgb * .1 + vec3(.08, .26, .46) * (nuc + rasgo * (1.0 - cic)) * .55;');
   const capGeo = new THREE.PlaneGeometry(.9, .9); capGeo.rotateX(-Math.PI / 2);
   const tampaCorte = new THREE.Mesh(capGeo, capMat); tampaCorte.renderOrder = 2.2; tampaCorte.visible = false; base.add(tampaCorte);
 
@@ -219,16 +230,18 @@ export async function iniciar(reduz) {
     multifido: (() => { const c = verts(P.MultifidoE); return c.reduce((a, v) => (Math.abs(v.y - .05) < .06 && v.z < a.z) ? v : a, c[0]).clone(); })(),
   };
   const ETQ = [
-    ['l4', 'Vértebra L4', [0]], ['disco', 'Disco L4-L5', [0]], ['raiz', 'Raiz do nervo', [0]],
-    ['nucleo', 'Núcleo do disco', [1], 'e'], ['fissura', 'Fissura no anel', [1], 'd'], ['hernia', 'Hérnia', [1], 'e'],
+    ['l4', 'Vértebra L4', [0]], ['disco', 'Disco L4-L5', [0]], ['raiz', 'Raiz L5', [0]],
+    ['nucleo', 'Núcleo pulposo', [1], 'e'], ['fissura', 'Fissura no anel fibroso', [1], 'd'], ['hernia', 'Hérnia', [1], 'e'],
     ['raizL5', 'Raiz L5 irritada', [2]], ['ciatico', 'Nervo ciático', [2]],
-    ['celulas', 'Células de defesa', [3], 'd'], ['inflam', 'Inflamação local', [3], 'e'],
+    ['celulas', 'Células de defesa (ampliadas)', [3], 'd'], ['inflam', 'Inflamação local', [3], 'e'],
     ['fragmento', 'Fragmento diminuindo', [4]], ['multifido', 'Multífidos', [5]],
   ].map(([k, t, fs, lado]) => { const el = document.createElement('div'); el.className = 'etq'; el.innerHTML = '<span>' + t + '</span>'; caixa.appendChild(el); return { el, p: ancora[k], fs, lado, w: 0 }; });
+  // aviso do corte: nas fases 01–04 a L4 sai de cima para o disco aparecer por dentro
+  const vista = document.createElement('div'); vista.className = 'vista'; vista.textContent = 'Vértebra L4 afastada para mostrar o disco'; caixa.appendChild(vista);
 
   // ---------- tamanho
   let W = 1, H = 1;
-  const medir = () => { const r = tela.getBoundingClientRect(); W = Math.max(1, r.width); H = Math.max(1, r.height); R.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); ETQ.forEach(e => e.w = e.el.offsetWidth); };
+  const medir = () => { const r = tela.getBoundingClientRect(); W = Math.max(1, r.width); H = Math.max(1, r.height); R.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); ETQ.forEach(e => { e.w = e.el.offsetWidth; e.h = e.el.offsetHeight || 22; }); };
   new ResizeObserver(medir).observe(tela); medir();
 
   // ---------- quadro
@@ -270,7 +283,7 @@ export async function iniciar(reduz) {
     bolha.visible = esc > .002 && U.uDiss.value < 1;
     // pescoço entre núcleo e hérnia
     const a = nucC.clone().lerp(hC, .35), b = bolha.position, L = a.distanceTo(b);
-    pescoco.visible = bolha.visible && sai > .05;
+    pescoco.visible = false; // a ligação núcleo → hérnia aparece na própria fissura do corte
     pescoco.position.lerpVectors(a, b, .5); pescoco.quaternion.setFromUnitVectors(V(0, 1, 0), tmp.subVectors(b, a).normalize());
     const rn = hR * .38 * sai * (1 - some);
     pescoco.scale.set(Math.max(1e-4, rn), Math.max(1e-4, L * .5), Math.max(1e-4, rn));
@@ -308,6 +321,7 @@ export async function iniciar(reduz) {
     // etiquetas
     // etiqueta só com a câmera parada (ela fica parada na 1ª metade de cada fase)
     const fr = p - Math.floor(p), faseCam = fr < .5 ? Math.floor(p) : fr > .97 ? Math.floor(p) + 1 : -1;
+    const ocup = []; // etiquetas já postas neste quadro: a próxima não pode encostar nelas
     for (const e of ETQ) {
       const on = e.fs.includes(faseCam) && !(faseCam === 1 && p < 1.2);
       tmp.copy(e.p).project(cam);
@@ -318,10 +332,20 @@ export async function iniciar(reduz) {
       if (esq && x - e.w + 6 < 4 && x + e.w - 6 <= W - 4) esq = false;
       else if (!esq && x + e.w - 6 > W - 4 && x - e.w + 6 >= 4) esq = true;
       const esqX = Math.max(4, Math.min(W - e.w - 4, esq ? x - e.w + 6 : x - 6));
+      let topo = y - 11;
+      if (on && dentro) {
+        for (let k = 0; k < 6; k++) {
+          const bate = ocup.find(o => esqX < o.x1 + 4 && esqX + e.w > o.x0 - 4 && topo < o.y1 + 4 && topo + e.h > o.y0 - 4);
+          if (!bate) break;
+          topo = topo + e.h / 2 < (bate.y0 + bate.y1) / 2 ? bate.y0 - e.h - 5 : bate.y1 + 5;
+        }
+        ocup.push({ x0: esqX, x1: esqX + e.w, y0: topo, y1: topo + e.h });
+      }
       e.el.classList.toggle('esq', esq);
-      e.el.style.transform = `translate(${Math.round(esqX)}px,${Math.round(y - 11)}px)`;
+      e.el.style.transform = `translate(${Math.round(esqX)}px,${Math.round(topo)}px)`;
       e.el.classList.toggle('on', on && dentro);
     }
+    vista.classList.toggle('on', faseCam >= 1 && faseCam <= 4 && fora > .9);
   }
   function loop() {
     if (!vis) return;
