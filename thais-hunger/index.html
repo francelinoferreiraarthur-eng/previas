@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Marcellus&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="fotos/thais-em-pe.jpg">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script>
 document.documentElement.classList.add('js');
 try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getItem('th-abertura'))document.documentElement.classList.add('ab')}catch(e){}
@@ -107,28 +108,49 @@ section{padding:clamp(80px,11vw,150px) 0}
 .escuro{background:var(--gr);color:#F4F0EC}
 .escuro .rot{color:var(--rc)}
 .escuro .cab p{color:#CFC9C6}
-.mf{list-style:none;margin:0;padding:0;border-top:1px solid rgba(244,240,236,.18)}
-.mf>li{border-bottom:1px solid rgba(244,240,236,.18);padding:34px 0}
-.mf .q{display:grid;grid-template-columns:1fr auto;gap:20px 40px;align-items:center}
-.mf .fr{font-family:var(--tt);font-size:clamp(22px,2.3vw,30px);line-height:1.25;text-wrap:balance}
-.vt{display:flex;gap:10px}
-.vt button{min-width:96px;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid rgba(244,240,236,.45);background:transparent;color:#F4F0EC;font:500 13px/1 'Jost';letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:background .25s,border-color .25s,color .25s,transform .2s}
-.vt button:active{transform:scale(.96)}
-.vt button[aria-pressed="true"]{background:#F4F0EC;color:var(--gr);border-color:#F4F0EC}
-li[data-feito] .vt button{cursor:default}
-li[data-feito] .vt button[aria-pressed="false"]{opacity:.4;border-color:rgba(244,240,236,.45);color:#F4F0EC}
-.rs{display:grid;grid-template-columns:200px 1fr;gap:12px 40px;padding-top:30px;max-width:980px}
-.rs[hidden]{display:none}
-.vd{font-family:var(--tt);font-size:clamp(44px,5vw,64px);line-height:1;color:var(--rc);clip-path:inset(0 0 100% 0);transform:translateY(12px);transition:clip-path .7s var(--e),transform .7s var(--e)}
-.ok{display:flex;align-items:center;gap:8px;font-size:14px;color:#CFC9C6;margin-top:14px;opacity:0;transition:opacity .5s .35s}
-.ok svg{width:16px;height:16px;color:var(--rc)}
-.rs .tx{color:#E6E1DD;opacity:0;transform:translateY(10px);transition:opacity .6s .2s,transform .6s .2s var(--e)}
-.rs .tx p+p{margin-top:12px}
-.rs .fonte{display:inline-block;margin-top:16px;font-size:14px;color:var(--rc);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
-.rs.ab2 .vd{clip-path:inset(0 0 -10% 0);transform:none}
-.rs.ab2 .ok,.rs.ab2 .tx{opacity:1;transform:none}
-.pe{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;margin-top:34px}
-.placar{font-family:var(--tt);font-size:22px;color:var(--rc);min-height:1.2em}
+/* por dentro: hérnia em 3D */
+.cura{padding-bottom:clamp(60px,8vw,110px)}
+.cura .cab{margin-bottom:0}
+.cura-palco{position:relative;margin-top:24px}
+.js .cura-palco{height:760svh;margin-top:0}
+.js .cura-fixa{position:sticky;top:0;height:100svh;overflow:hidden}
+.cura-tela{display:none}
+.js .cura-tela{display:block;position:absolute;top:68px;bottom:0;right:0;left:calc(max((100vw - 1200px) / 2, 24px) + 440px);background:radial-gradient(58% 52% at 50% 50%,rgba(255,255,255,.075),rgba(255,255,255,0) 72%)}
+.cura-tela canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity .9s;-webkit-mask-image:linear-gradient(90deg,transparent,#000 13%),linear-gradient(180deg,transparent,#000 7%,#000 90%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 13%),linear-gradient(180deg,transparent,#000 7%,#000 90%,transparent);mask-composite:intersect}
+.cura-tela.ok canvas{opacity:1}
+.cura-carr{position:absolute;inset:0;display:grid;place-items:center;margin:0;font-size:14px;letter-spacing:.08em;color:#B9B3B0;transition:opacity .4s}
+.cura-tela.ok .cura-carr{opacity:0}
+.cura-etqs{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.etq{position:absolute;left:0;top:0;display:flex;align-items:center;gap:7px;font:500 11px/1 'Jost',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#F7F3EF;white-space:nowrap;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+.etq::before{content:"";width:12px;height:12px;border-radius:50%;flex:none;background:var(--rc);box-shadow:0 0 0 4px rgba(227,181,172,.25)}
+.etq span{background:rgba(46,45,48,.78);padding:6px 9px 5px;border-radius:6px}
+.etq.esq{flex-direction:row-reverse}
+.etq.on{opacity:1;visibility:visible;transition:opacity .35s,visibility 0s}
+.cura-col{margin-top:8px}
+.js .cura-col{position:absolute;top:68px;bottom:0;left:max((100vw - 1200px) / 2, 24px);width:390px;display:flex;flex-direction:column;justify-content:center;gap:30px}
+.cura-pts{display:none}
+.js .cura-pts{display:flex;gap:7px}
+.cura-pts i{width:20px;height:3px;border-radius:2px;background:rgba(244,240,236,.22);transition:background .3s,width .4s var(--e)}
+.cura-pts i.on{width:36px;background:var(--rc)}
+.cura-fases{list-style:none;margin:0;padding:0}
+.cura-fases li{margin-bottom:36px}
+.js .cura-fases{display:grid}
+.js .cura-fases li{grid-area:1/1;margin:0;opacity:0;transform:translateY(14px);visibility:hidden;transition:opacity .45s,transform .6s var(--e),visibility 0s .45s}
+.js .cura-fases li.on{opacity:1;transform:none;visibility:visible;transition:opacity .45s,transform .6s var(--e),visibility 0s}
+.cura-fases .n{display:block;font:500 13px/1 'Jost',sans-serif;letter-spacing:.2em;color:var(--rc);margin-bottom:16px}
+.cura-fases h3{font-size:clamp(28px,2.5vw,38px);line-height:1.12;margin:0 0 16px;color:#F7F3EF}
+.cura-fases p{font-size:17px;color:#E6E1DD;max-width:36ch;margin:0}
+.cura-fases .bt{margin-top:26px}
+.cura-nota{max-width:760px;margin-top:40px;font-size:14px;color:#B9B3B0}
+.cura-nota .fonte{color:var(--rc);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.sem3d .cura-palco{height:auto!important}
+.sem3d .cura-fixa{position:relative!important;height:auto!important}
+.sem3d .cura-tela,.sem3d .cura-pts{display:none!important}
+.sem3d .cura-col{position:static!important;width:auto!important;display:block!important;padding:0 24px;max-width:1200px;margin:24px auto 0}
+.sem3d .cura-fases{display:block!important}
+.s3d,.sem3d .c3d{display:none}.sem3d .s3d{display:inline}
+html:not(.js) .c3d{display:none}html:not(.js) .s3d{display:inline}
+.sem3d .cura-fases li{opacity:1!important;transform:none!important;visibility:visible!important;margin-bottom:36px!important}
 .escuro .lk{color:#F4F0EC}
 .outros{margin-top:96px;display:grid;grid-template-columns:300px 1fr;gap:24px 40px}
 .outros h3{font-size:24px}
@@ -202,6 +224,8 @@ legend{font:500 12px/1.4 'Jost';letter-spacing:.2em;text-transform:uppercase;col
 .rod .nm small{display:block;font:400 15px/1.5 'Jost';color:var(--t2);margin-top:6px}
 .rod .lks{display:flex;flex-wrap:wrap;align-items:center;gap:8px 26px;font-size:15px}
 .rod .lks a:not(.bt){padding:10px 0}
+.rod .cred{flex-basis:100%;font-size:10px;line-height:1.4;opacity:.55}
+.rod .cred a{color:inherit}
 .rod .l2{margin-top:44px;padding-top:22px;border-top:1px solid var(--bd);display:flex;flex-wrap:wrap;gap:8px 28px;font-size:13px;color:var(--t2)}
 
 /* barra fixa celular */
@@ -242,10 +266,17 @@ legend{font:500 12px/1.4 'Jost';letter-spacing:.2em;text-transform:uppercase;col
  .cab{margin-bottom:40px}
  .cards{grid-template-columns:1fr}
  .card{min-height:0;padding:28px 24px 24px}
- .mf>li{padding:28px 0}
- .mf .q{grid-template-columns:1fr}
- .vt button{flex:1}
- .rs{grid-template-columns:1fr;padding-top:24px}
+ .js .cura-tela{top:58px;left:0;right:0;bottom:auto;height:54svh}
+ .cura-tela canvas{-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(180deg,transparent,#000 7%,#000 82%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(180deg,transparent,#000 7%,#000 82%,transparent);mask-composite:intersect}
+ .js .cura-nota{margin-top:-40px;position:relative}
+ .etq{font-size:10px;letter-spacing:.1em;gap:5px}
+ .etq::before{width:10px;height:10px;box-shadow:0 0 0 3px rgba(227,181,172,.25)}
+ .etq span{padding:5px 7px 4px}
+ .js .cura-col{top:calc(58px + 54svh);left:20px;right:20px;width:auto;bottom:0;justify-content:flex-start;padding-top:12px;gap:14px}
+ .cura-fases .n{font-size:12px;margin-bottom:8px}
+ .cura-fases h3{font-size:24px;margin-bottom:8px}
+ .cura-fases p{font-size:15px;line-height:1.5;max-width:none}
+ .cura-fases .bt{margin-top:16px;width:100%}
  .outros{grid-template-columns:1fr;margin-top:72px}
  .escada{grid-template-columns:1fr;margin-top:0}
  .dg,.dg:nth-child(n){margin:0;padding:0 0 34px 26px}
@@ -274,7 +305,6 @@ legend{font:500 12px/1.4 'Jost';letter-spacing:.2em;text-transform:uppercase;col
  .js .rv,.js .capa .an{opacity:1;transform:none}
  .js .dg::before,.js .dg+.dg::after{transform:none}
  .js .sb figure{clip-path:none}
- .vd{clip-path:none;transform:none}.ok,.rs .tx{opacity:1;transform:none}
 }
 </style>
 </head>
@@ -294,7 +324,7 @@ legend{font:500 12px/1.4 'Jost';letter-spacing:.2em;text-transform:uppercase;col
   <a class="marca" href="#inicio">Thais Hunger</a>
   <nav aria-label="Seções">
    <a href="#atendimento">Atendimento</a>
-   <a href="#explica">Mito ou fato</a>
+   <a href="#cura">Hérnia de disco</a>
    <a href="#como">Como funciona</a>
    <a href="#sobre">Sobre</a>
    <a class="bt" href="https://wa.me/5544998207727?text=Ol%C3%A1%2C%20Thais!%20Vi%20seu%20site%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">Agendar avaliação</a>
@@ -353,61 +383,33 @@ legend{font:500 12px/1.4 'Jost';letter-spacing:.2em;text-transform:uppercase;col
   </div>
  </section>
 
- <section class="escuro" id="explica">
+ <section class="escuro cura" id="cura">
   <div class="wrap">
    <div class="cab rv">
     <p class="rot">Ela explica</p>
-    <h2>Mito ou fato?</h2>
-    <p>Respostas da Thais nos posts do Instagram. Vote antes de ver o que ela diz.</p>
+    <h2>Por dentro de uma hérnia de disco</h2>
+    <p>Da lesão até a recuperação, <span class="c3d">numa coluna lombar em 3D feita a partir de um atlas de anatomia.</span><span class="s3d">passo a passo.</span></p>
    </div>
-
-   <ol class="mf">
-    <li data-certo="fato">
-     <div class="q">
-      <p class="fr" id="f1">A hérnia de disco pode ser reabsorvida pelo próprio corpo.</p>
-      <div class="vt" role="group" aria-labelledby="f1"><button type="button" data-v="mito" aria-controls="r1" aria-expanded="false">Mito</button><button type="button" data-v="fato" aria-controls="r1" aria-expanded="false">Fato</button></div>
-     </div>
-     <div class="rs" id="r1" hidden>
-      <div><p class="vd">Fato.</p><p class="ok"></p></div>
-      <div class="tx">
-       <p>Sim. A reabsorção espontânea é um processo biológico: o próprio organismo reconhece e degrada esse material, principalmente por uma resposta inflamatória e imunológica local.</p>
-       <a class="fonte" href="https://www.instagram.com/thaissaueressig/" target="_blank" rel="noopener">Post de 27/11/2026 · Instagram @thaissaueressig</a>
-      </div>
-     </div>
-    </li>
-    <li data-certo="mito">
-     <div class="q">
-      <p class="fr" id="f2">Tendão com dor precisa de alongamento.</p>
-      <div class="vt" role="group" aria-labelledby="f2"><button type="button" data-v="mito" aria-controls="r2" aria-expanded="false">Mito</button><button type="button" data-v="fato" aria-controls="r2" aria-expanded="false">Fato</button></div>
-     </div>
-     <div class="rs" id="r2" hidden>
-      <div><p class="vd">Mito.</p><p class="ok"></p></div>
-      <div class="tx">
-       <p>Seu tendão precisa aprender a tolerar carga. Na tendinopatia, o tendão perde a capacidade de suportar tração e compressão, e muitos alongamentos aumentam a compressão local, podendo irritar ainda mais a inserção do tendão.</p>
-       <p>Por isso, no início, o caminho é ajustar o ângulo da articulação, reduzir a compressão e reconstruir a capacidade com força progressiva.</p>
-       <a class="fonte" href="https://www.instagram.com/thaissaueressig/" target="_blank" rel="noopener">Post de 17/11/2026 · Instagram @thaissaueressig</a>
-      </div>
-     </div>
-    </li>
-    <li data-certo="mito">
-     <div class="q">
-      <p class="fr" id="f3">Se a hérnia foi reabsorvida, a força e a função voltam sozinhas.</p>
-      <div class="vt" role="group" aria-labelledby="f3"><button type="button" data-v="mito" aria-controls="r3" aria-expanded="false">Mito</button><button type="button" data-v="fato" aria-controls="r3" aria-expanded="false">Fato</button></div>
-     </div>
-     <div class="rs" id="r3" hidden>
-      <div><p class="vd">Mito.</p><p class="ok"></p></div>
-      <div class="tx">
-       <p>Mesmo com a diminuição do fragmento, ainda pode haver perda de força, redução de mobilidade, alteração do controle motor e baixa tolerância à carga. A recuperação da força e da capacidade funcional depende da reabilitação.</p>
-       <a class="fonte" href="https://www.instagram.com/thaissaueressig/" target="_blank" rel="noopener">Post de 27/11/2026 · Instagram @thaissaueressig</a>
-      </div>
-     </div>
-    </li>
-   </ol>
-   <div class="pe">
-    <p class="placar" id="placar" aria-live="polite"></p>
-    <a class="lk" href="https://wa.me/5544998207727?text=Ol%C3%A1%2C%20Thais!%20Tenho%20uma%20d%C3%BAvida%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">Tem uma dúvida assim? Pergunte na avaliação</a>
+  </div>
+  <div class="cura-palco" id="cura-palco" data-analista-paradas="0.015,0.22,0.356,0.523,0.652,0.803,0.962">
+   <div class="cura-fixa">
+    <div class="cura-tela" id="cura-tela" aria-hidden="true"><canvas id="cura-c"></canvas><div class="cura-etqs" id="cura-etqs"></div><p class="cura-carr">Carregando o modelo 3D…</p></div>
+    <div class="cura-col">
+     <div class="cura-pts" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+     <ol class="cura-fases" id="cura-fases">
+    <li class="on"><span class="n">00</span><h3>Coluna saudável</h3><p>Entre as vértebras L4 e L5 fica um disco. O centro é um gel que espalha a carga, e a raiz do nervo passa livre ao lado.</p></li>
+    <li><span class="n">01</span><h3>A lesão</h3><p>Uma fissura se abre no anel do disco e parte do núcleo escapa para trás, rumo ao canal dos nervos.</p></li>
+    <li><span class="n">02</span><h3>O nervo irritado</h3><p>O material encosta na raiz L5. A dor pode descer pela perna, porque essa raiz ajuda a formar o nervo ciático.</p></li>
+    <li><span class="n">03</span><h3>O corpo reage</h3><p>O organismo reconhece esse material, e uma resposta inflamatória local leva células de defesa até ele.</p></li>
+    <li><span class="n">04</span><h3>Reabsorção</h3><p>Muitas vezes o fragmento diminui e o nervo desinflama. Mas força, mobilidade e controle do movimento não voltam sozinhos.</p></li>
+    <li><span class="n">05</span><h3>Reabilitação</h3><p>Com carga progressiva, os multífidos voltam a estabilizar a coluna, e o corpo reaprende a tolerar movimento.</p></li>
+    <li><span class="n">06</span><h3>Recuperado</h3><p>De volta a andar, sentar, trabalhar e treinar sem compensações. Cada caso tem o seu tempo, e começa por uma avaliação.</p><a class="bt" href="https://wa.me/5544998207727?text=Ol%C3%A1%2C%20Thais!%20Vi%20seu%20site%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">Agendar avaliação</a></li>
+     </ol>
+    </div>
    </div>
-   <p class="sr" id="aviso" aria-live="polite"></p>
+  </div>
+  <div class="wrap">
+   <p class="cura-nota">Ilustração simplificada de uma hérnia lombar (L4-L5). Nem toda hérnia é reabsorvida: só a avaliação diz o que vale para o seu caso.</p>
 
    <div class="outros rv">
     <div><h3>Outros assuntos que ela já explicou</h3><small>Os posts completos estão no Instagram.</small></div>
@@ -503,6 +505,7 @@ legend{font:500 12px/1.4 'Jost';letter-spacing:.2em;text-transform:uppercase;col
    <span>As informações desta página não substituem a consulta e a orientação profissional.</span>
    <span>Fotos: Instagram @thaissaueressig</span>
    <span>Prévia de proposta · não é o site oficial</span>
+   <span class="cred">3D adaptado de Z-Anatomy – The libre 3D atlas of anatomy e BodyParts3D – The Database Center for Life Science, sob <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br" target="_blank" rel="noopener">CC BY-SA</a></span>
   </div>
  </div>
 </footer>
@@ -536,21 +539,20 @@ legend{font:500 12px/1.4 'Jost';letter-spacing:.2em;text-transform:uppercase;col
  document.querySelectorAll('.rv,.rv-c,#escada').forEach(function(el){io.observe(el)});
  document.querySelectorAll('.cards .card').forEach(function(c,i){c.style.transitionDelay=(i*.08)+'s'});
 
- /* mito ou fato */
- var certos=0,feitos=0,itens=document.querySelectorAll('.mf>li'),aviso=document.getElementById('aviso');
- var tique='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>';
- itens.forEach(function(li){
-  var bs=li.querySelectorAll('.vt button'),rs=li.querySelector('.rs'),ok=li.querySelector('.ok'),certo=li.dataset.certo;
-  bs.forEach(function(b){b.addEventListener('click',function(){
-   if(li.dataset.feito)return;li.dataset.feito=1;feitos++;
-   var acertou=b.dataset.v===certo;if(acertou)certos++;
-   bs.forEach(function(x){x.setAttribute('aria-expanded','true');x.setAttribute('aria-pressed',x===b?'true':'false');x.setAttribute('aria-disabled','true')});
-   ok.innerHTML=acertou?tique+'Você acertou':'Você votou '+b.dataset.v;
-   rs.hidden=false;requestAnimationFrame(function(){requestAnimationFrame(function(){rs.classList.add('ab2')})});
-   aviso.textContent=(certo==='fato'?'Fato. ':'Mito. ')+(acertou?'Você acertou.':'Você votou '+b.dataset.v+'.');
-   if(feitos===itens.length)document.getElementById('placar').textContent='Você acertou '+certos+' de '+itens.length+'.';
-  })});
- });
+ /* hérnia em 3D */
+ var palco=document.getElementById('cura-palco'),secC=document.getElementById('cura');
+ var fasesC=document.querySelectorAll('#cura-fases li'),pts=document.querySelectorAll('.cura-pts i'),faseC=0;
+ function semTres(){secC.classList.add('sem3d')}
+ function rolarC(){var r=palco.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/Math.max(1,r.height-innerHeight)))*6.6,f=Math.min(6,Math.floor(p+.3));
+  if(f!==faseC){fasesC[faseC].classList.remove('on');pts[faseC].classList.remove('on');faseC=f;fasesC[f].classList.add('on');pts[f].classList.add('on')}}
+ var gl=false;try{var cvt=document.createElement('canvas');gl=!!(window.WebGLRenderingContext&&(cvt.getContext('webgl2')||cvt.getContext('webgl')))}catch(e){}
+ if(!gl)semTres();
+ else{
+  addEventListener('scroll',rolarC,{passive:true});addEventListener('resize',rolarC);rolarC();
+  var ioC=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;ioC.disconnect();
+   import('./3d/cura.js').then(function(m){return m.iniciar(reduz)}).catch(function(){semTres();removeEventListener('scroll',rolarC)})},{rootMargin:'900px 0px'});
+  ioC.observe(palco);
+ }
 
  /* montador */
  var f=document.getElementById('montador'),msg=document.getElementById('msg'),balao=document.getElementById('balao'),enviar=document.getElementById('enviar');
@@ -571,9 +573,9 @@ legend{font:500 12px/1.4 'Jost';letter-spacing:.2em;text-transform:uppercase;col
 
  /* barra fixa no celular */
  var bar=document.getElementById('barra'),vis={};
- function barra(){bar.classList.toggle('on',!intro&&!vis.capa&&!vis.form)}
- var io2=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target.id==='cta-capa'?'capa':'form']=e.isIntersecting});barra()});
- io2.observe(document.getElementById('cta-capa'));io2.observe(f);
+ function barra(){bar.classList.toggle('on',!intro&&!vis.capa&&!vis.form&&!vis.cura)}
+ var io2=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target.id==='cta-capa'?'capa':e.target.id==='cura-palco'?'cura':'form']=e.isIntersecting});barra()});
+ io2.observe(document.getElementById('cta-capa'));io2.observe(f);io2.observe(palco);
 })();
 </script>
 </body>
