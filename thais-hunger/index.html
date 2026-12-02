@@ -126,6 +126,8 @@ section{padding:clamp(80px,11vw,150px) 0}
 .etq span{background:rgba(46,45,48,.78);padding:6px 9px 5px;border-radius:6px}
 .etq.esq{flex-direction:row-reverse}
 .etq.on{opacity:1;visibility:visible;transition:opacity .35s,visibility 0s}
+.vista{position:absolute;left:15%;top:8%;font:500 11px/1.4 'Jost',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#B9B3B0;opacity:0;transition:opacity .4s}
+.vista.on{opacity:1}
 .cura-col{margin-top:8px}
 .js .cura-col{position:absolute;top:68px;bottom:0;left:max((100vw - 1200px) / 2, 24px);width:390px;display:flex;flex-direction:column;justify-content:center;gap:30px}
 .cura-pts{display:none}
@@ -266,13 +268,15 @@ legend{font:500 12px/1.4 'Jost';letter-spacing:.2em;text-transform:uppercase;col
  .cab{margin-bottom:40px}
  .cards{grid-template-columns:1fr}
  .card{min-height:0;padding:28px 24px 24px}
- .js .cura-tela{top:58px;left:0;right:0;bottom:auto;height:54svh}
+ .js .cura-fixa{--h3d:min(62svh,calc(100svh - 318px))}
+ .js .cura-tela{top:58px;left:0;right:0;bottom:auto;height:var(--h3d)}
  .cura-tela canvas{-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(180deg,transparent,#000 7%,#000 82%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(180deg,transparent,#000 7%,#000 82%,transparent);mask-composite:intersect}
- .js .cura-nota{margin-top:-40px;position:relative}
+ .js .cura-nota{margin-top:28px;position:relative}
  .etq{font-size:10px;letter-spacing:.1em;gap:5px}
  .etq::before{width:10px;height:10px;box-shadow:0 0 0 3px rgba(227,181,172,.25)}
  .etq span{padding:5px 7px 4px}
- .js .cura-col{top:calc(58px + 54svh);left:20px;right:20px;width:auto;bottom:0;justify-content:flex-start;padding-top:12px;gap:14px}
+ .vista{left:6%;top:9%;font-size:10px;letter-spacing:.1em}
+ .js .cura-col{top:calc(58px + var(--h3d));left:20px;right:20px;width:auto;bottom:0;justify-content:flex-start;padding-top:12px;gap:14px}
  .cura-fases .n{font-size:12px;margin-bottom:8px}
  .cura-fases h3{font-size:24px;margin-bottom:8px}
  .cura-fases p{font-size:15px;line-height:1.5;max-width:none}
@@ -334,7 +338,7 @@ legend{font:500 12px/1.4 'Jost';letter-spacing:.2em;text-transform:uppercase;col
 
 <main id="inicio">
  <section class="capa" style="padding:0">
-  <div class="foto"><img src="fotos/thais-em-pe.jpg" width="2358" height="2358" alt="Thais Hunger de blusa branca, com uma xícara de café na mão, em estúdio de fundo cinza"></div>
+  <div class="foto"><img src="fotos/thais-em-pe.jpg" width="1179" height="1179" alt="Thais Hunger de blusa branca, com uma xícara de café na mão, em estúdio de fundo cinza"></div>
   <div class="wrap">
    <div class="txt">
     <p class="sob an">Fisioterapia ortopédica e desportiva<span class="nw sob-c"> · Maringá</span></p>
@@ -397,7 +401,7 @@ legend{font:500 12px/1.4 'Jost';letter-spacing:.2em;text-transform:uppercase;col
     <div class="cura-col">
      <div class="cura-pts" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
      <ol class="cura-fases" id="cura-fases">
-    <li class="on"><span class="n">00</span><h3>Coluna saudável</h3><p>Entre as vértebras L4 e L5 fica um disco. O centro é um gel que espalha a carga, e a raiz do nervo passa livre ao lado.</p></li>
+    <li class="on"><span class="n">00</span><h3>Coluna saudável</h3><p>Entre as vértebras L4 e L5 fica um disco. O centro é um gel que espalha a carga, e a raiz do nervo L5 passa livre logo atrás.</p></li>
     <li><span class="n">01</span><h3>A lesão</h3><p>Uma fissura se abre no anel do disco e parte do núcleo escapa para trás, rumo ao canal dos nervos.</p></li>
     <li><span class="n">02</span><h3>O nervo irritado</h3><p>O material encosta na raiz L5. A dor pode descer pela perna, porque essa raiz ajuda a formar o nervo ciático.</p></li>
     <li><span class="n">03</span><h3>O corpo reage</h3><p>O organismo reconhece esse material, e uma resposta inflamatória local leva células de defesa até ele.</p></li>
@@ -441,7 +445,7 @@ legend{font:500 12px/1.4 'Jost';letter-spacing:.2em;text-transform:uppercase;col
 
  <section class="sobre" id="sobre">
   <div class="wrap sb">
-   <figure class="rv-c"><img src="fotos/thais-sentada.jpg" width="1628" height="1910" loading="lazy" alt="Retrato da fisioterapeuta Thais Hunger, de blusa branca, em estúdio de fundo cinza"></figure>
+   <figure class="rv-c"><img src="fotos/thais-sentada.jpg" width="814" height="955" loading="lazy" alt="Retrato da fisioterapeuta Thais Hunger, de blusa branca, em estúdio de fundo cinza"></figure>
    <div class="rv">
     <h2>Thais Hunger</h2>
     <p>Fisioterapeuta formada desde 2017, com atuação na área ortopédica, na reabilitação pré e pós‑operatório e na fisioterapia desportiva.</p>
