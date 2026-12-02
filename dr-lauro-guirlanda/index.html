@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dr. Lauro Guirlanda · Psiquiatra em BH (prévia)</title>
+<meta name="description" content="Prévia de proposta de site para o Dr. Lauro Guirlanda, psiquiatra na Clínica Shelter, em Lourdes, Belo Horizonte.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232E5A5C'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='26' font-weight='700' fill='%23fff' text-anchor='middle'%3ELG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F3F0E9; --bg2:#EAE6DC; --card:#FBFAF6; --tx:#1E2A2D; --tx2:#4A5659;
+  --ac:#2E5A5C; --ac-d:#234647; --ac-l:#DCE6E3; --line:#D6D0C3;
+  --r:16px; --wrap:1120px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--tx);font:400 17px/1.6 Inter,system-ui,sans-serif}
+main{overflow-x:clip}
+h1,h2,h3{font-family:Manrope,Inter,sans-serif;line-height:1.15;text-wrap:balance;color:var(--tx)}
+h1{font-weight:800;font-size:clamp(2.1rem,6.4vw,3.9rem);letter-spacing:-.02em}
+h2{font-weight:700;font-size:clamp(1.65rem,4vw,2.5rem);letter-spacing:-.01em}
+h3{font-weight:700;font-size:1.2rem}
+p{max-width:62ch}
+a{color:var(--ac)}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 22px}
+.nw{white-space:nowrap}
+:focus-visible{outline:3px solid var(--ac);outline-offset:3px;border-radius:6px}
+
+/* faixa */
+.faixa{background:var(--ac-l);color:var(--ac-d);font-size:.84rem;text-align:center;padding:7px 14px;line-height:1.4}
+
+/* cabeçalho */
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:64px}
+.marca{font:700 1.08rem Manrope,sans-serif;text-decoration:none;color:var(--tx);white-space:nowrap}
+.marca span{font:400 .92rem Inter,sans-serif;color:var(--tx2);margin-left:6px}
+.hd-btn{display:none;white-space:nowrap}
+@media(min-width:760px){.hd-btn{display:inline-flex}}
+@media(max-width:480px){.marca span{display:none}.hd-btn{padding:0 16px}}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font:600 1rem Inter,sans-serif;text-decoration:none;cursor:pointer;border:2px solid transparent;transition:background .18s,transform .12s,box-shadow .18s}
+.btn-p{background:var(--ac);color:#fff}
+.btn-p:hover{background:var(--ac-d);box-shadow:0 6px 18px rgba(46,90,92,.25)}
+.btn-p:active{transform:translateY(1px) scale(.98)}
+.btn-s{background:transparent;color:var(--ac);border-color:var(--ac)}
+.btn-s:hover{background:var(--ac-l)}
+.btn-s:active{transform:scale(.98)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn.sm{min-height:44px;padding:0 18px;font-size:.95rem}
+
+/* hero */
+.hero{position:relative;padding:56px 0 72px}
+.hero-grid{display:grid;gap:40px}
+.hero-lado{display:none}
+@media(min-width:900px){
+  .hero{padding:80px 0 96px}
+  .hero-grid{grid-template-columns:1.35fr .65fr;align-items:center;gap:64px}
+  .hero-lado{display:block;border-left:1px solid var(--line);padding-left:40px}
+  .hero .prova{display:none}
+}
+.hero-lado .nota{margin:0 0 6px}
+.hero-lado address{font-style:normal;color:var(--tx2);margin:18px 0 6px;line-height:1.55}
+.hero-lado address b{color:var(--tx);font-weight:600}
+.hero .clin{font-size:.9rem;color:var(--tx2);margin-top:12px}
+.toque{display:inline-block;padding:12px 0}
+.hero .who{font-weight:500;color:var(--tx2);margin-bottom:14px}
+.hero .who b{color:var(--tx);font-weight:600}
+.hero .lead{font-size:1.12rem;color:var(--tx2);margin:18px 0 28px}
+.acoes{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.prova{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:18px;font-size:.95rem;color:var(--tx2)}
+.prova span{white-space:nowrap}
+.prova svg{width:16px;height:16px;vertical-align:-2px;fill:#B7862B}
+.prova a{color:var(--tx2)}
+
+/* seções */
+section{padding:84px 0}
+@media(max-width:759px){section{padding:68px 0}.perg{padding-bottom:88px}}
+.intro{margin-bottom:34px}
+.intro p{color:var(--tx2);margin-top:12px;font-size:1.06rem}
+
+/* pilha de perguntas */
+.perg{background:var(--bg2)}
+.pilha-area{display:grid;gap:40px;align-items:start}
+@media(min-width:900px){.pilha-area{grid-template-columns:1.1fr .9fr}}
+.pilha{position:relative;max-width:440px;margin:0 auto;width:100%}
+.fantasma{position:absolute;inset:0;border-radius:var(--r);background:var(--card);border:1px solid var(--line)}
+.fantasma.f1{transform:rotate(-4deg) translate(-6px,8px)}
+.fantasma.f2{transform:rotate(3deg) translate(8px,4px)}
+.carta{position:relative;display:block;width:100%;perspective:1400px;background:none;border:0;cursor:pointer;touch-action:pan-y;text-align:left;color:inherit;font:inherit;border-radius:var(--r);user-select:none;-webkit-user-select:none}
+.carta-in{display:grid;transition:transform .55s cubic-bezier(.3,.7,.3,1);transform-style:preserve-3d}
+.carta.virada .carta-in{transform:rotateY(180deg)}
+.face{grid-area:1/1;min-height:320px;border-radius:var(--r);padding:30px 28px;background:var(--card);border:1px solid var(--line);box-shadow:0 10px 30px rgba(30,42,45,.10);backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column}
+.face.frente{justify-content:flex-start}
+.face.frente .dica{margin-top:24px}
+.face.frente .q{font:700 clamp(1.5rem,5.4vw,1.9rem)/1.2 Manrope,sans-serif;text-wrap:balance}
+.face .dica{font-size:.92rem;color:var(--tx2);display:flex;align-items:center;gap:8px}
+.face .dica svg{width:18px;height:18px}
+.face.verso{transform:rotateY(180deg);background:#fff;border-color:var(--ac-l)}
+.face.verso .q2{font:700 1.02rem Manrope,sans-serif;color:var(--ac);margin-bottom:10px}
+.face .q,.face .q2,.face .resp{display:block}
+.face.verso .resp{font-size:1rem;line-height:1.6}
+@media(max-width:759px){.face{padding:24px 22px}.face.verso .resp{font-size:.97rem;line-height:1.55}}
+.carta.sai{transition:transform .25s ease-in,opacity .25s;opacity:0}
+.carta.sai.dir{transform:translateX(70%) rotate(10deg)}
+.carta.sai.esq{transform:translateX(-70%) rotate(-10deg)}
+.carta.entra{animation:entra .3s ease-out}
+@keyframes entra{from{transform:scale(.95);opacity:.3}to{transform:none;opacity:1}}
+.ctrl{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:440px;margin:18px auto 0}
+.seta{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;color:var(--tx);transition:background .15s,transform .1s}
+.seta:hover{background:#fff}
+.seta:active{transform:scale(.94)}
+.seta svg{width:20px;height:20px}
+.cont{font-size:.92rem;color:var(--tx2);text-align:center}
+.anotar{display:flex;justify-content:center;margin-top:14px;min-height:44px}
+.anotar button{visibility:hidden}
+.anotar.on button{visibility:visible}
+.anotar button[aria-pressed="true"]{background:var(--ac);color:#fff}
+.anotar button[aria-pressed="true"] svg{animation:pula .35s ease-out}
+@keyframes pula{40%{transform:scale(1.35)}100%{transform:none}}
+
+.levar{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.levar h3{margin-bottom:8px}
+.levar .vazio{color:var(--tx2);font-size:.98rem}
+.levar ol{margin:12px 0 18px 20px}
+.levar li{padding:6px 0;border-bottom:1px solid var(--line)}
+.levar li:last-child{border:0}
+.levar .acoes{margin:12px 0 6px}
+#copiar[aria-disabled="true"]{opacity:.5;cursor:not-allowed}
+#copiar[aria-disabled="true"]:hover{background:transparent}
+#copiar[aria-disabled="true"]:active{transform:none}
+.levar .priv{font-size:.9rem;color:var(--tx2);margin-top:14px}
+.ok{font-size:.9rem;color:var(--ac);min-height:1.4em;margin-top:6px}
+
+/* duas frentes */
+.duas{display:grid;gap:0;border-top:1px solid var(--line)}
+@media(min-width:800px){.duas{grid-template-columns:1fr 1fr}.duas>div+div{border-left:1px solid var(--line);padding-left:40px}}
+.duas>div{padding:32px 32px 32px 0}
+.duas h3{font-size:1.35rem;margin-bottom:10px}
+.duas p{color:var(--tx2)}
+.faixa-nota{margin-top:24px;font-weight:600;font-size:1.05rem;color:var(--tx)}
+
+/* ECT */
+.ect{padding:0}
+.ect-palco{min-height:100svh;display:flex;align-items:center;padding:60px 0}
+.js .ect{height:260svh}
+@media(max-width:759px){.js .ect{height:215svh}.ect-palco{padding:48px 0}}
+.js .ect-palco{position:sticky;top:0;height:100svh;padding:24px 0}
+.ect-grid{display:grid;gap:22px;width:100%}
+@media(min-width:900px){.ect-grid{grid-template-columns:.9fr 1.1fr;gap:60px;align-items:center}}
+.ect h2{margin-bottom:10px}
+.ect .sub{color:var(--tx2)}
+.traco{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
+.traco svg{width:100%;height:70px;display:block}
+.traco .base{stroke:var(--line)}
+.traco .vivo{stroke:var(--ac);stroke-dasharray:1000;stroke-dashoffset:1000;transition:stroke-dashoffset .6s ease}
+.passos{list-style:none;counter-reset:p}
+.passos li{border-bottom:1px solid var(--line);padding:12px 0;counter-increment:p;opacity:.5;transition:opacity .3s}
+.passos li:first-child{border-top:1px solid var(--line)}
+.passos li.on{opacity:1}
+.passos h3{font-size:1.08rem;display:flex;gap:12px;align-items:baseline}
+.passos h3::before{content:counter(p);font:700 .9rem Inter;color:var(--ac);min-width:1.2em}
+.passos p{font-size:.98rem;color:var(--tx2);padding-left:calc(1.2em + 12px);margin-top:4px}
+.js .passos li p{display:none}
+.js .passos li.on p{display:block}
+
+/* formação */
+.tl{list-style:none;border-top:1px solid var(--line);max-width:820px}
+.tl li{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.tl .ano{font:700 1.05rem Manrope,sans-serif;color:var(--ac);white-space:nowrap}
+@media(max-width:480px){.tl li{grid-template-columns:1fr;gap:2px}}
+
+/* contato */
+.contato{background:var(--bg2)}
+.ct-grid{display:grid;gap:30px}
+@media(min-width:900px){.ct-grid{grid-template-columns:1fr 1fr;gap:50px;align-items:start}}
+.nota{display:flex;align-items:baseline;gap:14px;margin:6px 0 4px}
+.nota b{font:800 3.4rem/1 Manrope,sans-serif;color:var(--ac)}
+.nota span{color:var(--tx2)}
+.dados{list-style:none;margin:22px 0 26px}
+.dados li{padding:12px 0;border-bottom:1px solid var(--line)}
+.dados small{display:block;color:var(--tx2);font-size:.88rem}
+.wa-wrap .leg{display:block;font-size:.9rem;color:var(--tx2);margin-top:10px}
+.mapa{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.mapa iframe{display:block;width:100%;height:340px;border:0}
+
+/* rodapé */
+footer{border-top:1px solid var(--line);padding:40px 0 110px;font-size:.93rem;color:var(--tx2)}
+footer .wrap{display:grid;gap:10px}
+footer strong{color:var(--tx);font-weight:600}
+footer a{color:var(--tx2)}
+.crise{color:var(--tx);font-weight:500}
+.crise-bts{display:flex;flex-wrap:wrap;gap:10px;margin-top:2px}
+.crise-bts a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:2px solid var(--ac);border-radius:999px;color:var(--ac);font-weight:600;text-decoration:none;white-space:nowrap;transition:background .15s,transform .1s}
+.crise-bts a:hover{background:var(--ac-l)}
+.crise-bts a:active{transform:scale(.98)}
+@media(min-width:760px){footer{padding-bottom:40px}}
+
+/* barra fixa celular */
+.barra{position:fixed;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(243,240,233,.97);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .25s;z-index:20}
+.barra.on{transform:none}
+.barra .btn{width:100%}
+@media(min-width:760px){.barra{display:none}}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .ect{height:auto}
+  .js .ect-palco{position:static;height:auto;padding:84px 0}
+  .js .passos li{opacity:1}
+  .js .passos li p{display:block}
+  .traco .vivo{stroke-dashoffset:0}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<div class="faixa">Prévia de proposta feita para o Dr. Lauro Guirlanda · não é o site oficial</div>
+
+<header>
+  <div class="wrap">
+    <a class="marca" href="#topo">Dr. Lauro Guirlanda<span>Psiquiatra</span></a>
+    <a class="btn btn-p sm hd-btn js-wa" href="https://wa.me/5531988995600" target="_blank" rel="noopener">Pedir horário</a>
+  </div>
+</header>
+
+<main id="topo">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+      <p class="who"><b>Dr. Lauro Guirlanda</b> · <span class="nw">CRM-MG 37093</span> · <span class="nw">RQE 10707</span></p>
+      <h1>Psiquiatra em Lourdes, BH. Pode perguntar.</h1>
+      <p class="lead">Ele atende na Clínica Shelter, dá aula na Ciências Médicas de MG e trabalha com psicoterapia e eletroconvulsoterapia (ECT). Antes de marcar, leia aqui a resposta para as dúvidas mais comuns antes da primeira consulta.</p>
+      <div class="acoes">
+        <a id="cta-topo" class="btn btn-p js-wa" href="https://wa.me/5531988995600" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3z"/></svg>Pedir horário pelo WhatsApp</a>
+        <a class="btn btn-s" href="#perguntas">Ver as perguntas</a>
+      </div>
+      <p class="clin">O WhatsApp é o atendimento da Clínica Shelter.</p>
+      <p class="prova"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.9 7.4.6-5.6 4.9 1.7 7.3L12 17.8 5.5 21.7l1.7-7.3L1.6 9.5 9 8.9z"/></svg> 4,8 no Google · 38 avaliações</span></p>
+      </div>
+      <div class="hero-lado">
+        <div class="nota"><b>4,8</b><span><span class="nw">no Google</span><br><span class="nw">38 avaliações</span></span></div>
+        <a class="toque" href="https://www.google.com/maps/place/?q=place_id:ChIJeSHBpWuapgARY-HUOh0fZCw" target="_blank" rel="noopener">Ver as avaliações no Google</a>
+        <address><b>Clínica Shelter Psiquiatria e Psicologia</b><br>R. Felipe dos Santos, 901, sala 601<br>Lourdes, Belo Horizonte</address>
+      </div>
+    </div>
+  </section>
+
+  <section class="perg" id="perguntas">
+    <div class="wrap">
+      <div class="intro">
+        <h2>As perguntas que quase ninguém faz em voz alta</h2>
+        <p>Toque na carta para virar. Se a dúvida também é sua, anote e leve para a consulta.</p>
+      </div>
+      <div class="pilha-area">
+        <div>
+          <div class="pilha">
+            <div class="fantasma f1" aria-hidden="true"></div>
+            <div class="fantasma f2" aria-hidden="true"></div>
+            <button class="carta" id="carta" type="button" aria-pressed="false" aria-label="Virar a carta">
+              <span class="carta-in">
+                <span class="face frente">
+                  <span class="q" id="c-q"></span>
+                  <span class="dica"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/></svg>Toque para ver a resposta</span>
+                </span>
+                <span class="face verso">
+                  <span class="q2" id="c-q2"></span>
+                  <span class="resp" id="c-a"></span>
+                </span>
+              </span>
+            </button>
+          </div>
+          <div class="ctrl">
+            <button class="seta" id="ant" type="button" aria-label="Pergunta anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <p class="cont" id="cont" aria-live="polite"></p>
+            <button class="seta" id="prox" type="button" aria-label="Próxima pergunta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button>
+          </div>
+          <div class="anotar" id="anotar-box">
+            <button class="btn btn-s sm" id="anotar" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path id="anotar-ic" d="M12 5v14M5 12h14"/></svg><span id="anotar-tx">Anotar para a consulta</span></button>
+          </div>
+        </div>
+
+        <aside class="levar" aria-live="polite">
+          <h3>Suas perguntas para levar</h3>
+          <p class="vazio" id="vazio">Nenhuma anotada ainda. Vire uma carta e toque em “Anotar para a consulta”.</p>
+          <ol id="lista" hidden></ol>
+          <div class="acoes" id="levar-acoes">
+            <button class="btn btn-s sm" id="copiar" type="button" aria-disabled="true">Copiar a lista</button>
+          </div>
+          <p class="ok" id="ok"></p>
+          <a class="btn btn-p js-wa" href="https://wa.me/5531988995600" target="_blank" rel="noopener">Pedir horário com o Dr. Lauro</a>
+          <p class="priv">A mensagem do WhatsApp só pede um horário. Suas perguntas ficam com você. O número é o atendimento da Clínica Shelter.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="cuidado">
+    <div class="wrap">
+      <div class="intro">
+        <h2>Remédio, conversa ou os dois</h2>
+        <p>O Dr. Lauro tem registro em Psiquiatria e fez o terceiro ano de residência em Psicoterapia, no IPSEMG.</p>
+      </div>
+      <div class="duas">
+        <div>
+          <h3>A consulta psiquiátrica</h3>
+          <p>É uma avaliação médica. Ele ouve a sua história, olha sono, humor, apetite, histórico de saúde e remédios que você já usou, e chega a um diagnóstico. Quando faz sentido usar medicação, explica o porquê, a dose e o que observar até o retorno.</p>
+        </div>
+        <div>
+          <h3>A psicoterapia</h3>
+          <p>É o tratamento pela conversa, em sessões ao longo de semanas ou meses. Serve para entender o que se repete, lidar com o que pesa e mudar a forma de reagir a isso. Pode vir sozinha ou junto com o remédio.</p>
+        </div>
+      </div>
+      <p class="faixa-nota">Muita gente precisa das duas coisas. Qual é o caso de cada um se decide na consulta, com calma.</p>
+    </div>
+  </section>
+
+  <section class="ect" id="ect" aria-labelledby="ect-t">
+    <div class="ect-palco">
+      <div class="wrap ect-grid">
+        <div>
+          <h2 id="ect-t">Como é a ECT hoje, da indicação ao acompanhamento</h2>
+          <p class="sub">A cena dos filmes é antiga. Hoje a eletroconvulsoterapia é feita com anestesia, equipe médica e monitoramento, em quatro etapas.</p>
+          <div class="traco" aria-hidden="true">
+            <svg viewBox="0 0 400 70" preserveAspectRatio="none" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path class="base" d="M0 40 H70 L82 40 L90 22 L98 52 L106 40 H170 L182 40 L190 24 L198 50 L206 40 H270 L282 40 L290 26 L298 48 L306 40 H400"/>
+              <path class="vivo" id="vivo" pathLength="1000" d="M0 40 H70 L82 40 L90 22 L98 52 L106 40 H170 L182 40 L190 24 L198 50 L206 40 H270 L282 40 L290 26 L298 48 L306 40 H400"/>
+            </svg>
+          </div>
+        </div>
+        <ol class="passos" id="passos">
+          <li class="on"><h3>Avaliação e indicação médica</h3><p>A ECT só entra no plano depois de uma avaliação psiquiátrica. O médico explica o motivo da indicação e conversa sobre as outras opções com o paciente e a família.</p></li>
+          <li><h3>Exames e consentimento</h3><p>Antes da primeira sessão são feitos exames clínicos e a avaliação para a anestesia. O paciente, ou o responsável, assina o consentimento depois de tirar as dúvidas.</p></li>
+          <li><h3>Sessão com anestesia e equipe</h3><p>A pessoa recebe anestesia geral e relaxante muscular e dorme durante o procedimento. Psiquiatra e anestesista ficam na sala, com os sinais vitais monitorados.</p></li>
+          <li><h3>Acompanhamento</h3><p>Depois da sessão a pessoa fica em observação até passar o efeito da anestesia. O número de sessões e a continuidade do tratamento são revistos nas consultas.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="formacao">
+    <div class="wrap">
+      <div class="intro">
+        <h2>Formação</h2>
+      </div>
+      <ol class="tl">
+        <li><span class="ano">2002</span><span>Medicina na UFMG</span></li>
+        <li><span class="ano">2004</span><span>Psiquiatria no IPSEMG</span></li>
+        <li><span class="ano">2004–2005</span><span>Terceiro ano de residência (R3) em Psicoterapia no IPSEMG</span></li>
+        <li><span class="ano">2015–2017</span><span>Mestrado em Ciências da Religião na PUC Minas</span></li>
+        <li><span class="ano">Hoje</span><span>Professor na Ciências Médicas de MG</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="contato" id="marcar">
+    <div class="wrap ct-grid">
+      <div>
+        <h2>Onde ele atende e como marcar</h2>
+        <div class="nota"><b>4,8</b><span><span class="nw">no Google</span> · <span class="nw">38 avaliações</span></span></div>
+        <a class="toque" href="https://www.google.com/maps/place/?q=place_id:ChIJeSHBpWuapgARY-HUOh0fZCw" target="_blank" rel="noopener">Ver as avaliações no Google</a>
+        <ul class="dados">
+          <li><small>Endereço</small>Clínica Shelter Psiquiatria e Psicologia<br>R. Felipe dos Santos, 901, sala 601<br>Lourdes, Belo Horizonte</li>
+          <li><small>WhatsApp do atendimento da clínica</small><a class="nw toque js-wa" href="https://wa.me/5531988995600" target="_blank" rel="noopener">(31) 98899-5600</a></li>
+        </ul>
+        <div class="wa-wrap">
+          <a id="cta-fim" class="btn btn-p js-wa" href="https://wa.me/5531988995600" target="_blank" rel="noopener">Pedir horário pelo WhatsApp</a>
+          <span class="leg">A mensagem já vem pronta e só pede horário com o Dr. Lauro.</span>
+        </div>
+      </div>
+      <div class="mapa">
+        <iframe title="Mapa da Clínica Shelter, R. Felipe dos Santos, 901, Belo Horizonte" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Shelter+Psiquiatria+e+Psicologia,+Belo+Horizonte&output=embed"></iframe>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Dr. Lauro Guirlanda</strong> · Psiquiatra · <span class="nw">CRM-MG 37093</span> · <span class="nw">RQE 10707</span></p>
+    <p>Clínica Shelter · R. Felipe dos Santos, 901, sala 601 · Lourdes, Belo Horizonte</p>
+    <p><a class="toque" href="https://instagram.com/dr.lauro" target="_blank" rel="noopener">Instagram @dr.lauro</a> · <a class="toque" href="https://threads.com/@dr.lauro" target="_blank" rel="noopener">Threads</a></p>
+    <div class="crise">
+      <p>Em crise ou risco, ligue:</p>
+      <p class="crise-bts"><a href="tel:188">188 (CVV)</a><a href="tel:192">192 (SAMU)</a></p>
+    </div>
+    <p>As informações desta página não substituem a consulta médica.</p>
+    <p>Prévia de proposta. Não é o site oficial.</p>
+  </div>
+</footer>
+
+<div class="barra" id="barra">
+  <a class="btn btn-p js-wa" href="https://wa.me/5531988995600" target="_blank" rel="noopener">Pedir horário pelo WhatsApp</a>
+</div>
+
+<script>
+(function(){
+  var msg = encodeURIComponent('Olá, gostaria de agendar uma consulta com o Dr. Lauro Guirlanda.');
+  document.querySelectorAll('.js-wa').forEach(function(a){ a.href = 'https://wa.me/5531988995600?text=' + msg; });
+
+  var C = [
+    ['Remédio psiquiátrico vicia?','A maioria não causa dependência. É o caso dos antidepressivos. Alguns calmantes, os benzodiazepínicos, podem causar, e por isso o uso deles é planejado com dose e prazo. Parar qualquer remédio por conta própria também pode trazer efeitos, então a retirada é combinada com o médico.'],
+    ['Vou ter que tomar para sempre?','Depende do quadro e de como você responde ao tratamento. Há tratamentos com prazo e outros mais longos. Isso é conversado logo no começo e revisto nas consultas de retorno.'],
+    ['Psiquiatra, psicólogo ou os dois?','O psiquiatra é médico: avalia, faz o diagnóstico e pode receitar remédio. A psicoterapia trata pela conversa, em sessões. Muita gente faz as duas coisas. O Dr. Lauro tem formação em Psiquiatria e em Psicoterapia.'],
+    ['O que acontece na primeira consulta?','É uma conversa mais longa. Ele pergunta o que levou você até ali e como estão sono, apetite, trabalho e relações. Também quer saber da sua saúde, da família e dos remédios que você já usou. Se tiver receitas ou exames antigos, leve.'],
+    ['Preciso estar muito mal para ir?','Não precisa. Sono ruim há semanas, preocupação que não desliga, tristeza que não passa ou dúvida sobre um remédio já são motivos para uma avaliação. Em crise ou risco, ligue agora para o 188 (CVV) ou o 192 (SAMU).'],
+    ['ECT é aquilo dos filmes?','A cena do cinema é antiga. Hoje a ECT é feita com anestesia geral, relaxante muscular e equipe na sala, e só depois de avaliação e consentimento. Mais abaixo, nesta página, tem o passo a passo.'],
+    ['E se eu travar na hora de falar?','Acontece, e tudo bem. Você pode começar pelo que for mais fácil ou ler o que anotou antes. Esta página guarda as perguntas que você marcar para levar à consulta.']
+  ];
+  var i = 0, notas = [];
+  var carta = document.getElementById('carta'), q = document.getElementById('c-q'), q2 = document.getElementById('c-q2'), a = document.getElementById('c-a');
+  var cont = document.getElementById('cont'), box = document.getElementById('anotar-box'), bt = document.getElementById('anotar'), btTx = document.getElementById('anotar-tx'), ic = document.getElementById('anotar-ic');
+  var lista = document.getElementById('lista'), vazio = document.getElementById('vazio'), lAc = document.getElementById('levar-acoes'), ok = document.getElementById('ok');
+  var reduz = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function pinta(){
+    q.textContent = C[i][0]; q2.textContent = C[i][0]; a.textContent = C[i][1];
+    cont.textContent = 'Pergunta ' + (i+1) + ' de ' + C.length;
+    carta.classList.remove('virada'); carta.setAttribute('aria-pressed','false');
+    carta.setAttribute('aria-label', C[i][0] + ' Toque para ver a resposta.');
+    box.classList.remove('on'); estadoBt();
+  }
+  function estadoBt(){
+    var tem = notas.indexOf(i) > -1;
+    bt.setAttribute('aria-pressed', tem ? 'true' : 'false');
+    btTx.textContent = tem ? 'Anotada' : 'Anotar para a consulta';
+    ic.setAttribute('d', tem ? 'M5 12l5 5 9-10' : 'M12 5v14M5 12h14');
+  }
+  function vira(){
+    var v = carta.classList.toggle('virada');
+    carta.setAttribute('aria-pressed', v ? 'true' : 'false');
+    carta.setAttribute('aria-label', v ? C[i][0] + ' Resposta: ' + C[i][1] : C[i][0] + ' Toque para ver a resposta.');
+    box.classList.add('on');
+  }
+  function vai(d){
+    var n = (i + d + C.length) % C.length;
+    if (reduz){ i = n; pinta(); return; }
+    carta.style.transform = '';
+    carta.classList.add('sai', d > 0 ? 'esq' : 'dir');
+    setTimeout(function(){
+      carta.classList.remove('sai','esq','dir'); i = n; pinta();
+      carta.classList.remove('entra'); void carta.offsetWidth; carta.classList.add('entra');
+    }, 230);
+  }
+  function lista_(){
+    lista.innerHTML = '';
+    notas.forEach(function(k){ var li = document.createElement('li'); li.textContent = C[k][0]; lista.appendChild(li); });
+    var tem = notas.length > 0;
+    lista.hidden = !tem; vazio.hidden = tem; ok.textContent = '';
+    document.getElementById('copiar').setAttribute('aria-disabled', tem ? 'false' : 'true');
+  }
+  bt.addEventListener('click', function(){
+    var p = notas.indexOf(i);
+    if (p > -1) notas.splice(p,1); else notas.push(i);
+    estadoBt(); lista_();
+  });
+  document.getElementById('copiar').addEventListener('click', function(){
+    if (!notas.length) return;
+    var t = 'Perguntas para a consulta com o Dr. Lauro:\n' + notas.map(function(k,n){ return (n+1) + '. ' + C[k][0]; }).join('\n');
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(function(){ ok.textContent = 'Lista copiada. Cole nas suas notas.'; }, function(){ ok.textContent = 'Não deu para copiar. Selecione a lista acima.'; });
+    else ok.textContent = 'Não deu para copiar. Selecione a lista acima.';
+  });
+  document.getElementById('prox').addEventListener('click', function(){ vai(1); });
+  document.getElementById('ant').addEventListener('click', function(){ vai(-1); });
+
+  // arrastar para o lado troca de carta; toque vira
+  var x0 = null, dx = 0, arrastou = false;
+  carta.addEventListener('pointerdown', function(e){ x0 = e.clientX; dx = 0; arrastou = false; });
+  carta.addEventListener('pointermove', function(e){
+    if (x0 === null) return;
+    dx = e.clientX - x0;
+    if (Math.abs(dx) > 8){ arrastou = true; if (!reduz) carta.style.transform = 'translateX(' + dx + 'px) rotate(' + (dx/25) + 'deg)'; }
+  });
+  function solta(){
+    if (x0 === null) return;
+    x0 = null;
+    if (Math.abs(dx) > 80) vai(dx < 0 ? 1 : -1); else carta.style.transform = '';
+  }
+  carta.addEventListener('pointerup', solta);
+  carta.addEventListener('pointercancel', function(){ x0 = null; carta.style.transform = ''; });
+  carta.addEventListener('click', function(e){ if (arrastou){ arrastou = false; e.preventDefault(); return; } vira(); });
+  pinta();
+
+  // ECT: passos acendem com a rolagem
+  var ect = document.getElementById('ect'), itens = document.querySelectorAll('#passos li'), vivo = document.getElementById('vivo');
+  function passo(){
+    if (reduz) return;
+    var r = ect.getBoundingClientRect(), tot = ect.offsetHeight - window.innerHeight;
+    var p = tot > 0 ? Math.min(Math.max(-r.top / tot, 0), .999) : 0;
+    var k = Math.floor(p * itens.length);
+    itens.forEach(function(li,n){ li.classList.toggle('on', n === k); });
+    vivo.style.strokeDashoffset = 1000 - (k + 1) * 250;
+  }
+  window.addEventListener('scroll', passo, {passive:true});
+  window.addEventListener('resize', passo);
+  passo();
+
+  // barra fixa: some com o botão do topo ou o bloco de contato na tela
+  var barra = document.getElementById('barra'), vis = {};
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ vis[e.target.id] = e.isIntersecting; });
+    barra.classList.toggle('on', !vis['cta-topo'] && !vis['marcar']);
+  });
+  io.observe(document.getElementById('cta-topo'));
+  io.observe(document.getElementById('marcar'));
+})();
+</script>
+</body>
+</html>
