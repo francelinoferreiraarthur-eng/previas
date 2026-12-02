@@ -58,8 +58,8 @@ function brilhoTex() {
 }
 
 // injeta posição do objeto no shader (para anéis do disco, pulsos do nervo e dissolução)
-function comPos(mat, uni, frag, emis) {
-  mat.customProgramCacheKey = () => frag + '|' + (emis || '');
+function comPos(mat, uni, frag, emis, fim) {
+  mat.customProgramCacheKey = () => frag + '|' + (emis || '') + '|' + (fim || '');
   mat.onBeforeCompile = sh => {
     Object.assign(sh.uniforms, uni);
     const decl = Object.keys(uni).map(k => `uniform ${typeof uni[k].value === 'number' ? 'float' : uni[k].value.isVector2 ? 'vec2' : 'vec3'} ${k};`).join('\n');
@@ -71,7 +71,8 @@ function comPos(mat, uni, frag, emis) {
         return mix(mix(mix(hsh(i), hsh(i + vec3(1,0,0)), f.x), mix(hsh(i + vec3(0,1,0)), hsh(i + vec3(1,1,0)), f.x), f.y),
                    mix(mix(hsh(i + vec3(0,0,1)), hsh(i + vec3(1,0,1)), f.x), mix(hsh(i + vec3(0,1,1)), hsh(i + vec3(1,1,1)), f.x), f.y), f.z); }`)
       .replace('#include <color_fragment>', '#include <color_fragment>\n' + frag)
-      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n' + (emis || ''));
+      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n' + (emis || ''))
+      .replace('#include <opaque_fragment>', (fim || '') + '\n#include <opaque_fragment>');
   };
 }
 
@@ -121,15 +122,17 @@ export async function iniciar(reduz) {
   const nervoMat = () => new THREE.MeshPhysicalMaterial({ color: '#efc35a', roughness: .42, sheen: .7, sheenColor: new THREE.Color('#fff3b8'), clippingPlanes: [cortaCima, cortaDisco], side: THREE.DoubleSide });
   const nervo = nervoMat(), nervoTampa = nervoMat();
   // nervo acima de L3 some aos poucos (sem ponta cortada reta)
-  const someNoAlto = 'diffuseColor.a *= 1.0 - smoothstep(.6, .8, vP.y);';
-  nervo.transparent = true; comPos(nervo, {}, someNoAlto);
+  // (escurece junto com a transparência: sem isso a ponta vermelha/amarela parece uma chama)
+  const someNoAlto = 'float topo = smoothstep(.5, .7, vP.y); diffuseColor.a *= 1.0 - topo;';
+  const apagaTopo = 'outgoingLight = mix(outgoingLight, vec3(.063), topo);';  // .063 = grafite do fundo antes do tone mapping
+  nervo.transparent = true; comPos(nervo, {}, someNoAlto, '', apagaTopo);
   const dor = nervoMat(); dor.transparent = true;
   comPos(dor, { uDor: U.uDor, uT: U.uT }, `
     diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.86, .2, .12), uDor);
-    diffuseColor.a *= 1.0 - smoothstep(.6, .8, vP.y);
-    float pul = pow(.5 + .5 * sin(vP.y * 13.0 + uT * 5.5), 7.0);`, 'totalEmissiveRadiance += vec3(1.0, .24, .1) * uDor * (.28 + .9 * pul);');
+    float topo = smoothstep(.5, .7, vP.y); diffuseColor.a *= 1.0 - topo;
+    float pul = pow(.5 + .5 * sin(vP.y * 13.0 + uT * 5.5), 7.0);`, 'totalEmissiveRadiance += vec3(1.0, .24, .1) * uDor * (.28 + .9 * pul);', apagaTopo);
   const musculo = new THREE.MeshPhysicalMaterial({ color: '#b44c40', roughness: .5, sheen: .9, sheenRoughness: .45, sheenColor: new THREE.Color('#ff9f8f'), clearcoat: .35, clearcoatRoughness: .4, emissive: '#ff5a44', emissiveIntensity: 0, transparent: true, opacity: 0, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
-  comPos(musculo, {}, 'diffuseColor.a *= 1.0 - smoothstep(.58, .86, vP.y);');
+  comPos(musculo, {}, 'float topo = smoothstep(.54, .86, vP.y); diffuseColor.a *= 1.0 - topo;', '', apagaTopo);
   { // músculo um pouco inflado para cobrir onde o osso atravessa a malha
     const ob = musculo.onBeforeCompile;
     musculo.onBeforeCompile = sh => { ob(sh); sh.vertexShader = sh.vertexShader.replace('vP = position;', 'vP = position;\ntransformed += objectNormal * .02;'); };
