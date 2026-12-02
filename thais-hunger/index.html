@@ -140,7 +140,7 @@ li[data-feito] .vt button[aria-pressed="false"]{opacity:.4;border-color:rgba(244
 
 /* escada */
 .escada{display:grid;grid-template-columns:repeat(4,1fr);margin-top:20px}
-.dg{position:relative;padding:18px 28px 0 18px}
+.dg{position:relative;padding:26px 28px 0 22px}
 .dg:nth-child(1){margin-top:204px}.dg:nth-child(2){margin-top:136px}.dg:nth-child(3){margin-top:68px}
 .dg::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--li);transform-origin:left}
 .dg+.dg::after{content:"";position:absolute;left:0;top:0;width:1px;height:68px;background:var(--li);transform-origin:bottom}
@@ -151,16 +151,16 @@ li[data-feito] .vt button[aria-pressed="false"]{opacity:.4;border-color:rgba(244
 .escada .dg:nth-child(2)::after{transition-delay:.6s}.escada .dg:nth-child(2)::before{transition-delay:.85s}
 .escada .dg:nth-child(3)::after{transition-delay:1.4s}.escada .dg:nth-child(3)::before{transition-delay:1.65s}
 .escada .dg:nth-child(4)::after{transition-delay:2.2s}.escada .dg:nth-child(4)::before{transition-delay:2.45s}
-.dg .n{display:block;font:500 16px/1 'Jost',sans-serif;letter-spacing:.14em;color:#9f5d57}
+.dg .n{display:block;font:400 44px/1 var(--tt);letter-spacing:.02em;color:var(--li)}
 .dg h3{font-size:28px;margin:12px 0 10px}
 .dg p{font-size:16px;color:var(--t2);max-width:26ch}
-.nota{margin-top:72px;padding:22px 0 0 18px;border-top:1px solid var(--bd);font-size:15px;color:var(--t2);max-width:60ch}
+.nota{margin-top:72px;padding:22px 0 0 22px;border-top:1px solid var(--bd);font-size:15px;color:var(--t2);max-width:none}
 
 /* sobre */
 .sobre{background:var(--pe)}
 .sb{display:grid;grid-template-columns:minmax(0,400px) 1fr;gap:clamp(40px,8vw,120px);align-items:center}
-.sb figure{margin:0;border-radius:18px;overflow:hidden;aspect-ratio:3/4.1;background:#C6C5CF}
-.sb figure img{width:100%;height:100%;object-fit:cover;object-position:50% 8%}
+.sb figure{margin:0;border-radius:18px;overflow:hidden;aspect-ratio:3/3.55;background:#C6C5CF}
+.sb figure img{width:100%;height:100%;object-fit:cover;object-position:50% 0%}
 .js .sb figure{clip-path:inset(100% 0 0 0);transition:clip-path 1.1s var(--e)}
 .js .sb figure.in{clip-path:inset(0 0 0 0)}
 .sb h2{font-size:clamp(36px,4.2vw,58px);margin-bottom:26px}
@@ -252,7 +252,7 @@ legend{font:500 12px/1.4 'Jost';letter-spacing:.2em;text-transform:uppercase;col
  .dg::before{top:0;bottom:0;left:0;right:auto;width:1px;height:auto;transform-origin:top}
  .dg+.dg::after{display:none}
  .js .dg::before{transform:scaleY(0)}
- .dg .n{position:relative}
+ .dg .n{position:relative;font:500 15px/1 'Jost',sans-serif;letter-spacing:.14em;color:#9f5d57}
  .dg .n::before{content:"";position:absolute;left:-30px;top:calc(.5em - 5px);width:9px;height:9px;border-radius:50%;background:var(--of);border:1px solid var(--li)}
  .dg h3{font-size:24px}
  .dg p{max-width:none}
