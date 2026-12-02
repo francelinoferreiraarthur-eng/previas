@@ -33,11 +33,8 @@ p{margin:0}
 .rot{font:500 12px/1.4 'Jost',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--ro2);margin-bottom:22px}
 .bt{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;background:var(--ro);color:#fff;font:500 15px/1 'Jost',sans-serif;letter-spacing:.03em;text-decoration:none;border:0;cursor:pointer;transition:background .25s,transform .2s var(--e)}
 .bt svg{width:18px;height:18px;flex:none;transition:transform .3s var(--e)}
-.bt:hover{background:var(--ro2)}
-.bt:hover svg{transform:translateX(3px)}
 .bt:active{transform:scale(.97)}
 .lk{color:var(--ro2);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;transition:color .2s}
-.lk:hover{color:var(--tx)}
 
 /* faixa */
 .faixa{background:var(--pe);color:var(--t2);font-size:13px;line-height:1.4;text-align:center;padding:8px 16px;border-bottom:1px solid var(--bd)}
@@ -64,9 +61,8 @@ p{margin:0}
 .marca{font-family:var(--tt);font-size:24px;text-decoration:none;white-space:nowrap;min-height:44px;display:flex;align-items:center}
 .topo nav{display:flex;align-items:center;gap:30px;font-size:15px}
 .topo nav a:not(.bt){text-decoration:none;opacity:.85;padding:10px 0;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 6px)/0 1px no-repeat;transition:background-size .35s var(--e),opacity .2s}
-.topo nav a:not(.bt):hover{opacity:1;background-size:100% 1px}
 .topo .bt{min-height:44px;padding:0 22px}
-.topo.sol{background:rgba(247,243,239,.96);border-color:var(--bd);color:var(--tx)}
+.topo.sol{background:#F7F3EF;border-color:var(--bd);color:var(--tx)}
 
 /* capa */
 .capa{position:relative;min-height:calc(100svh - var(--fx));background:#4A494D;color:#F4F0EC;display:flex;align-items:center;overflow:hidden}
@@ -98,9 +94,7 @@ section{padding:clamp(80px,11vw,150px) 0}
 /* atendimento */
 .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .card{position:relative;display:flex;flex-direction:column;min-height:330px;padding:34px 28px 28px;border-radius:18px;background:linear-gradient(180deg,#EBE7E8,#F4F0EC);border:1px solid #E3DDDB;text-decoration:none;transition:border-color .3s,transform .4s var(--e)}
-.card::after{content:"";position:absolute;left:28px;right:28px;bottom:0;height:1px;background:var(--ro);transform:scaleX(.12);transform-origin:left;transition:transform .5s var(--e)}
-.card:hover{border-color:#D7CDCA;transform:translateY(-3px)}
-.card:hover::after{transform:scaleX(1)}
+.card::after{content:"";position:absolute;left:28px;right:28px;bottom:0;height:1px;background:var(--ro);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--e)}
 .card:active{transform:none}
 .card h3{font-size:26px;margin-bottom:14px}
 .card p{font-size:16px;color:var(--t2)}
@@ -108,7 +102,6 @@ section{padding:clamp(80px,11vw,150px) 0}
 .card .pq b{display:block;font:500 11px/1.4 'Jost';letter-spacing:.2em;text-transform:uppercase;color:var(--ro2);margin-bottom:6px}
 .card .vai{display:flex;align-items:center;gap:8px;margin-top:18px;font-size:14px;color:var(--ro2)}
 .card .vai svg{width:16px;height:16px;transition:transform .35s var(--e)}
-.card:hover .vai svg{transform:translateX(4px)}
 
 /* ela explica */
 .escuro{background:var(--gr);color:#F4F0EC}
@@ -120,7 +113,6 @@ section{padding:clamp(80px,11vw,150px) 0}
 .mf .fr{font-family:var(--tt);font-size:clamp(22px,2.3vw,30px);line-height:1.25;text-wrap:balance}
 .vt{display:flex;gap:10px}
 .vt button{min-width:96px;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid rgba(244,240,236,.45);background:transparent;color:#F4F0EC;font:500 13px/1 'Jost';letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:background .25s,border-color .25s,color .25s,transform .2s}
-.vt button:hover{border-color:var(--rc);color:var(--rc)}
 .vt button:active{transform:scale(.96)}
 .vt button[aria-pressed="true"]{background:#F4F0EC;color:var(--gr);border-color:#F4F0EC}
 li[data-feito] .vt button{cursor:default}
@@ -138,20 +130,17 @@ li[data-feito] .vt button[aria-pressed="false"]{opacity:.4;border-color:rgba(244
 .pe{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;margin-top:34px}
 .placar{font-family:var(--tt);font-size:22px;color:var(--rc);min-height:1.2em}
 .escuro .lk{color:#F4F0EC}
-.escuro .lk:hover{color:var(--rc)}
 .outros{margin-top:96px;display:grid;grid-template-columns:300px 1fr;gap:24px 40px}
 .outros h3{font-size:24px}
 .outros ul{list-style:none;margin:0;padding:0}
 .outros li a{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 0;border-bottom:1px solid rgba(244,240,236,.14);text-decoration:none;color:#E6E1DD;transition:color .25s,padding .35s var(--e)}
 .outros li:first-child a{border-top:1px solid rgba(244,240,236,.14)}
 .outros li a svg{width:18px;height:18px;flex:none;opacity:.5;transition:transform .35s var(--e),opacity .25s}
-.outros li a:hover{color:var(--rc);padding-left:8px}
-.outros li a:hover svg{opacity:1;transform:translate(3px,-3px)}
 .outros small{display:block;margin-top:12px;font-size:14px;color:#B9B3B0}
 
 /* escada */
 .escada{display:grid;grid-template-columns:repeat(4,1fr);margin-top:20px}
-.dg{position:relative;padding:22px 28px 0 0}
+.dg{position:relative;padding:22px 28px 0 18px}
 .dg:nth-child(1){margin-top:204px}.dg:nth-child(2){margin-top:136px}.dg:nth-child(3){margin-top:68px}
 .dg::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--li);transform-origin:left}
 .dg+.dg::after{content:"";position:absolute;left:0;top:0;width:1px;height:68px;background:var(--li);transform-origin:bottom}
@@ -162,10 +151,10 @@ li[data-feito] .vt button[aria-pressed="false"]{opacity:.4;border-color:rgba(244
 .escada .dg:nth-child(2)::after{transition-delay:.6s}.escada .dg:nth-child(2)::before{transition-delay:.85s}
 .escada .dg:nth-child(3)::after{transition-delay:1.4s}.escada .dg:nth-child(3)::before{transition-delay:1.65s}
 .escada .dg:nth-child(4)::after{transition-delay:2.2s}.escada .dg:nth-child(4)::before{transition-delay:2.45s}
-.dg .n{font-size:14px;color:var(--ro2);letter-spacing:.1em}
+.dg .n{font:500 13px/1 'Jost',sans-serif;letter-spacing:.2em;color:var(--ro2)}
 .dg h3{font-size:28px;margin:8px 0 10px}
 .dg p{font-size:16px;color:var(--t2);max-width:26ch}
-.nota{margin-top:72px;padding-top:22px;border-top:1px solid var(--bd);font-size:15px;color:var(--t2);max-width:62ch}
+.nota{margin-top:72px;padding-top:22px;border-top:1px solid var(--bd);font-size:15px;color:var(--t2);max-width:none}
 
 /* sobre */
 .sobre{background:var(--pe)}
@@ -177,7 +166,8 @@ li[data-feito] .vt button[aria-pressed="false"]{opacity:.4;border-color:rgba(244
 .sb h2{font-size:clamp(36px,4.2vw,58px);margin-bottom:26px}
 .sb p{max-width:52ch}
 .sb p+p{margin-top:16px}
-.sb .ig{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:32px;padding-top:22px;border-top:1px solid var(--bd);font-size:15px;color:var(--t2)}
+.sb .ig{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;margin-top:32px;padding-top:12px;border-top:1px solid var(--bd);font-size:15px;color:var(--t2)}
+.sb .ig .lk{display:inline-block;padding:10px 0}
 
 /* agendar */
 .ag{display:grid;grid-template-columns:1fr 340px;gap:clamp(40px,7vw,100px);align-items:start}
@@ -189,7 +179,6 @@ legend{font:500 12px/1.4 'Jost';letter-spacing:.2em;text-transform:uppercase;col
 .chips label{position:relative}
 .chips input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
 .chips span{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #CFC7C4;background:#fff;font-size:15px;transition:background .25s,border-color .25s,color .25s}
-.chips label:hover span{border-color:var(--ro)}
 .chips input:checked+span{background:var(--gr);border-color:var(--gr);color:#F4F0EC}
 .chips input:focus-visible+span{outline:2px solid var(--ro);outline-offset:3px}
 .campo{display:block;margin-bottom:30px;max-width:420px}
@@ -218,6 +207,22 @@ legend{font:500 12px/1.4 'Jost';letter-spacing:.2em;text-transform:uppercase;col
 /* barra fixa celular */
 .barra{display:none}
 
+/* hover só onde existe mouse */
+@media (hover:hover) and (pointer:fine){
+ .bt:hover{background:var(--ro2)}
+ .bt:hover svg{transform:translateX(3px)}
+ .lk:hover{color:var(--tx)}
+ .escuro .lk:hover{color:var(--rc)}
+ .topo nav a:not(.bt):hover{opacity:1;background-size:100% 1px}
+ .card:hover{border-color:#D7CDCA;transform:translateY(-3px)}
+ .card:hover::after{transform:scaleX(1)}
+ .card:hover .vai svg{transform:translateX(4px)}
+ .vt button:not([aria-pressed]):hover{border-color:var(--rc);color:var(--rc)}
+ .outros li a:hover{color:var(--rc);padding-left:8px}
+ .outros li a:hover svg{opacity:1;transform:translate(3px,-3px)}
+ .chips label:hover span{border-color:var(--ro)}
+}
+
 @media (max-width:1100px){.cards{grid-template-columns:repeat(2,1fr)}.card{min-height:280px}}
 @media (max-width:860px){
  body{font-size:16px}
@@ -225,11 +230,11 @@ legend{font:500 12px/1.4 'Jost';letter-spacing:.2em;text-transform:uppercase;col
  .topo .wrap{height:58px}
  .marca{font-size:22px}
  .capa{align-items:flex-end}
- .capa .foto{inset:0;width:100%;height:100%;aspect-ratio:auto;-webkit-mask-image:none;mask-image:none}
- .capa .foto img{object-position:82% 20%}
- .capa::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(62,61,65,.97) 0,rgba(62,61,65,.9) 44%,rgba(62,61,65,0) 70%),linear-gradient(to bottom,rgba(62,61,65,.45),rgba(62,61,65,0) 18%)}
+ .capa .foto{inset:0 0 auto 0;width:100%;height:56%;aspect-ratio:auto;-webkit-mask-image:linear-gradient(to bottom,#000 62%,transparent 100%);mask-image:linear-gradient(to bottom,#000 62%,transparent 100%)}
+ .capa .foto img{object-position:65% 30%}
+ .capa::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(62,61,65,.97) 0,rgba(62,61,65,.9) 52%,rgba(62,61,65,0) 66%),linear-gradient(to bottom,rgba(62,61,65,.45),rgba(62,61,65,0) 18%)}
  .capa .txt{z-index:1;padding:0 0 30px}
- .capa .sob{font-size:11px;letter-spacing:.18em;margin-bottom:14px}
+ .capa .sob{font-size:12px;letter-spacing:.16em;margin-bottom:14px}
  .capa h1{font-size:min(9vw,44px)}
  .capa .sub{font-size:16px;margin:14px 0 22px}
  .capa .bt{width:100%}
@@ -248,7 +253,7 @@ legend{font:500 12px/1.4 'Jost';letter-spacing:.2em;text-transform:uppercase;col
  .dg+.dg::after{display:none}
  .js .dg::before{transform:scaleY(0)}
  .dg .n{position:relative}
- .dg .n::before{content:"";position:absolute;left:-30px;top:.55em;width:9px;height:9px;border-radius:50%;background:var(--of);border:1px solid var(--li)}
+ .dg .n::before{content:"";position:absolute;left:-30px;top:calc(.5em - 5px);width:9px;height:9px;border-radius:50%;background:var(--of);border:1px solid var(--li)}
  .dg h3{font-size:24px}
  .dg p{max-width:none}
  .nota{margin-top:30px}
@@ -301,7 +306,7 @@ legend{font:500 12px/1.4 'Jost';letter-spacing:.2em;text-transform:uppercase;col
   <div class="foto"><img src="fotos/thais-em-pe.jpg" width="1179" height="1179" alt="Thais Hunger de blusa branca, com uma xícara de café na mão, em estúdio de fundo cinza"></div>
   <div class="wrap">
    <div class="txt">
-    <p class="sob an">Fisioterapia ortopédica e desportiva · Maringá</p>
+    <p class="sob an">Fisioterapia ortopédica e desportiva <span class="nw">· Maringá</span></p>
     <h1><span class="l an">Movimento com</span> <span class="l an">evidência e carga</span> <span class="l an">na medida certa.</span></h1>
     <p class="sub an">Terapia manual, reabilitação pré e pós‑operatório e fisioterapia para quem treina.</p>
     <div class="acao an">
@@ -365,7 +370,6 @@ legend{font:500 12px/1.4 'Jost';letter-spacing:.2em;text-transform:uppercase;col
       <div><p class="vd">Fato.</p><p class="ok"></p></div>
       <div class="tx">
        <p>Sim. A reabsorção espontânea é um processo biológico: o próprio organismo reconhece e degrada esse material, principalmente por uma resposta inflamatória e imunológica local.</p>
-       <p>Porém, a reabsorção não significa necessariamente recuperar a função, acabar com a dor ou voltar a ter força. A recuperação da força e da capacidade funcional depende da reabilitação.</p>
        <a class="fonte" href="https://www.instagram.com/thaissaueressig/" target="_blank" rel="noopener">Post de 27/11/2026 · Instagram @thaissaueressig</a>
       </div>
      </div>
@@ -386,14 +390,14 @@ legend{font:500 12px/1.4 'Jost';letter-spacing:.2em;text-transform:uppercase;col
     </li>
     <li data-certo="mito">
      <div class="q">
-      <p class="fr" id="f3">Na tendinopatia, alongar sempre ajuda.</p>
+      <p class="fr" id="f3">Se a hérnia foi reabsorvida, a força e a função voltam sozinhas.</p>
       <div class="vt" role="group" aria-labelledby="f3"><button type="button" data-v="mito" aria-controls="r3" aria-expanded="false">Mito</button><button type="button" data-v="fato" aria-controls="r3" aria-expanded="false">Fato</button></div>
      </div>
      <div class="rs" id="r3" hidden>
       <div><p class="vd">Mito.</p><p class="ok"></p></div>
       <div class="tx">
-       <p>“Tendinopatias: nem sempre o alongamento será benéfico.” É o título de outro post dela. Quando alongar ajuda ou atrapalha, só a avaliação do seu caso mostra.</p>
-       <a class="fonte" href="https://www.instagram.com/thaissaueressig/" target="_blank" rel="noopener">Instagram @thaissaueressig</a>
+       <p>Mesmo com a diminuição do fragmento, ainda pode haver perda de força, redução de mobilidade, alteração do controle motor e baixa tolerância à carga. A recuperação da força e da capacidade funcional depende da reabilitação.</p>
+       <a class="fonte" href="https://www.instagram.com/thaissaueressig/" target="_blank" rel="noopener">Post de 27/11/2026 · Instagram @thaissaueressig</a>
       </div>
      </div>
     </li>
@@ -423,10 +427,10 @@ legend{font:500 12px/1.4 'Jost';letter-spacing:.2em;text-transform:uppercase;col
     <p>As etapas que ela descreve nos posts sobre hérnia de disco e tendão.</p>
    </div>
    <ol class="escada" id="escada" style="list-style:none;padding:0">
-    <li class="dg"><span class="n">1</span><h3>Avaliar</h3><p>Identificar os movimentos que aliviam e os que agravam os sintomas.</p></li>
-    <li class="dg"><span class="n">2</span><h3>Aliviar</h3><p>Reduzir a irritabilidade e controlar a dor ou as limitações.</p></li>
-    <li class="dg"><span class="n">3</span><h3>Fortalecer</h3><p>Força progressiva, melhorando a tolerância ao movimento.</p></li>
-    <li class="dg"><span class="n">4</span><h3>Voltar ao dia a dia</h3><p>Andar, correr, sentar, trabalhar e treinar sem compensações.</p></li>
+    <li class="dg"><span class="n">01</span><h3>Avaliar</h3><p>Identificar os movimentos que aliviam e os que agravam os sintomas.</p></li>
+    <li class="dg"><span class="n">02</span><h3>Aliviar</h3><p>Reduzir a irritabilidade e controlar a dor ou as limitações.</p></li>
+    <li class="dg"><span class="n">03</span><h3>Fortalecer</h3><p>Força progressiva, melhorando a tolerância ao movimento.</p></li>
+    <li class="dg"><span class="n">04</span><h3>Voltar ao dia a dia</h3><p>Andar, correr, sentar, trabalhar e treinar sem compensações.</p></li>
    </ol>
    <p class="nota rv">A evolução depende de cada caso e da adesão ao tratamento, inclusive fora do consultório.</p>
   </div>
