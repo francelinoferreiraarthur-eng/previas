@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Berlin Coffee &amp; Food · Shawarma, almoço e café em Maringá (prévia)</title>
+<meta name="description" content="Berlin Coffee & Food, na Zona 7 de Maringá: shawarma, almoço, café colonial, delivery, retirada e iFood.">
+<meta name="theme-color" content="#F6F1E9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111111'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-weight='700' font-size='34' fill='%23ffffff' text-anchor='middle'%3EB%3C/text%3E%3Crect x='22' y='50' width='20' height='4' rx='2' fill='%23B8261B'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+(function(){var H=document.documentElement;H.classList.add('js');
+try{var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!rm&&!sessionStorage.getItem('berlin-ab'))H.classList.add('ab');
+var c=document.createElement('canvas');if(!rm&&window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')))H.classList.add('c3d')}catch(e){}})();
+</script>
+<style>
+:root{--cr:#F6F1E9;--cd:#EDE6DB;--tx:#1F1B18;--t2:#5D544C;--ln:#DCD2C4;--rd:#B8261B;--rd2:#951E15;--es:#171412;--ec:#EFE8DE;--rc:#F2A196;--e:cubic-bezier(.2,.7,.2,1);--fx:34px;--tt:'Bricolage Grotesque',system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:72px}
+body{margin:0;background:var(--cr);color:var(--tx);font:400 18px/1.6 'Manrope',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--tt);font-weight:500;line-height:1.08;letter-spacing:-.015em;text-wrap:balance;margin:0}
+p,ul,ol,dl,dd{margin:0}
+ul,ol{padding:0;list-style:none}
+.nw{white-space:nowrap}
+:focus-visible{outline:2px solid var(--rd);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1200px,100% - 48px);margin-inline:auto}
+.rot{font:600 12px/1.4 'Manrope',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--rd)}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;background:var(--rd);color:#fff;font:600 16px/1 'Manrope',sans-serif;text-decoration:none;border:0;cursor:pointer;transition:background .25s,color .25s,transform .2s var(--e)}
+.bt svg{width:18px;height:18px;flex:none;transition:transform .3s var(--e)}
+.bt:active{transform:scale(.97)}
+.bt.cl{background:transparent;color:var(--tx);box-shadow:inset 0 0 0 1px var(--tx)}
+.lk{display:inline-block;padding:10px 0;color:var(--rd2);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;transition:color .2s}
+section{padding:clamp(80px,10vw,140px) 0}
+h2{font-size:clamp(34px,4vw,56px)}
+
+.faixa{background:var(--cd);color:var(--t2);font-size:13px;line-height:1.4;text-align:center;padding:8px 16px}
+
+/* abertura: a logo abre num círculo e a cortina sobe */
+#ab{display:none}
+.ab body{overflow:hidden}
+.ab #ab{display:grid;place-items:center;position:fixed;inset:0;z-index:90;background:#000;cursor:pointer;clip-path:inset(0);transition:clip-path .8s cubic-bezier(.7,0,.2,1)}
+#ab img{width:min(60vw,280px);height:auto;clip-path:circle(0 at 50% 40%);transform:scale(1.05)}
+#ab.go img{clip-path:circle(75% at 50% 40%);transform:none;transition:clip-path 1.05s cubic-bezier(.55,0,.2,1),transform 1.5s var(--e)}
+#ab.sai{clip-path:inset(0 0 100% 0)}
+
+/* topo */
+.topo{position:fixed;top:0;left:0;right:0;z-index:50;transform:translateY(var(--fx));transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:68px}
+.marca{display:flex;align-items:center;gap:12px;min-height:44px;text-decoration:none;font:500 19px/1 var(--tt);white-space:nowrap}
+.marca img{width:40px;height:40px;border-radius:10px}
+.topo nav{display:flex;align-items:center;gap:30px;font-size:15px;font-weight:500}
+.topo nav a:not(.bt){text-decoration:none;padding:12px 0;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 8px)/0 1px no-repeat;transition:background-size .35s var(--e)}
+.topo .bt{min-height:44px;padding:0 20px;font-size:15px}
+.topo.sol{background:var(--cr);border-color:var(--ln)}
+
+/* capa + montagem */
+.palco{position:relative;padding:0}
+.fixa{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);grid-template-areas:"txt tela" "ett ett" "etp etp";align-items:center;gap:24px 48px;width:min(1200px,100% - 48px);margin-inline:auto;padding:120px 0 72px}
+.tela{grid-area:tela;position:relative;aspect-ratio:1;width:100%;max-width:560px;justify-self:center}
+.tela canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .8s}
+.planob{position:absolute;inset:0;width:100%;height:100%;transition:opacity .6s}
+.tela.ok canvas{opacity:1}.tela.ok .planob{opacity:0}
+.ilu{position:absolute;right:0;top:8px;font-size:13px;line-height:1;color:var(--t2);background:var(--cr);padding:6px 10px;border:1px solid var(--ln);border-radius:999px}
+.capa-txt{grid-area:txt}
+.capa-txt .rot{margin-bottom:22px}
+h1{font-size:clamp(44px,5.4vw,78px);line-height:1.02;letter-spacing:-.025em}
+.sub{font-size:19px;color:var(--t2);max-width:34ch;margin:22px 0 32px}
+.prova{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:18px;font-size:14px;color:var(--t2)}
+.prova span{white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.prova svg{width:14px;height:14px;fill:#C98A12}
+.etp-t{grid-area:ett;font-size:clamp(26px,2.6vw,34px);margin-top:40px}
+.etapas{grid-area:etp;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ln)}
+.etapas li{padding:22px 20px 0 0}
+.etapas h3{font-size:22px;line-height:1.15}
+.etapas p{font-size:15px;color:var(--t2);margin-top:8px}
+.etapas .obs{font-size:13px;max-width:40ch}
+.cnt{display:none}
+.js .capa-txt>*{animation:subir .9s var(--e) backwards paused}
+.pronto .capa-txt>*{animation-play-state:running}
+.capa-txt>:nth-child(2){animation-delay:.1s}.capa-txt>:nth-child(3){animation-delay:.2s}.capa-txt>:nth-child(4){animation-delay:.3s}.capa-txt>:nth-child(5){animation-delay:.4s}
+@keyframes subir{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+
+.leg{display:none}
+.c3d .leg{display:block;position:absolute;left:0;right:0;bottom:4px;margin:0;text-align:center;font-size:14px;color:var(--t2);transition:opacity .35s}
+.c3d .fixa.passo .leg{opacity:0}
+.c3d .palco{height:210vh;height:210svh}
+.c3d .fixa{position:sticky;top:0;height:100vh;height:100svh;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);grid-template-areas:"txt tela";grid-template-rows:minmax(0,1fr);padding:76px 0 0}
+.c3d .hoje{padding-top:clamp(24px,3vw,40px)}
+.c3d .tela{aspect-ratio:auto;height:100%;max-width:none;max-height:720px}
+.c3d .etp-t{display:none}
+.c3d .etapas{grid-area:txt;grid-template-columns:1fr;border:0}
+.c3d .etapas li{grid-area:1/1;padding:0}
+.c3d .quadro{opacity:0;visibility:hidden;transform:translateY(18px);transition:opacity .35s,transform .6s var(--e),visibility 0s .35s}
+.c3d .quadro.on{opacity:1;visibility:visible;transform:none;transition:opacity .45s .05s,transform .6s .05s var(--e),visibility 0s}
+.c3d .etapas h3{font-size:clamp(32px,3.4vw,50px);max-width:13ch}
+.c3d .etapas p{font-size:17px}
+.c3d .etapas .obs{font-size:13px;margin-top:18px}
+.c3d .so2d{display:none}
+.c3d .cnt{display:block;margin-top:24px;font-size:15px;color:var(--t2)}
+.cnt b{font:500 22px/1 var(--tt);color:var(--tx)}
+
+/* hoje no Berlin */
+.hoje .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px 80px;align-items:start}
+.hoje-cab p{color:var(--t2);margin-top:18px;max-width:30ch}
+.caixa{background:var(--cd);border-radius:22px;padding:clamp(20px,3vw,36px)}
+.sem{display:grid;grid-template-columns:repeat(7,1fr);border:1px solid var(--ln);border-radius:14px;overflow:hidden;background:var(--cr)}
+.sem button{position:relative;min-height:52px;padding:0;border:0;border-left:1px solid var(--ln);background:none;font:500 15px 'Manrope',sans-serif;color:var(--tx);cursor:pointer;transition:background .2s,color .2s}
+.sem button:first-child{border-left:0}
+.sem button[aria-pressed=true]{background:var(--tx);color:var(--cr)}
+.sem button:active,.canais button:active,.canais a:active{transform:scale(.96)}
+.sem .hj::after{content:"";position:absolute;left:50%;bottom:7px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--rd)}
+.sem button[aria-pressed=true].hj::after{background:var(--rc)}
+.selo{display:inline-flex;align-items:center;gap:10px;margin:22px 0 4px;font-size:15px;font-weight:500}
+.selo i{width:9px;height:9px;border-radius:50%;background:#8A7F75;flex:none}
+.selo.aberto i{background:#2E7D3A;animation:pulso 2s infinite}
+@keyframes pulso{0%{box-shadow:0 0 0 0 rgba(46,125,58,.45)}70%,100%{box-shadow:0 0 0 9px rgba(46,125,58,0)}}
+.dia h3{font-size:clamp(28px,3vw,40px);margin-top:6px}
+.dia p{color:var(--t2);margin-top:6px}
+.canais{border:0;padding:0;margin:28px 0 0}
+.canais legend{font-size:15px;font-weight:600;margin-bottom:12px;padding:0}
+.canais div{display:flex;flex-wrap:wrap;gap:10px}
+.canais button,.canais a{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:999px;border:1px solid #C9BCAA;background:var(--cr);font:500 15px 'Manrope',sans-serif;color:var(--tx);cursor:pointer;text-decoration:none;transition:background .2s,border-color .2s,color .2s}
+.canais button[aria-pressed=true]{background:var(--tx);border-color:var(--tx);color:var(--cr)}
+.canais a svg{width:14px;height:14px}
+.balao{margin:22px 0 20px;max-width:440px;padding:16px 18px;border-radius:18px 18px 18px 4px;background:#fff;font-size:16px;line-height:1.5}
+.balao small{display:block;font-size:12px;color:var(--t2);margin-bottom:4px}
+
+/* cardápio */
+.escuro{background:var(--es);color:var(--ec)}
+.escuro .rot{color:var(--rc)}
+.cardapio .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px 80px;align-items:start}
+.cardapio h2{margin-top:18px}
+.escuro .lk{color:var(--ec);margin-top:18px}
+.menu li{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 24px;padding:20px 0;border-bottom:1px solid rgba(239,232,222,.16);transition:padding .35s var(--e)}
+.menu li:first-child{border-top:1px solid rgba(239,232,222,.16)}
+.menu b{font:500 clamp(24px,2.6vw,34px)/1.1 var(--tt);transition:color .25s}
+.menu span{font-size:15px;color:#CBC1B5}
+.urso{width:120px;height:190px;overflow:hidden;margin-top:48px}
+.urso img{width:400px;height:400px;max-width:none;margin:-52px 0 0 -146px;mix-blend-mode:lighten}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* google */
+.goo .wrap{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:40px 80px;align-items:start}
+.nota-g{font:500 clamp(96px,12vw,160px)/.9 var(--tt);letter-spacing:-.04em;margin-top:28px}
+.goo .q{display:flex;align-items:center;gap:8px;margin-top:14px;color:var(--t2);white-space:nowrap}
+.goo .q svg{width:18px;height:18px;fill:#C98A12}
+.revs li{padding:26px 0;border-bottom:1px solid var(--ln)}
+.revs li:first-child{border-top:1px solid var(--ln)}
+.revs b{font-weight:600}
+.revs small{font-size:14px;color:var(--t2);margin-left:10px;white-space:nowrap}
+.revs p{margin-top:6px;max-width:52ch}
+
+/* combo */
+.combo{padding-top:0}
+.cb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"a l" "b l";gap:28px 64px;align-items:start;border-radius:24px;padding:clamp(28px,5vw,64px);background:var(--cd)}
+.cb-a{grid-area:a}.cb-b{grid-area:b;align-self:end}
+.cb h2{margin-top:14px}
+.cb ul{grid-area:l}
+.cb li{padding:12px 0;border-top:1px solid var(--ln)}
+.cb li:last-child{border-bottom:1px solid var(--ln)}
+.cb li.mais{color:var(--t2)}
+.cb .mini{font-size:14px;color:var(--t2);margin-bottom:16px}
+
+/* empresas */
+.emp{padding-top:0}
+.emp .wrap{display:grid;grid-template-columns:1fr 1fr;gap:24px 80px;align-items:end;border-top:1px solid var(--ln);padding-top:clamp(48px,6vw,80px)}
+.emp p{color:var(--t2);margin-bottom:24px;max-width:44ch}
+
+/* onde */
+.onde{padding-top:0}
+.onde .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px 80px;align-items:start}
+.onde dl{display:grid;gap:20px;margin:32px 0}
+.onde dt{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--t2);margin-bottom:4px}
+.acoes{display:flex;flex-wrap:wrap;gap:12px}
+.mapa{border-radius:20px;overflow:hidden;border:1px solid var(--ln);aspect-ratio:4/3;background:var(--cd)}
+.mapa iframe{width:100%;height:100%;border:0;display:block}
+
+/* rodapé claro */
+.rod{border-top:1px solid var(--ln);padding:56px 0 40px;background:var(--cr)}
+.rod .l1{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px}
+.rod .nm{display:flex;align-items:center;gap:14px;font:500 22px/1.2 var(--tt)}
+.rod .nm img{width:52px;height:52px;border-radius:12px}
+.rod .nm small{display:block;font:400 14px/1.5 'Manrope',sans-serif;color:var(--t2);margin-top:4px}
+.rod .lks{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;font-size:15px}
+.rod .l2{margin-top:36px;padding-top:20px;border-top:1px solid var(--ln);display:flex;flex-wrap:wrap;gap:6px 26px;font-size:13px;color:var(--t2)}
+
+.barra{display:none}
+
+@media (hover:hover) and (pointer:fine){
+ .bt:hover{background:var(--rd2)}
+ .bt:hover svg{transform:translateX(3px)}
+ .bt.cl:hover{background:var(--tx);color:var(--cr)}
+ .lk:hover{color:var(--tx)}
+ .escuro .lk:hover{color:var(--rc)}
+ .topo nav a:not(.bt):hover{background-size:100% 1px}
+ .sem button:not([aria-pressed=true]):hover{background:#fff}
+ .canais button:not([aria-pressed=true]):hover,.canais a:hover{border-color:var(--tx)}
+ .menu li:hover{padding-left:10px}
+ .menu li:hover b{color:var(--rc)}
+}
+
+@media (max-width:860px){
+ body{font-size:16px}
+ .topo nav{display:none}
+ .topo .wrap{height:58px}
+ .marca{font-size:18px}
+ .marca img{width:36px;height:36px}
+ .fixa{grid-template-columns:1fr;grid-template-areas:"tela" "txt" "ett" "etp";padding:76px 0 56px;gap:28px}
+ .tela{max-width:340px}
+ h1{font-size:min(9.4vw,40px)}
+ .sub{font-size:16px;margin:12px 0 20px}
+ .capa-txt .rot{margin-bottom:12px;font-size:11px;letter-spacing:.16em}
+ .capa-txt .bt{width:100%}
+ .prova{margin-top:12px;font-size:13px}
+ .etp-t{margin-top:16px}
+ .etapas{grid-template-columns:1fr}
+ .etapas li{padding:18px 0;border-bottom:1px solid var(--ln)}
+ .c3d .fixa{--h3d:min(44svh,calc(100svh - 400px));grid-template-columns:1fr;grid-template-areas:"tela" "txt";grid-template-rows:var(--h3d) auto;align-content:start;padding:58px 0 12px;align-items:start;gap:16px;transition:grid-template-rows .5s var(--e)}
+ .c3d .fixa.passo{--h3d:62svh;gap:16px;align-content:center;padding:58px 0 16px}
+ .hoje,.c3d .hoje{padding-top:64px}
+ .c3d .fixa.passo .capa-txt{position:absolute;left:0;right:0;bottom:0;transition:none}
+ .c3d .tela{height:100%;max-height:none}
+ .c3d .etapas li{border:0;padding:0}
+ .c3d .etapas h3{font-size:28px}
+ .c3d .etapas .obs{display:none}
+ .c3d .cnt{margin-top:8px}
+ .urso{margin-top:28px}
+ .ilu{top:6px}
+ .hoje .wrap,.cardapio .wrap,.goo .wrap,.onde .wrap,.emp .wrap,.cb{grid-template-columns:1fr}
+ .cb{grid-template-areas:"a" "l" "b";gap:22px}
+ .wrap{width:min(1200px,100% - 40px)}
+ .hoje .wrap{gap:28px}
+ .caixa{margin-inline:-12px;padding:22px 14px}
+ .sem button{font-size:14px;min-height:48px;min-width:44px}
+ .canais button,.canais a{padding:0 15px}
+ .hoje .bt,.cb .bt,.emp .bt{width:100%}
+ .nota-g{margin-top:12px}
+ .acoes .bt{flex:1 1 100%}
+ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+ .barra{display:block;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;transform:translateY(160%);transition:transform .45s var(--e)}
+ .barra .bt{width:100%;box-shadow:0 6px 24px rgba(31,27,24,.22)}
+ .barra.on{transform:none}
+}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="faixa" id="faixa">Prévia de proposta feita para o Berlin Coffee &amp; Food · não é o site oficial</div>
+
+<div id="ab" aria-hidden="true"><img src="fotos/logo-01.jpg" width="600" height="600" alt=""></div>
+
+<header class="topo" id="topo">
+ <div class="wrap">
+  <a class="marca" href="#inicio"><img src="fotos/logo-01.jpg" width="600" height="600" alt="">Berlin Coffee &amp; Food</a>
+  <nav aria-label="Seções">
+   <a href="#hoje">O que tem hoje</a>
+   <a href="#cardapio">Cardápio</a>
+   <a href="#onde">Onde fica</a>
+   <a class="bt" href="https://wa.me/5544997641579?text=Oi%2C%20Berlin!%20Quero%20fazer%20um%20pedido." target="_blank" rel="noopener">Pedir agora</a>
+  </nav>
+ </div>
+</header>
+
+<main id="inicio">
+ <section class="palco" id="palco" data-v="palco">
+  <div class="fixa">
+   <div class="tela" id="tela">
+    <svg class="planob" viewBox="0 0 400 400" role="img" aria-label="Ilustração do Shawarma Berlin enrolado, com frango empanado, bacon, ovo, milho, alface, tomate, repolho e molho">
+     <defs><clipPath id="pb-r"><rect x="64" y="148" width="240" height="112" rx="56"/></clipPath><clipPath id="pb-c"><ellipse cx="300" cy="204" rx="32" ry="46"/></clipPath><radialGradient id="pb-s"><stop offset="0" stop-color="#3c2414" stop-opacity=".2"/><stop offset="1" stop-color="#3c2414" stop-opacity="0"/></radialGradient></defs>
+     <ellipse cx="196" cy="292" rx="150" ry="22" fill="url(#pb-s)"/>
+     <g transform="rotate(-14 200 204)">
+      <rect x="64" y="148" width="240" height="112" rx="56" fill="#E8C690" stroke="#B97D42" stroke-width="3"/>
+      <g clip-path="url(#pb-r)" fill="none" stroke="#A86A33" stroke-width="7" stroke-linecap="round" opacity=".26"><path d="M84 146l34 118M134 146l34 118M184 146l34 118M234 146l34 118"/></g>
+      <g clip-path="url(#pb-r)" fill="#9E6430" opacity=".3"><ellipse cx="104" cy="186" rx="7" ry="4"/><ellipse cx="160" cy="228" rx="9" ry="5"/><ellipse cx="212" cy="172" rx="6" ry="4"/><ellipse cx="250" cy="238" rx="8" ry="4"/><ellipse cx="128" cy="240" rx="5" ry="3"/></g>
+      <ellipse cx="300" cy="204" rx="40" ry="56" fill="#F0D7A6" stroke="#B97D42" stroke-width="3"/>
+      <g clip-path="url(#pb-c)">
+       <rect x="260" y="150" width="90" height="110" fill="#F4E7C8"/>
+       <ellipse cx="290" cy="174" rx="22" ry="12" fill="#7DB443"/><ellipse cx="314" cy="234" rx="20" ry="12" fill="#6FA83A"/>
+       <rect x="276" y="194" width="34" height="18" rx="8" fill="#C8852F" stroke="#A8662A" stroke-width="2"/>
+       <circle cx="318" cy="186" r="9" fill="#D2452E"/>
+       <path d="M268 222q10-7 20 0t20 0" fill="none" stroke="#B5463A" stroke-width="6" stroke-linecap="round"/>
+       <circle cx="290" cy="238" r="8" fill="#F6F0E2"/><circle cx="290" cy="238" r="4" fill="#F0B12A"/>
+       <g fill="#F2C53D"><circle cx="306" cy="208" r="3"/><circle cx="284" cy="188" r="3"/><circle cx="316" cy="220" r="3"/><circle cx="300" cy="170" r="3"/></g>
+       <g stroke="#E3EDC4" stroke-width="2.5" stroke-linecap="round"><path d="M276 182l12 4M304 196l12-3M298 228l10 5"/></g>
+      </g>
+     </g>
+    </svg>
+    <canvas id="c3d" aria-hidden="true"></canvas>
+    <span class="ilu">Ilustração, não é foto</span>
+    <p class="leg" aria-hidden="true">Shawarma Berlin com o recheio do post da casa</p>
+   </div>
+
+   <div class="capa-txt quadro on">
+    <p class="rot">Café · shawarma · almoço · Maringá</p>
+    <h1>Shawarma, almoço e café na Zona 7.</h1>
+    <p class="sub">Comida bem feita todos os dias, na Av. João Paulino Vieira Filho. Tem delivery, retirada e iFood.</p>
+    <a class="bt" id="cta-capa" data-v="capa" href="https://wa.me/5544997641579?text=Oi%2C%20Berlin!%20Quero%20fazer%20um%20pedido." target="_blank" rel="noopener">Pedir agora <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <p class="prova"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>4,7 no Google ·</span> <span>64 avaliações</span></p>
+   </div>
+
+   <h2 class="etp-t">O que vai no Shawarma Berlin</h2>
+   <ol class="etapas">
+    <li class="so2d"><h3>Massa Berlin e frango empanado em panko</h3></li>
+    <li class="quadro"><h3>Bacon, ovo e molho especial</h3><p class="cnt">Recheio <b>4</b> de 8</p></li>
+    <li class="quadro"><h3>Milho, alface, tomate e repolho fresco</h3><p class="cnt">Recheio <b>8</b> de 8</p></li>
+    <li class="quadro"><h3>Enrolado e fechado</h3>
+     <p class="obs">Ilustração com os ingredientes do post da casa. A ordem aqui é só para mostrar o recheio.</p></li>
+   </ol>
+  </div>
+ </section>
+
+ <!-- Quando fotos/shawarma-berlin.webp existir (post instagram.com/p/Deka8weT-oB/), entra aqui de ponta a ponta:
+ <figure class="faixa-foto"><img src="fotos/shawarma-berlin.webp" width="LARGURA" height="ALTURA" alt="Shawarma Berlin" style="width:100%;max-width:LARGURA÷1,5;height:auto;object-fit:cover;margin-inline:auto"><figcaption>Shawarma Berlin · foto do Instagram da casa</figcaption></figure> -->
+ <section class="hoje" id="hoje">
+  <div class="wrap">
+   <div class="hoje-cab">
+    <h2>O que tem hoje?</h2>
+    <p>Massa na quarta, feijoada na sexta, shawarma todo dia.</p>
+   </div>
+   <div class="caixa">
+    <div class="sem" role="group" aria-label="Dias da semana">
+     <button type="button" data-d="1" aria-pressed="false">Seg</button><button type="button" data-d="2" aria-pressed="false">Ter</button><button type="button" data-d="3" aria-pressed="false">Qua</button><button type="button" data-d="4" aria-pressed="false">Qui</button><button type="button" data-d="5" aria-pressed="false">Sex</button><button type="button" data-d="6" aria-pressed="false">Sáb</button><button type="button" data-d="0" aria-pressed="false">Dom</button>
+    </div>
+    <p class="selo" id="selo"><i></i><span>Segunda a sábado, 11h às 22h · domingo, 16h às 22h</span></p>
+    <div class="dia" aria-live="polite"><h3 id="dia-t">Almoço e shawarma.</h3><p id="dia-s">Das 11h às 22h.</p></div>
+    <fieldset class="canais">
+     <legend>Como você quer pedir?</legend>
+     <div>
+      <button type="button" data-c="delivery" aria-pressed="true">Delivery</button>
+      <button type="button" data-c="retirada" aria-pressed="false">Retirada</button>
+      <button type="button" data-c="local" aria-pressed="false">Comer aí</button>
+      <a href="https://www.ifood.com.br/delivery/maringa-pr/berlin-coffee--food-zona-01/46c1f801-2638-49b7-adba-3454a028f81e" target="_blank" rel="noopener">iFood <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+     </div>
+    </fieldset>
+    <div class="balao" aria-live="polite"><small>Sua mensagem</small><span id="msg">Oi, Berlin! Quero pedir um delivery hoje.</span></div>
+    <a class="bt" id="enviar" data-v="env" href="https://wa.me/5544997641579?text=Oi%2C%20Berlin!%20Quero%20pedir%20um%20delivery%20hoje." target="_blank" rel="noopener">Pedir pelo WhatsApp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+   </div>
+  </div>
+ </section>
+
+ <section class="escuro cardapio" id="cardapio">
+  <div class="wrap">
+   <div>
+    <p class="rot">O cardápio</p>
+    <h2>Do almoço ao shawarma da noite.</h2>
+    <a class="lk" href="https://www.ifood.com.br/delivery/maringa-pr/berlin-coffee--food-zona-01/46c1f801-2638-49b7-adba-3454a028f81e" target="_blank" rel="noopener">Ver preços no iFood</a>
+    <div class="urso"><img src="fotos/logo-01.jpg" width="600" height="600" alt="" loading="lazy"></div>
+    <!-- Quando fotos/shawarma-berlin.jpg existir (post instagram.com/p/Deka8weT-oB/), trocar o urso por:
+    <figure class="prato"><img src="fotos/shawarma-berlin.jpg" width="LARGURA" height="ALTURA" alt="Shawarma Berlin, com frango empanado, bacon, ovo e salada"><figcaption>Shawarma Berlin, o moda da casa</figcaption></figure> -->
+   </div>
+   <ul class="menu">
+    <li><b>Shawarma</b><span><span class="sr">, </span>o Bacon Crocante é o favorito da casa</span></li>
+    <li><b>Gyro, burrito e souvlaki</b></li>
+    <li><b>Almoço em buffet</b></li>
+    <li><b>Massa</b><span><span class="sr">, </span>às quartas</span></li>
+    <li><b>Feijoada</b><span><span class="sr">, </span>às sextas</span></li>
+    <li><b>Café colonial</b></li>
+    <li><b>Café e snacks</b></li>
+    <li><b>Sorvete</b></li>
+   </ul>
+  </div>
+ </section>
+
+ <section class="goo">
+  <div class="wrap">
+   <div>
+    <h2>O que dizem no Google</h2>
+    <p class="nota-g">4,7</p>
+    <p class="q"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>64 avaliações</p>
+    <a class="lk" href="https://www.google.com/maps/place/Berlin+Coffee+%26+Food/@-23.417434,-51.9416022,19z/data=!3m1!4b1!4m6!3m5!1s0x94ecd725efc42431:0x7fc908bce5e1fda!8m2!3d-23.4174352!4d-51.9409585" target="_blank" rel="noopener">Ver no Google Maps</a>
+   </div>
+   <ul class="revs">
+    <li><b>Douglas C.</b><small>5 estrelas</small><p>Pediu o shawarma de frango no delivery e elogiou a salada farta, o tempero do frango e o molho. Chamou de “jantar leve”.</p></li>
+    <li><b>Taynara E.</b><small>4 estrelas</small><p>Achou o buffet simples, mas delicioso, com “gostinho caseiro”.</p></li>
+    <li><b>Victor U.</b><small>5 estrelas</small><p>Gostou do shawarma e elogiou o atendimento.</p></li>
+   </ul>
+  </div>
+ </section>
+
+ <section class="combo" id="combo" data-ate="2026-12-26T00:00:00-03:00">
+  <div class="wrap cb">
+   <div class="cb-a">
+    <p class="rot">Por tempo limitado</p>
+    <h2>Combo de Natal</h2>
+   </div>
+   <ul>
+    <li>1 Shawarma Bacon Crocante</li>
+    <li>1 Shawarma de Frango</li>
+    <li>1 Chocottone com cobertura de chocolate e granulado</li>
+    <li class="mais">Mais um Chocottone: <span class="nw">+ R$ 5,00</span></li>
+   </ul>
+   <div class="cb-b">
+    <p class="mini">Valor do combo no WhatsApp ou no iFood.</p>
+    <a class="bt" data-v="combo" href="https://wa.me/5544997641579?text=Oi%2C%20Berlin!%20Quero%20pedir%20o%20Combo%20de%20Natal." target="_blank" rel="noopener">Pedir o combo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+   </div>
+  </div>
+ </section>
+
+ <section class="emp">
+  <div class="wrap">
+   <h2>Sua equipe almoça perto daqui?</h2>
+   <div>
+    <p>Quem trabalha numa empresa parceira tem 10% de desconto no almoço. Quer incluir a sua? Chame no WhatsApp.</p>
+    <a class="bt cl" data-v="emp" href="https://wa.me/5544997641579?text=Oi%2C%20Berlin!%20Trabalho%20numa%20empresa%20aqui%20perto%20e%20quero%20saber%20como%20incluir%20a%20minha%20na%20parceria%20do%20almo%C3%A7o." target="_blank" rel="noopener">Incluir minha empresa</a>
+   </div>
+  </div>
+ </section>
+
+ <section class="onde" id="onde" data-v="onde">
+  <div class="wrap">
+   <div>
+    <h2>Na João Paulino, Zona 7.</h2>
+    <dl>
+     <div><dt>Endereço</dt><dd>Av. João Paulino Vieira Filho, 843, sala 06<br>Zona 7 · <span class="nw">Maringá‑PR</span></dd></div>
+     <div><dt>Horário</dt><dd>Segunda a sábado, 11h às 22h<br>Domingo, 16h às 22h</dd></div>
+     <div><dt>Pedidos</dt><dd>Delivery, retirada, iFood ou aí no salão.</dd></div>
+     <div><dt>WhatsApp</dt><dd><a class="lk nw" href="https://wa.me/5544997641579" target="_blank" rel="noopener">(44) 99764‑1579</a></dd></div>
+     <div><dt>Acessibilidade</dt><dd>Entrada, assento e banheiro acessíveis para cadeirante.</dd></div>
+    </dl>
+    <div class="acoes">
+     <a class="bt cl" href="https://www.google.com/maps/place/Berlin+Coffee+%26+Food/@-23.417434,-51.9416022,19z/data=!3m1!4b1!4m6!3m5!1s0x94ecd725efc42431:0x7fc908bce5e1fda!8m2!3d-23.4174352!4d-51.9409585" target="_blank" rel="noopener">Como chegar</a>
+    </div>
+   </div>
+   <div class="mapa"><iframe title="Mapa do Berlin Coffee &amp; Food em Maringá" src="https://maps.google.com/maps?q=-23.4174352,-51.9409585&amp;z=17&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+  </div>
+ </section>
+</main>
+
+<footer class="rod">
+ <div class="wrap">
+  <div class="l1">
+   <p class="nm"><img src="fotos/logo-01.jpg" width="600" height="600" alt="Logo do Berlin Coffee &amp; Food" loading="lazy"><span>Berlin Coffee &amp; Food<small>Av. João Paulino Vieira Filho, 843, sala 06 · Zona 7 · <span class="nw">Maringá‑PR</span></small></span></p>
+   <div class="lks">
+    <a class="lk" href="https://www.instagram.com/berlin_coffeefood/" target="_blank" rel="noopener">Instagram</a>
+    <a class="lk" href="https://www.facebook.com/berlincoffeefood/" target="_blank" rel="noopener">Facebook</a>
+    <a class="lk" href="https://www.ifood.com.br/delivery/maringa-pr/berlin-coffee--food-zona-01/46c1f801-2638-49b7-adba-3454a028f81e" target="_blank" rel="noopener">iFood</a>
+   </div>
+  </div>
+  <div class="l2">
+   <span>Prévia de proposta · não é o site oficial</span>
+   <span>O shawarma em 3D é uma ilustração feita para esta prévia, não é foto do produto.</span>
+   <span>Prévia feita por Arthur Francelino</span>
+  </div>
+ </div>
+</footer>
+
+<div class="barra" id="barra"><a class="bt" href="https://wa.me/5544997641579?text=Oi%2C%20Berlin!%20Quero%20fazer%20um%20pedido." target="_blank" rel="noopener">Pedir agora</a></div>
+
+<script>
+(function(){
+ var H=document.documentElement,WA='https://wa.me/5544997641579?text=';
+ var topo=document.getElementById('topo'),faixa=document.getElementById('faixa'),fh=34,intro=H.classList.contains('ab');
+ var palco=document.getElementById('palco'),fixa=palco.querySelector('.fixa'),Q=document.querySelectorAll('.quadro'),q=0;
+ var bar=document.getElementById('barra'),vis={};
+
+ /* a barra some quando algum botão de pedido da página está na tela */
+ function barra(){var on=!intro;for(var k in vis)if(vis[k]&&(k!=='palco'||H.classList.contains('c3d')))on=false;bar.classList.toggle('on',on)}
+ function etapa(n){if(n===q)return;Q[q].classList.remove('on');Q[n].classList.add('on');q=n;fixa.classList.toggle('passo',n>0)}
+ function palcoR(){if(!H.classList.contains('c3d'))return;var r=palco.getBoundingClientRect(),S=Math.min(1,Math.max(0,-r.top/Math.max(1,r.height-innerHeight)))*3.6;window.berlinS=S;etapa(Math.min(3,Math.floor(S+.4)))}
+ function rolar(){var y=scrollY;topo.style.transform='translateY('+Math.max(0,fh-y)+'px)';topo.classList.toggle('sol',y>fh+8);palcoR()}
+ function medir(){fh=faixa.offsetHeight;H.style.setProperty('--fx',fh+'px');rolar()}
+ window.berlinSem3D=function(){etapa(0);H.classList.remove('c3d');H.classList.add('sem3d');barra()};
+
+ /* abertura */
+ if(intro){
+  var ab=document.getElementById('ab'),im=ab.querySelector('img'),fim=false;
+  var acabar=function(){if(fim)return;fim=true;try{sessionStorage.setItem('berlin-ab','1')}catch(e){}
+   ab.classList.add('sai');H.classList.add('pronto');
+   setTimeout(function(){H.classList.remove('ab');ab.remove();intro=false;barra()},800)};
+  var ir=function(){if(!fim){ab.classList.add('go');setTimeout(acabar,1450)}};
+  (im.decode?im.decode():Promise.resolve()).then(ir,ir);
+  ['click','keydown','wheel','touchstart'].forEach(function(t){addEventListener(t,acabar,{passive:true})});
+  setTimeout(acabar,4000);
+ }else H.classList.add('pronto');
+
+ /* hoje no Berlin */
+ var D=[['domingo','Domingo abre às 16h.','Shawarma até as 22h.'],['segunda','Segunda tem almoço e shawarma.','Das 11h às 22h.'],['terça','Terça tem almoço e shawarma.','Das 11h às 22h.'],['quarta','Quarta é dia de massa.','Shawarma também, das 11h às 22h.','dia de massa'],['quinta','Quinta tem almoço e shawarma.','Das 11h às 22h.'],['sexta','Sexta é dia de feijoada.','Shawarma também, das 11h às 22h.','dia de feijoada'],['sábado','Sábado tem almoço e shawarma.','Das 11h às 22h.']];
+ var sem=document.querySelectorAll('.sem button'),can=document.querySelectorAll('.canais button'),msg=document.getElementById('msg'),env=document.getElementById('enviar'),dT=document.getElementById('dia-t'),dS=document.getElementById('dia-s'),selo=document.getElementById('selo');
+ var br;try{br=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Sao_Paulo'}))}catch(e){}
+ if(!br||isNaN(br))br=new Date();
+ var hoje=br.getDay(),sel=hoje,canal='delivery',hr=br.getHours()+br.getMinutes()/60,ab1=hoje?11:16,aberto=hr>=ab1&&hr<22;
+ selo.classList.toggle('aberto',aberto);
+ selo.querySelector('span').textContent=aberto?'Aberto agora · fecha às 22h':hr<ab1?'Fechado agora · abre às '+ab1+'h':'Fechado agora · abre amanhã às '+(hoje===6?16:11)+'h';
+ function montar(){var d=D[sel],t='Oi, Berlin! '+(canal==='delivery'?'Quero pedir um delivery ':canal==='retirada'?'Quero pedir para retirar ':'Quero comer aí ')+(sel===hoje?'hoje':(sel%6?'na ':'no ')+d[0])+(d[3]?' ('+d[3]+')':'')+'.';
+  msg.textContent=t;env.href=WA+encodeURIComponent(t)}
+ function dia(){var d=D[sel];dT.textContent=d[1];dS.textContent=d[2];sem.forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.d===sel))});montar()}
+ sem.forEach(function(b){if(+b.dataset.d===hoje){b.classList.add('hj');b.setAttribute('aria-label',b.textContent+', hoje')}
+  b.addEventListener('click',function(){sel=+b.dataset.d;dia()})});
+ can.forEach(function(b){b.addEventListener('click',function(){canal=b.dataset.c;can.forEach(function(c){c.setAttribute('aria-pressed',String(c===b))});montar()})});
+ dia();
+
+ /* combo some depois do Natal */
+ var cmb=document.getElementById('combo');if(new Date()>new Date(cmb.dataset.ate))cmb.hidden=true;
+
+ /* barra fixa no celular */
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target.getAttribute('data-v')]=e.isIntersecting});barra()});
+ document.querySelectorAll('[data-v]').forEach(function(el){io.observe(el)});
+
+ addEventListener('scroll',rolar,{passive:true});addEventListener('resize',medir);medir();barra();
+})();
+</script>
+
+<script type="module">
+const H=document.documentElement;
+if(H.classList.contains('c3d')){
+ new Promise(r=>document.readyState==='complete'?r():addEventListener('load',r,{once:true}))
+ .then(()=>import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js'))
+ .then(iniciar).catch(()=>window.berlinSem3D&&window.berlinSem3D());
+}
+function iniciar(T){
+ const PI=Math.PI,tela=document.getElementById('tela'),cv=document.getElementById('c3d'),mob=innerWidth<=860;
+ const R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+ R.setPixelRatio(Math.min(devicePixelRatio||1,2));
+ R.outputColorSpace=T.SRGBColorSpace;R.toneMapping=T.ACESFilmicToneMapping;
+ const cena=new T.Scene(),cam=new T.PerspectiveCamera(30,1,.1,60);
+ cena.add(new T.HemisphereLight(0xfff2de,0x6e4b32,1.3));
+ const l1=new T.DirectionalLight(0xffd09a,2.8);l1.position.set(-4,5,2);cena.add(l1);
+ const l2=new T.DirectionalLight(0xfff4e6,1.1);l2.position.set(3,2,-4);cena.add(l2);
+ let sd=11;const rnd=()=>(sd=sd*16807%2147483647)/2147483647,rr=(a,b)=>a+(b-a)*rnd();
+ const cl=v=>v<0?0:v>1?1:v,sm=v=>v*v*(3-2*v),M=o=>new T.MeshStandardMaterial(o);
+ const tx=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return t};
+ const pinta=(g,n,w,h,cs,a,b)=>{for(let i=0;i<n;i++){g.fillStyle=cs[i%cs.length];g.globalAlpha=rr(a,b);g.beginPath();g.ellipse(rr(0,w),rr(0,h),rr(1,4),rr(1,3),rr(0,PI),0,7);g.fill()}g.globalAlpha=1};
+ const wrap=new T.Group(),fill=new T.Group();wrap.add(fill);cena.add(wrap);
+
+ /* massa Berlin: disco fino com manchas tostadas irregulares, que se enrola */
+ const tM=tx(1024,1024,(g,w,h)=>{const u=w/512,c=w/2,R0=w*.485;g.beginPath();g.arc(c,c,R0,0,PI*2);g.closePath();
+  const gr=g.createRadialGradient(c,c,20*u,c,c,R0);gr.addColorStop(0,'#F2DCB0');gr.addColorStop(.75,'#EBCB94');gr.addColorStop(.94,'#D9A967');gr.addColorStop(1,'#BC8146');g.fillStyle=gr;g.fill();
+  g.save();g.clip();
+  const mancha=(x,y,s,cor,a)=>{g.save();g.translate(x,y);g.rotate(rr(0,PI));g.scale(1,rr(.45,.85));const q=g.createRadialGradient(0,0,0,0,0,s);q.addColorStop(0,cor+a+')');q.addColorStop(.6,cor+(a*.45)+')');q.addColorStop(1,cor+'0)');g.fillStyle=q;g.beginPath();g.arc(0,0,s,0,7);g.fill();g.restore()};
+  for(let i=0;i<46;i++){const a=rr(0,PI*2),r=R0*Math.sqrt(rnd())*.9,x=c+Math.cos(a)*r,y=c+Math.sin(a)*r,n=3+(rnd()*4|0);
+   for(let k=0;k<n;k++)mancha(x+rr(-22,22)*u,y+rr(-16,16)*u,rr(9,26)*u,'rgba(150,88,36,',rr(.16,.34))}
+  for(let i=0;i<60;i++){const a=rr(0,PI*2),r=R0*Math.sqrt(rnd())*.93;mancha(c+Math.cos(a)*r,c+Math.sin(a)*r,rr(3,8)*u,'rgba(112,62,24,',rr(.15,.35))}
+  for(let i=0;i<90;i++){const a=rr(0,PI*2),r=R0*rr(.86,.99);mancha(c+Math.cos(a)*r,c+Math.sin(a)*r,rr(10,24)*u,'rgba(150,90,40,',rr(.15,.3))}
+  g.restore();g.lineWidth=3*u;g.strokeStyle='#B07542';g.beginPath();g.arc(c,c,R0-1.5*u,0,PI*2);g.stroke()});
+ const tR0=tx(256,256,(g,w,h)=>{g.fillStyle='#808080';g.fillRect(0,0,w,h);for(let i=0;i<60;i++){const x=rr(0,w),y=rr(0,h),s=rr(8,22),gr=g.createRadialGradient(x,y,0,x,y,s);gr.addColorStop(0,'rgba(255,255,255,.22)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(x-s,y-s,s*2,s*2)}});
+ tR0.colorSpace=T.NoColorSpace;
+ const gM=new T.PlaneGeometry(3.2,3.2,56,56);gM.rotateX(-PI/2);
+ const P=gM.attributes.position,B=Float32Array.from(P.array),N=P.count,rel=new Float32Array(N);
+ for(let i=0;i<N;i++){const x=B[3*i],z=B[3*i+2];rel[i]=(.012*Math.sin(x*6+1)*Math.cos(z*5)+.005*Math.sin(x*17+z*13))*Math.max(0,1-(x*x+z*z)/2.4)}
+ let tA=-1;
+ const enrola=t=>{if(Math.abs(t-tA)<.001)return;tA=t;const a=P.array,k=t*PI*1.12/1.6;
+  for(let i=0;i<N;i++){const z=B[3*i+2],h=rel[i]*(1-.5*t);
+   if(k<1e-4){a[3*i+1]=h;a[3*i+2]=z;continue}
+   const an=z*k,r=1/k,q=r-h+.04*Math.max(0,an)/PI;a[3*i+1]=r-q*Math.cos(an);a[3*i+2]=q*Math.sin(an)}
+  P.needsUpdate=true;gM.computeVertexNormals()};
+ enrola(0);
+ const massa=new T.Mesh(gM,M({map:tM,bumpMap:tR0,bumpScale:.5,roughness:.86,side:T.DoubleSide,transparent:true,alphaTest:.02}));massa.renderOrder=1;wrap.add(massa);
+ /* borda grossa e estufada de pão sírio, visível enquanto a massa está aberta */
+ const borda=new T.Mesh(new T.CylinderGeometry(1.556,1.54,.09,128,1,true),M({color:0xC48A4E,roughness:.85,side:T.DoubleSide}));borda.position.y=-.03;wrap.add(borda);
+ const aro=new T.Mesh(new T.TorusGeometry(1.5,.075,14,128),M({color:0xD8A86A,roughness:.85,bumpMap:tR0,bumpScale:.3}));aro.rotation.x=PI/2;aro.scale.z=.62;aro.position.y=.014;wrap.add(aro);
+ /* sombra de contato: elipse só embaixo do objeto, opacidade 0,2 */
+ const tS=tx(128,128,g=>{const gr=g.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'rgba(50,30,16,1)');gr.addColorStop(.62,'rgba(50,30,16,.75)');gr.addColorStop(1,'rgba(50,30,16,0)');g.fillStyle=gr;g.fillRect(0,0,128,128)});
+ const sombra=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:tS,transparent:true,opacity:.2,depthWrite:false,toneMapped:false}));sombra.rotation.x=-PI/2;sombra.position.y=-.08;sombra.renderOrder=0;wrap.add(sombra);
+
+ /* ingredientes (só os do post de 16/10) */
+ const U=[];
+ const un=(o,st,d,ex)=>{fill.add(o);o.visible=false;U.push(Object.assign({o,st,d,p:o.position.clone(),r:o.rotation.clone(),s:o.scale.clone(),ax:rr(-.8,.8),ay:rr(-1.2,1.2)},ex))};
+ const gF=new T.IcosahedronGeometry(.14,1);{const p=gF.attributes.position,v=new T.Vector3();for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);v.multiplyScalar(1+.09*Math.sin(v.x*41)*Math.cos(v.y*37+v.z*29));p.setXYZ(i,v.x,v.y,v.z)}gF.computeVertexNormals()}
+ const tP=tx(128,128,(g,w,h)=>{g.fillStyle='#CF9142';g.fillRect(0,0,w,h);pinta(g,500,w,h,['#E9B866','#A9652A','#F3D08A'],.4,.9)});
+ const mF=M({map:tP,roughness:1,flatShading:true});
+ /* frango no panko: faixa densa no terço central, como recheio de verdade */
+ for(let i=0;i<22;i++){const m=new T.Mesh(gF,mF);m.position.set(-1+i*2/21+rr(-.06,.06),.065+rr(0,.04),rr(-.26,.26));m.rotation.set(rr(-.25,.25),rr(0,PI),rr(-.2,.2));m.scale.set(1.25*rr(.8,1.15),.6*rr(.85,1.1),.8*rr(.8,1.1));un(m,0,i*.035,{ini:true})}
+ const tB=tx(16,64,(g,w,h)=>{[['#9C2D24',0,14],['#ECC6AA',14,22],['#B9463B',22,40],['#F2D6C0',40,47],['#A3342A',47,64]].forEach(([c,a,b])=>{g.fillStyle=c;g.fillRect(0,a,w,b-a)});pinta(g,40,w,h,['#7E2019','#F7E1CF'],.2,.5)});
+ const mB=M({map:tB,roughness:.55,side:T.DoubleSide});
+ [[-.42,-.16,.2],[.33,.14,-.12],[.02,.27,.05]].forEach(([x,z,ry],i)=>{const g=new T.PlaneGeometry(.95,.13,30,2);g.rotateX(-PI/2);const p=g.attributes.position;
+  for(let j=0;j<p.count;j++){const X=p.getX(j);p.setY(j,.035*Math.sin(X*11+i*2));p.setZ(j,p.getZ(j)+.03*Math.sin(X*4+i))}g.computeVertexNormals();
+  const m=new T.Mesh(g,mB);m.position.set(x,.17+i*.01,z);m.rotation.y=ry;un(m,1,i*.06)});
+ const fatia=(n,lado,cap,y,st,d,ra)=>{const g=new T.CylinderGeometry(ra,ra,.035,28),mc=M({map:cap,roughness:.5});const im=new T.InstancedMesh(g,[M({color:lado,roughness:.6}),mc,mc],n),o=new T.Object3D();
+  for(let i=0;i<n;i++){o.position.set(-.8+i*1.6/(n-1)+rr(-.05,.05),y+rr(-.01,.02),(i%2?.19:-.19)+rr(-.05,.05));o.rotation.set(rr(-.12,.12),rr(0,PI),rr(-.12,.12));o.updateMatrix();im.setMatrixAt(i,o.matrix)}un(im,st,d)};
+ const tO=tx(128,128,g=>{g.fillStyle='#F7F2E6';g.beginPath();g.arc(64,64,63,0,7);g.fill();const gr=g.createRadialGradient(60,60,4,64,64,32);gr.addColorStop(0,'#F9C640');gr.addColorStop(1,'#E9A21E');g.fillStyle=gr;g.beginPath();g.arc(64,64,30,0,7);g.fill()});
+ fatia(6,0xF4EEDF,tO,.21,1,.22,.11);
+ const tT=tx(128,128,g=>{g.fillStyle='#C2301E';g.beginPath();g.arc(64,64,63,0,7);g.fill();g.fillStyle='#E04A33';g.beginPath();g.arc(64,64,54,0,7);g.fill();
+  for(let i=0;i<4;i++){const a=i*PI/2+.5,cx=64+Math.cos(a)*26,cy=64+Math.sin(a)*26;g.fillStyle='#F2876A';g.beginPath();g.ellipse(cx,cy,15,10,a,0,7);g.fill();g.fillStyle='#F7E3A0';for(let k=0;k<4;k++){g.beginPath();g.arc(cx+rr(-7,7),cy+rr(-5,5),2.2,0,7);g.fill()}}
+  g.fillStyle='#EB6A4E';g.beginPath();g.arc(64,64,10,0,7);g.fill()});
+ fatia(6,0xC2301E,tT,.14,2,.1,.12);
+ const tL=tx(128,96,(g,w,h)=>{g.beginPath();for(let i=0;i<=60;i++){const a=i/60*PI*2,r=.95*(1+.09*Math.sin(a*9));g.lineTo(64+Math.cos(a)*60*r,48+Math.sin(a)*44*r)}g.closePath();
+  const gr=g.createLinearGradient(0,0,w,0);gr.addColorStop(0,'#5E9E33');gr.addColorStop(.5,'#9CCB5A');gr.addColorStop(1,'#6FAF3C');g.fillStyle=gr;g.fill();
+  g.strokeStyle='#C9E59A';g.lineWidth=2;g.beginPath();g.moveTo(10,48);g.lineTo(118,48);for(let k=1;k<6;k++){g.moveTo(k*20,48);g.lineTo(k*20+14,20);g.moveTo(k*20,48);g.lineTo(k*20+14,76)}g.stroke()});
+ const mL=M({map:tL,roughness:.7,side:T.DoubleSide,alphaTest:.5,alphaToCoverage:true});
+ [-.68,-.22,.25,.7].forEach((x,i)=>{const g=new T.PlaneGeometry(.62,.44,14,10);g.rotateX(-PI/2);const p=g.attributes.position;
+  for(let j=0;j<p.count;j++){const X=p.getX(j),Z=p.getZ(j);p.setY(j,.35*(X*X+Z*Z*1.6)+.018*Math.sin(X*24+Z*11+i))}g.computeVertexNormals();
+  const m=new T.Mesh(g,mL);m.position.set(x,.13,rr(-.12,.12));m.rotation.y=rr(-.6,.6);un(m,2,i*.04)});
+ const inst=(g,mat,n,f,st,d)=>{const im=new T.InstancedMesh(g,mat,n),o=new T.Object3D();for(let i=0;i<n;i++){o.scale.set(1,1,1);f(o);o.updateMatrix();im.setMatrixAt(i,o.matrix)}un(im,st,d,{ax:0,ay:rr(-.4,.4)})};
+ inst(new T.BoxGeometry(.22,.012,.022),M({color:0xE3EDC4,roughness:.6}),64,o=>{o.position.set(rr(-.95,.95),rr(.17,.26),rr(-.3,.3));o.rotation.set(rr(-.3,.3),rr(0,PI),rr(-.3,.3))},2,.2);
+ inst(new T.SphereGeometry(.032,7,5),M({color:0xF2C53D,roughness:.4}),44,o=>{o.position.set(rr(-.95,.95),rr(.21,.28),rr(-.28,.28));o.scale.set(1,.8,1.15);o.rotation.set(0,rr(0,PI),0)},2,.32);
+ /* molho especial: fio fino e irregular, entra junto com bacon e ovo */
+ const pts=[];for(let i=0;i<16;i++)pts.push(new T.Vector3(-1+i*2/15+rr(-.04,.04),.25+rr(-.01,.01),.17*Math.sin(i*1.9+rr(-.4,.4))+rr(-.05,.05)));
+ const gS=new T.TubeGeometry(new T.CatmullRomCurve3(pts),240,.011,6,false),nS=gS.index.count;
+ const molho=new T.Mesh(gS,M({color:0xF4E7C8,roughness:.3}));molho.visible=false;fill.add(molho);
+
+ const setU=(u,p)=>{const o=u.o;o.visible=p>0;if(!o.visible)return;const e=1-(1-p)**3,f=1-e,k=.55+.45*e;
+  o.position.set(u.p.x,u.p.y+f*1.4,u.p.z);o.rotation.set(u.r.x+f*u.ax,u.r.y+f*u.ay,u.r.z);o.scale.set(u.s.x*k,u.s.y*k,u.s.z*k)};
+
+ /* câmera: ângulo baixo (25°) com a massa aberta, 38° com ela dobrada; o objeto ocupa uns 85% da largura no celular */
+ let dC=10,anC=-1;
+ const camPos=a=>{if(Math.abs(a-anC)<1e-4)return;anC=a;cam.position.set(0,dC*Math.sin(a),dC*Math.cos(a));cam.lookAt(0,0,0)};
+ const tam=()=>{const w=tela.clientWidth,h=tela.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;
+  const tv=Math.tan(cam.fov*PI/360),fw=innerWidth<=860?3.6:3.45;dC=Math.max(fw/2/(tv*cam.aspect),3/2/tv);const a=anC<0?38*PI/180:anC;anC=-1;camPos(a);cam.updateProjectionMatrix()};
+ tam();if(window.ResizeObserver)new ResizeObserver(tam).observe(tela);else addEventListener('resize',tam);
+
+ let vis=true,raf=0,last=0,Sd=0,t0=null,giro=.55,ok=false;const r1=1.6/(1.12*PI);
+ const loop=now=>{raf=vis?requestAnimationFrame(loop):0;if(!raf)return;const dt=Math.min(.05,(now-(last||now))/1000);last=now;
+  if(t0===null&&H.classList.contains('pronto'))t0=now;
+  const S=window.berlinS||0;Sd+=(S-Sd)*Math.min(1,dt*6);
+  const it=t0===null?0:cl((now-t0)/1200),ie=1-(1-it)**3,ti=t0===null?-1e4:now-t0;wrap.visible=t0!==null;
+  /* capa: massa dobrada pela metade com o recheio inteiro; na 1ª rolagem ela abre, e o recheio volta camada por camada até fechar */
+  giro+=dt*.14;const cap=1-sm(cl(Sd/.6)),tR=Math.max(sm(cl((Sd-2.7)/.75)),.38*cap);enrola(tR);borda.visible=aro.visible=tR<.015;
+  camPos((25+13*sm(cl(tR/.38)))*PI/180);
+  wrap.rotation.set(.2*tR,giro-(1-ie)*1.6,0);wrap.scale.setScalar(.7+.3*ie);wrap.position.y=(1-ie)*1.2-r1*.65*tR;
+  fill.scale.set(1,1-.1*tR,1-.55*tR);sombra.scale.set(3.3-.3*tR,3.3-2.7*tR,1);sombra.material.opacity=.2*ie;
+  for(const u of U){const pi=cl((ti-300-(u.ini?0:u.st*350)-u.d*700)/500);
+   setU(u,u.ini?pi:u.st===1?Math.max(pi,cl((Sd-u.st+.7-u.d)/.55)):Math.max(pi*cap,cl((Sd-u.st+.7-u.d)/.55)))}
+  const pm=Math.max(cl((ti-900)/700),cl((Sd-.6)/.55));molho.visible=pm>0;gS.setDrawRange(0,Math.floor(pm*nS/6)*6);
+  R.render(cena,cam);if(!ok){ok=true;tela.classList.add('ok')}};
+ const volta=()=>{if(vis&&!raf){last=0;raf=requestAnimationFrame(loop)}};
+ new IntersectionObserver(es=>{vis=es[0].isIntersecting&&!document.hidden;volta()}).observe(tela);
+ document.addEventListener('visibilitychange',()=>{vis=!document.hidden;volta()});
+ raf=requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
