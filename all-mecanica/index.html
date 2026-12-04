@@ -10,8 +10,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F7941D'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-weight='700' font-size='26' fill='%231E1F22' text-anchor='middle'%3EAM%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600&family=Barlow+Semi+Condensed:wght@500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="fotos/foto-02.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600&family=Barlow+Condensed:wght@700&family=Barlow+Semi+Condensed:wght@500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script>
 (function(){var H=document.documentElement;H.classList.add('js');
@@ -42,49 +41,52 @@ p,figure,blockquote,dl,dd{margin:0}
 
 /* faixa e topo */
 .faixa{background:var(--dk);color:#CFCDC8;font-size:13px;line-height:1.4;text-align:center;padding:8px 16px}
-.topo{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--ln)}
+.topo{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--ln);transition:background-color .3s,border-color .3s,opacity .45s ease-out,visibility 0s}
 .topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:var(--hd)}
-.marca{display:flex;align-items:center;min-height:44px}
+.marca{display:flex;align-items:center;min-height:44px;transition:opacity .3s,visibility 0s}
 .marca img{height:40px;width:auto;mix-blend-mode:multiply}
 .topo nav{display:flex;align-items:center;gap:28px;font-size:15px}
-.topo nav a:not(.bt){text-decoration:none;color:var(--t2);padding:12px 0;transition:color .2s}
-.topo .bt{min-height:44px;font-size:15px;padding:0 18px}
+.topo nav a:not(.bt){text-decoration:none;color:var(--t2);padding:12px 0;transition:color .3s}
+.topo .bt{min-height:44px;font-size:15px;padding:0 18px;transition:background .3s,color .3s,box-shadow .3s,transform .15s}
+/* topo em cima da capa escura: transparente, sem a logo pequena, menu claro */
+.na-capa .topo{background-color:transparent;border-bottom-color:transparent}
+.na-capa .marca{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s,visibility 0s .3s}
+.na-capa .topo nav a:not(.bt){color:#D5D3CE}
+.na-capa .topo .bt{background:transparent;color:#F4F3F1;box-shadow:inset 0 0 0 1px rgba(237,236,233,.55)}
+.na-capa .topo .bt:active{background:rgba(237,236,233,.16)}
+.na-capa .topo :focus-visible{outline-color:var(--la)}
+/* durante a abertura o topo não aparece; entra com fade depois que a logo encaixa */
+.ab:not(.topo-on) .topo{opacity:0;visibility:hidden;animation:mostra 0s 6s forwards}
+@keyframes mostra{to{opacity:1;visibility:visible}}
 
 /* abertura */
 #ab{display:none}
 .ab:not(.pronto) body{overflow:hidden;animation:libera 0s 6s forwards}
-.ab #ab{display:flex;align-items:center;justify-content:center;position:fixed;inset:0;z-index:90;background:var(--dk);cursor:pointer;clip-path:inset(0 0 0 0);transition:clip-path .8s cubic-bezier(.7,0,.2,1);animation:abfim 0s 6s forwards}
-#ab .in{display:flex;align-items:center;gap:clamp(22px,3.4vw,40px)}
-#ab svg{height:clamp(84px,13.6vw,168px);width:auto;aspect-ratio:64/120;overflow:visible;transform-origin:93.75% 50%}
-#ab path{fill:var(--la);fill-opacity:0;stroke:var(--la);stroke-width:2;stroke-dasharray:var(--len,1000);stroke-dashoffset:var(--len,1000)}
-#ab.go path{stroke-dashoffset:0;fill-opacity:1;transition:stroke-dashoffset .8s cubic-bezier(.5,0,.25,1),fill-opacity .3s .72s}
-#ab.go svg{animation:catraca .5s .95s cubic-bezier(.3,1.7,.55,1) both}
-#ab .nm{font:600 clamp(40px,7.4vw,96px)/.92 var(--rc);text-transform:uppercase}
-#ab .nm b{display:block;position:relative;font-weight:600;color:rgba(237,236,233,.1)}
-#ab .nm b::after{content:attr(data-t);position:absolute;inset:0;color:#D5D3CE;clip-path:inset(100% 0 0 0);transition:clip-path .55s cubic-bezier(.6,0,.2,1)}
-#ab.go .nm b::after{clip-path:inset(0 0 0 0);transition-delay:1s}
-#ab.go .nm b+b::after{transition-delay:1.1s}
-#ab.sai{clip-path:inset(0 0 100% 0)}
-@keyframes catraca{from{transform:rotate(-36deg)}to{transform:rotate(0)}}
+.ab #ab{display:block;position:fixed;inset:0;z-index:90;background:var(--dk);cursor:pointer;animation:abfim 0s 6s forwards}
 @keyframes abfim{to{visibility:hidden}}
 @keyframes libera{to{overflow:visible}}
 
+/* logo da capa: SVG + texto, a mesma peça da abertura */
+.lg{--lgs:clamp(76px,8.4vw,124px);display:flex;align-items:center;gap:.14em;width:max-content;font:700 var(--lgs)/.95 'Barlow Condensed','Barlow',system-ui,sans-serif;text-transform:uppercase;color:#D5D3CE;transform-origin:50% 50%}
+.lg svg{display:block;height:1.8em;width:auto;aspect-ratio:64/120;overflow:visible;margin-top:.08em;transform-origin:93.75% 50%}
+.lg path{fill:var(--la);stroke:var(--la);stroke-width:1.5;stroke-linejoin:round}
+.lg .nm b{display:block;font-weight:700;white-space:nowrap}
+.lg .nm i{display:inline-block;font-style:normal}
+/* abertura (Web Animations no script): a logo nasce centralizada e menor, desce até aqui (FLIP), a meia-engrenagem gira e as letras se montam */
+.ab:not(.pronto) .lg{position:relative;z-index:95}
+.ab:not(.pronto):not(.lg-on) .lg{visibility:hidden;animation:vis 0s 6s forwards}
+@keyframes vis{to{visibility:visible}}
+.ab:not(.pronto) .capa .an{opacity:0;animation:mostra 0s 6s forwards}
+
 /* capa */
-.capa{position:relative;background:var(--dk);color:var(--cl);min-height:calc(100svh - var(--hd) - 36px);display:flex;align-items:flex-end;overflow:hidden}
-.capa .foto{position:absolute;top:0;right:0;width:min(940px,66vw);aspect-ratio:940/580;-webkit-mask-image:linear-gradient(90deg,transparent,#000 34%),linear-gradient(180deg,#000 68%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 34%),linear-gradient(180deg,#000 68%,transparent);mask-composite:intersect}
-.capa .foto img{width:100%;height:100%;object-fit:cover;object-position:24% 50%}
-.capa .wrap{position:relative;z-index:1;padding:clamp(120px,18vh,220px) 0 clamp(48px,8vh,88px)}
-.capa .rot{color:var(--la);margin-bottom:20px}
-.capa h1{font-size:clamp(42px,4.6vw,68px);max-width:15ch;color:#F4F3F1}
-.capa .sub{font-size:19px;color:#C9C7C2;max-width:34ch;margin:24px 0 34px}
-.prova{margin-top:18px;font-size:15px;color:#B9B7B2}
-.prova span{white-space:nowrap}
-.legenda{position:absolute;right:max((100vw - 1200px) / 2,24px);bottom:30px;font-size:13px;color:#EDECE9;background:rgba(30,31,34,.72);padding:5px 10px;border-radius:4px;z-index:1}
-.ab.pronto .capa .an{animation:subir .8s var(--e) both}
-.ab.pronto .capa .d2{animation-delay:.1s}.ab.pronto .capa .d3{animation-delay:.2s}.ab.pronto .capa .d4{animation-delay:.3s}
-.ab.pronto .capa .foto{animation:surge 1.2s ease both}
-@keyframes subir{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-@keyframes surge{from{opacity:.25}to{opacity:1}}
+/* a capa sobe por baixo do topo (margem negativa + padding do mesmo tamanho): o topo transparente fica sobre o grafite */
+.capa{position:relative;background:var(--dk);color:var(--cl);margin-top:calc(-1 * var(--hd));padding-top:var(--hd);min-height:calc(100svh - 36px);display:flex;align-items:center}
+.capa .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:clamp(48px,6vw,104px);padding:clamp(64px,10vh,120px) 0}
+.capa .txt{padding-left:clamp(40px,5vw,80px);border-left:1px solid rgba(237,236,233,.14)}
+.capa h1{font-size:clamp(34px,3.3vw,52px);max-width:13ch;color:#F4F3F1}
+.capa .sub{font-size:18px;color:#C9C7C2;max-width:30ch;margin:18px 0 32px}
+.fachada{grid-column:1/-1;max-width:1060px}
+.fachada img{width:100%;height:auto;aspect-ratio:1600/872;object-fit:cover;border-radius:6px}
 
 /* números */
 .nums{padding:clamp(56px,7vw,96px) 0}
@@ -109,6 +111,7 @@ p,figure,blockquote,dl,dd{margin:0}
 .fases li{display:flex;gap:18px;align-items:baseline;padding:14px 0;border-top:1px solid rgba(237,236,233,.12)}
 .fases .n{font:500 13px/1 var(--rc);letter-spacing:.14em;color:var(--la);flex:none}
 .fases h3{font-size:24px;color:#F4F3F1}
+.fases .ap{margin-top:10px;font-size:17px;line-height:1.5;color:var(--mu);max-width:32ch}
 .fases blockquote{font:500 24px/1.25 var(--tt);color:#F4F3F1}
 .fases cite{display:block;margin-top:10px;font:400 14px 'Inter';font-style:normal;color:var(--mu)}
 .fases .bt{margin-top:22px}
@@ -178,14 +181,9 @@ fieldset.feito legend b{background:var(--la);border-color:var(--la);color:var(--
 .chips label{position:relative}
 .chips input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
 .chips span{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 14px;border:1px solid #CFCCC6;border-radius:6px;background:#fff;font-size:15px;transition:background .2s,border-color .2s,color .2s}
-.chips input:checked+span{background:var(--tx);border-color:var(--tx);color:#F4F3F1}
+.chips input:checked+span{border-color:#F7941D;color:#F7941D;font-weight:500;box-shadow:inset 0 0 0 1px #F7941D}
+.chips input:checked+span::before{content:'✓';font-size:13px;line-height:1;margin-right:-3px}
 .chips input:focus-visible+span{outline:2px solid var(--la2);outline-offset:2px}
-.som{display:inline-flex;align-items:flex-end;gap:2px;height:14px}
-.som i{width:3px;height:100%;background:#BDBAB4;border-radius:1px;transform:scaleY(.35);transform-origin:bottom}
-.som i:nth-child(2){transform:scaleY(.7)}
-input:checked+span .som i{background:var(--la);animation:som .8s ease-in-out infinite alternate}
-input:checked+span .som i:nth-child(2){animation-delay:-.3s}input:checked+span .som i:nth-child(3){animation-delay:-.55s}
-@keyframes som{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
 .campos{clear:both;display:grid;grid-template-columns:1fr 110px;gap:18px;margin-bottom:16px}
 .cp span{display:block;font:500 12px/1.3 var(--rc);letter-spacing:.14em;text-transform:uppercase;color:var(--t2);margin-bottom:2px}
 .cp input{width:100%;min-height:46px;border:0;border-bottom:1px solid #A9A6A0;border-radius:0;background:transparent;font:400 16px 'Inter',sans-serif;color:var(--tx);padding:0 2px}
@@ -220,14 +218,13 @@ input:checked+span .som i:nth-child(2){animation-delay:-.3s}input:checked+span .
  .bt:hover{background:#FFA236}
  .lk:hover{color:var(--tx)}
  .topo nav a:not(.bt):hover{color:var(--tx)}
+ .na-capa .topo nav a:not(.bt):hover{color:#fff}
+ .na-capa .topo .bt:hover{background:rgba(237,236,233,.1)}
  .sv li a:hover{padding-left:12px}
  .sv li a:hover .ic{transform:rotate(90deg);color:var(--la2)}
  .sv li a:hover .ch em{opacity:1;transform:none}
  .chips label:hover span{border-color:var(--tx)}
-}
-@media (min-width:861px){
- .capa .foto{inset:0 auto 0 28%;width:100%;height:100%;aspect-ratio:auto;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%);mask-image:linear-gradient(90deg,transparent 0,#000 30%);-webkit-mask-composite:initial;mask-composite:initial}
- .capa .foto img{object-position:28% 45%}
+ .chips label:hover input:checked+span{border-color:#F7941D}
 }
 @media (max-width:980px){.tem3d .tela{left:calc(24px + 300px)}.tem3d .col{width:280px}}
 @media (max-width:860px){
@@ -235,23 +232,21 @@ input:checked+span .som i:nth-child(2){animation-delay:-.3s}input:checked+span .
  body{font-size:16px}
  .topo nav{display:none}
  .marca img{height:34px}
- .capa{display:block;min-height:0}
- .capa .foto{position:relative;width:100%;height:min(46svh,520px);aspect-ratio:auto;-webkit-mask-image:linear-gradient(180deg,#000 58%,transparent);mask-image:linear-gradient(180deg,#000 58%,transparent)}
- .capa .foto img{object-position:30% 50%}
- .capa .wrap{padding:0 0 34px;margin-top:-58px}
- .capa .rot{margin-bottom:12px;font-size:12px}
- .capa h1{font-size:clamp(31px,8.6vw,40px)}
- .capa .sub{font-size:16px;margin:14px 0 22px}
+ .capa{min-height:calc(100svh - 52px)}
+ .capa .wrap{grid-template-columns:minmax(0,1fr);gap:clamp(24px,4.5svh,40px);padding:clamp(24px,5svh,48px) 0}
+ .lg{--lgs:min(16vw,9.5svh,92px)}
+ .capa .txt{padding:clamp(20px,3.5svh,30px) 0 0;border-left:0;border-top:1px solid rgba(237,236,233,.14)}
+ .capa h1{font-size:clamp(30px,8.4vw,38px)}
+ .capa .sub{font-size:16px;margin:12px 0 22px}
  .capa .bt{width:100%}
- .prova{font-size:14px;margin-top:14px}
- .legenda{display:none}
  .nums ul{grid-template-columns:1fr}
  .nums li,.nums li:first-child{display:grid;grid-template-columns:118px 1fr;align-items:center;gap:0 16px;padding:18px 0;border-left:0;border-top:1px solid var(--ln)}
  .nums b{font-size:44px}
  .nums li>span{margin:0}
  .nums .lk{grid-column:2}
  .fixa{grid-template-columns:1fr;gap:28px}
- .tem3d .fixa{--h3d:calc(100svh - var(--hd) - 230px)}
+ .tem3d .fixa{--h3d:min(calc(100svh - var(--hd) - 250px),112vw)}
+ .fases .ap{font-size:16px;margin-top:6px}
  .tem3d .tela{top:var(--hd);left:0;right:0;bottom:auto;height:var(--h3d)}
  .tem3d .col{top:calc(var(--hd) + var(--h3d));left:20px;right:20px;width:auto;bottom:0;justify-content:flex-start;padding-top:6px;gap:14px}
  .tem3d .fases .n{margin-bottom:8px}
@@ -293,14 +288,10 @@ input:checked+span .som i:nth-child(2){animation-delay:-.3s}input:checked+span .
 </style>
 </head>
 <body>
+<script>document.body.classList.add('na-capa')</script>
 <div class="faixa">Prévia de proposta feita para a All Mecânica · não é o site oficial</div>
 
-<div id="ab" aria-hidden="true">
- <div class="in">
-  <svg viewBox="0 0 64 120"><path id="ab-eng" d=""/></svg>
-  <div class="nm"><b data-t="All">All</b><b data-t="Mecânica">Mecânica</b></div>
- </div>
-</div>
+<div id="ab" aria-hidden="true"></div>
 
 <header class="topo">
  <div class="wrap">
@@ -317,16 +308,16 @@ input:checked+span .som i:nth-child(2){animation-delay:-.3s}input:checked+span .
 
 <main id="inicio">
  <section class="capa">
-  <figure class="foto"><img src="fotos/foto-02.jpg" width="1600" height="872" fetchpriority="high" alt="Fachada da All Mecânica na SC-405, com o letreiro &quot;Mecânica automotiva especializada · Nacionais - Importados&quot; e carros estacionados na frente"></figure>
   <div class="wrap">
-   <p class="rot an">Rio Tavares · <span class="nw">SC-405, 645</span></p>
-   <h1 class="an d2">Oficina de nacionais e importados no Rio Tavares.</h1>
-   <p class="sub an d3">Mecânica geral, revisão, óleo, freios e reboque. Conte pelo WhatsApp o que o carro tem.</p>
-   <div class="an d4">
+   <div class="lg" id="lg" role="img" aria-label="All Mecânica"><svg viewBox="0 0 64 120" aria-hidden="true"><path id="lg-eng" d="M60 36L60 15A45 45 0 0 0 54.36 15.36L48.47 5.2L37.12 8.89L38.32 20.57A45 45 0 0 0 29.2 27.2L18.47 22.44L11.45 32.1L19.28 40.84A45 45 0 0 0 15.8 51.57L4.32 54.03L4.32 65.97L15.8 68.43A45 45 0 0 0 19.28 79.16L11.45 87.9L18.47 97.56L29.2 92.8A45 45 0 0 0 38.32 99.43L37.12 111.11L48.47 114.8L54.36 104.64A45 45 0 0 0 60 105L60 84A24 24 0 0 1 36 60A24 24 0 0 1 60 36Z"/></svg><div class="nm" aria-hidden="true"><b><i style="--i:0">A</i><i style="--i:1">L</i><i style="--i:2">L</i></b><b><i style="--i:2">M</i><i style="--i:3">E</i><i style="--i:4">C</i><i style="--i:5">Â</i><i style="--i:6">N</i><i style="--i:7">I</i><i style="--i:8">C</i><i style="--i:9">A</i></b></div></div>
+   <div class="txt">
+   <h1 class="an">Nacionais e importados, no Rio Tavares.</h1>
+   <p class="sub an d2">Mecânica geral, revisão, óleo, freios e reboque.</p>
+   <div class="an d3">
     <a class="bt" id="cta-capa" href="https://wa.me/5548984447753?text=Oi%2C%20Guilherme!%20Vi%20o%20site%20da%20All%20Mec%C3%A2nica%20e%20quero%20falar%20sobre%20o%20meu%20carro." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>Chamar no WhatsApp</a>
    </div>
+   </div>
   </div>
-  <p class="legenda">A oficina, na Rod. Francisco Magno Vieira, 645</p>
  </section>
 
  <section class="nums" id="numeros" aria-label="Números da oficina">
@@ -364,11 +355,11 @@ input:checked+span .som i:nth-child(2){animation-delay:-.3s}input:checked+span .
      <div class="pts" id="pts" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
      <ol class="fases" id="fases">
       <li class="on"><span class="n">01</span><div><h3>Chiou ao frear?</h3></div></li>
-      <li><span class="n">02</span><div><h3>Por dentro, é isto.</h3></div></li>
-      <li><span class="n">03</span><div><h3>O chiado que você ouviu.</h3></div></li>
-      <li><span class="n">04</span><div><h3>Peça nova no lugar.</h3></div></li>
+      <li><span class="n">02</span><div><h3>Por dentro, é isto.</h3><p class="ap">O disco gira com a roda. A pinça aperta as pastilhas contra ele.</p></div></li>
+      <li><span class="n">03</span><div><h3>O chiado que você ouviu.</h3><p class="ap">A pastilha gastou até a plaquinha de aviso, que encosta no disco e chia.</p></div></li>
+      <li><span class="n">04</span><div><h3>Peça nova no lugar.</h3><p class="ap">Pastilha nova, com a espessura certa, no lugar da gasta.</p></div></li>
       <li><span class="n">05</span><div><h3>Montado e conferido.</h3></div></li>
-      <li><span class="n">06</span><div><blockquote>“Pessoal bem confiável, te diz a verdade. Preço justo.”<cite>G. C., cliente da All Mecânica</cite></blockquote><a class="bt" href="#os" data-sint="chiado">Montar a mensagem do chiado</a></div></li>
+      <li><span class="n">06</span><div><blockquote>“Pessoal bem confiável, te diz a verdade. Preço justo.”<cite>G. C., cliente da All Mecânica</cite></blockquote><a class="bt" id="cta-freio" href="#os" data-sint="chiado">Montar a mensagem do chiado</a></div></li>
      </ol>
     </div>
    </div>
@@ -412,12 +403,12 @@ input:checked+span .som i:nth-child(2){animation-delay:-.3s}input:checked+span .
      <fieldset>
       <legend><b>1</b>O que está acontecendo</legend>
       <div class="chips">
-       <label><input type="checkbox" name="s" value="chiado"><span><i class="som"><i></i><i></i><i></i></i>Chiado ao frear</span></label>
-       <label><input type="checkbox" name="s" value="tectec"><span><i class="som"><i></i><i></i><i></i></i>Tec-tec ao virar</span></label>
-       <label><input type="checkbox" name="s" value="batida"><span><i class="som"><i></i><i></i><i></i></i>Batida na lombada</span></label>
-       <label><input type="checkbox" name="s" value="luz"><span><i class="som"><i></i><i></i><i></i></i>Luz acesa no painel</span></label>
-       <label><input type="checkbox" name="s" value="revisao"><span><i class="som"><i></i><i></i><i></i></i>Hora da revisão / óleo</span></label>
-       <label><input type="checkbox" name="s" value="naoliga"><span><i class="som"><i></i><i></i><i></i></i>Não liga, preciso de reboque</span></label>
+       <label><input type="checkbox" name="s" value="chiado"><span>Chiado ao frear</span></label>
+       <label><input type="checkbox" name="s" value="tectec"><span>Tec-tec ao virar</span></label>
+       <label><input type="checkbox" name="s" value="batida"><span>Batida na lombada</span></label>
+       <label><input type="checkbox" name="s" value="luz"><span>Luz acesa no painel</span></label>
+       <label><input type="checkbox" name="s" value="revisao"><span>Hora da revisão / óleo</span></label>
+       <label><input type="checkbox" name="s" value="naoliga"><span>Não liga, preciso de reboque</span></label>
       </div>
      </fieldset>
      <fieldset>
@@ -463,6 +454,7 @@ input:checked+span .som i:nth-child(2){animation-delay:-.3s}input:checked+span .
     <div><dt>Telefone fixo</dt><dd><a class="tel" href="tel:+554833075705">(48) 3307-5705</a></dd></div>
     <div><dt>Redes</dt><dd><a class="lk" href="https://www.instagram.com/allmecanica/" target="_blank" rel="noopener">Instagram @allmecanica</a> · <a class="lk" href="https://www.facebook.com/allmecanica/" target="_blank" rel="noopener">Facebook</a></dd></div>
    </dl>
+   <figure class="fachada"><img src="fotos/foto-02.jpg" width="1600" height="872" loading="lazy" alt="Fachada da All Mecânica na SC-405, com o letreiro &quot;Mecânica automotiva especializada · Nacionais - Importados&quot; e carros estacionados na frente"></figure>
   </div>
  </section>
 </main>
@@ -487,24 +479,49 @@ input:checked+span .som i:nth-child(2){animation-delay:-.3s}input:checked+span .
 (function(){
  var H=document.documentElement,reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
- /* abertura: engrenagem em traço, catraca, nome enche, cortina
-    meia-engrenagem em C da logo: dentes só do lado esquerdo, corte reto à direita, sem furo */
- function engrenagem(cx,cy,ro,ri,rh,n){var PI=Math.PI,st=PI*2/n,P=function(r,a){return(cx+r*Math.cos(a)).toFixed(2)+' '+(cy+r*Math.sin(a)).toFixed(2)},A=function(r,s){return'A'+r+' '+r+' 0 0 '+s+' '};
-  var d='M'+P(rh,-PI/2)+'L'+P(ri,-PI/2);
-  for(var k=0;k<5;k++){var a=-PI/2-(k+.5)*st;
-   d+=A(ri,0)+P(ri,a+st*.3)+'L'+P(ro,a+st*.17)+'L'+P(ro,a-st*.17)+'L'+P(ri,a-st*.3)}
-  d+=A(ri,0)+P(ri,-PI*1.5)+'L'+P(rh,-PI*1.5);
-  return d+A(rh,1)+P(rh,PI)+A(rh,1)+P(rh,-PI/2)+'Z'}
+ /* abertura: a logo da capa nasce centralizada e menor na tela grafite (engrenagem em traço), desce até o lugar dela
+    girando, as letras de ALL e MECÂNICA se montam; depois entram título, apoio, botão e topo. A logo é a mesma peça do começo ao fim. */
+ var capa=document.querySelector('.capa'),topo=document.querySelector('.topo');
+
+ /* topo: transparente e sem a logo pequena enquanto a capa está debaixo dele; ao passar da capa volta ao normal (transição de .3s no CSS) */
+ new IntersectionObserver(function(es){document.body.classList.toggle('na-capa',es[0].isIntersecting)},{rootMargin:'-'+(topo.offsetHeight||64)+'px 0px 0px 0px'}).observe(capa);
+
  if(H.classList.contains('ab')){
-  var ab=document.getElementById('ab'),pe=document.getElementById('ab-eng'),fim=false;
-  pe.setAttribute('d',engrenagem(60,60,56,45,24,10));
-  try{pe.style.setProperty('--len',Math.ceil(pe.getTotalLength()))}catch(e){}
-  var acabar=function(){if(fim)return;fim=true;try{sessionStorage.setItem('all-ab','1')}catch(e){}
-   ab.classList.add('sai');H.classList.add('pronto');setTimeout(function(){ab.remove();barra()},850)};
-  var comecar=function(){requestAnimationFrame(function(){ab.classList.add('go')});setTimeout(acabar,1750)};
-  Promise.race([document.fonts?document.fonts.ready:Promise.resolve(),new Promise(function(r){setTimeout(r,1200)})]).then(comecar);
-  ['pointerdown','keydown','wheel','touchstart'].forEach(function(t){addEventListener(t,acabar,{passive:true,once:true})});
-  setTimeout(acabar,4500);
+  var ab=document.getElementById('ab'),lg=document.getElementById('lg'),pe=document.getElementById('lg-eng'),gir=lg.querySelector('svg'),
+   letras=[].slice.call(lg.querySelectorAll('.nm i')),seq=[].slice.call(capa.querySelectorAll('.an')),fim=false,tm=[],an=[];
+  try{history.scrollRestoration='manual';scrollTo(0,0)}catch(e){}
+  var EO='cubic-bezier(.22,.61,.36,1)',EX='cubic-bezier(.16,1,.3,1)';/* dois ease-out, sem passar do ponto (sem quique) */
+  var visto=function(){try{sessionStorage.setItem('all-ab','1')}catch(e){}};
+  var A=function(el,k,o){var a=el.animate(k,o);an.push(a);return a};
+  var limpar=function(){if(fim)return;fim=true;tm.forEach(clearTimeout);visto();
+   ab.style.opacity='0';H.classList.add('pronto','topo-on');
+   an.forEach(function(a){try{a.cancel()}catch(e){}});an=[];pe.style.strokeDasharray='';barra();
+   setTimeout(function(){if(ab.parentNode)ab.remove()},350)};
+  /* FLIP: mede a posição final da logo na capa e anima do centro da tela (menor) até ela */
+  var comecar=function(){if(fim)return;
+   if(!lg.animate){limpar();return}
+   var r=lg.getBoundingClientRect(),vw=innerWidth,vh=innerHeight;
+   var s=Math.min(.6,vw*.6/r.width),dx=vw/2-(r.left+r.width/2),dy=vh/2-(r.top+r.height/2);
+   var T0='translate('+dx.toFixed(1)+'px,'+dy.toFixed(1)+'px) scale('+s.toFixed(3)+')';
+   var D=1500,L=0;try{L=Math.ceil(pe.getTotalLength())}catch(e){}
+   /* 0–550 ms: logo parada no centro, a engrenagem se desenha · 550–1500 ms: desliza até o lugar dela */
+   A(lg,[{transform:T0,offset:0},{transform:T0,offset:550/D,easing:EX},{transform:'none'}],{duration:D,fill:'both'});
+   A(gir,[{transform:'rotate(-200deg)'},{transform:'none'}],{duration:D,easing:EO,fill:'both'});
+   if(L){pe.style.strokeDasharray=L;A(pe,[{strokeDashoffset:L},{strokeDashoffset:0}],{duration:650,easing:EO,fill:'both'})}
+   A(pe,[{fillOpacity:0},{fillOpacity:1}],{delay:350,duration:400,easing:'ease-out',fill:'both'});
+   /* ALL e MECÂNICA se montam letra por letra durante a descida */
+   letras.forEach(function(l,i){A(l,[{opacity:0,transform:'translateY(.42em)'},{opacity:1,transform:'none'}],{delay:600+i*55,duration:450,easing:EO,fill:'both'})});
+   A(ab,[{opacity:1},{opacity:0}],{delay:800,duration:700,easing:'ease-out',fill:'forwards'});
+   /* depois do encaixe (1500 ms): título, linha de apoio e botão, em sequência; o topo entra junto do botão */
+   seq.forEach(function(el,i){A(el,[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{delay:1600+i*130,duration:400,easing:EO,fill:'both'})});
+   H.classList.add('lg-on');
+   tm.push(setTimeout(visto,600));
+   tm.push(setTimeout(function(){H.classList.add('topo-on')},1860));
+   tm.push(setTimeout(limpar,2350))};
+  var pular=function(){if(fim)return;ab.style.transition='opacity .3s ease-out';limpar()};
+  Promise.race([document.fonts?document.fonts.ready:Promise.resolve(),new Promise(function(r){setTimeout(r,400)})]).then(comecar);
+  ['pointerdown','keydown','wheel','touchstart'].forEach(function(t){addEventListener(t,pular,{passive:true,once:true})});
+  setTimeout(pular,4000);
  }
 
  /* ordem de serviço */
@@ -543,10 +560,13 @@ input:checked+span .som i:nth-child(2){animation-delay:-.3s}input:checked+span .
   if(i){i.checked=true;if(k==='naoliga')reboque()}montar()})});
 
  /* barra fixa no celular */
- var bar=document.getElementById('barra'),vis={};
- function barra(){bar.classList.toggle('on',!vis['cta-capa']&&!vis.os&&!vis['cta-rod']&&!(H.classList.contains('ab')&&!H.classList.contains('pronto')))}
+ var bar=document.getElementById('barra'),vis={},bf=document.getElementById('cta-freio');
+ /* o botão da etapa 06 só conta quando a etapa 06 está à mostra (na cena 3D as etapas ficam empilhadas) */
+ function freioNaTela(){return!!vis['cta-freio']&&(!H.classList.contains('tem3d')||bf.closest('li').classList.contains('on'))}
+ function barra(){bar.classList.toggle('on',!vis['cta-capa']&&!vis.os&&!vis['cta-rod']&&!freioNaTela()&&!(H.classList.contains('ab')&&!H.classList.contains('pronto')))}
+ window.barraAll=barra;
  var io=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target.id]=e.isIntersecting});barra()});
- [].forEach.call(document.querySelectorAll('#cta-capa,#os,#palco,footer .bt'),function(el){io.observe(el)});
+ [].forEach.call(document.querySelectorAll('#cta-capa,#os,#palco,#cta-freio,footer .bt'),function(el){io.observe(el)});
 })();
 </script>
 
@@ -557,8 +577,10 @@ if(H.classList.contains('tem3d')){
  const fases=[...document.querySelectorAll('#fases li')],pts=[...document.querySelectorAll('#pts i')];
  let alvo=0,cena=null,fase=-1;
  const prog=()=>{const r=palco.getBoundingClientRect();return Math.min(1,Math.max(0,-r.top/Math.max(1,r.height-innerHeight)))};
- function rolar(){alvo=prog()*6;const f=Math.min(5,Math.floor(alvo+.12));
-  if(f!==fase){fase=f;fases.forEach((l,i)=>l.classList.toggle('on',i===f));pts.forEach((p,i)=>p.classList.toggle('on',i<=f))}
+ /* início de cada etapa na rolagem (0–6); a 04 só entra depois que a pastilha nova encaixou (3.1) */
+ const TF=[0,.85,1.75,3.25,4.3,5.2];
+ function rolar(){alvo=prog()*6;let f=0;for(let i=1;i<6;i++)if(alvo>=TF[i])f=i;
+  if(f!==fase){fase=f;fases.forEach((l,i)=>l.classList.toggle('on',i===f));pts.forEach((p,i)=>p.classList.toggle('on',i<=f));if(window.barraAll)window.barraAll()}
   if(cena)cena.pedir()}
  addEventListener('scroll',rolar,{passive:true});addEventListener('resize',()=>{if(cena)cena.tam();rolar()});rolar();
  const falhou=e=>{console.warn(e);H.classList.remove('tem3d');removeEventListener('scroll',rolar)};
@@ -577,8 +599,10 @@ if(H.classList.contains('tem3d')){
   const key=new T.DirectionalLight(0xffffff,1);key.position.set(4,5,6);sc.add(key);
   const PI=Math.PI,V=(x,y,z)=>new T.Vector3(x,y,z);
   const M=(c,me,ro,o={})=>new T.MeshStandardMaterial(Object.assign({color:c,metalness:me,roughness:ro},o));
-  const mDisco=M(0xa9abaf,.9,.3),mCubo=M(0x86888c,.85,.42,{side:T.DoubleSide}),mPinca=M(0x4a4c52,.5,.45),mBase=M(0x8f9297,.85,.38);
-  const mLonaV=M(0x4a4541,.05,.85,{emissive:0xf7941d,emissiveIntensity:0}),mLonaN=M(0x58524c,.05,.8);
+  const mDisco=M(0xa9abaf,.9,.3),mCubo=M(0x86888c,.85,.42,{side:T.DoubleSide}),mPinca=M(0x45474d,.75,.34),mBase=M(0x8f9297,.85,.38);
+  /* pastilha = placa de aço + material de atrito; a gasta acende no laranja da marca (#F7941D), a nova é grafite */
+  const mLonaV=M(0x3a3b3f,.05,.8,{emissive:0xf7941d,emissiveIntensity:0}),mBaseV=M(0x8f9297,.85,.38,{emissive:0xf7941d,emissiveIntensity:0}),mLonaN=M(0x3a3b3f,.05,.8);
+  const cGraf=new T.Color(0x3a3b3f),cAco=new T.Color(0x8f9297),cLar=new T.Color(0xf7941d);
   const mAr=new T.LineBasicMaterial({color:0xedece9,transparent:true,opacity:.16});
   const ext=(s,d,b,seg)=>{const g=new T.ExtrudeGeometry(s,{depth:d,bevelEnabled:b>0,bevelThickness:b,bevelSize:b,bevelSegments:2,curveSegments:seg});g.translate(0,0,-d/2);return g};
   const anel=(R,ri)=>{const s=new T.Shape();s.absarc(0,0,R,0,PI*2,false);const h=new T.Path();h.absarc(0,0,ri,0,PI*2,true);s.holes.push(h);return s};
@@ -597,56 +621,61 @@ if(H.classList.contains('tem3d')){
   const tampa=peca(anel(.82,.24),.05,.01,72,mCubo);tampa.position.z=.65;disco.add(tampa);
   const gpr=new T.CylinderGeometry(.05,.05,.34,14).rotateX(PI/2);
   for(let i=0;i<5;i++){const a=i/5*PI*2+PI/2,p=new T.Mesh(gpr,mDisco);p.position.set(Math.cos(a)*.52,Math.sin(a)*.52,.85);disco.add(p)}
-  /* pinça */
+  /* pinça compacta: arco de 44° (68°–112°), ponte por fora da borda do disco (até 1.72 = 7,5% além do raio 1.6),
+     duas laterais abraçando as pastilhas, centrada na espessura do disco (z = 0), pistões do lado de dentro */
   const pinca=new T.Group();g.add(pinca);
-  const A0=PI/2-.62,A1=PI/2+.62;
-  pinca.add(peca(setor(1.66,1.94,A0,A1),1.16,.05,40,mPinca));
-  const bE=peca(setor(1.02,1.94,A0+.05,A1-.05),.2,.05,40,mPinca);bE.position.z=.51;pinca.add(bE);
-  const bI=peca(setor(1.02,1.94,A0+.05,A1-.05),.26,.05,40,mPinca);bI.position.z=-.54;pinca.add(bI);
-  const gpi=new T.CylinderGeometry(.22,.22,.2,36).rotateX(PI/2);
-  for(const a of[PI/2-.27,PI/2+.27]){const p=new T.Mesh(gpi,mPinca);p.position.set(Math.cos(a)*1.42,Math.sin(a)*1.42,-.82);pinca.add(p)}
-  /* pastilhas: lona + base metálica */
-  const pad=(L,m,lado)=>{const p=new T.Group();const l=peca(setor(1.1,1.54,PI/2-.46,PI/2+.46),L,.006,28,m);l.position.z=L/2+.006;p.add(l);
-   const b=peca(setor(1.05,1.58,PI/2-.52,PI/2+.52),.04,.006,28,mBase);b.position.z=L+.038;p.add(b);p.scale.z=lado;g.add(p);return p};
-  const vE=pad(.03,mLonaV,1),vI=pad(.03,mLonaV,-1),nE=pad(.12,mLonaN,1),nI=pad(.12,mLonaN,-1),PC=1.32;
+  const A0=68*PI/180,A1=112*PI/180;
+  pinca.add(peca(setor(1.61,1.7,A0,A1),.96,.02,24,mPinca));
+  for(const z of[.42,-.42]){const p=peca(setor(.98,1.66,A0,A1),.14,.02,24,mPinca);p.position.z=z;pinca.add(p)}
+  const gpi=new T.CylinderGeometry(.16,.16,.12,32).rotateX(PI/2);
+  for(const a of[PI/2-.17,PI/2+.17]){const p=new T.Mesh(gpi,mPinca);p.position.set(Math.cos(a)*1.3,Math.sin(a)*1.3,-.55);pinca.add(p)}
+  /* pastilhas (cabem nos 44° da pinça): atrito L + placa de aço .04 + plaquinha de aviso na ponta.
+     Gasta: atrito .025, a plaquinha já encosta no disco. Nova: atrito .12, plaquinha longe do disco. */
+  const pad=(L,m,mb,tab)=>{const p=new T.Group();
+   const l=peca(setor(1.12,1.54,PI/2-.32,PI/2+.32),L,.005,24,m);l.position.z=L/2+.005;p.add(l);
+   const b=peca(setor(1.08,1.58,PI/2-.36,PI/2+.36),.04,.005,24,mb);b.position.z=L+.03;p.add(b);
+   const a=PI/2+.34,t=new T.Mesh(new T.BoxGeometry(.05,.07,tab),mb);t.position.set(Math.cos(a)*1.5,Math.sin(a)*1.5,L+.005-tab/2);t.rotation.z=a;p.add(t);
+   g.add(p);return p};
+  const vE=pad(.025,mLonaV,mBaseV,.03),vI=pad(.025,mLonaV,mBaseV,.03),nE=pad(.12,mLonaN,mBase,.04),nI=pad(.12,mLonaN,mBase,.04),PC=1.33,Z0=.18;
   const eixo=new T.Line(new T.BufferGeometry().setFromPoints([V(0,0,-2.4),V(0,0,3.6)]),new T.LineDashedMaterial({color:0xedece9,dashSize:.16,gapSize:.08,transparent:true,opacity:0}));
   eixo.computeLineDistances();g.add(eixo);
 
   /* etiquetas com fio laranja */
   const ns='http://www.w3.org/2000/svg';
-  /* fases: 02 = .88–1.88 · 03 = 1.88–2.88 · 04 = 2.88–3.88 · 05 = 3.88–4.88 */
-  const ETQ=[['Disco',disco,V(1.1,-1,.2),s=>s>.88&&s<4.88,60,52],['Pinça',pinca,V(.9,1.5,.62),s=>s>.88&&s<4.88,40,46],['Pastilhas',vE,V(0,1.54,.02),s=>s>1.35&&s<1.88,-50,-56],
-   ['Pastilha gasta',vE,V(0,1.54,.02),s=>s>=1.88&&s<3.72,-50,-56],['Pastilha nova',nE,V(0,1.54,.07),s=>s>3.02&&s<4.3,50,-56]].map(([t,o,p,on,dx,dy])=>{
+  /* etapas: 02 = .85–1.75 · 03 = 1.75–3.25 (gasta acende e sai; some em 2.52–2.76; a nova entra em 2.78–3.1) · 04 = 3.25–4.3 · 05 = 4.3–5.2 */
+  const ETQ=[['Disco',disco,V(1.1,-1,.2),s=>s>.85&&s<5,60,52],['Pinça',pinca,V(.35,1.45,.5),s=>s>.85&&s<4.4,40,-40],['Pastilhas',vE,V(0,1.45,.04),s=>s>1.2&&s<1.8,-50,-56],
+   ['Pastilha gasta',vE,V(0,1.45,.04),s=>s>=2&&s<2.52,-50,-56],['Pastilha nova',nE,V(0,1.45,.14),s=>s>=3.15&&s<4.4,50,-56]].map(([t,o,p,on,dx,dy])=>{
    const d=document.createElement('span');d.className='etq';d.textContent=t;etqs.appendChild(d);
    const gl=document.createElementNS(ns,'g'),ln=document.createElementNS(ns,'line'),c=document.createElementNS(ns,'circle');c.setAttribute('r',3);gl.append(ln,c);fios.appendChild(gl);
    return{d,o,p,on,dx,dy,gl,ln,c}});
 
   const cl=x=>x<0?0:x>1?1:x,ez=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,mix=(a,b,t)=>a+(b-a)*t;
-  const K=[[0,.4],[1,.8],[2,1.08],[3,.98],[4,1.05],[5,.5],[5.65,0],[6,0]];
+  const K=[[0,.4],[1,.8],[2,1.08],[3.2,.98],[4.4,1.05],[5.2,.5],[5.85,0],[6,0]];
   const rotS=s=>{for(let i=1;i<K.length;i++)if(s<=K[i][0]){const[a0,v0]=K[i-1],[a1,v1]=K[i];return mix(v0,v1,ez(cl((s-a0)/(a1-a0))))}return 0};
-  let w=1,h=1,D=10,atual=alvo,rod=false;let subir=4;const v=new T.Vector3(),mira=new T.Vector3();
+  let w=1,h=1,D=10,atual=alvo,rod=false;const v=new T.Vector3(),mira=new T.Vector3();
   function aplicar(s){
-   const ex=Math.min(ez(cl((s-1)/.8)),1-ez(cl((s-4)/.7)));
-   const zm=ez(cl((s-2)/.45))*(1-ez(cl((s-2.55)/.35))); /* aproximação da fase 03, desfeita antes da troca */
-   const br=ez(cl((s-2)/.45)); /* lona gasta acesa até sair */
-   /* fase 04: a gasta sobe e vai para a esquerda; a nova aparece em cima à direita (+0.6 de quem olha); as duas ficam juntas na tela e depois a nova desce */
-   const sai=ez(cl((s-2.9)/.3)),apa=ez(cl((s-2.92)/.28)),ent=ez(cl((s-3.6)/.35)),some=ez(cl((s-3.6)/.25));
-   const fora=Math.min(sai,1-ent);
-   const tr=cl((s-4.7)/.3),k=tr>0&&tr<1?Math.sin(PI*tr)*.05:0;
-   const ro=rotS(s);g.rotation.y=ro;g.rotation.x=.16*(1-ez(cl((s-5)/.65)));
-   const rx=Math.cos(ro),rz=Math.sin(ro); /* "direita da tela" dentro do grupo */
+   /* 02: a pinça sobe (sai de cima do disco, sem atravessar nada) e as pastilhas ficam à vista; 05: volta */
+   const ex=Math.min(ez(cl((s-.95)/.6)),1-ez(cl((s-4.4)/.6)));
+   /* 03: só as 2 gastas acendem em laranja e saem do lugar; depois somem (2.52–2.76) */
+   const br=ez(cl((s-1.8)/.3)),wOut=ez(cl((s-1.85)/.4)),wGone=ez(cl((s-2.52)/.24));
+   /* 04: só depois que as gastas sumiram, as novas entram e encostam no disco (2.78–3.1) */
+   const nIn=ez(cl((s-2.78)/.32));
+   const zm=ez(cl((s-1.8)/.4))*(1-ez(cl((s-2.8)/.35)));
+   const tr=cl((s-4.95)/.25),k=tr>0&&tr<1?Math.sin(PI*tr)*.04:0;
+   const ro=rotS(s);g.rotation.y=ro;g.rotation.x=.16*(1-ez(cl((s-5.2)/.6)));
    g.position.set(-Math.sin(ro)*.75*ex,0,-Math.cos(ro)*.75*ex);
-   g.position.y=-0.4*subir*fora; /* baixa o conjunto enquanto as pastilhas estão fora */
-   pinca.position.set(0,.3*ex-k-.35*fora,2.1*ex);
-   const zE=.18+1.05*ex,zI=-.18-ex,kV=Math.max(.001,1-some),kN=Math.max(.001,apa),kI=Math.max(.001,ent),xV=-.75*sai,xN=.6*(1-ent);
-   vE.position.set(rx*xV,subir*sai+PC*(1-kV),zE+rz*xV);vE.rotation.y=1.6*sai;vE.scale.set(kV,kV,kV);
-   vI.position.set(0,PC*(1-kV),zI);vI.scale.set(kV,kV,-kV);
-   nE.position.set(rx*xN,subir*(1-ent)+PC*(1-kN),zE+rz*xN);nE.rotation.y=1.6*(1-ent);nE.scale.set(kN,kN,kN);
-   nI.position.set(0,PC*(1-kI),zI);nI.scale.set(kI,kI,-kI);
-   vE.visible=vI.visible=some<.999;nE.visible=apa>.001;nI.visible=ent>.001;
-   mLonaV.emissiveIntensity=br*2.6;
+   pinca.position.set(0,1.1*ex-k,0);
+   const kV=Math.max(.001,1-wGone),yV=.3*wOut+1*wGone,zV=Z0+.7*wOut;
+   vE.position.set(0,yV+PC*(1-kV),zV);vE.scale.set(kV,kV,kV);
+   vI.position.set(0,yV+PC*(1-kV),-zV);vI.scale.set(kV,kV,-kV);
+   const kN=Math.max(.001,nIn),yN=1*(1-nIn),zN=Z0+.5*(1-nIn);
+   nE.position.set(0,yN+PC*(1-kN),zN);nE.scale.set(kN,kN,kN);
+   nI.position.set(0,yN+PC*(1-kN),-zN);nI.scale.set(kN,kN,-kN);
+   vE.visible=vI.visible=wGone<.999;nE.visible=nI.visible=nIn>.001;
+   mLonaV.color.lerpColors(cGraf,cLar,br);mLonaV.emissiveIntensity=br*.8;
+   mBaseV.color.lerpColors(cAco,cLar,br*.85);mBaseV.emissiveIntensity=br*.45;
    eixo.material.opacity=ex*.45;
-   mira.set(0,.25+.7*zm,0);cam.position.set(0,1.1+.7*zm,D*(1-.2*zm));cam.lookAt(mira)}
+   mira.set(0,.2+.5*ex+.35*zm,0);cam.position.set(0,1.1+.5*ex+.5*zm,D*(1-.22*zm));cam.lookAt(mira)}
   function etiquetas(s){for(const e of ETQ){const on=e.on(s);e.d.classList.toggle('on',on);e.gl.classList.toggle('on',on);if(!on)continue;
    v.copy(e.p).applyMatrix4(e.o.matrixWorld).project(cam);const x=(v.x*.5+.5)*w,y=(-v.y*.5+.5)*h;
    const lw=e.d.offsetWidth||80,lh=(e.d.offsetHeight||22)/2+16;
@@ -657,8 +686,6 @@ if(H.classList.contains('tem3d')){
    if(atual!==alvo)requestAnimationFrame(passo);else rod=false}
   return{pedir(){if(!rod){rod=true;requestAnimationFrame(passo)}},
    tam(){w=tela.clientWidth;h=tela.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();const mob=w<600; D=Math.max(9.5,9.4/cam.aspect)*(mob?1.2:1); g.scale.setScalar(mob?.84:1);
-    const vH=2*D*Math.tan(T.MathUtils.degToRad(cam.fov/2));
-    subir=Math.min(mob?2.3:4, vH*0.24);
     fios.setAttribute('viewBox','0 0 '+w+' '+h);this.pedir()}};
  }
 }
