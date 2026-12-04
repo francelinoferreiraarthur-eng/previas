@@ -349,7 +349,7 @@ input:checked+span .som i:nth-child(2){animation-delay:-.3s}input:checked+span .
    <div class="fixa">
     <div class="tela" id="tela" aria-hidden="true"><canvas id="cv"></canvas><svg class="fios" id="fios"></svg><div id="etqs"></div><p class="carr">Carregando o freio em 3D…</p></div>
     <figure class="plano-b">
-     <svg viewBox="0 0 640 380" role="img" aria-label="Vista explodida de um freio a disco: pinça, pastilhas e disco afastados no mesmo eixo, com a lona da pastilha gasta em laranja">
+     <svg viewBox="0 0 640 380" role="img" aria-label="Vista explodida de um freio a disco: pinça, pastilhas e disco afastados no mesmo eixo, com a pastilha gasta em laranja">
       <g fill="none" stroke="#EDECE9" stroke-width="1.3">
        <path d="M60 210H600" stroke-opacity=".35" stroke-dasharray="14 5 3 5"/>
        <path stroke-opacity=".8" d="M292 70h10v70h-10zM292 280h10v70h-10zM318 70h10v70h-10zM318 280h10v70h-10zM328 140h44v140h-44M372 136h8v148h-8zM380 170h24M380 194h24M380 250h24"/>
@@ -358,7 +358,7 @@ input:checked+span .som i:nth-child(2){animation-delay:-.3s}input:checked+span .
       </g>
       <g fill="#F7941D"><rect x="213" y="76" width="4" height="38"/><rect x="411" y="76" width="4" height="38"/></g>
       <g stroke="#F7941D" stroke-width="1" fill="none"><path d="M213 72 296 30M414 72 344 30M540 40l14-20M326 330l34 26M213 118l-40 34"/></g>
-      <g fill="#EDECE9" font-family="Barlow Semi Condensed,Barlow,sans-serif" font-size="14" letter-spacing="2"><text x="320" y="24" text-anchor="middle">PASTILHAS</text><text x="560" y="18">PINÇA</text><text x="366" y="370">DISCO</text><text x="168" y="168" text-anchor="end" fill="#F7941D">LONA GASTA</text></g>
+      <g fill="#EDECE9" font-family="Barlow Semi Condensed,Barlow,sans-serif" font-size="14" letter-spacing="2"><text x="320" y="24" text-anchor="middle">PASTILHAS</text><text x="560" y="18">PINÇA</text><text x="366" y="370">DISCO</text><text x="168" y="168" text-anchor="end" fill="#F7941D">PASTILHA GASTA</text></g>
      </svg>
     </figure>
     <div class="col">
@@ -545,7 +545,7 @@ input:checked+span .som i:nth-child(2){animation-delay:-.3s}input:checked+span .
 
  /* barra fixa no celular */
  var bar=document.getElementById('barra'),vis={};
- function barra(){bar.classList.toggle('on',!vis['cta-capa']&&!vis.os&&!vis.palco&&!vis['cta-rod']&&!(H.classList.contains('ab')&&!H.classList.contains('pronto')))}
+ function barra(){bar.classList.toggle('on',!vis['cta-capa']&&!vis.os&&!vis['cta-rod']&&!(H.classList.contains('ab')&&!H.classList.contains('pronto')))}
  var io=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target.id]=e.isIntersecting});barra()});
  [].forEach.call(document.querySelectorAll('#cta-capa,#os,#palco,footer .bt'),function(el){io.observe(el)});
 })();
@@ -617,7 +617,7 @@ if(H.classList.contains('tem3d')){
   const ns='http://www.w3.org/2000/svg';
   /* fases: 02 = .88–1.88 · 03 = 1.88–2.88 · 04 = 2.88–3.88 · 05 = 3.88–4.88 */
   const ETQ=[['Disco',disco,V(1.1,-1,.2),s=>s>.88&&s<4.88,60,52],['Pinça',pinca,V(.9,1.5,.62),s=>s>.88&&s<4.88,40,46],['Pastilhas',vE,V(0,1.54,.02),s=>s>1.35&&s<1.88,-50,-56],
-   ['Lona gasta',vE,V(0,1.54,.02),s=>s>=1.88&&s<3.72,-50,-56],['Lona nova',nE,V(0,1.54,.07),s=>s>3.02&&s<4.3,50,-56]].map(([t,o,p,on,dx,dy])=>{
+   ['Pastilha gasta',vE,V(0,1.54,.02),s=>s>=1.88&&s<3.72,-50,-56],['Pastilha nova',nE,V(0,1.54,.07),s=>s>3.02&&s<4.3,50,-56]].map(([t,o,p,on,dx,dy])=>{
    const d=document.createElement('span');d.className='etq';d.textContent=t;etqs.appendChild(d);
    const gl=document.createElementNS(ns,'g'),ln=document.createElementNS(ns,'line'),c=document.createElementNS(ns,'circle');c.setAttribute('r',3);gl.append(ln,c);fios.appendChild(gl);
    return{d,o,p,on,dx,dy,gl,ln,c}});
