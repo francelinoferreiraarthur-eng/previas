@@ -14,9 +14,15 @@
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script>
 (function(){var H=document.documentElement;H.classList.add('js');
-try{var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-if(!rm&&!sessionStorage.getItem('all-ab'))H.classList.add('ab');
-if(!rm){var c=document.createElement('canvas');if(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')))H.classList.add('tem3d')}}catch(e){}})();
+try{var rm=matchMedia('(prefers-reduced-motion: reduce)').matches,ab=!rm&&!sessionStorage.getItem('all-ab');
+if(ab)H.classList.add('ab');
+if(!rm){var c=document.createElement('canvas');if(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')))H.classList.add('tem3d')}
+/* abertura com o carro 3D: o carro e o three.js começam a baixar assim que a página abre */
+if(ab&&H.classList.contains('tem3d')&&window.fetch){
+ window.__carroBuf=fetch('3d/carro.glb').then(function(r){if(!r.ok)throw new Error('carro '+r.status);return r.arrayBuffer()});window.__carroBuf.catch(function(){});
+ window.__sombraUrl=Promise.resolve('3d/carro-sombra.png');
+ ['build/three.module.js','examples/jsm/loaders/GLTFLoader.js','examples/jsm/loaders/DRACOLoader.js','examples/jsm/postprocessing/UnrealBloomPass.js'].forEach(function(p){var l=document.createElement('link');l.rel='modulepreload';l.href='https://cdn.jsdelivr.net/npm/three@0.160.0/'+p;document.head.appendChild(l)})}
+}catch(e){}})();
 </script>
 <style>
 :root{--bg:#F4F3F1;--bg2:#E9E8E5;--pp:#FBFAF8;--dk:#1E1F22;--tx:#232427;--t2:#5C5D61;--la:#F7941D;--la2:#A3560A;--ln:#D6D4CF;--cl:#EDECE9;--mu:#A9A8A4;--e:cubic-bezier(.2,.7,.2,1);--hd:64px;--tt:'Barlow',system-ui,sans-serif;--rc:'Barlow Semi Condensed','Barlow',system-ui,sans-serif}
@@ -55,36 +61,46 @@ p,figure,blockquote,dl,dd{margin:0}
 .na-capa .topo .bt{background:transparent;color:#F4F3F1;box-shadow:inset 0 0 0 1px rgba(237,236,233,.55)}
 .na-capa .topo .bt:active{background:rgba(237,236,233,.16)}
 .na-capa .topo :focus-visible{outline-color:var(--la)}
-/* durante a abertura o topo não aparece; entra com fade depois que a logo encaixa */
-.ab:not(.topo-on) .topo{opacity:0;visibility:hidden;animation:mostra 0s 6s forwards}
+/* durante a abertura o topo não aparece; entra com fade junto do botão da capa */
+.ab:not(.topo-on) .topo{opacity:0;visibility:hidden;animation:mostra 0s 11s forwards}
 @keyframes mostra{to{opacity:1;visibility:visible}}
 
-/* abertura */
+/* abertura: o farol do carro 3D acende LED por LED, a câmera passeia pelo carro, escurece e a logo acende (~10,6 s) */
 #ab{display:none}
-.ab:not(.pronto) body{overflow:hidden;animation:libera 0s 6s forwards}
-.ab #ab{display:block;position:fixed;inset:0;z-index:90;background:var(--dk);cursor:pointer;animation:abfim 0s 6s forwards}
+.ab:not(.pronto) body{overflow:hidden;animation:libera 0s 11s forwards}
+.ab #ab{display:block;position:fixed;inset:0;z-index:90;background:#07070B;cursor:pointer;animation:abfim 0s 11s forwards}
 @keyframes abfim{to{visibility:hidden}}
 @keyframes libera{to{overflow:visible}}
+#ab canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pular{position:absolute;z-index:2;right:max(12px,env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));min-width:72px;min-height:44px;padding:0 16px;border:0;border-radius:6px;background:transparent;color:rgba(237,236,233,.7);font:500 13px/1 var(--rc);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:color .2s,background .2s}
+.pular:active{background:rgba(237,236,233,.1)}
 
-/* logo da capa: SVG + texto, a mesma peça da abertura */
-.lg{--lgs:clamp(76px,8.4vw,124px);display:flex;align-items:center;gap:.14em;width:max-content;font:700 var(--lgs)/.95 'Barlow Condensed','Barlow',system-ui,sans-serif;text-transform:uppercase;color:#D5D3CE;transform-origin:50% 50%}
-.lg svg{display:block;height:1.8em;width:auto;aspect-ratio:64/120;overflow:visible;margin-top:.08em;transform-origin:93.75% 50%}
+/* logo da capa: SVG + texto, a mesma peça da abertura; estado final = letras em cinza metálico e meia-engrenagem laranja com brilho suave */
+.lg{--lgs:clamp(72px,min(8.4vw,12.5svh),128px);display:flex;align-items:center;gap:.14em;width:max-content;font:700 var(--lgs)/.95 'Barlow Condensed','Barlow',system-ui,sans-serif;text-transform:uppercase;color:#D5D3CE}
+.lg svg{display:block;height:1.8em;width:auto;aspect-ratio:64/120;overflow:visible;margin-top:.08em;transform-origin:93.75% 50%;filter:drop-shadow(0 0 14px rgba(247,148,29,.45))}
 .lg path{fill:var(--la);stroke:var(--la);stroke-width:1.5;stroke-linejoin:round}
 .lg .nm b{display:block;font-weight:700;white-space:nowrap}
-.lg .nm i{display:inline-block;font-style:normal}
-/* abertura (Web Animations no script): a logo nasce centralizada e menor, desce até aqui (FLIP), a meia-engrenagem gira e as letras se montam */
+/* metal: claro em cima, mais escuro no meio; por cima, a faixa de brilho (--bp, passa da esquerda para a direita) e o véu escuro (--vl) com o contorno (--st) do começo da logo */
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+ .lg .nm b{background-image:linear-gradient(rgba(9,9,11,var(--vl,0)),rgba(9,9,11,var(--vl,0))),linear-gradient(100deg,rgba(255,255,255,0) 44%,rgba(255,255,255,.92) 50%,rgba(255,255,255,0) 56%),linear-gradient(180deg,#F3F2EF 0%,#DAD9D5 28%,#8F8E8B 52%,#B4B3AF 70%,#E2E1DD 100%);background-size:100% 100%,300% 100%,100% 100%;background-position:0 0,var(--bp,0%) 0,0 0;background-repeat:no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:.012em rgba(236,235,230,var(--st,0))}
+}
+/* durante a abertura a logo fica por cima do overlay, já no lugar final dela na capa (não se mexe no fim) */
 .ab:not(.pronto) .lg{position:relative;z-index:95}
-.ab:not(.pronto):not(.lg-on) .lg{visibility:hidden;animation:vis 0s 6s forwards}
+.ab:not(.pronto):not(.lg-on) .lg{visibility:hidden;animation:vis 0s 11s forwards}
 @keyframes vis{to{visibility:visible}}
-.ab:not(.pronto) .capa .an{opacity:0;animation:mostra 0s 6s forwards}
+.ab:not(.pronto) .capa .an{opacity:0;animation:mostra 0s 11s forwards}
+/* com o JS rodando, quem libera é o script (o carro pode levar até 5 s para carregar); os 11 s do CSS ficam para o caso de o JS falhar */
+.ab-js:not(.pronto) body,.ab.ab-js #ab,.ab-js:not(.topo-on) .topo,.ab-js:not(.pronto):not(.lg-on) .lg,.ab-js:not(.pronto) .capa .an{animation:none}
+.ab-pulo .lg,.ab-pulo .lg svg,.ab-pulo .capa .an{transition:opacity .3s ease-out,transform .3s ease-out}
 
 /* capa */
 /* a capa sobe por baixo do topo (margem negativa + padding do mesmo tamanho): o topo transparente fica sobre o grafite */
 .capa{position:relative;background:var(--dk);color:var(--cl);margin-top:calc(-1 * var(--hd));padding-top:var(--hd);min-height:calc(100svh - 36px);display:flex;align-items:center}
-.capa .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:clamp(48px,6vw,104px);padding:clamp(64px,10vh,120px) 0}
-.capa .txt{padding-left:clamp(40px,5vw,80px);border-left:1px solid rgba(237,236,233,.14)}
-.capa h1{font-size:clamp(34px,3.3vw,52px);max-width:13ch;color:#F4F3F1}
-.capa .sub{font-size:18px;color:#C9C7C2;max-width:30ch;margin:18px 0 32px}
+/* logo grande no meio, um pouco acima do centro; título, apoio, botão e avaliações embaixo, tudo centralizado */
+.capa .wrap{display:flex;flex-direction:column;align-items:center;text-align:center;gap:clamp(32px,5svh,56px);padding:clamp(40px,7svh,88px) 0 clamp(56px,9svh,104px)}
+.capa .txt{display:flex;flex-direction:column;align-items:center}
+.capa h1{font-size:clamp(32px,3vw,48px);max-width:22ch;color:#F4F3F1}
+.capa .sub{font-size:18px;color:#C9C7C2;max-width:34ch;margin:14px auto 30px}
 .capa .prova{margin-top:14px;font-size:14px;line-height:1.4;color:#A9A8A4}
 .fachada{grid-column:1/-1;width:100%}
 .fachada img{width:100%;height:auto;aspect-ratio:1600/872;object-fit:cover;border-radius:6px;filter:none}
@@ -213,10 +229,12 @@ fieldset.feito legend b{background:var(--la);border-color:var(--la);color:var(--
 .rod .l1 img{height:46px;width:auto;mix-blend-mode:multiply}
 .rod .l1 p{font-size:15px;color:var(--t2);margin-top:12px}
 .rod .l2{margin-top:40px;padding-top:20px;border-top:1px solid var(--ln);display:flex;flex-wrap:wrap;gap:6px 28px;font-size:13px;color:var(--t2)}
+.rod .l2 .cr{font-size:12px}
 .barra{display:none}
 
 @media (hover:hover) and (pointer:fine){
  .bt:hover{background:#FFA236}
+ .pular:hover{color:#fff}
  .lk:hover{color:var(--tx)}
  .topo nav a:not(.bt):hover{color:var(--tx)}
  .na-capa .topo nav a:not(.bt):hover{color:#fff}
@@ -233,12 +251,14 @@ fieldset.feito legend b{background:var(--la);border-color:var(--la);color:var(--
  body{font-size:16px}
  .topo nav{display:none}
  .marca img{height:34px}
- .capa{min-height:calc(100svh - 52px);align-items:flex-start}
- .capa .wrap{grid-template-columns:minmax(0,1fr);gap:clamp(24px,4.5svh,40px);padding:clamp(12px,2.5svh,24px) 0 clamp(28px,5svh,48px)}
+ /* a capa termina antes do fim da tela (sem o vão grande embaixo das avaliações): a logo continua um pouco acima do centro e o começo dos números aparece embaixo, convidando a rolar */
+ .capa{min-height:calc(100svh - 190px)}
+ .capa .wrap{gap:clamp(24px,4.5svh,40px);padding:clamp(40px,11svh,100px) 0 clamp(12px,2svh,20px)}
  .lg{--lgs:min(16vw,9.5svh,92px)}
- .capa .txt{padding:clamp(20px,3.5svh,30px) 0 0;border-left:0;border-top:1px solid rgba(237,236,233,.14)}
+ .capa .txt{width:100%}
+ .capa .txt>.d3{align-self:stretch}
  .capa h1{font-size:clamp(30px,8.4vw,38px)}
- .capa .sub{font-size:16px;margin:12px 0 22px}
+ .capa .sub{font-size:16px;margin:12px auto 22px}
  .capa .bt{width:100%}
  .nums ul{grid-template-columns:1fr}
  .nums li,.nums li:first-child{display:grid;grid-template-columns:118px 1fr;align-items:center;gap:0 16px;padding:18px 0;border-left:0;border-top:1px solid var(--ln)}
@@ -293,7 +313,7 @@ fieldset.feito legend b{background:var(--la);border-color:var(--la);color:var(--
 <script>document.body.classList.add('na-capa')</script>
 <div class="faixa">Prévia de proposta feita para a All Mecânica · não é o site oficial</div>
 
-<div id="ab" aria-hidden="true"></div>
+<div id="ab" data-analista-abertura="0.9,2.4,3.6,4.6,5.8,7.2,8.3,9.4,10.8"><button type="button" class="pular" aria-label="Pular a abertura">Pular</button></div>
 
 <header class="topo">
  <div class="wrap">
@@ -311,7 +331,7 @@ fieldset.feito legend b{background:var(--la);border-color:var(--la);color:var(--
 <main id="inicio">
  <section class="capa">
   <div class="wrap">
-   <div class="lg" id="lg" role="img" aria-label="All Mecânica"><svg viewBox="0 0 64 120" aria-hidden="true"><path id="lg-eng" d="M60 36L60 15A45 45 0 0 0 54.36 15.36L48.47 5.2L37.12 8.89L38.32 20.57A45 45 0 0 0 29.2 27.2L18.47 22.44L11.45 32.1L19.28 40.84A45 45 0 0 0 15.8 51.57L4.32 54.03L4.32 65.97L15.8 68.43A45 45 0 0 0 19.28 79.16L11.45 87.9L18.47 97.56L29.2 92.8A45 45 0 0 0 38.32 99.43L37.12 111.11L48.47 114.8L54.36 104.64A45 45 0 0 0 60 105L60 84A24 24 0 0 1 36 60A24 24 0 0 1 60 36Z"/></svg><div class="nm" aria-hidden="true"><b><i style="--i:0">A</i><i style="--i:1">L</i><i style="--i:2">L</i></b><b><i style="--i:2">M</i><i style="--i:3">E</i><i style="--i:4">C</i><i style="--i:5">Â</i><i style="--i:6">N</i><i style="--i:7">I</i><i style="--i:8">C</i><i style="--i:9">A</i></b></div></div>
+   <div class="lg" id="lg" role="img" aria-label="All Mecânica"><svg viewBox="0 0 64 120" aria-hidden="true"><path id="lg-eng" d="M60 36L60 15A45 45 0 0 0 54.36 15.36L48.47 5.2L37.12 8.89L38.32 20.57A45 45 0 0 0 29.2 27.2L18.47 22.44L11.45 32.1L19.28 40.84A45 45 0 0 0 15.8 51.57L4.32 54.03L4.32 65.97L15.8 68.43A45 45 0 0 0 19.28 79.16L11.45 87.9L18.47 97.56L29.2 92.8A45 45 0 0 0 38.32 99.43L37.12 111.11L48.47 114.8L54.36 104.64A45 45 0 0 0 60 105L60 84A24 24 0 0 1 36 60A24 24 0 0 1 60 36Z"/></svg><div class="nm" aria-hidden="true"><b>ALL</b><b>MECÂNICA</b></div></div>
    <div class="txt">
    <h1 class="an">Nacionais e importados, no Rio Tavares.</h1>
    <p class="sub an d2">Mecânica geral, revisão, óleo, freios e reboque.</p>
@@ -472,6 +492,7 @@ fieldset.feito legend b{background:var(--la);border-color:var(--la);color:var(--
    <span>Prévia de proposta feita para a All Mecânica · não é o site oficial</span>
    <span>Foto da fachada e logo: site antigo da All Mecânica</span>
    <span>Freio em 3D: ilustração feita em código</span>
+   <span class="cr">Carro 3D ilustrativo: modelo de vicent091036, dos exemplos do three.js, sem as marcas originais.</span>
   </div>
  </div>
 </footer>
@@ -482,49 +503,65 @@ fieldset.feito legend b{background:var(--la);border-color:var(--la);color:var(--
 (function(){
  var H=document.documentElement,reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
- /* abertura: a logo da capa nasce centralizada e menor na tela grafite (engrenagem em traço), desce até o lugar dela
-    girando, as letras de ALL e MECÂNICA se montam; depois entram título, apoio, botão e topo. A logo é a mesma peça do começo ao fim. */
  var capa=document.querySelector('.capa'),topo=document.querySelector('.topo');
 
  /* topo: transparente e sem a logo pequena enquanto a capa está debaixo dele; ao passar da capa volta ao normal (transição de .3s no CSS) */
  new IntersectionObserver(function(es){document.body.classList.toggle('na-capa',es[0].isIntersecting)},{rootMargin:'-'+(topo.offsetHeight||64)+'px 0px 0px 0px'}).observe(capa);
 
+ /* Roteiro (t = 0 quando o carro carregou e o 1º quadro foi desenhado; a cena 3D fica no módulo "abertura" lá embaixo):
+    0–0,3 preto · 0,3–1,9 LEDs um por um · 1,9–3 projetor acende, luz quente · 3–4 capô · 4–5 câmera corre pelo capô ·
+    5–6,2 recua · 6,2–7,8 gira para 3/4 · 7,8–8,6 escurece, logo escura aparece · 8,6–9,8 logo acende ·
+    9,8–10,65 fundo vira grafite, abertura sai, entram título, apoio, botão (com o topo) e avaliações. A logo nasce no lugar final. */
  if(H.classList.contains('ab')){
+  H.classList.add('ab-js');
   var ab=document.getElementById('ab'),lg=document.getElementById('lg'),pe=document.getElementById('lg-eng'),gir=lg.querySelector('svg'),
-   letras=[].slice.call(lg.querySelectorAll('.nm i')),seq=[].slice.call(capa.querySelectorAll('.an')),fim=false,tm=[],an=[];
+   seq=[].slice.call(capa.querySelectorAll('.an')),fim=false,comecou=false,cena=null,t0=0,raf=0,tm=[],topoOn=false;
   try{history.scrollRestoration='manual';scrollTo(0,0)}catch(e){}
-  var EO='cubic-bezier(.22,.61,.36,1)',EX='cubic-bezier(.16,1,.3,1)';/* dois ease-out, sem passar do ponto (sem quique) */
+  var cl=function(x){return x<0?0:x>1?1:x},eo=function(x){x=cl(x);return 1-Math.pow(1-x,3)},eio=function(x){x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+  var cor=function(a,b,k){return 'rgb('+Math.round(a[0]+(b[0]-a[0])*k)+','+Math.round(a[1]+(b[1]-a[1])*k)+','+Math.round(a[2]+(b[2]-a[2])*k)+')'};
+  var MARROM=[58,30,8],LARANJA=[247,148,29],PRETO=[7,7,11],GRAF=[30,31,34];
   var visto=function(){try{sessionStorage.setItem('all-ab','1')}catch(e){}};
-  var A=function(el,k,o){var a=el.animate(k,o);an.push(a);return a};
-  var limpar=function(){if(fim)return;fim=true;tm.forEach(clearTimeout);visto();
+  /* logo e capa em cada instante */
+  var logo=function(t){
+   var a=cl((t-7.8)/.8),ea=eo(a),eb=eio((t-8.6)/1.2);
+   /* 7,8–8,6: nasce escura, só o contorno das letras pega luz, engrenagem marrom-escura */
+   lg.style.opacity=ea.toFixed(3);
+   lg.style.setProperty('--vl',(.84*(1-eb)).toFixed(3));
+   lg.style.setProperty('--st',(.62*ea*(1-eb)).toFixed(3));
+   /* 8,6–9,8: o brilho metálico passa da esquerda para a direita e a engrenagem vai ao laranja, com o brilho suave em volta */
+   lg.style.setProperty('--bp',(100*(1-eb)).toFixed(2)+'%');
+   var c=cor(MARROM,LARANJA,eb);pe.style.fill=c;pe.style.stroke=c;
+   gir.style.filter='drop-shadow(0 0 14px rgba(247,148,29,'+(.45*eb).toFixed(3)+'))';
+   gir.style.transform='rotate('+(-50*(1-eo((t-7.8)/2))).toFixed(2)+'deg)';
+   /* 9,8–10,65: fundo vira a cor da capa, a abertura sai e o texto entra em sequência embaixo da logo */
+   ab.style.backgroundColor=cor(PRETO,GRAF,eio((t-9.8)/.2));
+   ab.style.opacity=(1-eio((t-9.95)/.2)).toFixed(3);
+   seq.forEach(function(el,i){var s=eo((t-10-i*.1)/.35);el.style.opacity=s.toFixed(3);el.style.transform='translateY('+(10*(1-s)).toFixed(2)+'px)'});
+   if(!topoOn&&t>=10.2){topoOn=true;H.classList.add('topo-on')}};
+  var limpar=function(){if(fim)return;fim=true;cancelAnimationFrame(raf);tm.forEach(clearTimeout);visto();
+   if(cena){var c=cena;cena=null;try{c.destruir()}catch(e){}}
    ab.style.opacity='0';H.classList.add('pronto','topo-on');
-   an.forEach(function(a){try{a.cancel()}catch(e){}});an=[];pe.style.strokeDasharray='';barra();
+   [lg,gir,pe].concat(seq).forEach(function(el){el.removeAttribute('style')});
+   barra();try{document.dispatchEvent(new Event('ab-fim'))}catch(e){}
    setTimeout(function(){if(ab.parentNode)ab.remove()},350)};
-  /* FLIP: mede a posição final da logo na capa e anima do centro da tela (menor) até ela */
-  var comecar=function(){if(fim)return;
-   if(!lg.animate){limpar();return}
-   var r=lg.getBoundingClientRect(),vw=innerWidth,vh=innerHeight;
-   var s=Math.min(.6,vw*.6/r.width),dx=vw/2-(r.left+r.width/2),dy=vh/2-(r.top+r.height/2);
-   var T0='translate('+dx.toFixed(1)+'px,'+dy.toFixed(1)+'px) scale('+s.toFixed(3)+')';
-   var D=1500,L=0;try{L=Math.ceil(pe.getTotalLength())}catch(e){}
-   /* 0–550 ms: logo parada no centro, a engrenagem se desenha · 550–1500 ms: desliza até o lugar dela */
-   A(lg,[{transform:T0,offset:0},{transform:T0,offset:550/D,easing:EX},{transform:'none'}],{duration:D,fill:'both'});
-   A(gir,[{transform:'rotate(-200deg)'},{transform:'none'}],{duration:D,easing:EO,fill:'both'});
-   if(L){pe.style.strokeDasharray=L;A(pe,[{strokeDashoffset:L},{strokeDashoffset:0}],{duration:650,easing:EO,fill:'both'})}
-   A(pe,[{fillOpacity:0},{fillOpacity:1}],{delay:350,duration:400,easing:'ease-out',fill:'both'});
-   /* ALL e MECÂNICA se montam letra por letra durante a descida */
-   letras.forEach(function(l,i){A(l,[{opacity:0,transform:'translateY(.42em)'},{opacity:1,transform:'none'}],{delay:600+i*55,duration:450,easing:EO,fill:'both'})});
-   A(ab,[{opacity:1},{opacity:0}],{delay:800,duration:700,easing:'ease-out',fill:'forwards'});
-   /* depois do encaixe (1500 ms): título, linha de apoio e botão, em sequência; o topo entra junto do botão */
-   seq.forEach(function(el,i){A(el,[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{delay:1600+i*130,duration:400,easing:EO,fill:'both'})});
-   H.classList.add('lg-on');
-   tm.push(setTimeout(visto,600));
-   tm.push(setTimeout(function(){H.classList.add('topo-on')},1860));
-   tm.push(setTimeout(limpar,2350))};
-  var pular=function(){if(fim)return;ab.style.transition='opacity .3s ease-out';limpar()};
-  Promise.race([document.fonts?document.fonts.ready:Promise.resolve(),new Promise(function(r){setTimeout(r,400)})]).then(comecar);
+  /* pular (botão, toque, clique, tecla ou rolagem): estado final em ~300 ms */
+  var pular=function(){if(fim)return;H.classList.add('ab-pulo');ab.style.transition='opacity .3s ease-out';limpar();
+   setTimeout(function(){H.classList.remove('ab-pulo')},450)};
+  var loop=function(now){if(fim)return;var t=(now-t0)/1000;
+   try{if(cena){if(t<8.65)cena.quadro(t);else{var c=cena;cena=null;c.destruir()}}logo(t)}catch(e){console.warn(e);pular();return}
+   if(t>=10.65){limpar();return}raf=requestAnimationFrame(loop)};
+  var rodar=function(ini,c){comecou=true;cena=c||null;t0=performance.now()-ini*1000;window.__aberturaInicio=t0;
+   logo(ini);H.classList.add('lg-on');
+   tm.push(setTimeout(visto,1500));tm.push(setTimeout(pular,(10.65-ini)*1000+3000));
+   raf=requestAnimationFrame(loop)};
+  /* o módulo do carro chama iniciar() quando desenhou o 1º quadro; sem carro em 5 s, sem WebGL ou com erro: falhar() vai direto para a logo (7,8 s) */
+  window.__AB={acabou:function(){return fim||comecou},
+   iniciar:function(c){if(fim||comecou){try{c.destruir()}catch(e){}return}rodar(0,c)},
+   falhar:function(){if(fim||comecou)return;rodar(7.8)}};
+  tm.push(setTimeout(function(){window.__AB.falhar()},5000));
+  if(!H.classList.contains('tem3d'))Promise.race([document.fonts?document.fonts.ready:Promise.resolve(),new Promise(function(r){setTimeout(r,400)})]).then(function(){window.__AB.falhar()});
   ['pointerdown','keydown','wheel','touchstart'].forEach(function(t){addEventListener(t,pular,{passive:true,once:true})});
-  setTimeout(pular,4000);
+  var bp=ab.querySelector('.pular');if(bp)bp.addEventListener('click',pular);
  }
 
  /* ordem de serviço */
@@ -589,7 +626,9 @@ if(H.classList.contains('tem3d')){
  const falhou=e=>{console.warn(e);H.classList.remove('tem3d');removeEventListener('scroll',rolar)};
  const io=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io.disconnect();
   montar().then(c=>{cena=c;c.tam();tela.classList.add('ok')}).catch(falhou)},{rootMargin:'1200px 0px'});
- io.observe(palco);
+ /* o freio só começa a carregar depois da abertura do carro (um WebGL de cada vez, para a abertura rodar lisa no celular) */
+ const obs=()=>io.observe(palco);
+ if(H.classList.contains('ab')&&!H.classList.contains('pronto'))document.addEventListener('ab-fim',obs,{once:true});else obs();
 
  async function montar(){
   const T=await import('three');const {RoomEnvironment}=await import('three/addons/environments/RoomEnvironment.js');
@@ -704,6 +743,241 @@ if(H.classList.contains('tem3d')){
     D=Math.max(9.5,9.4/cam.aspect)*(mob?1.12:1); g.scale.setScalar(mob?.84:1);
     fios.setAttribute('viewBox','0 0 '+w+' '+h);this.pedir()}};
  }
+}
+</script>
+
+<script type="module">
+/* abertura: o carro 3D (modelo dos exemplos do three.js, sem as marcas originais), como no vídeo de abertura da All Mecânica */
+const H=document.documentElement,AB=window.__AB;
+if(AB&&H.classList.contains('ab')&&H.classList.contains('tem3d'))abertura().catch(e=>{console.warn(e);const c=document.querySelector('#ab canvas');if(c)c.remove();AB.falhar()});
+
+async function abertura(){
+ const [T,{GLTFLoader},{DRACOLoader},{EffectComposer},{RenderPass},{UnrealBloomPass},{OutputPass}]=await Promise.all(['three','three/addons/loaders/GLTFLoader.js','three/addons/loaders/DRACOLoader.js','three/addons/postprocessing/EffectComposer.js','three/addons/postprocessing/RenderPass.js','three/addons/postprocessing/UnrealBloomPass.js','three/addons/postprocessing/OutputPass.js'].map(u=>import(u)));
+ if(AB.acabou())return;
+ const draco=new DRACOLoader().setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/draco/gltf/');draco.preload();
+ const buf=await(window.__carroBuf||fetch('3d/carro.glb').then(r=>{if(!r.ok)throw new Error('carro '+r.status);return r.arrayBuffer()}));
+ const gltf=await new Promise((ok,er)=>new GLTFLoader().setDRACOLoader(draco).parse(buf,'3d/',ok,er));
+ if(AB.acabou()){draco.dispose();return}
+
+ const ab=document.getElementById('ab'),cv=document.createElement('canvas');
+ const mob=Math.min(innerWidth,innerHeight)<700||matchMedia('(pointer:coarse)').matches;
+ const r=new T.WebGLRenderer({canvas:cv,antialias:false,powerPreference:'high-performance'});
+ r.setPixelRatio(Math.min(devicePixelRatio,mob?1.25:1.5));r.toneMapping=T.ACESFilmicToneMapping;r.outputColorSpace=T.SRGBColorSpace;r.setClearColor(0x07070b,1);
+ /* fundo preto como no vídeo; a névoa é da mesma cor do fundo (#07070B) e começa a 7 m: só apaga o chão lá longe, nunca clareia nada perto da câmera */
+ const sc=new T.Scene();sc.background=new T.Color(0x07070b);sc.fog=new T.Fog(0x07070b,7,17);
+ const cam=new T.PerspectiveCamera(40,1,.05,60);
+
+ /* estúdio escuro: o reflexo vem de barras de luz branca finas (0,04 m) e compridas, deitadas na largura do carro (eixo comprido em x), por cima e na frente:
+    no capô viram riscos finos que cruzam de lado a lado, por cima das faixas pretas. As barras só existem na cena do reflexo (scene.environment),
+    nunca na cena que a câmera vê: o fundo continua preto. Ambiente gerado sem desfoque (sigma 0) para o risco sair nítido */
+ const es=new T.Scene();es.background=new T.Color(0x030304);
+ const luzBarra=(w,h,d,x,y,z,k)=>{const m=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshBasicMaterial({color:new T.Color(k,k,k)}));m.position.set(x,y,z);es.add(m)};
+ for(const z of[-3.5,-1.5,.5,2.5])luzBarra(8,.04,.04,0,3.2,z,8);
+ luzBarra(8,.04,.04,0,2.3,-5.2,9);
+ for(const x of[-5,5])luzBarra(.04,.04,8,x,1.5,0,4);
+ luzBarra(12,.02,12,0,8,0,.12);
+ const pm=new T.PMREMGenerator(r),env=pm.fromScene(es,0).texture;pm.dispose();sc.environment=env;
+ es.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose()}});
+
+ /* materiais: o arquivo vem todo cinza fosco */
+ const envM=[],S=(o,f)=>{const m=new(f?T.MeshPhysicalMaterial:T.MeshStandardMaterial)(o);envM.push(m);return m};
+ const mCorpo=S({color:0xefae08,metalness:.35,roughness:.18,clearcoat:1,clearcoatRoughness:.02,envMapIntensity:1.2},1);mCorpo.userData.eb=1.2;/* reflexo nítido (eb = força do ambiente nesta pintura) */
+ /* faixas pretas do vídeo: central estreita (|x| < 0,025) + vão amarelo + duas largas (0,05 < |x| < 0,19), no eixo da largura do carro */
+ mCorpo.onBeforeCompile=s=>{
+  s.vertexShader='varying float vLarg;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvLarg=(modelMatrix*vec4(transformed,1.)).x;');
+  s.fragmentShader='varying float vLarg;\n'+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+  float ax=abs(vLarg),aa=max(fwidth(ax),1e-4);
+  float fx=1.-smoothstep(.025-aa,.025+aa,ax);
+  fx=max(fx,smoothstep(.05-aa,.05+aa,ax)*(1.-smoothstep(.19-aa,.19+aa,ax)));
+  diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.0034,.0034,.0037),fx);`)};
+ const mVidro=S({color:0x0b0b0d,roughness:0,metalness:0,transparent:true,opacity:.15,depthWrite:false});
+ /* o brilho sai só do disco da lente: emissivo recortado num círculo (raio uLr) em volta do centro de cada lente (uLa / uLb, em x e y do mundo),
+    só na frente do carro (z < −1,4). Sem recorte retangular: o resto do vidro e da carcaça do farol não emite. |y| deixa a lente do reflexo no chão acender junto */
+ const UL={uLa:{value:new T.Vector2(.71,.61)},uLb:{value:new T.Vector2(-.71,.61)},uLr:{value:.035}};
+ const soFrente=s=>{Object.assign(s.uniforms,UL);
+  s.vertexShader='varying vec3 vWq;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvWq=(modelMatrix*vec4(transformed,1.)).xyz;');
+  s.fragmentShader='uniform vec2 uLa,uLb;uniform float uLr;varying vec3 vWq;\n'+s.fragmentShader.replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
+  vec2 q2=vec2(vWq.x,abs(vWq.y));
+  totalEmissiveRadiance*=step(vWq.z,-1.4)*(1.-smoothstep(uLr*.8,uLr,min(distance(q2,uLa),distance(q2,uLb))));`)};
+ /* lente redonda do projetor: a partir de 1,9 s vira o ponto mais forte da cena (disco branco, o bloom faz um halo curto) */
+ const mVidroFarol=S({color:0x1a1a1e,roughness:0,metalness:0,transparent:true,opacity:.3,depthWrite:false,emissive:0xffffff,emissiveIntensity:0});
+ mVidroFarol.onBeforeCompile=soFrente;
+ const mCromo=S({color:0xe8e8ea,metalness:1,roughness:.15}),mRoda=S({color:0xa0a0a4,metalness:1,roughness:.35});
+ const mPlast=S({color:0x121214,metalness:0,roughness:.55}),mPneu=S({color:0x0b0b0c,metalness:0,roughness:.92});
+ const mInt=S({color:0x141416,metalness:0,roughness:.75}),mInt2=S({color:0x1e1e21,metalness:0,roughness:.75});
+ const mCarb=S({color:0x111113,metalness:.3,roughness:.32}),mLant=S({color:0x3b0707,metalness:0,roughness:.15}),mMiolo=S({color:0x2a2a2d,metalness:.6,roughness:.45});
+ /* projetor: acende forte (emissivo só na frente do carro) */
+ const mFarol=S({color:0x2a2a2e,metalness:.9,roughness:.18,emissive:0xfff4e6,emissiveIntensity:0});
+ mFarol.onBeforeCompile=soFrente;
+ /* miolo da lente (fica atrás do vidro do projetor, nos dois faróis): branco HDR bem acima do limiar do bloom */
+ const mNucleo=new T.MeshBasicMaterial({color:0x000000});
+ /* LEDs: cada um acende quando uL passa da ordem dele (aOrdem 0..1), com um flash curto; branco frio que estoura no bloom */
+ const U={uL:{value:0},uI:{value:1},uD:{value:1}};
+ const mLed=new T.MeshBasicMaterial({color:0xffffff});
+ mLed.onBeforeCompile=s=>{Object.assign(s.uniforms,U);
+  s.vertexShader='attribute float aOrdem;\nvarying float vO;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvO=aOrdem;');
+  s.fragmentShader='uniform float uL,uI,uD;\nvarying float vO;\n'+s.fragmentShader.replace('#include <opaque_fragment>',`#include <opaque_fragment>
+  float dL=(uL-vO)*uD,on=smoothstep(0.,.035,dL)*step(.0001,uL);
+  gl_FragColor.rgb=mix(vec3(.004),vec3(.82,.9,1.)*2.2*(1.+.6*(1.-smoothstep(0.,.08,max(dL,0.))))*uI,on);`)};/* LED aceso em 2,2 (HDR), flash de 1,6× por 80 ms: cada LED lê como um ponto nítido, halo curto */
+ const TROCA={Body_Color:mCorpo,Glass_Gray:mVidro,Projector_Glass:mVidroFarol,Turn_Signal_LED:mLed,metal_chrome:mCromo,metal_gray:mRoda,plastic_gray:mPlast,Tires:mPneu,
+  Interior_dark:mInt,Interior_light:mInt2,Leather:mInt,Leather_red:mInt,Carpet:mInt,Carbon_Fiber:mCarb,Taillight_Glass:mLant,_0098_DodgerBlue:mPlast};/* o amarelo dos escudos e qualquer outro material cai no plástico escuro */
+
+ /* tira o cavalinho cromado da grade (frente e traseira): some com os triângulos que caem inteiros nas caixinhas */
+ const B=(a,b)=>new T.Box3(new T.Vector3(...a),new T.Vector3(...b));
+ const caixas=[B([-.15,.25,-2.45],[.15,.6,-2.05]),B([-.15,.55,2.0],[.15,.95,2.45])];
+ function apagaTri(mesh){const g=mesh.geometry;if(!g.index)return;
+  const p=g.attributes.position,idx=g.index.array,v=new T.Vector3(),mw=mesh.matrixWorld,novo=[];
+  const dentro=i=>{v.fromBufferAttribute(p,i).applyMatrix4(mw);return caixas.some(b=>b.containsPoint(v))};
+  for(let i=0;i<idx.length;i+=3)if(!(dentro(idx[i])&&dentro(idx[i+1])&&dentro(idx[i+2])))novo.push(idx[i],idx[i+1],idx[i+2]);
+  g.setIndex(novo)}
+
+ /* LEDs um por um: ilhas de triângulos (union-find), centro de cada LED, separa por lado e ordena da ponta da frente para trás */
+ function prepLeds(ms){let nMax=2;const w=new T.Vector3();
+  for(const m of ms){const g=m.geometry,p=g.attributes.position,n=p.count,ix=g.index?g.index.array:null,nt=(ix?ix.length:n)/3;
+   const mapa=new Map(),id=new Int32Array(n);
+   for(let i=0;i<n;i++){const k=Math.round(p.getX(i)*2e3)+'|'+Math.round(p.getY(i)*2e3)+'|'+Math.round(p.getZ(i)*2e3);let v=mapa.get(k);if(v===undefined){v=mapa.size;mapa.set(k,v)}id[i]=v}
+   const pa=new Int32Array(mapa.size);for(let i=0;i<pa.length;i++)pa[i]=i;
+   const f=x=>{while(pa[x]!==x){pa[x]=pa[pa[x]];x=pa[x]}return x},un=(a,b)=>{a=f(a);b=f(b);if(a!==b)pa[b]=a};
+   for(let t=0;t<nt;t++){const a=ix?ix[3*t]:3*t,b=ix?ix[3*t+1]:3*t+1,c=ix?ix[3*t+2]:3*t+2;un(id[a],id[b]);un(id[a],id[c])}
+   const ilhas=new Map(),zs=new Float32Array(n);
+   for(let i=0;i<n;i++){const k=f(id[i]);let o=ilhas.get(k);if(!o){o={k,x:0,y:0,z:0,c:0};ilhas.set(k,o)}w.fromBufferAttribute(p,i).applyMatrix4(m.matrixWorld);zs[i]=w.z;o.x+=w.x;o.y+=w.y;o.z+=w.z;o.c++}
+   const L=[...ilhas.values()].map(o=>({k:o.k,x:o.x/o.c,y:o.y/o.c,z:o.z/o.c,g:-1}));
+   /* ilhas com centro a menos de 1,2 cm são o mesmo LED (ponto + anel) */
+   L.forEach((a,i)=>{a.g=i;for(let j=0;j<i;j++){const b=L[j];if(Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z)<.012){a.g=b.g;break}}});
+   const G=new Map();for(const a of L){let o=G.get(a.g);if(!o){o={x:0,z:0,c:0,ks:[]};G.set(a.g,o)}o.x+=a.x;o.z+=a.z;o.c++;o.ks.push(a.k)}
+   const grupos=[...G.values()].map(o=>({x:o.x/o.c,z:o.z/o.c,ks:o.ks})),ordem=new Map(),aO=new Float32Array(n);
+   if(grupos.length>=6){
+    for(const lado of[1,-1]){const gs=grupos.filter(o=>(o.x>=0?1:-1)===lado).sort((a,b)=>a.z-b.z);nMax=Math.max(nMax,gs.length);
+     gs.forEach((o,i)=>{const v=gs.length>1?i/(gs.length-1):0;o.ks.forEach(k=>ordem.set(k,v))})}
+    for(let i=0;i<n;i++)aO[i]=ordem.get(f(id[i]))||0;
+   }else{/* sem LEDs separados no arquivo: acende em onda ao longo da fileira */
+    let z0=1e9,z1=-1e9;for(let i=0;i<n;i++){z0=Math.min(z0,zs[i]);z1=Math.max(z1,zs[i])}
+    for(let i=0;i<n;i++)aO[i]=(zs[i]-z0)/Math.max(1e-6,z1-z0);nMax=Math.max(nMax,18)}
+   g.setAttribute('aOrdem',new T.BufferAttribute(aO,1))}
+  return nMax}
+
+ const car=gltf.scene;car.updateMatrixWorld(true);const leds=[];
+ car.traverse(o=>{
+  if(/^yellow_trim/.test(o.name)){o.visible=false;return}/* escudos do capô e dos para-lamas */
+  if(!o.isMesh)return;
+  const nome=o.material&&o.material.name||'';
+  if(nome==='Turn_Signal_LED')leds.push(o);
+  if(/^centre/.test(o.name))o.material=mMiolo;/* miolo das rodas, sem o escudo */
+  else if(/^lights/.test(o.name)&&!/Glass/.test(nome))o.material=mFarol;
+  else o.material=TROCA[nome]||mPlast;
+  if(/^chrome/.test(o.name))apagaTri(o);
+  if(o.material.transparent)o.renderOrder=3});
+ U.uD.value=Math.min(1.55,Math.max(.5,(prepLeds(leds)-1)*.08));/* ~80 ms entre um LED e outro */
+ /* centro e raio de cada lente do projetor: tirados da malha que for redonda e pequena (projetor `lights`, senão o vidro Projector_Glass);
+    se nenhuma for (caixa grande ou retangular), usa o ponto do projetor (x ±0,71, y 0,61, z −1,85). O recorte do emissivo (UL) e o miolo branco usam esse disco */
+ {const vv=new T.Vector3(),bx={f:{1:new T.Box3(),[-1]:new T.Box3()},g:{1:new T.Box3(),[-1]:new T.Box3()}};
+  car.traverse(o=>{if(!o.isMesh)return;const k=o.material===mFarol?'f':o.material===mVidroFarol?'g':'';if(!k)return;const p=o.geometry.attributes.position;
+   for(let i=0;i<p.count;i++){vv.fromBufferAttribute(p,i).applyMatrix4(o.matrixWorld);if(vv.z<-1.4)bx[k][vv.x>=0?1:-1].expandByPoint(vv)}});
+  let rMax=.022;
+  for(const s of[1,-1]){const c=new T.Vector3(.71*s,.61,-1.85),sz=new T.Vector3();let rr=.035;
+   for(const k of['f','g']){const b=bx[k][s];if(b.isEmpty())continue;b.getSize(sz);const a=Math.max(sz.x,sz.y),e=Math.min(sz.x,sz.y);
+    if(a<.12&&e>a*.65){b.getCenter(c);rr=Math.min(.055,Math.max(.022,a*.5));break}}
+   (s>0?UL.uLa:UL.uLb).value.set(c.x,c.y);rMax=Math.max(rMax,rr);
+   c.z+=.008;const n=new T.Mesh(new T.SphereGeometry(rr*.8,24,12),mNucleo);n.scale.z=.35;n.position.copy(car.worldToLocal(c));car.add(n)}
+  UL.uLr.value=rMax}
+ sc.add(car);
+
+ /* chão preto brilhante e reflexo fraco: cópia espelhada do carro por baixo do chão semitransparente */
+ const esp=car.clone();esp.scale.y=-1;esp.traverse(o=>{o.renderOrder=0});sc.add(esp);
+ /* o chão quase não pega o ambiente (eb .25): a barra lateral refletida nele virava um véu cinza no lado direito do 3/4; o reflexo do carro vem da cópia espelhada */
+ const mChao=S({color:0x050507,metalness:0,roughness:.28,transparent:true,opacity:.88});mChao.userData.eb=.25;
+ const chao=new T.Mesh(new T.PlaneGeometry(60,60),mChao);
+ chao.rotation.x=-Math.PI/2;chao.renderOrder=1;sc.add(chao);
+ let txS=null;
+ /* em file:// a sombra vem como data URI (imagem de file:// suja o WebGL e quebra o upload da textura); sem ela, segue sem sombra */
+ const urlS=await(window.__sombraUrl||Promise.resolve('3d/carro-sombra.png'));
+ try{if(!urlS)throw 0;txS=await new T.TextureLoader().loadAsync(urlS);
+  const sombra=new T.Mesh(new T.PlaneGeometry(.655*4,1.3*4),new T.MeshBasicMaterial({map:txS,blending:T.MultiplyBlending,toneMapped:false,transparent:true}));
+  sombra.rotation.x=-Math.PI/2;sombra.position.y=.002;sombra.renderOrder=2;sc.add(sombra)}catch(e){}
+ if(AB.acabou()){draco.dispose();r.dispose();return}
+
+ /* luz quente por cima da frente (começa em 0) e um preenchimento fraco para a lateral no 3/4 */
+ const spot=new T.SpotLight(0xffc78a,0,12,.42,.75,1.4);spot.position.set(1,3.1,-3.3);spot.target.position.set(.72,.62,-1.75);sc.add(spot,spot.target);
+ const hemi=new T.HemisphereLight(0xdfe4ff,0x050505,0);sc.add(hemi);
+
+ /* brilho: 0,3–1,9 raio .05 (halo curto, LED por LED, sem nuvem em volta da fileira); de 1,9 s em diante raio .2 (.12 no celular), força .5 (.35),
+    limiar .9 e um flash de só 250 ms quando a lente acende. Passam só os LEDs (2,2), a lente (4–5) e os riscos de reflexo fortes; a pintura fica abaixo.
+    Mesma resolução de bloom no celular e no computador (em meia resolução o halo dobrava de tamanho e estourava a tela) */
+ const rt=new T.WebGLRenderTarget(2,2,{type:T.HalfFloatType,samples:mob?0:4});
+ const comp=new EffectComposer(r,rt);comp.addPass(new RenderPass(sc,cam));
+ const LENS_ON=4,SPOT_MAX=13;/* lente constante depois da rampa · luz quente no máximo 60% da anterior (22) */
+ const bloom=new UnrealBloomPass(new T.Vector2(2,2),mob?.6:.7,.05,.85);comp.addPass(bloom);
+ const saida=new OutputPass();comp.addPass(saida);
+ const tam=()=>{const w=innerWidth,h=innerHeight;r.setSize(w,h,false);comp.setPixelRatio(r.getPixelRatio());comp.setSize(w,h);cam.aspect=w/h};
+
+ /* câmera: chaves [t, posição, alvo, roll°, fov horizontal°], ligadas por Hermite/Catmull-Rom (a velocidade continua de um trecho para o outro, nunca para) */
+ /* 0–1,9 perto dos LEDs (roll −8° a −4°) · 3 projetor e capô · 4–5 corre pelo capô até as faixas (roll 0) · 6,2 frente inteira, de baixo · 7–8,6 órbita para 3/4 */
+ const orb=(a,rr,y)=>[rr*Math.sin(a*Math.PI/180),y,-rr*Math.cos(a*Math.PI/180)];
+ const K=[
+  [0,   1.12,.98,-2.30,  .80,.70,-1.40, -8,  36],
+  [1.9, 1.00,.92,-2.50,  .76,.66,-1.55, -4,  38],
+  [3.0,  .86,.93,-2.72,  .66,.65,-1.55, -3.5,40],
+  /* 4–5: a câmera sobe e se afasta um pouco do capô (como nos quadros 05 e 06): farol aceso à esquerda, capô no meio, faixas entrando pela direita */
+  [4.0,  .60,1.08,-3.00,  .50,.68,-1.45, -2.4,42],
+  [4.6,  .36,1.24,-3.22,  .32,.69,-1.45, -1,  43],
+  [5.0,  .14,1.26,-3.30,  .04,.68,-1.40,  0,  44],
+  [6.2,  0,  .66,-5.50,  0,  .50, 0,     0,  48],
+  /* 3/4 mais perto; a mira e o zoom finais são calculados em camera() para o carro ficar centralizado */
+  [7.0, ...orb(18,5.2,.80), 0,.46,0,   0,50],
+  [7.8, ...orb(34,5.3,.86), 0,.43,0,   0,52],
+  [8.6, ...orb(42,5.4,.90), 0,.42,0,   0,52]];
+ const tg=(i,j)=>{const a=K[Math.max(0,i-1)],b=K[Math.min(K.length-1,i+1)];return(b[j]-a[j])/(b[0]-a[0])};
+ const camera=t=>{let i=0;while(i<K.length-2&&t>K[i+1][0])i++;
+  const a=K[i],b=K[i+1],h=b[0]-a[0],s=(t-a[0])/h;
+  const v=j=>{if(s>1)return b[j]+tg(i+1,j)*(t-b[0]);if(s<0)return a[j];const s2=s*s,s3=s2*s;
+   return(2*s3-3*s2+1)*a[j]+(s3-2*s2+s)*h*tg(i,j)+(-2*s3+3*s2)*b[j]+(s3-s2)*h*tg(i+1,j)};
+  const px=v(1),pz=v(3);let lx=v(4),lz=v(6),fh=v(8);
+  /* 6,2 em diante (recuo e 3/4): mira no meio do contorno do carro (os 4 cantos dele vistos da câmera) e ajusta o zoom para ele ocupar ~70% da largura
+     no computador e o máximo que cabe no celular em pé; entra suave (peso 0 em 6,2 s, 1 em 7,1 s), sem tranco */
+  const k3=sm((t-6.2)/.9);
+  if(k3>0){const az=Math.atan2(lx-px,lz-pz);let a0=9,a1=-9;
+   for(const qx of[-1.13,1.13])for(const qz of[-2.27,2.27]){let a=Math.atan2(qx-px,qz-pz)-az;a=Math.atan2(Math.sin(a),Math.cos(a));if(a<a0)a0=a;if(a>a1)a1=a}
+   const am=az+(a0+a1)/2,d=Math.hypot(lx-px,lz-pz),fa=2*Math.atan(Math.tan((a1-a0)/2)/(mob?.92:.7))*180/Math.PI;
+   lx+=(px+Math.sin(am)*d-lx)*k3;lz+=(pz+Math.cos(am)*d-lz)*k3;fh+=(fa-fh)*k3}
+  cam.position.set(px,v(2),pz);cam.up.set(0,1,0);cam.lookAt(lx,v(5),lz);cam.rotateZ(v(7)*Math.PI/180);
+  /* abertura horizontal constante: no celular em pé o carro cabe na largura */
+  cam.fov=2*Math.atan(Math.tan(fh*Math.PI/360)/cam.aspect)*180/Math.PI;cam.updateProjectionMatrix()};
+
+ const cl=x=>x<0?0:x>1?1:x,eo=x=>1-Math.pow(1-cl(x),3),eio=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2},sm=x=>{x=cl(x);return x*x*(3-2*x)};
+ function quadro(t){
+  camera(t);
+  const sai=1-eio((t-7.8)/.8);/* 7,8–8,6: exposição e luzes descem juntas */
+  /* LEDs e lente apagam junto com o carro (sem sobrar um ponto branco embaixo da logo) */
+  const fade=1-cl((t-7.8)/.8),fd=fade*sai;
+  U.uL.value=cl((t-.3)/U.uD.value);U.uI.value=fd;
+  /* 1,9 s: a lente do projetor acende em ~150 ms nos dois faróis e fica constante (o ponto mais forte da cena, sem crescer) */
+  const lente=sm((t-1.9)/.15);mFarol.emissiveIntensity=LENS_ON*lente*fd;
+  mNucleo.color.setScalar(LENS_ON*1.25*lente*fd);
+  mVidroFarol.emissiveIntensity=LENS_ON*lente*fd;
+  const envK=(.3*eo((t-1.95)/1.05)+.7*eio((t-3)/1))*sai;
+  for(const m of envM)m.envMapIntensity=envK*(m.userData.eb||1);
+  /* luz quente: começa em 0 em 1,9 s e sobe com ease-in-out até 4,0 s */
+  const kq=cl((t-1.9)/2.1);spot.intensity=SPOT_MAX*(kq<.5?4*kq*kq*kq:1-Math.pow(-2*kq+2,3)/2)*sai;
+  const sp=eio((t-4)/2.2);spot.target.position.set(.72*(1-sp),.62,-1.75+.15*sp);spot.position.set(1-.85*sp,3.1+.3*sp,-3.3-.6*sp);spot.angle=.42+.36*sp;
+  hemi.intensity=.35*eio((t-4.5)/1.7)*sai;
+  /* 0,3–1,9: halo curto (LED por LED); a partir de 1,9 s base fixa, com flash de 250 ms quando a lente acende */
+  if(t<1.9){bloom.radius=.05;bloom.strength=mob?.6:.7;bloom.threshold=.85}
+  else{const f=t-1.9,flash=(f>0&&f<.25)?Math.sin(f/.25*Math.PI):0;bloom.strength=(mob?.35:.5)+.5*flash;bloom.radius=mob?.12:.2;bloom.threshold=.9}
+  /* exposição fixa em .85 até 3,0 s (o farol aceso não lava a tela); sobe suave a 1 até 4,0 s */
+  r.toneMappingExposure=Math.max(1e-4,(.85+.15*eio((t-3)/1))*sai);
+  esp.visible=t>4.3;
+  cv.style.opacity=(1-sm((t-8.25)/.35)).toFixed(3);
+  comp.render()}
+
+ let morto=false;
+ function destruir(){if(morto)return;morto=true;removeEventListener('resize',tam);
+  const ms=new Set();sc.traverse(x=>{if(x.geometry)x.geometry.dispose();if(x.material)ms.add(x.material)});ms.forEach(m=>m.dispose());
+  env.dispose();if(txS)txS.dispose();bloom.dispose();saida.dispose&&saida.dispose();comp.renderTarget1.dispose();comp.renderTarget2.dispose();draco.dispose();
+  r.dispose();r.forceContextLoss();cv.remove()}
+
+ ab.insertBefore(cv,ab.firstChild);tam();addEventListener('resize',tam);
+ esp.visible=true;r.compile(sc,cam);quadro(0);
+ requestAnimationFrame(()=>AB.iniciar({quadro,destruir}));
 }
 </script>
 </body>
