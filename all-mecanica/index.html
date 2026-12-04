@@ -21,7 +21,7 @@ if(!rm){var c=document.createElement('canvas');if(window.WebGLRenderingContext&&
 if(ab&&H.classList.contains('tem3d')&&window.fetch){
  window.__carroBuf=fetch('3d/carro.glb').then(function(r){if(!r.ok)throw new Error('carro '+r.status);return r.arrayBuffer()});window.__carroBuf.catch(function(){});
  window.__sombraUrl=Promise.resolve('3d/carro-sombra.png');
- ['build/three.module.js','examples/jsm/loaders/GLTFLoader.js','examples/jsm/loaders/DRACOLoader.js','examples/jsm/postprocessing/UnrealBloomPass.js'].forEach(function(p){var l=document.createElement('link');l.rel='modulepreload';l.href='https://cdn.jsdelivr.net/npm/three@0.160.0/'+p;document.head.appendChild(l)})}
+ ['build/three.module.js','examples/jsm/loaders/GLTFLoader.js','examples/jsm/loaders/DRACOLoader.js','examples/jsm/postprocessing/UnrealBloomPass.js','examples/jsm/postprocessing/BokehPass.js','examples/jsm/postprocessing/AfterimagePass.js','examples/jsm/postprocessing/ShaderPass.js','examples/jsm/lights/RectAreaLightUniformsLib.js','examples/jsm/utils/BufferGeometryUtils.js'].forEach(function(p){var l=document.createElement('link');l.rel='modulepreload';l.href='https://cdn.jsdelivr.net/npm/three@0.160.0/'+p;document.head.appendChild(l)})}
 }catch(e){}})();
 </script>
 <style>
@@ -62,13 +62,13 @@ p,figure,blockquote,dl,dd{margin:0}
 .na-capa .topo .bt:active{background:rgba(237,236,233,.16)}
 .na-capa .topo :focus-visible{outline-color:var(--la)}
 /* durante a abertura o topo não aparece; entra com fade junto do botão da capa */
-.ab:not(.topo-on) .topo{opacity:0;visibility:hidden;animation:mostra 0s 11s forwards}
+.ab:not(.topo-on) .topo{opacity:0;visibility:hidden;animation:mostra 0s 8s forwards}
 @keyframes mostra{to{opacity:1;visibility:visible}}
 
-/* abertura: o farol do carro 3D acende LED por LED, a câmera passeia pelo carro, escurece e a logo acende (~10,6 s) */
+/* abertura: o farol do carro 3D acende LED por LED, a câmera passeia pelo carro e o carro se funde na logo (7,6 s) */
 #ab{display:none}
-.ab:not(.pronto) body{overflow:hidden;animation:libera 0s 11s forwards}
-.ab #ab{display:block;position:fixed;inset:0;z-index:90;background:#07070B;cursor:pointer;animation:abfim 0s 11s forwards}
+.ab:not(.pronto) body{overflow:hidden;animation:libera 0s 8s forwards}
+.ab #ab{display:block;position:fixed;inset:0;z-index:90;background:#07070B;cursor:pointer;animation:abfim 0s 8s forwards}
 @keyframes abfim{to{visibility:hidden}}
 @keyframes libera{to{overflow:visible}}
 #ab canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -86,10 +86,10 @@ p,figure,blockquote,dl,dd{margin:0}
 }
 /* durante a abertura a logo fica por cima do overlay, já no lugar final dela na capa (não se mexe no fim) */
 .ab:not(.pronto) .lg{position:relative;z-index:95}
-.ab:not(.pronto):not(.lg-on) .lg{visibility:hidden;animation:vis 0s 11s forwards}
+.ab:not(.pronto):not(.lg-on) .lg{visibility:hidden;animation:vis 0s 8s forwards}
 @keyframes vis{to{visibility:visible}}
-.ab:not(.pronto) .capa .an{opacity:0;animation:mostra 0s 11s forwards}
-/* com o JS rodando, quem libera é o script (o carro pode levar até 5 s para carregar); os 11 s do CSS ficam para o caso de o JS falhar */
+.ab:not(.pronto) .capa .an{opacity:0;animation:mostra 0s 8s forwards}
+/* com o JS rodando, quem libera é o script (o carro pode levar até 5 s para carregar); os 8 s do CSS ficam para o caso de o JS falhar */
 .ab-js:not(.pronto) body,.ab.ab-js #ab,.ab-js:not(.topo-on) .topo,.ab-js:not(.pronto):not(.lg-on) .lg,.ab-js:not(.pronto) .capa .an{animation:none}
 .ab-pulo .lg,.ab-pulo .lg svg,.ab-pulo .capa .an{transition:opacity .3s ease-out,transform .3s ease-out}
 
@@ -313,7 +313,7 @@ fieldset.feito legend b{background:var(--la);border-color:var(--la);color:var(--
 <script>document.body.classList.add('na-capa')</script>
 <div class="faixa">Prévia de proposta feita para a All Mecânica · não é o site oficial</div>
 
-<div id="ab" data-analista-abertura="0.9,2.4,3.6,4.6,5.8,7.2,8.3,9.4,10.8"><button type="button" class="pular" aria-label="Pular a abertura">Pular</button></div>
+<div id="ab" data-analista-abertura="0.7,1.7,2.5,3.0,3.3,4.0,5.0,5.5,5.8,6.1,6.6,7.9"><button type="button" class="pular" aria-label="Pular a abertura">Pular</button></div>
 
 <header class="topo">
  <div class="wrap">
@@ -509,9 +509,10 @@ fieldset.feito legend b{background:var(--la);border-color:var(--la);color:var(--
  new IntersectionObserver(function(es){document.body.classList.toggle('na-capa',es[0].isIntersecting)},{rootMargin:'-'+(topo.offsetHeight||64)+'px 0px 0px 0px'}).observe(capa);
 
  /* Roteiro (t = 0 quando o carro carregou e o 1º quadro foi desenhado; a cena 3D fica no módulo "abertura" lá embaixo):
-    0–0,3 preto · 0,3–1,9 LEDs um por um · 1,9–3 projetor acende, luz quente · 3–4 capô · 4–5 câmera corre pelo capô ·
-    5–6,2 recua · 6,2–7,8 gira para 3/4 · 7,8–8,6 escurece, logo escura aparece · 8,6–9,8 logo acende ·
-    9,8–10,65 fundo vira grafite, abertura sai, entram título, apoio, botão (com o topo) e avaliações. A logo nasce no lugar final. */
+    0–0,2 preto · 0,2–1,3 LEDs um por um · 1,3–2,1 projetor acende, luz quente · 2,1–2,8 luz cresce no capô ·
+    2,8–3,6 câmera corre pelo capô com o brilho atravessando · 3,6–4,5 recua · 4,5–5,6 gira para 3/4 (e continua orbitando) ·
+    5,2–6,4 fade cruzado: o carro sai e a logo entra, mesma curva e mesma duração · 6,2–6,9 um brilho passa pelas letras ·
+    6,9–7,6 abertura sai, entram título, apoio, botão (com o topo) e avaliações. A logo nasce no lugar final e não se mexe. */
  if(H.classList.contains('ab')){
   H.classList.add('ab-js');
   var ab=document.getElementById('ab'),lg=document.getElementById('lg'),pe=document.getElementById('lg-eng'),gir=lg.querySelector('svg'),
@@ -519,25 +520,29 @@ fieldset.feito legend b{background:var(--la);border-color:var(--la);color:var(--
   try{history.scrollRestoration='manual';scrollTo(0,0)}catch(e){}
   var cl=function(x){return x<0?0:x>1?1:x},eo=function(x){x=cl(x);return 1-Math.pow(1-x,3)},eio=function(x){x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
   var cor=function(a,b,k){return 'rgb('+Math.round(a[0]+(b[0]-a[0])*k)+','+Math.round(a[1]+(b[1]-a[1])*k)+','+Math.round(a[2]+(b[2]-a[2])*k)+')'};
-  var MARROM=[58,30,8],LARANJA=[247,148,29],PRETO=[7,7,11],GRAF=[30,31,34];
+  var APAG=[128,70,14],LARANJA=[247,148,29],PRETO=[7,7,11],GRAF=[30,31,34];
   var visto=function(){try{sessionStorage.setItem('all-ab','1')}catch(e){}};
   /* logo e capa em cada instante */
   var logo=function(t){
-   var a=cl((t-7.8)/.8),ea=eo(a),eb=eio((t-8.6)/1.2);
-   /* 7,8–8,6: nasce escura, só o contorno das letras pega luz, engrenagem marrom-escura */
-   lg.style.opacity=ea.toFixed(3);
-   lg.style.setProperty('--vl',(.84*(1-eb)).toFixed(3));
-   lg.style.setProperty('--st',(.62*ea*(1-eb)).toFixed(3));
-   /* 8,6–9,8: o brilho metálico passa da esquerda para a direita e a engrenagem vai ao laranja, com o brilho suave em volta */
-   lg.style.setProperty('--bp',(100*(1-eb)).toFixed(2)+'%');
-   var c=cor(MARROM,LARANJA,eb);pe.style.fill=c;pe.style.stroke=c;
-   gir.style.filter='drop-shadow(0 0 14px rgba(247,148,29,'+(.45*eb).toFixed(3)+'))';
-   gir.style.transform='rotate('+(-50*(1-eo((t-7.8)/2))).toFixed(2)+'deg)';
-   /* 9,8–10,65: fundo vira a cor da capa, a abertura sai e o texto entra em sequência embaixo da logo */
-   ab.style.backgroundColor=cor(PRETO,GRAF,eio((t-9.8)/.2));
-   ab.style.opacity=(1-eio((t-9.95)/.2)).toFixed(3);
-   seq.forEach(function(el,i){var s=eo((t-10-i*.1)/.35);el.style.opacity=s.toFixed(3);el.style.transform='translateY('+(10*(1-s)).toFixed(2)+'px)'});
-   if(!topoOn&&t>=10.2){topoOn=true;H.classList.add('topo-on')}};
+   /* 5,2–6,4: fade cruzado com o carro (mesma curva ease-in-out e mesma duração do canvas no módulo 3D):
+      a logo já nasce em cinza metálico, opacidade 0→1, desfoque 10px→0, escala 1,05→1; engrenagem do laranja apagado ao #F7941D */
+   var k=eio((t-5.2)/1.2);
+   lg.style.opacity=k.toFixed(3);
+   lg.style.filter=k<1?'blur('+(10*(1-k)).toFixed(2)+'px)':'none';
+   lg.style.transform=k<1?'scale('+(1.05-.05*k).toFixed(4)+')':'none';
+   lg.style.setProperty('--vl','0');lg.style.setProperty('--st','0');
+   /* 6,2–6,9: um único brilho metálico passa pelas letras da esquerda para a direita */
+   lg.style.setProperty('--bp',(100*(1-eio((t-6.2)/.7))).toFixed(2)+'%');
+   var c=cor(APAG,LARANJA,k);pe.style.fill=c;pe.style.stroke=c;
+   /* o brilho da engrenagem cresce no fim do fade e assenta até 6,9 s */
+   var bb=Math.sin(Math.PI*cl((t-6.1)/.8)),gw=.45*eio((t-5.6)/.8)+.18*bb;
+   gir.style.filter='drop-shadow(0 0 '+(14+6*bb).toFixed(1)+'px rgba(247,148,29,'+gw.toFixed(3)+'))';
+   gir.style.transform='rotate('+(-40*(1-eo((t-5.2)/1.7))).toFixed(2)+'deg)';
+   /* 6,5–7,6: fundo vira a cor da capa, a abertura sai e o texto entra em sequência embaixo da logo */
+   ab.style.backgroundColor=cor(PRETO,GRAF,eio((t-6.5)/.4));
+   ab.style.opacity=(1-eio((t-6.85)/.25)).toFixed(3);
+   seq.forEach(function(el,i){var s=eo((t-6.9-i*.12)/.34);el.style.opacity=s.toFixed(3);el.style.transform='translateY('+(10*(1-s)).toFixed(2)+'px)'});
+   if(!topoOn&&t>=7.15){topoOn=true;H.classList.add('topo-on')}};
   var limpar=function(){if(fim)return;fim=true;cancelAnimationFrame(raf);tm.forEach(clearTimeout);visto();
    if(cena){var c=cena;cena=null;try{c.destruir()}catch(e){}}
    ab.style.opacity='0';H.classList.add('pronto','topo-on');
@@ -548,16 +553,16 @@ fieldset.feito legend b{background:var(--la);border-color:var(--la);color:var(--
   var pular=function(){if(fim)return;H.classList.add('ab-pulo');ab.style.transition='opacity .3s ease-out';limpar();
    setTimeout(function(){H.classList.remove('ab-pulo')},450)};
   var loop=function(now){if(fim)return;var t=(now-t0)/1000;
-   try{if(cena){if(t<8.65)cena.quadro(t);else{var c=cena;cena=null;c.destruir()}}logo(t)}catch(e){console.warn(e);pular();return}
-   if(t>=10.65){limpar();return}raf=requestAnimationFrame(loop)};
+   try{if(cena){if(t<6.45)cena.quadro(t);else{var c=cena;cena=null;c.destruir()}}logo(t)}catch(e){console.warn(e);pular();return}
+   if(t>=7.6){limpar();return}raf=requestAnimationFrame(loop)};
   var rodar=function(ini,c){comecou=true;cena=c||null;t0=performance.now()-ini*1000;window.__aberturaInicio=t0;
    logo(ini);H.classList.add('lg-on');
-   tm.push(setTimeout(visto,1500));tm.push(setTimeout(pular,(10.65-ini)*1000+3000));
+   tm.push(setTimeout(visto,1500));tm.push(setTimeout(pular,(7.6-ini)*1000+3000));
    raf=requestAnimationFrame(loop)};
-  /* o módulo do carro chama iniciar() quando desenhou o 1º quadro; sem carro em 5 s, sem WebGL ou com erro: falhar() vai direto para a logo (7,8 s) */
+  /* o módulo do carro chama iniciar() quando desenhou o 1º quadro; sem carro em 5 s, sem WebGL ou com erro: falhar() vai direto para a logo (5,2 s) */
   window.__AB={acabou:function(){return fim||comecou},
    iniciar:function(c){if(fim||comecou){try{c.destruir()}catch(e){}return}rodar(0,c)},
-   falhar:function(){if(fim||comecou)return;rodar(7.8)}};
+   falhar:function(){if(fim||comecou)return;rodar(5.2)}};
   tm.push(setTimeout(function(){window.__AB.falhar()},5000));
   if(!H.classList.contains('tem3d'))Promise.race([document.fonts?document.fonts.ready:Promise.resolve(),new Promise(function(r){setTimeout(r,400)})]).then(function(){window.__AB.falhar()});
   ['pointerdown','keydown','wheel','touchstart'].forEach(function(t){addEventListener(t,pular,{passive:true,once:true})});
@@ -752,7 +757,7 @@ const H=document.documentElement,AB=window.__AB;
 if(AB&&H.classList.contains('ab')&&H.classList.contains('tem3d'))abertura().catch(e=>{console.warn(e);const c=document.querySelector('#ab canvas');if(c)c.remove();AB.falhar()});
 
 async function abertura(){
- const [T,{GLTFLoader},{DRACOLoader},{EffectComposer},{RenderPass},{UnrealBloomPass},{OutputPass}]=await Promise.all(['three','three/addons/loaders/GLTFLoader.js','three/addons/loaders/DRACOLoader.js','three/addons/postprocessing/EffectComposer.js','three/addons/postprocessing/RenderPass.js','three/addons/postprocessing/UnrealBloomPass.js','three/addons/postprocessing/OutputPass.js'].map(u=>import(u)));
+ const [T,{GLTFLoader},{DRACOLoader},{EffectComposer},{RenderPass},{UnrealBloomPass},{OutputPass},{ShaderPass},{AfterimagePass},{BokehPass},{RectAreaLightUniformsLib},BGU]=await Promise.all(['three','three/addons/loaders/GLTFLoader.js','three/addons/loaders/DRACOLoader.js','three/addons/postprocessing/EffectComposer.js','three/addons/postprocessing/RenderPass.js','three/addons/postprocessing/UnrealBloomPass.js','three/addons/postprocessing/OutputPass.js','three/addons/postprocessing/ShaderPass.js','three/addons/postprocessing/AfterimagePass.js','three/addons/postprocessing/BokehPass.js','three/addons/lights/RectAreaLightUniformsLib.js','three/addons/utils/BufferGeometryUtils.js'].map(u=>import(u)));
  if(AB.acabou())return;
  const draco=new DRACOLoader().setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/draco/gltf/');draco.preload();
  const buf=await(window.__carroBuf||fetch('3d/carro.glb').then(r=>{if(!r.ok)throw new Error('carro '+r.status);return r.arrayBuffer()}));
@@ -763,34 +768,83 @@ async function abertura(){
  const mob=Math.min(innerWidth,innerHeight)<700||matchMedia('(pointer:coarse)').matches;
  const r=new T.WebGLRenderer({canvas:cv,antialias:false,powerPreference:'high-performance'});
  r.setPixelRatio(Math.min(devicePixelRatio,mob?1.25:1.5));r.toneMapping=T.ACESFilmicToneMapping;r.outputColorSpace=T.SRGBColorSpace;r.setClearColor(0x07070b,1);
+ RectAreaLightUniformsLib.init();/* softboxes de estúdio (RectAreaLight) */
  /* fundo preto como no vídeo; a névoa é da mesma cor do fundo (#07070B) e começa a 7 m: só apaga o chão lá longe, nunca clareia nada perto da câmera */
  const sc=new T.Scene();sc.background=new T.Color(0x07070b);sc.fog=new T.Fog(0x07070b,7,17);
  const cam=new T.PerspectiveCamera(40,1,.05,60);
 
- /* estúdio escuro: o reflexo vem de barras de luz branca finas (0,04 m) e compridas, deitadas na largura do carro (eixo comprido em x), por cima e na frente:
-    no capô viram riscos finos que cruzam de lado a lado, por cima das faixas pretas. As barras só existem na cena do reflexo (scene.environment),
-    nunca na cena que a câmera vê: o fundo continua preto. Ambiente gerado sem desfoque (sigma 0) para o risco sair nítido */
- const es=new T.Scene();es.background=new T.Color(0x030304);
- const luzBarra=(w,h,d,x,y,z,k)=>{const m=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshBasicMaterial({color:new T.Color(k,k,k)}));m.position.set(x,y,z);es.add(m)};
- for(const z of[-3.5,-1.5,.5,2.5])luzBarra(8,.04,.04,0,3.2,z,8);
- luzBarra(8,.04,.04,0,2.3,-5.2,9);
- for(const x of[-5,5])luzBarra(.04,.04,8,x,1.5,0,4);
- luzBarra(12,.02,12,0,8,0,.12);
- const pm=new T.PMREMGenerator(r),env=pm.fromScene(es,0).texture;pm.dispose();sc.environment=env;
- es.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose()}});
+ /* estúdio escuro: o reflexo vem de softboxes largas de borda macia (planos de 0,6–0,8 m × 7 m, textura com perfil gaussiano na largura:
+    centro claro, borda chegando a zero, pontas apagando), por cima, na frente e dos lados. No capô viram faixas largas e macias que deslizam
+    seguindo a curva da lataria, sem o degrau dos triângulos que o risco fino de 0,04 m mostrava. Só existem na cena do reflexo (scene.environment):
+    o fundo continua preto. O PMREM ainda borra um pouco (sigma .03). O lado −x fica mais fraco que o +x: um lado do carro mais escuro */
+ const es=new T.Scene();es.background=new T.Color(0x020203);
+ const txSoft=(()=>{const W=256,Hh=64,c=document.createElement('canvas');c.width=W;c.height=Hh;const x=c.getContext('2d'),im=x.createImageData(W,Hh),d=im.data,sg=.17,g0=Math.exp(-.5*Math.pow(.5/sg,2));
+  for(let j=0;j<Hh;j++){const v=(j+.5)/Hh-.5,gv=Math.max(0,(Math.exp(-.5*v*v/(sg*sg))-g0)/(1-g0));
+   for(let i=0;i<W;i++){const u=(i+.5)/W,e=Math.min(u,1-u)/.16,fu=e>=1?1:e*e*(3-2*e),k=Math.round(255*gv*fu),o=4*(j*W+i);d[o]=d[o+1]=d[o+2]=k;d[o+3]=255}}
+  x.putImageData(im,0,0);return new T.CanvasTexture(c)})();/* sem colorSpace: o perfil gaussiano entra linear */
+ const softbox=(w,h,x,y,z,rx,ry,k)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:txSoft,color:new T.Color(k,k,k),side:T.DoubleSide}));m.position.set(x,y,z);m.rotation.set(rx,ry,0);es.add(m)};
+ for(const z of[-3.5,-1.5,.5,2.5])softbox(7,.7,0,3.2,z,Math.PI/2,0,2.2);
+ softbox(7,.8,0,2.3,-5.2,0,0,1.45);/* a mais baixa e frontal, 40% mais fraca: é a que reflete na borda da frente do capô e no para-choque */
+ softbox(7,.8,5,1.5,0,0,-Math.PI/2,1.3);softbox(7,.8,-5,1.5,0,0,Math.PI/2,.45);
+ /* "teto de luz" do estúdio: painel grande e bem fraco, claro no meio e apagando nas bordas (só tira o preto chapado do teto, não enche o carro de luz) */
+ const degrade=(a,b,m=.55)=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),g=x.createRadialGradient(64,64,2,64,64,64);
+  g.addColorStop(0,a);g.addColorStop(m,b);g.addColorStop(1,'#000');x.fillStyle=g;x.fillRect(0,0,128,128);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;return t};
+ const txTeto=degrade('#fff','#3a3a3a');
+ const teto=new T.Mesh(new T.PlaneGeometry(9,9),new T.MeshBasicMaterial({map:txTeto,color:new T.Color(.07,.07,.07),side:T.DoubleSide}));teto.rotation.x=Math.PI/2;teto.position.y=6;es.add(teto);
+ const pm=new T.PMREMGenerator(r),env=pm.fromScene(es,.03).texture;pm.dispose();sc.environment=env;
+ es.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose()}});txTeto.dispose();txSoft.dispose();
 
  /* materiais: o arquivo vem todo cinza fosco */
  const envM=[],S=(o,f)=>{const m=new(f?T.MeshPhysicalMaterial:T.MeshStandardMaterial)(o);envM.push(m);return m};
- const mCorpo=S({color:0xefae08,metalness:.35,roughness:.18,clearcoat:1,clearcoatRoughness:.02,envMapIntensity:1.2},1);mCorpo.userData.eb=1.2;/* reflexo nítido (eb = força do ambiente nesta pintura) */
- /* faixas pretas do vídeo: central estreita (|x| < 0,025) + vão amarelo + duas largas (0,05 < |x| < 0,19), no eixo da largura do carro */
- mCorpo.onBeforeCompile=s=>{
-  s.vertexShader='varying float vLarg;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvLarg=(modelMatrix*vec4(transformed,1.)).x;');
-  s.fragmentShader='varying float vLarg;\n'+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
-  float ax=abs(vLarg),aa=max(fwidth(ax),1e-4);
-  float fx=1.-smoothstep(.025-aa,.025+aa,ax);
-  fx=max(fx,smoothstep(.05-aa,.05+aa,ax)*(1.-smoothstep(.19-aa,.19+aa,ax)));
-  diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.0034,.0034,.0037),fx);`)};
- const mVidro=S({color:0x0b0b0d,roughness:0,metalness:0,transparent:true,opacity:.15,depthWrite:false});
+ /* tinta metálica: flocos = normalMap de ruído fino (512 px, repetido a cada 25 cm), só na base; o verniz (clearcoat) por cima continua liso */
+ const flocos=(()=>{const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d'),im=x.createImageData(512,512),d=im.data;
+  for(let i=0;i<d.length;i+=4){const a=Math.random()*6.2832,m=Math.random();d[i]=128+Math.cos(a)*m*110;d[i+1]=128+Math.sin(a)*m*110;d[i+2]=255;d[i+3]=255}
+  x.putImageData(im,0,0);const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=Math.min(8,r.capabilities.getMaxAnisotropy());return t})();
+ const mCorpo=S({color:0xf0b400,metalness:.42,roughness:.3,clearcoat:1,clearcoatRoughness:.07,normalMap:flocos,normalScale:new T.Vector2(.08,.08),envMapIntensity:1},1);mCorpo.userData.eb=1;
+ mCorpo.extensions={derivatives:true};
+ /* brilho que atravessa o capô (2,75–3,7 s): uma softbox passando. Faixa larga e macia (perfil gaussiano, sigma .2 m ≈ 0,45 m de largura no capô,
+    forte só no centro) que corre em x no sentido contrário ao da câmera. Para não mostrar os triângulos, usa uma normal suavizada
+    (70% da normal ideal do capô, eixo y inclinado para a frente, + 30% da normal da malha); a posição da faixa vem quase toda do x do mundo
+    (70%) e um pouco do reflexo (30%, dá o deslize com a câmera); o Fresnel vem do ângulo da câmera. A RectAreaLight `barra` acompanha a mesma posição */
+ const UB={uBx:{value:-9},uBy:{value:2.6},uBz:{value:new T.Vector2(-3.2,6)},uBw:{value:.17},uBc:{value:0}};/* sigma .17 m: faixa de ~0,4 m no capô */
+ /* faixas pretas do vídeo: central estreita (|y| < 0,025) + vão amarelo + duas largas (0,05 < |y| < 0,19), no eixo da largura do carro.
+    Uma máscara única (mS, distância com sinal até a borda e smoothstep de ±fwidth: borda de 1 px em qualquer distância) vale para tudo:
+    a cor vai do amarelo ao preto #0a0a0a por mix(amarelo, preto, mS) e a MESMA mS leva metalness, roughness e clearcoat. Nenhuma cor no meio.
+    Faixa de brilho do capô: só no capô plano (some entre |x| 0,45 e 0,62, não sobe no para-lama), teto de 1,25 (clara no meio, sem virar branco nem creme) */
+ mCorpo.onBeforeCompile=s=>{Object.assign(s.uniforms,UB);
+  /* vLocal: posição na carroceria em metros, com .y = largura do carro (o x do mundo; a carroceria está centrada em x = 0) */
+  s.vertexShader='varying vec3 vWb;varying vec3 vLocal;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvWb=(modelMatrix*vec4(transformed,1.)).xyz;vLocal=vec3(vWb.z,vWb.x,vWb.y);');
+  s.fragmentShader='varying vec3 vWb;varying vec3 vLocal;uniform float uBx,uBy,uBw,uBc;uniform vec2 uBz;\n'+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+  float ay=abs(vLocal.y);float d1=ay-.025;float d2=max(.05-ay,ay-.19);float dS=min(d1,d2);
+  float wS=max(fwidth(dS),1e-6);float mS=1.-smoothstep(-wS,wS,dS);
+  diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.003),mS);`).replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
+  roughnessFactor=mix(roughnessFactor,.25,mS);
+  float kFr=1.-smoothstep(-2.08,-1.92,vWb.z);
+  roughnessFactor=mix(roughnessFactor,.55,kFr);`).replace('#include <metalnessmap_fragment>',`#include <metalnessmap_fragment>
+  metalnessFactor=mix(metalnessFactor,0.,mS);`).replace('#include <lights_physical_fragment>',`#include <lights_physical_fragment>
+  #ifdef USE_CLEARCOAT
+  material.clearcoat=mix(material.clearcoat,1.,mS);
+  material.clearcoatRoughness=mix(material.clearcoatRoughness,.05,mS);
+  material.clearcoatRoughness=mix(material.clearcoatRoughness,.32,kFr);
+  #endif`).replace('#include <opaque_fragment>',`if(uBc>0.){
+   #ifdef USE_CLEARCOAT
+   vec3 nB=clearcoatNormal;
+   #else
+   vec3 nB=normal;
+   #endif
+   vec3 nW=normalize((vec4(nB,0.)*viewMatrix).xyz),vV=normalize(cameraPosition-vWb);
+   vec3 nS=normalize(mix(vec3(0.,.985,-.17),nW,.3)),rR=reflect(-vV,nS);
+   if(rR.y>.02&&nW.y>.3){vec3 hB=vWb+rR*((uBy-vWb.y)/rR.y);
+    float xB=mix(vWb.x,hB.x,.3),dB=xB-uBx;
+    float mB=exp(-.5*dB*dB/(uBw*uBw))*smoothstep(.3,.75,nW.y)*smoothstep(uBz.x,uBz.x+.5,hB.z)*(1.-smoothstep(uBz.y-.5,uBz.y,hB.z));
+    mB *= 1. - smoothstep(.45, .62, abs(hB.x));
+    /* a faixa não sobe no para-lama: recorte pelo ponto no plano da luz (hB, acima) e também pelo ponto da pintura (vWb) */
+    mB*=1.-smoothstep(.45,.62,abs(vWb.x));
+    float fB=.04+.96*pow(1.-clamp(dot(nS,vV),0.,1.),5.);
+    vec3 oB=outgoingLight;outgoingLight=min(oB+uBc*mB*fB,max(oB,vec3(1.25)));}}
+  #include <opaque_fragment>`)};
+ /* vidros: reflexo largo e fraco (rugosidade .08, ambiente a 45%), sem risco fino no para-brisa */
+ const mVidro=S({color:0x0b0b0d,roughness:.08,metalness:0,transparent:true,opacity:.15,depthWrite:false});mVidro.userData.eb=.45;
  /* o brilho sai só do disco da lente: emissivo recortado num círculo (raio uLr) em volta do centro de cada lente (uLa / uLb, em x e y do mundo),
     só na frente do carro (z < −1,4). Sem recorte retangular: o resto do vidro e da carcaça do farol não emite. |y| deixa a lente do reflexo no chão acender junto */
  const UL={uLa:{value:new T.Vector2(.71,.61)},uLb:{value:new T.Vector2(-.71,.61)},uLr:{value:.035}};
@@ -799,7 +853,7 @@ async function abertura(){
   s.fragmentShader='uniform vec2 uLa,uLb;uniform float uLr;varying vec3 vWq;\n'+s.fragmentShader.replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
   vec2 q2=vec2(vWq.x,abs(vWq.y));
   totalEmissiveRadiance*=step(vWq.z,-1.4)*(1.-smoothstep(uLr*.8,uLr,min(distance(q2,uLa),distance(q2,uLb))));`)};
- /* lente redonda do projetor: a partir de 1,9 s vira o ponto mais forte da cena (disco branco, o bloom faz um halo curto) */
+ /* lente redonda do projetor: a partir de 1,3 s vira o ponto mais forte da cena (disco branco, o bloom faz um halo curto) */
  const mVidroFarol=S({color:0x1a1a1e,roughness:0,metalness:0,transparent:true,opacity:.3,depthWrite:false,emissive:0xffffff,emissiveIntensity:0});
  mVidroFarol.onBeforeCompile=soFrente;
  const mCromo=S({color:0xe8e8ea,metalness:1,roughness:.15}),mRoda=S({color:0xa0a0a4,metalness:1,roughness:.35});
@@ -830,6 +884,29 @@ async function abertura(){
   const dentro=i=>{v.fromBufferAttribute(p,i).applyMatrix4(mw);return caixas.some(b=>b.containsPoint(v))};
   for(let i=0;i<idx.length;i+=3)if(!(dentro(idx[i])&&dentro(idx[i+1])&&dentro(idx[i+2])))novo.push(idx[i],idx[i+1],idx[i+2]);
   g.setIndex(novo)}
+ /* normais refeitas (pintura e cromado, depois do apagaTri): apaga normal e tangent, solda os vértices (1e-4) e refaz com vinco de 35°:
+    quinas acima de 35° continuam vivas, o resto fica liso. As softboxes largas do ambiente fazem o resto (o risco fino mostrava cada triângulo) */
+ const vinco=o=>{const g0=o.geometry,g1=g0.clone();g1.deleteAttribute('normal');g1.deleteAttribute('tangent');
+  const g2=BGU.mergeVertices(g1,1e-4),g=BGU.toCreasedNormals(g2,35*Math.PI/180);if(g2!==g)g2.dispose();g1.dispose();o.geometry=g};
+ /* UV dos flocos: projeção pelo eixo dominante da normal, em metros (escala do mundo), 4 repetições por metro */
+ function uvFlocos(o){const g=o.geometry,p=g.attributes.position,n=g.attributes.normal;if(!n)return;
+  const k=4*o.matrixWorld.getMaxScaleOnAxis(),uv=new Float32Array(p.count*2);
+  for(let i=0;i<p.count;i++){const ax=Math.abs(n.getX(i)),ay=Math.abs(n.getY(i)),az=Math.abs(n.getZ(i));let u,v;
+   if(ay>=ax&&ay>=az){u=p.getX(i);v=p.getZ(i)}else if(ax>=az){u=p.getZ(i);v=p.getY(i)}else{u=p.getX(i);v=p.getY(i)}
+   uv[2*i]=u*k;uv[2*i+1]=v*k}
+  g.setAttribute('uv',new T.BufferAttribute(uv,2))}
+ /* escudos (yellow_trim): em vez de esconder (ficava um buraco escuro no bico do capô), viram uma placa lisa na cor da carroceria,
+    achatada no plano médio de cada escudo (capô, para-lama direito, para-lama esquerdo): sem relevo, sem marca */
+ function achata(o){let g=o.geometry;g=g.index?g.toNonIndexed():g.clone();
+  const p=g.attributes.position,mw=o.matrixWorld,inv=mw.clone().invert(),gr={},a=new T.Vector3(),b=new T.Vector3(),c=new T.Vector3(),n=new T.Vector3(),m=new T.Vector3();
+  const reg=v=>v.z<-1.4&&Math.abs(v.x)<.45?'c':v.x>=0?'d':'e',rg=new Array(p.count/3);
+  for(let i=0;i+2<p.count;i+=3){a.fromBufferAttribute(p,i).applyMatrix4(mw);b.fromBufferAttribute(p,i+1).applyMatrix4(mw);c.fromBufferAttribute(p,i+2).applyMatrix4(mw);
+   m.copy(a).add(b).add(c).multiplyScalar(1/3);const k=reg(m);rg[i/3]=k;const o2=gr[k]||(gr[k]={c:new T.Vector3(),n:new T.Vector3(),w:0});
+   n.subVectors(b,a).cross(c.clone().sub(a));const ar=n.length();o2.n.add(n);o2.c.addScaledVector(m,ar);o2.w+=ar}
+  for(const k in gr){const o2=gr[k];if(o2.w>0)o2.c.multiplyScalar(1/o2.w);o2.n.normalize()}
+  for(let i=0;i<p.count;i++){const o2=gr[rg[Math.floor(i/3)]];if(!o2||o2.n.lengthSq()<.5)continue;
+   a.fromBufferAttribute(p,i).applyMatrix4(mw);a.addScaledVector(o2.n,-a.clone().sub(o2.c).dot(o2.n)).applyMatrix4(inv);p.setXYZ(i,a.x,a.y,a.z)}
+  g.deleteAttribute('normal');g.computeVertexNormals();o.geometry.dispose();o.geometry=g;o.material=mCorpo;o.visible=true;uvFlocos(o)}
 
  /* LEDs um por um: ilhas de triângulos (union-find), centro de cada LED, separa por lado e ordena da ponta da frente para trás */
  function prepLeds(ms){let nMax=2;const w=new T.Vector3();
@@ -856,18 +933,22 @@ async function abertura(){
    g.setAttribute('aOrdem',new T.BufferAttribute(aO,1))}
   return nMax}
 
- const car=gltf.scene;car.updateMatrixWorld(true);const leds=[];
+ const car=gltf.scene;car.updateMatrixWorld(true);const leds=[],trims=[];
+ const ehTrim=o=>{for(let p=o;p;p=p.parent)if(/^yellow_trim/.test(p.name))return true;return false};
  car.traverse(o=>{
-  if(/^yellow_trim/.test(o.name)){o.visible=false;return}/* escudos do capô e dos para-lamas */
   if(!o.isMesh)return;
+  if(ehTrim(o)){trims.push(o);return}/* escudos do capô e dos para-lamas: achatados depois, na cor da carroceria */
   const nome=o.material&&o.material.name||'';
   if(nome==='Turn_Signal_LED')leds.push(o);
   if(/^centre/.test(o.name))o.material=mMiolo;/* miolo das rodas, sem o escudo */
   else if(/^lights/.test(o.name)&&!/Glass/.test(nome))o.material=mFarol;
   else o.material=TROCA[nome]||mPlast;
   if(/^chrome/.test(o.name))apagaTri(o);
+  if(o.material===mCorpo||o.material===mCromo)vinco(o);
+  if(o.material===mCorpo)uvFlocos(o);
   if(o.material.transparent)o.renderOrder=3});
- U.uD.value=Math.min(1.55,Math.max(.5,(prepLeds(leds)-1)*.08));/* ~80 ms entre um LED e outro */
+ trims.forEach(o=>{try{achata(o)}catch(e){o.visible=false}});
+ U.uD.value=Math.min(1.1,Math.max(.4,(prepLeds(leds)-1)*.055));/* ~55 ms entre um LED e outro, a fileira inteira dentro de 0,2–1,3 s */
  /* centro e raio de cada lente do projetor: tirados da malha que for redonda e pequena (projetor `lights`, senão o vidro Projector_Glass);
     se nenhuma for (caixa grande ou retangular), usa o ponto do projetor (x ±0,71, y 0,61, z −1,85). O recorte do emissivo (UL) e o miolo branco usam esse disco */
  {const vv=new T.Vector3(),bx={f:{1:new T.Box3(),[-1]:new T.Box3()},g:{1:new T.Box3(),[-1]:new T.Box3()}};
@@ -881,11 +962,29 @@ async function abertura(){
    c.z+=.008;const n=new T.Mesh(new T.SphereGeometry(rr*.8,24,12),mNucleo);n.scale.z=.35;n.position.copy(car.worldToLocal(c));car.add(n)}
   UL.uLr.value=rMax}
  sc.add(car);
+ /* contorno real do carro visto de cima (o x mais aberto de cada lado em 32 fatias de z): no celular em pé, a vista de frente mede a largura por ele.
+    zW = primeira fatia, vindo da frente, em que a lateral chega a 95% da largura cheia (plano onde se mede a distância da chave de 4,5 s) */
+ const SIL=[],CX=[[-1.13,-2.27],[-1.13,2.27],[1.13,-2.27],[1.13,2.27]];let zW=-1.3;
+ {const NB=32,mx=new Float32Array(NB).fill(-9),mn=new Float32Array(NB).fill(9),zx=new Float32Array(NB),zn=new Float32Array(NB),w=new T.Vector3();
+  car.updateMatrixWorld(true);
+  car.traverse(o=>{if(!o.isMesh||!o.visible)return;const p=o.geometry.attributes.position;
+   for(let i=0;i<p.count;i++){w.fromBufferAttribute(p,i).applyMatrix4(o.matrixWorld);const b=Math.min(NB-1,Math.max(0,Math.floor((w.z+2.3)/4.6*NB)));
+    if(w.x>mx[b]){mx[b]=w.x;zx[b]=w.z}if(w.x<mn[b]){mn[b]=w.x;zn[b]=w.z}}});
+  let hm=0;for(let b=0;b<NB;b++){if(mx[b]>-9){SIL.push([mx[b],zx[b]]);hm=Math.max(hm,mx[b])}if(mn[b]<9){SIL.push([mn[b],zn[b]]);hm=Math.max(hm,-mn[b])}}
+  for(let b=0;b<NB;b++)if(Math.max(mx[b],-mn[b])>=.95*hm){zW=(b+.5)/NB*4.6-2.3;break}}
 
  /* chão preto brilhante e reflexo fraco: cópia espelhada do carro por baixo do chão semitransparente */
  const esp=car.clone();esp.scale.y=-1;esp.traverse(o=>{o.renderOrder=0});sc.add(esp);
- /* o chão quase não pega o ambiente (eb .25): a barra lateral refletida nele virava um véu cinza no lado direito do 3/4; o reflexo do carro vem da cópia espelhada */
- const mChao=S({color:0x050507,metalness:0,roughness:.28,transparent:true,opacity:.88});mChao.userData.eb=.25;
+ /* o chão quase não pega o ambiente (eb .12, sem véu cinza em volta do carro); o reflexo do carro vem da cópia espelhada */
+ const mChao=S({color:0x08080a,metalness:0,roughness:.3,transparent:true,opacity:.8});mChao.userData.eb=.05;/* reflexo do ambiente no chão a ~0,05: as softboxes não desenham mancha no chão do 3/4 */
+ /* o reflexo do carro some aos poucos conforme se afasta dos pneus: o chão fica mais opaco fora da pegada do carro */
+ mChao.onBeforeCompile=s=>{s.vertexShader='varying vec3 vWf;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvWf=(modelMatrix*vec4(transformed,1.)).xyz;');
+  s.fragmentShader='varying vec3 vWf;\n'+s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\nvec2 qF=max(abs(vWf.xz)-vec2(1.,2.15),0.);diffuseColor.a=mix(.8,1.,smoothstep(0.,1.1,length(qF)));').replace('#include <lights_fragment_end>',`#include <lights_fragment_end>
+  reflectedLight.directSpecular=min(reflectedLight.directSpecular*.04,vec3(.012));
+  reflectedLight.directDiffuse=min(reflectedLight.directDiffuse,vec3(.012));
+  reflectedLight.indirectSpecular=min(reflectedLight.indirectSpecular,vec3(.03));`)};
+ /* o chão não devolve o brilho especular das luzes (faróis e softboxes): eram as elipses brancas em pé na frente do carro e o leque à direita no 3/4.
+    O brilho dos faróis no chão vem só da mancha (mMancha), com o pico controlado */
  const chao=new T.Mesh(new T.PlaneGeometry(60,60),mChao);
  chao.rotation.x=-Math.PI/2;chao.renderOrder=1;sc.add(chao);
  let txS=null;
@@ -896,87 +995,163 @@ async function abertura(){
   sombra.rotation.x=-Math.PI/2;sombra.position.y=.002;sombra.renderOrder=2;sc.add(sombra)}catch(e){}
  if(AB.acabou()){draco.dispose();r.dispose();return}
 
- /* luz quente por cima da frente (começa em 0) e um preenchimento fraco para a lateral no 3/4 */
- const spot=new T.SpotLight(0xffc78a,0,12,.42,.75,1.4);spot.position.set(1,3.1,-3.3);spot.target.position.set(.72,.62,-1.75);sc.add(spot,spot.target);
+ /* luz quente por cima da frente (começa em 0), menos laranja (a pintura perto do farol já sai amarela, não bronze), e um preenchimento fraco para o 3/4 */
+ const spot=new T.SpotLight(0xffdcae,0,12,.42,.75,1.4);spot.position.set(1,3.1,-3.3);spot.target.position.set(.72,.62,-1.75);sc.add(spot,spot.target);
  const hemi=new T.HemisphereLight(0xdfe4ff,0x050505,0);sc.add(hemi);
+ /* estúdio escuro (low-key): softboxes compridas e largas (RectAreaLight) por cima e dos lados, só a partir do recuo; o carro aparece pelas bordas de luz.
+    `barra` é a softbox que anda por cima do capô em 2,75–3,7 s (mesma posição do reflexo no verniz, UB) */
+ const caixa=(w,h,x,y,z,rx,ry)=>{const l=new T.RectAreaLight(0xffffff,0,w,h);l.position.set(x,y,z);l.rotation.set(rx,ry,0);sc.add(l);return l};
+ const sbTopo=caixa(3.2,.8,0,3.2,-.6,-Math.PI/2,0),sbDir=caixa(4.4,.8,3.4,1.1,0,0,Math.PI/2),sbEsq=caixa(4.4,.8,-3.4,1.1,0,0,-Math.PI/2);/* largas (0,8 m): borda de luz macia */
+ const barra=caixa(.5,9,0,2.6,1.4,-Math.PI/2,0);/* softbox larga (0,5 m): brilho macio na pintura, sem risco fino */
+ /* faróis no chão: SpotLight fria e fraca em cada farol, curta (alcance 2,1 m: morre ~1,5 m à frente do para-choque), e uma mancha elíptica
+    de 0,9 × 1,5 m, degradê gaussiano chegando a zero na borda, levemente fria; no celular, mais fraca ainda.
+    Pico da mancha: #cfd6e6 × opacidade (.26 / .16) × .4 → no máximo ~#404040 no computador e ~#2b2b2b no celular depois do tone mapping */
+ const cel=matchMedia('(max-width:700px)').matches,cM=new T.Color('#cfd6e6');
+ const txM=(()=>{const N=128,c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d'),im=x.createImageData(N,N),d=im.data,sg=.4,g0=Math.exp(-.5/(sg*sg));
+  for(let j=0;j<N;j++)for(let i=0;i<N;i++){const u=(i+.5)/N*2-1,v=(j+.5)/N*2-1,r2=u*u+v*v,k=r2>=1?0:Math.round(255*(Math.exp(-.5*r2/(sg*sg))-g0)/(1-g0)),o=4*(j*N+i);d[o]=d[o+1]=d[o+2]=k;d[o+3]=255}
+  x.putImageData(im,0,0);return new T.CanvasTexture(c)})();/* sem colorSpace: o perfil gaussiano entra linear */
+ const farolL=[],mMancha=new T.MeshBasicMaterial({map:txM,color:0x000000,transparent:true,opacity:cel?.16:.26,blending:T.AdditiveBlending,depthWrite:false});
+ for(const s of[1,-1]){const L=new T.SpotLight(0xdfe6ff,0,2.1,.42,1,2);L.position.set(.72*s,.6,-2.0);L.target.position.set(.8*s,0,-3.4);sc.add(L,L.target);farolL.push(L);
+  const m=new T.Mesh(new T.PlaneGeometry(1,1),mMancha);m.rotation.x=-Math.PI/2;m.scale.set(.9,1.5,1);m.position.set(.74*s,.004,-3.02);m.renderOrder=2;sc.add(m)}
 
- /* brilho: 0,3–1,9 raio .05 (halo curto, LED por LED, sem nuvem em volta da fileira); de 1,9 s em diante raio .2 (.12 no celular), força .5 (.35),
-    limiar .9 e um flash de só 250 ms quando a lente acende. Passam só os LEDs (2,2), a lente (4–5) e os riscos de reflexo fortes; a pintura fica abaixo.
-    Mesma resolução de bloom no celular e no computador (em meia resolução o halo dobrava de tamanho e estourava a tela) */
- const rt=new T.WebGLRenderTarget(2,2,{type:T.HalfFloatType,samples:mob?0:4});
+ /* pós-processamento, em ordem: profundidade de campo (só no computador, planos de perto) → desfoque de movimento (trecho do capô) →
+    brilho → acabamento de filme (vinheta, grão, traço de lente) → saída. MSAA também no celular (2 amostras) */
+ const rt=new T.WebGLRenderTarget(2,2,{type:T.HalfFloatType,samples:r.capabilities.isWebGL2?(mob?2:4):0});
  const comp=new EffectComposer(r,rt);comp.addPass(new RenderPass(sc,cam));
- const LENS_ON=4,SPOT_MAX=13;/* lente constante depois da rampa · luz quente no máximo 60% da anterior (22) */
- const bloom=new UnrealBloomPass(new T.Vector2(2,2),mob?.6:.7,.05,.85);comp.addPass(bloom);
+ const LENS_ON=4,SPOT_MAX=16;
+ const bokeh=mob?null:new BokehPass(sc,cam,{focus:1,aperture:0,maxblur:.008});if(bokeh)comp.addPass(bokeh);
+ /* rastro de quadros (AfterimagePass) desligado e fora do composer: ele repetia cada LED em cópias cinzentas e deixava um friso marrom
+    (amarelo do quadro anterior × damp) nas bordas das faixas pretas quando a câmera corria pelo capô */
+ const after=new AfterimagePass(0);after.enabled=false;
+ /* brilho: limiar alto (só LEDs, lente e o pico do reflexo); sem os níveis largos do bloom, que faziam a névoa cinza em volta dos LEDs e do carro */
+ const bloom=new UnrealBloomPass(new T.Vector2(2,2),mob?.6:.7,.05,.85);bloom.compositeMaterial.uniforms.bloomFactors.value=[1,.55,.22,.06,0];comp.addPass(bloom);
+ /* acabamento de filme: vinheta leve, grão fininho animado e, no pico do brilho do capô, um traço horizontal fino de lente (anamórfico, azulado) a partir dos pontos mais fortes */
+ const NF=mob?12:24;
+ const film=new ShaderPass({uniforms:{tDiffuse:{value:null},uT:{value:0},uG:{value:mob?.05:.06},uV:{value:.38},uFI:{value:0},uTh:{value:2.4},uFw:{value:mob?.16:.28}},
+  vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader:`#define NF ${NF}
+  uniform sampler2D tDiffuse;uniform float uT,uG,uV,uFI,uTh,uFw;varying vec2 vUv;
+  float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+  void main(){vec4 c=texture2D(tDiffuse,vUv);float j=h(gl_FragCoord.xy);
+   if(uFI>0.){vec3 s=vec3(0.);for(int i=0;i<NF;i++){float o=(float(i)+j)/float(NF),w=(1.-o)*(1.-o);
+     s+=(max(texture2D(tDiffuse,vUv+vec2(o*uFw,0.)).rgb-uTh,0.)+max(texture2D(tDiffuse,vUv-vec2(o*uFw,0.)).rgb-uTh,0.))*w;}
+    c.rgb+=s*uFI*vec3(.72,.84,1.);}
+   vec2 d=vUv-.5;c.rgb*=1.-uV*smoothstep(.3,.95,length(d*vec2(1.25,1.))*1.35);
+   float n=h(gl_FragCoord.xy+fract(uT*7.31)*131.)-.5;
+   c.rgb=max(c.rgb*(1.+n*uG)+n*uG*.004,0.);
+   gl_FragColor=c;}`});
+ comp.addPass(film);
  const saida=new OutputPass();comp.addPass(saida);
- const tam=()=>{const w=innerWidth,h=innerHeight;r.setSize(w,h,false);comp.setPixelRatio(r.getPixelRatio());comp.setSize(w,h);cam.aspect=w/h};
+ const tam=()=>{const w=innerWidth,h=innerHeight;r.setSize(w,h,false);comp.setPixelRatio(r.getPixelRatio());comp.setSize(w,h);cam.aspect=w/h;ajustaK()};
 
  /* câmera: chaves [t, posição, alvo, roll°, fov horizontal°], ligadas por Hermite/Catmull-Rom (a velocidade continua de um trecho para o outro, nunca para) */
- /* 0–1,9 perto dos LEDs (roll −8° a −4°) · 3 projetor e capô · 4–5 corre pelo capô até as faixas (roll 0) · 6,2 frente inteira, de baixo · 7–8,6 órbita para 3/4 */
+ /* 0–1,3 perto dos LEDs (roll −8° a −4°) · 2,1 projetor e capô · 2,8–3,6 corre pelo capô até as faixas (roll 0) · 4,5 frente inteira, de baixo ·
+    4,5–6,45 órbita para 3/4, sem parar durante o fade */
+ const cl=x=>x<0?0:x>1?1:x,eo=x=>1-Math.pow(1-cl(x),3),eio=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2},sm=x=>{x=cl(x);return x*x*(3-2*x)};
  const orb=(a,rr,y)=>[rr*Math.sin(a*Math.PI/180),y,-rr*Math.cos(a*Math.PI/180)];
  const K=[
-  [0,   1.12,.98,-2.30,  .80,.70,-1.40, -8,  36],
-  [1.9, 1.00,.92,-2.50,  .76,.66,-1.55, -4,  38],
-  [3.0,  .86,.93,-2.72,  .66,.65,-1.55, -3.5,40],
-  /* 4–5: a câmera sobe e se afasta um pouco do capô (como nos quadros 05 e 06): farol aceso à esquerda, capô no meio, faixas entrando pela direita */
-  [4.0,  .60,1.08,-3.00,  .50,.68,-1.45, -2.4,42],
-  [4.6,  .36,1.24,-3.22,  .32,.69,-1.45, -1,  43],
-  [5.0,  .14,1.26,-3.30,  .04,.68,-1.40,  0,  44],
-  [6.2,  0,  .66,-5.50,  0,  .50, 0,     0,  48],
+  [0,    1.12,.98,-2.30,  .80,.70,-1.40, -8,  36],
+  [1.3,  1.00,.92,-2.50,  .76,.66,-1.55, -4,  38],
+  [2.1,   .86,.93,-2.72,  .66,.65,-1.55, -3.5,40],
+  /* 2,8–3,6: a câmera sobe e se afasta um pouco do capô (como nos quadros 05 e 06): farol aceso à esquerda, capô no meio, faixas entrando pela direita */
+  [2.8,   .60,1.08,-3.00,  .50,.68,-1.45, -2.4,42],
+  [3.25,  .36,1.24,-3.22,  .32,.69,-1.45, -1,  43],
+  [3.6,   .14,1.26,-3.30,  .04,.68,-1.40,  0,  44],
+  [4.5,   0,  .66,-5.50,  0,  .50, 0,     0,  48],
   /* 3/4 mais perto; a mira e o zoom finais são calculados em camera() para o carro ficar centralizado */
-  [7.0, ...orb(18,5.2,.80), 0,.46,0,   0,50],
-  [7.8, ...orb(34,5.3,.86), 0,.43,0,   0,52],
-  [8.6, ...orb(42,5.4,.90), 0,.42,0,   0,52]];
+  [5.05, ...orb(18,5.2,.80), 0,.46,0,   0,50],
+  [5.6,  ...orb(34,5.3,.86), 0,.43,0,   0,52],
+  [6.45, ...orb(46,5.4,.90), 0,.42,0,   0,52]];
  const tg=(i,j)=>{const a=K[Math.max(0,i-1)],b=K[Math.min(K.length-1,i+1)];return(b[j]-a[j])/(b[0]-a[0])};
- const camera=t=>{let i=0;while(i<K.length-2&&t>K[i+1][0])i++;
+ const ev=t=>{let i=0;while(i<K.length-2&&t>K[i+1][0])i++;
   const a=K[i],b=K[i+1],h=b[0]-a[0],s=(t-a[0])/h;
-  const v=j=>{if(s>1)return b[j]+tg(i+1,j)*(t-b[0]);if(s<0)return a[j];const s2=s*s,s3=s2*s;
-   return(2*s3-3*s2+1)*a[j]+(s3-2*s2+s)*h*tg(i,j)+(-2*s3+3*s2)*b[j]+(s3-s2)*h*tg(i+1,j)};
-  const px=v(1),pz=v(3);let lx=v(4),lz=v(6),fh=v(8);
-  /* 6,2 em diante (recuo e 3/4): mira no meio do contorno do carro (os 4 cantos dele vistos da câmera) e ajusta o zoom para ele ocupar ~70% da largura
-     no computador e o máximo que cabe no celular em pé; entra suave (peso 0 em 6,2 s, 1 em 7,1 s), sem tranco */
-  const k3=sm((t-6.2)/.9);
-  if(k3>0){const az=Math.atan2(lx-px,lz-pz);let a0=9,a1=-9;
-   for(const qx of[-1.13,1.13])for(const qz of[-2.27,2.27]){let a=Math.atan2(qx-px,qz-pz)-az;a=Math.atan2(Math.sin(a),Math.cos(a));if(a<a0)a0=a;if(a>a1)a1=a}
-   const am=az+(a0+a1)/2,d=Math.hypot(lx-px,lz-pz),fa=2*Math.atan(Math.tan((a1-a0)/2)/(mob?.92:.7))*180/Math.PI;
+  return j=>{if(s>1)return b[j]+tg(i+1,j)*(t-b[0]);if(s<0)return a[j];const s2=s*s,s3=s2*s;
+   return(2*s3-3*s2+1)*a[j]+(s3-2*s2+s)*h*tg(i,j)+(-2*s3+3*s2)*b[j]+(s3-s2)*h*tg(i+1,j)}};
+ /* balanço de estabilizador por cima das chaves: ruído suave, poucos milímetros e ~0,3° de roll */
+ const nz=(t,f,p)=>Math.sin(t*f+p)*.6+Math.sin(t*f*2.13+p*1.7)*.4;
+ const vel=t=>{const a=ev(t),b=ev(t+.02);return Math.hypot(b(1)-a(1),b(2)-a(2),b(3)-a(3))/.02};
+ let vRef=1e-3;for(let q=2.8;q<=3.6;q+=.05)vRef=Math.max(vRef,vel(q));
+ /* celular em pé: a chave de 4,5 s (vista de frente) fica na distância em que a largura do carro (2,26 m) ocupa 85% da tela:
+    d = (2,26/0,85)/2/tan(fovH/2), fovH = 40° (a abertura horizontal que esse plano já tinha), medida a partir do plano zW;
+    a câmera fica entre 4,4 e 5,6 m da origem, para não mudar o ângulo aprovado da frente */
+ const FH_F=40,K45=K[6].slice();
+ const ajustaK=()=>{if(mob&&innerWidth<innerHeight){const d=(2.26/.85)/2/Math.tan(FH_F*Math.PI/360);K[6][3]=Math.min(-4.4,Math.max(-5.6,zW-d));K[6][8]=FH_F}
+  else{K[6][3]=K45[3];K[6][8]=K45[8]}
+  vRef=1e-3;for(let q=2.8;q<=3.6;q+=.05)vRef=Math.max(vRef,vel(q))};
+ ajustaK();
+ const camera=t=>{const v=ev(t);
+  const px=v(1)+.003*nz(t,1.1,0),py=v(2)+.002*nz(t,1.4,2),pz=v(3)+.003*nz(t,.9,4);let lx=v(4)+.004*nz(t,1.2,3),ly=v(5)+.003*nz(t,1,5),lz=v(6),fh=v(8);
+  /* 4,5 em diante (recuo e 3/4): mira no meio do contorno do carro (os 4 cantos dele vistos da câmera) e ajusta o zoom para ele ocupar ~70% da largura
+     no computador e o máximo que cabe no celular em pé; entra suave (peso 0 em 4,5 s, 1 em 5,2 s), sem tranco */
+  /* celular em pé: o enquadramento entra de 3,6 a 4,4 s (antes acabava em 4,65) e, na vista de frente (até 4,9 s), mede o contorno REAL do carro (SIL)
+     para ele ocupar 85% da largura da tela de 4,0 a 5,0 s; de 4,9 a 5,7 s passa para a caixa a .89, como antes no 3/4 */
+  const emPe=mob&&cam.aspect<1;
+  const k3=emPe?sm((t-3.6)/.8):mob?sm((t-4)/.65):sm((t-4.5)/.7),fr=mob?(emPe?.89:.87):.7;
+  if(k3>0){const az=Math.atan2(lx-px,lz-pz);
+   const ext=ps=>{let a0=9,a1=-9;for(const[qx,qz]of ps){let a=Math.atan2(qx-px,qz-pz)-az;a=Math.atan2(Math.sin(a),Math.cos(a));if(a<a0)a0=a;if(a>a1)a1=a}return[a0,a1]};
+   const abre=(e,f)=>2*Math.atan(Math.tan((e[1]-e[0])/2)/f)*180/Math.PI;
+   const eB=ext(CX);let am=az+(eB[0]+eB[1])/2,fa=abre(eB,fr);
+   if(emPe&&SIL.length>3){const wS=1-sm((t-4.9)/.8);if(wS>0){const eS=ext(SIL);am+=(az+(eS[0]+eS[1])/2-am)*wS;fa+=(abre(eS,.85)-fa)*wS}}
+   const d=Math.hypot(lx-px,lz-pz);
    lx+=(px+Math.sin(am)*d-lx)*k3;lz+=(pz+Math.cos(am)*d-lz)*k3;fh+=(fa-fh)*k3}
-  cam.position.set(px,v(2),pz);cam.up.set(0,1,0);cam.lookAt(lx,v(5),lz);cam.rotateZ(v(7)*Math.PI/180);
+  cam.position.set(px,py,pz);cam.up.set(0,1,0);cam.lookAt(lx,ly,lz);cam.rotateZ((v(7)+.3*nz(t,.8,1))*Math.PI/180);
   /* abertura horizontal constante: no celular em pé o carro cabe na largura */
   cam.fov=2*Math.atan(Math.tan(fh*Math.PI/360)/cam.aspect)*180/Math.PI;cam.updateProjectionMatrix()};
 
- const cl=x=>x<0?0:x>1?1:x,eo=x=>1-Math.pow(1-cl(x),3),eio=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2},sm=x=>{x=cl(x);return x*x*(3-2*x)};
- function quadro(t){
+ const FOCO=new T.Vector3(.74,.66,-1.8),bump=(t,a,b)=>{const s=Math.sin(Math.PI*cl((t-a)/(b-a)));return s*s};
+ /* desempenho: mede blocos de 20 quadros; abaixo de ~32 fps desliga, nesta ordem, a profundidade de campo, o desfoque de movimento e o grão (com o traço de lente) */
+ let nivel=bokeh?0:1,nq=0,tq=0,ult=0,semRastro=false,flareOk=true,aquece=false;
+ const baixa=()=>{nivel++;if(nivel===1&&bokeh)bokeh.enabled=false;else if(nivel===2){semRastro=true;after.enabled=false}else if(nivel===3){film.uniforms.uG.value=0;flareOk=false}};
+ const medir=()=>{const a=performance.now();if(ult&&nivel<3&&++nq>4){tq+=a-ult;if(nq>=24){if(tq/20>31)baixa();nq=0;tq=0}}ult=a};
+ function quadro(t){medir();
   camera(t);
-  const sai=1-eio((t-7.8)/.8);/* 7,8–8,6: exposição e luzes descem juntas */
-  /* LEDs e lente apagam junto com o carro (sem sobrar um ponto branco embaixo da logo) */
-  const fade=1-cl((t-7.8)/.8),fd=fade*sai;
-  U.uL.value=cl((t-.3)/U.uD.value);U.uI.value=fd;
-  /* 1,9 s: a lente do projetor acende em ~150 ms nos dois faróis e fica constante (o ponto mais forte da cena, sem crescer) */
-  const lente=sm((t-1.9)/.15);mFarol.emissiveIntensity=LENS_ON*lente*fd;
-  mNucleo.color.setScalar(LENS_ON*1.25*lente*fd);
-  mVidroFarol.emissiveIntensity=LENS_ON*lente*fd;
-  const envK=(.3*eo((t-1.95)/1.05)+.7*eio((t-3)/1))*sai;
+  /* 5,2–6,4: fade cruzado (mesma curva e duração da logo): opacidade do canvas e exposição descem juntas, luzes junto */
+  const k=eio((t-5.2)/1.2),sai=1-k;
+  const cap=bump(t,2.75,3.7);/* passagem pelo capô: o trecho mais escuro, só o brilho atravessando */
+  U.uL.value=cl((t-.2)/U.uD.value);U.uI.value=sai;
+  /* 1,3 s: a lente do projetor acende em ~150 ms nos dois faróis e fica constante */
+  const lente=sm((t-1.3)/.15);mFarol.emissiveIntensity=LENS_ON*lente*sai;
+  mNucleo.color.setScalar(LENS_ON*1.25*lente*sai);
+  mVidroFarol.emissiveIntensity=LENS_ON*lente*sai;
+  const envK=(.3*eo((t-1.3)/.8)+.7*eio((t-2.1)/.7))*(1-.55*cap)*sai;
   for(const m of envM)m.envMapIntensity=envK*(m.userData.eb||1);
-  /* luz quente: começa em 0 em 1,9 s e sobe com ease-in-out até 4,0 s */
-  const kq=cl((t-1.9)/2.1);spot.intensity=SPOT_MAX*(kq<.5?4*kq*kq*kq:1-Math.pow(-2*kq+2,3)/2)*sai;
-  const sp=eio((t-4)/2.2);spot.target.position.set(.72*(1-sp),.62,-1.75+.15*sp);spot.position.set(1-.85*sp,3.1+.3*sp,-3.3-.6*sp);spot.angle=.42+.36*sp;
-  hemi.intensity=.35*eio((t-4.5)/1.7)*sai;
-  /* 0,3–1,9: halo curto (LED por LED); a partir de 1,9 s base fixa, com flash de 250 ms quando a lente acende */
-  if(t<1.9){bloom.radius=.05;bloom.strength=mob?.6:.7;bloom.threshold=.85}
-  else{const f=t-1.9,flash=(f>0&&f<.25)?Math.sin(f/.25*Math.PI):0;bloom.strength=(mob?.35:.5)+.5*flash;bloom.radius=mob?.12:.2;bloom.threshold=.9}
-  /* exposição fixa em .85 até 3,0 s (o farol aceso não lava a tela); sobe suave a 1 até 4,0 s */
-  r.toneMappingExposure=Math.max(1e-4,(.85+.15*eio((t-3)/1))*sai);
-  esp.visible=t>4.3;
-  cv.style.opacity=(1-sm((t-8.25)/.35)).toFixed(3);
+  /* luz quente: 70% já em 2,1 s (pintura amarela em volta do farol), cheia em 2,8 s; baixa no capô; some antes do carro (sem ponto laranja no para-choque) */
+  /* a partir de 3,5 s a luz quente sai (some até 4,3 s): no recuo a frente não fica amarela por igual nem acende pontinhos laranja no para-choque; quem desenha o carro são as softboxes */
+  const kq=.7*eo((t-1.3)/.8)+.3*eio((t-2.1)/.7);spot.intensity=SPOT_MAX*kq*(1-.5*cap)*(1-eio((t-3.5)/.8))*sai*sai;
+  const sp=eio((t-2.8)/1.7);spot.target.position.set(.72*(1-sp),.62,-1.75+.15*sp);spot.position.set(1-.85*sp,3.1+.3*sp,-3.3-.6*sp);spot.angle=.42+.36*sp;
+  hemi.intensity=.028*eio((t-3.3)/1.2)*sai;/* luz que enche tudo por igual: bem baixa (−30%, com o teto de luz do ambiente também −30%) */
+  const kS=eio((t-3.3)/1)*sai;sbTopo.intensity=3*kS;sbDir.intensity=3*kS;sbEsq.intensity=1.6*kS;/* lado −x mais escuro */
+  /* a barra de luz anda em +x enquanto a câmera vai para −x: o reflexo dela corre pelo capô de um lado ao outro */
+  const bx=-1.3+2.6*sm((t-2.75)/.95);/* 3,0 s: x ≈ −0,86 · 3,3 s: x ≈ +0,31 (as duas marcas do Analista caem em cima do capô) */barra.position.x=bx;barra.intensity=.5*cap;/* no máximo 0,5 (era 2,8): a 2,8 ela lavava o capô e o para-lama de creme; quem desenha o brilho que corre é a faixa do shader */UB.uBx.value=bx;UB.uBc.value=11.2*cap*(1-sm((t-3.2)/.25));/* pico em 2,9–3,2 s; de 3,2 a 3,45 s a faixa apaga enquanto continua andando (aos 3,4 s ela já estaria no para-lama, rasante e perto da câmera) */
+  film.uniforms.uFI.value=flareOk?.05*Math.pow(cap,4):0;film.uniforms.uT.value=t;
+  /* faróis no chão */
+  /* SpotLights × .22 (computador) / × .12 (celular); SpotLights e mancha azulada apagam por inteiro no começo do giro (4,6–5,0 s): no 3/4 (5,0–5,5 s) não sobra mancha no chão */
+  const kF=lente*sai,kO=sm((t-4.6)/.4);farolL.forEach(L=>{L.intensity=4*(cel?.12:.22)*kF*(1-kO)});mMancha.color.copy(cM).multiplyScalar(.4*kF*(1-kO));
+  /* 0,2–1,3: halo curto (LED por LED); depois limiar alto, flash de 250 ms quando a lente acende e um pouco mais no pico do capô */
+  if(t<1.3){bloom.radius=.05;bloom.strength=mob?.6:.7;bloom.threshold=.85}
+  else{const f=t-1.3,flash=(f>0&&f<.25)?Math.sin(f/.25*Math.PI):0;bloom.strength=((mob?.32:.4)+.45*flash+.25*cap)*sai;bloom.radius=.1;bloom.threshold=1.7}
+  /* profundidade de campo: foco no farol nos planos de perto, saindo aos poucos de 2,8 a 3,6 s */
+  /* termina em 2,5 s: o desfoque das amostras do Bokeh também repetia os LEDs e misturava amarelo com preto na borda das faixas */
+  if(bokeh&&nivel<1){const ap=.018*(1-sm((t-2.1)/.4));bokeh.enabled=ap>1e-4;bokeh.uniforms.focus.value=cam.position.distanceTo(FOCO);bokeh.uniforms.aperture.value=ap}
+  /* sem desfoque de movimento por acúmulo de quadros (ver `after`): o rastro dos LEDs fica só no bloom, contínuo */
+  after.enabled=false;
+  /* exposição mais baixa que antes (.72), sobe um pouco no recuo; no fade desce junto com a opacidade */
+  r.toneMappingExposure=Math.max(1e-4,(.72+.12*eio((t-3.6)/.9))*(1-.45*k));
+  esp.visible=t>3;
+  cv.style.opacity=sai.toFixed(3);
   comp.render()}
 
  let morto=false;
  function destruir(){if(morto)return;morto=true;removeEventListener('resize',tam);
   const ms=new Set();sc.traverse(x=>{if(x.geometry)x.geometry.dispose();if(x.material)ms.add(x.material)});ms.forEach(m=>m.dispose());
-  env.dispose();if(txS)txS.dispose();bloom.dispose();saida.dispose&&saida.dispose();comp.renderTarget1.dispose();comp.renderTarget2.dispose();draco.dispose();
+  env.dispose();if(txS)txS.dispose();flocos.dispose();txM.dispose();
+  for(const p of[bokeh,after,bloom,film,saida])if(p&&p.dispose)p.dispose();
+  comp.renderTarget1.dispose();comp.renderTarget2.dispose();draco.dispose();
   r.dispose();r.forceContextLoss();cv.remove()}
 
  ab.insertBefore(cv,ab.firstChild);tam();addEventListener('resize',tam);
- esp.visible=true;r.compile(sc,cam);quadro(0);
+ /* 1º quadro com tudo ligado (reflexo, desfoque de movimento) para compilar os shaders antes: sem engasgo quando o capô chega */
+ esp.visible=true;r.compile(sc,cam);aquece=true;quadro(0);aquece=false;ult=0;nq=0;tq=0;
  requestAnimationFrame(()=>AB.iniciar({quadro,destruir}));
 }
 </script>
