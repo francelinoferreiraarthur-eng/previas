@@ -85,8 +85,9 @@ p,figure,blockquote,dl,dd{margin:0}
 .capa .txt{padding-left:clamp(40px,5vw,80px);border-left:1px solid rgba(237,236,233,.14)}
 .capa h1{font-size:clamp(34px,3.3vw,52px);max-width:13ch;color:#F4F3F1}
 .capa .sub{font-size:18px;color:#C9C7C2;max-width:30ch;margin:18px 0 32px}
-.fachada{grid-column:1/-1;max-width:1060px}
-.fachada img{width:100%;height:auto;aspect-ratio:1600/872;object-fit:cover;border-radius:6px}
+.capa .prova{margin-top:14px;font-size:14px;line-height:1.4;color:#A9A8A4}
+.fachada{grid-column:1/-1;width:100%}
+.fachada img{width:100%;height:auto;aspect-ratio:1600/872;object-fit:cover;border-radius:6px;filter:none}
 
 /* números */
 .nums{padding:clamp(56px,7vw,96px) 0}
@@ -232,8 +233,8 @@ fieldset.feito legend b{background:var(--la);border-color:var(--la);color:var(--
  body{font-size:16px}
  .topo nav{display:none}
  .marca img{height:34px}
- .capa{min-height:calc(100svh - 52px)}
- .capa .wrap{grid-template-columns:minmax(0,1fr);gap:clamp(24px,4.5svh,40px);padding:clamp(24px,5svh,48px) 0}
+ .capa{min-height:calc(100svh - 52px);align-items:flex-start}
+ .capa .wrap{grid-template-columns:minmax(0,1fr);gap:clamp(24px,4.5svh,40px);padding:clamp(12px,2.5svh,24px) 0 clamp(28px,5svh,48px)}
  .lg{--lgs:min(16vw,9.5svh,92px)}
  .capa .txt{padding:clamp(20px,3.5svh,30px) 0 0;border-left:0;border-top:1px solid rgba(237,236,233,.14)}
  .capa h1{font-size:clamp(30px,8.4vw,38px)}
@@ -245,10 +246,11 @@ fieldset.feito legend b{background:var(--la);border-color:var(--la);color:var(--
  .nums li>span{margin:0}
  .nums .lk{grid-column:2}
  .fixa{grid-template-columns:1fr;gap:28px}
- .tem3d .fixa{--h3d:min(calc(100svh - var(--hd) - 250px),112vw)}
+ /* celular: peça e texto empilhados e centralizados juntos no palco, sem grafite sobrando entre eles nem depois do texto */
+ .tem3d .fixa{--h3d:min(calc(100svh - var(--hd) - 250px),112vw);display:flex;flex-direction:column;justify-content:center;padding-top:var(--hd)}
  .fases .ap{font-size:16px;margin-top:6px}
- .tem3d .tela{top:var(--hd);left:0;right:0;bottom:auto;height:var(--h3d)}
- .tem3d .col{top:calc(var(--hd) + var(--h3d));left:20px;right:20px;width:auto;bottom:0;justify-content:flex-start;padding-top:6px;gap:14px}
+ .tem3d .tela{position:relative;inset:auto;width:100%;height:var(--h3d);flex:none}
+ .tem3d .col{position:relative;inset:auto;width:auto;margin:0 20px;flex:none;justify-content:flex-start;padding-top:4px;gap:14px}
  .tem3d .fases .n{margin-bottom:8px}
  .tem3d .fases h3{font-size:28px}
  .tem3d .fases blockquote{font-size:20px}
@@ -316,6 +318,7 @@ fieldset.feito legend b{background:var(--la);border-color:var(--la);color:var(--
    <div class="an d3">
     <a class="bt" id="cta-capa" href="https://wa.me/5548984447753?text=Oi%2C%20Guilherme!%20Vi%20o%20site%20da%20All%20Mec%C3%A2nica%20e%20quero%20falar%20sobre%20o%20meu%20carro." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>Chamar no WhatsApp</a>
    </div>
+   <p class="prova an"><span class="nw">4,7 no Google</span> · <span class="nw">332 avaliações</span></p>
    </div>
   </div>
  </section>
@@ -597,9 +600,11 @@ if(H.classList.contains('tem3d')){
   sc.add(new T.HemisphereLight(0xffffff,0x1e1f22,.3));
   const rim=new T.DirectionalLight(0xffb36b,2.4);rim.position.set(-5,4,-5);sc.add(rim);
   const key=new T.DirectionalLight(0xffffff,1);key.position.set(4,5,6);sc.add(key);
+  /* preenchimento vindo da câmera (acompanha a câmera em aplicar): a frente da pinça lê como metal cinza, não preto */
+  const fill=new T.DirectionalLight(0xffffff,.6);sc.add(fill);
   const PI=Math.PI,V=(x,y,z)=>new T.Vector3(x,y,z);
   const M=(c,me,ro,o={})=>new T.MeshStandardMaterial(Object.assign({color:c,metalness:me,roughness:ro},o));
-  const mDisco=M(0xa9abaf,.9,.3),mCubo=M(0x86888c,.85,.42,{side:T.DoubleSide}),mPinca=M(0x45474d,.75,.34),mBase=M(0x8f9297,.85,.38);
+  const mDisco=M(0xa9abaf,.9,.3),mCubo=M(0x86888c,.85,.42,{side:T.DoubleSide}),mPinca=M(0x8a9099,.3,.5,{envMapIntensity:1.4}),mFil=M(0xf7941d,.3,.45,{emissive:0xf7941d,emissiveIntensity:.35}),mBase=M(0x8f9297,.85,.38);
   /* pastilha = placa de aço + material de atrito; a gasta acende no laranja da marca (#F7941D), a nova é grafite */
   const mLonaV=M(0x3a3b3f,.05,.8,{emissive:0xf7941d,emissiveIntensity:0}),mBaseV=M(0x8f9297,.85,.38,{emissive:0xf7941d,emissiveIntensity:0}),mLonaN=M(0x3a3b3f,.05,.8);
   const cGraf=new T.Color(0x3a3b3f),cAco=new T.Color(0x8f9297),cLar=new T.Color(0xf7941d);
@@ -626,6 +631,8 @@ if(H.classList.contains('tem3d')){
   const pinca=new T.Group();g.add(pinca);
   const A0=68*PI/180,A1=112*PI/180;
   pinca.add(peca(setor(1.61,1.7,A0,A1),.96,.02,24,mPinca));
+  /* filete laranja na borda de cima da pinça: separa a pinça (metálica, mais clara) do disco e marca a peça montada por cima */
+  for(const z of[.45,-.45]){const fl=new T.Mesh(ext(setor(1.7,1.755,A0+.01,A1-.01),.07,0,24),mFil);fl.position.z=z;pinca.add(fl)}
   for(const z of[.42,-.42]){const p=peca(setor(.98,1.66,A0,A1),.14,.02,24,mPinca);p.position.z=z;pinca.add(p)}
   const gpi=new T.CylinderGeometry(.16,.16,.12,32).rotateX(PI/2);
   for(const a of[PI/2-.17,PI/2+.17]){const p=new T.Mesh(gpi,mPinca);p.position.set(Math.cos(a)*1.3,Math.sin(a)*1.3,-.55);pinca.add(p)}
@@ -650,7 +657,8 @@ if(H.classList.contains('tem3d')){
    return{d,o,p,on,dx,dy,gl,ln,c}});
 
   const cl=x=>x<0?0:x>1?1:x,ez=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,mix=(a,b,t)=>a+(b-a)*t;
-  const K=[[0,.4],[1,.8],[2,1.08],[3.2,.98],[4.4,1.05],[5.2,.5],[5.85,0],[6,0]];
+  /* 05 e 06: a peça volta e fica em 3/4, no mesmo ângulo da etapa 02 (.8), sem girar de frente */
+  const K=[[0,.4],[1,.8],[2,1.08],[3.2,.98],[4.4,1.05],[5.2,.8],[6,.8]];
   const rotS=s=>{for(let i=1;i<K.length;i++)if(s<=K[i][0]){const[a0,v0]=K[i-1],[a1,v1]=K[i];return mix(v0,v1,ez(cl((s-a0)/(a1-a0))))}return 0};
   let w=1,h=1,D=10,atual=alvo,rod=false;const v=new T.Vector3(),mira=new T.Vector3();
   function aplicar(s){
@@ -662,7 +670,7 @@ if(H.classList.contains('tem3d')){
    const nIn=ez(cl((s-2.78)/.32));
    const zm=ez(cl((s-1.8)/.4))*(1-ez(cl((s-2.8)/.35)));
    const tr=cl((s-4.95)/.25),k=tr>0&&tr<1?Math.sin(PI*tr)*.04:0;
-   const ro=rotS(s);g.rotation.y=ro;g.rotation.x=.16*(1-ez(cl((s-5.2)/.6)));
+   const ro=rotS(s);g.rotation.y=ro;g.rotation.x=.16;
    g.position.set(-Math.sin(ro)*.75*ex,0,-Math.cos(ro)*.75*ex);
    pinca.position.set(0,1.1*ex-k,0);
    const kV=Math.max(.001,1-wGone),yV=.3*wOut+1*wGone,zV=Z0+.7*wOut;
@@ -672,10 +680,15 @@ if(H.classList.contains('tem3d')){
    nE.position.set(0,yN+PC*(1-kN),zN);nE.scale.set(kN,kN,kN);
    nI.position.set(0,yN+PC*(1-kN),-zN);nI.scale.set(kN,kN,-kN);
    vE.visible=vI.visible=wGone<.999;nE.visible=nI.visible=nIn>.001;
+   /* 06 = mesma montagem da 01: pinça e pastilhas novas exatamente na posição de trabalho da etapa 01
+      (pinça em 0,0,0 sem rotação própria, borda do disco entre as pastilhas, encostadas nas faces do disco em z = ±Z0); só a câmera fica em 3/4 */
+   if(s>=5.2){g.position.set(0,0,0);pinca.position.set(0,0,0);pinca.rotation.set(0,0,0);
+    nE.position.set(0,0,Z0);nE.scale.set(1,1,1);nI.position.set(0,0,-Z0);nI.scale.set(1,1,-1);
+    nE.visible=nI.visible=true;vE.visible=vI.visible=false}
    mLonaV.color.lerpColors(cGraf,cLar,br);mLonaV.emissiveIntensity=br*.8;
    mBaseV.color.lerpColors(cAco,cLar,br*.85);mBaseV.emissiveIntensity=br*.45;
    eixo.material.opacity=ex*.45;
-   mira.set(0,.2+.5*ex+.35*zm,0);cam.position.set(0,1.1+.5*ex+.5*zm,D*(1-.22*zm));cam.lookAt(mira)}
+   mira.set(0,.2+.5*ex+.35*zm,0);cam.position.set(0,1.1+.5*ex+.5*zm,D*(1-.22*zm));cam.lookAt(mira);fill.position.copy(cam.position)}
   function etiquetas(s){for(const e of ETQ){const on=e.on(s);e.d.classList.toggle('on',on);e.gl.classList.toggle('on',on);if(!on)continue;
    v.copy(e.p).applyMatrix4(e.o.matrixWorld).project(cam);const x=(v.x*.5+.5)*w,y=(-v.y*.5+.5)*h;
    const lw=e.d.offsetWidth||80,lh=(e.d.offsetHeight||22)/2+16;
@@ -685,7 +698,10 @@ if(H.classList.contains('tem3d')){
   function passo(){atual+=(alvo-atual)*.14;if(Math.abs(alvo-atual)<.002)atual=alvo;aplicar(atual);r.render(sc,cam);etiquetas(atual);
    if(atual!==alvo)requestAnimationFrame(passo);else rod=false}
   return{pedir(){if(!rod){rod=true;requestAnimationFrame(passo)}},
-   tam(){w=tela.clientWidth;h=tela.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();const mob=w<600; D=Math.max(9.5,9.4/cam.aspect)*(mob?1.2:1); g.scale.setScalar(mob?.84:1);
+   tam(){w=tela.clientWidth;h=tela.clientHeight;r.setSize(w,h,false);const mob=w<600;
+    /* celular: renderiza a parte de cima de um quadro 18% mais alto, cortando o grafite vazio embaixo da peça */
+    const H2=mob?Math.round(h*1.18):h;cam.aspect=w/H2;if(mob)cam.setViewOffset(w,H2,0,0,w,h);else cam.clearViewOffset();cam.updateProjectionMatrix();
+    D=Math.max(9.5,9.4/cam.aspect)*(mob?1.12:1); g.scale.setScalar(mob?.84:1);
     fios.setAttribute('viewBox','0 0 '+w+' '+h);this.pedir()}};
  }
 }
