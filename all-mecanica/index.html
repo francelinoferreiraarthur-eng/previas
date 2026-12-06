@@ -141,6 +141,7 @@ p,figure,blockquote,dl,dd{margin:0}
 .fios{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .fios line{stroke:var(--la);stroke-width:1}.fios circle{fill:var(--la)}
 .fios g{opacity:0;transition:opacity .3s}.fios g.on{opacity:1}
+@media (max-width:600px){.fios .cota line{stroke-width:2}}
 #etqs{position:absolute;inset:0;pointer-events:none}
 .etq{position:absolute;left:0;top:0;font:500 12px/1 var(--rc);letter-spacing:.14em;text-transform:uppercase;color:#F4F3F1;background:rgba(30,31,34,.88);border:1px solid rgba(247,148,29,.6);padding:6px 8px 5px;border-radius:4px;white-space:nowrap;opacity:0;transition:opacity .3s}
 .etq.on{opacity:1}
@@ -227,6 +228,7 @@ fieldset.feito legend b{background:var(--la);border-color:var(--la);color:var(--
 .rod .l1 p{font-size:15px;color:var(--t2);margin-top:12px}
 .rod .l2{margin-top:40px;padding-top:20px;border-top:1px solid var(--ln);display:flex;flex-wrap:wrap;gap:6px 28px;font-size:13px;color:var(--t2)}
 .rod .l2 .cr{font-size:12px}
+.rod .l2 a{color:inherit;text-decoration:underline;text-underline-offset:2px;display:inline-block;padding:12px 2px;margin:-12px 0}
 .barra{display:none}
 
 @media (hover:hover) and (pointer:fine){
@@ -355,9 +357,9 @@ fieldset.feito legend b{background:var(--la);border-color:var(--la);color:var(--
  <section class="escuro" id="freio">
   <div class="wrap">
    <h2>O chiado tem explicação.</h2>
-   <p class="intro"><span class="c3d">Role devagar: o freio abre, mostra a peça gasta e monta de volta.</span><span class="s3d">O freio por dentro, em seis passos.</span></p>
+   <p class="intro"><span class="c3d">Role devagar: o freio abre, mostra o que gastou e o que é trocado.</span><span class="s3d">O freio por dentro, em seis passos.</span></p>
   </div>
-  <div class="palco" id="palco">
+  <div class="palco" id="palco" data-analista-paradas="0.06,0.23,0.42,0.6,0.7,0.765,0.86,0.95">
    <div class="fixa">
     <div class="tela" id="tela" aria-hidden="true"><canvas id="cv"></canvas><svg class="fios" id="fios"></svg><div id="etqs"></div><p class="carr">Carregando o freio em 3D…</p></div>
     <figure class="plano-b">
@@ -378,15 +380,15 @@ fieldset.feito legend b{background:var(--la);border-color:var(--la);color:var(--
      <ol class="fases" id="fases">
       <li class="on"><span class="n">01</span><div><h3>Chiou ao frear?</h3></div></li>
       <li><span class="n">02</span><div><h3>Por dentro, é isto.</h3><p class="ap">O disco gira com a roda. A pinça aperta as pastilhas contra ele.</p></div></li>
-      <li><span class="n">03</span><div><h3>O chiado que você ouviu.</h3><p class="ap">A pastilha gastou até a plaquinha de aviso, que encosta no disco e chia.</p></div></li>
-      <li><span class="n">04</span><div><h3>Peça nova no lugar.</h3><p class="ap">Pastilha nova, com a espessura certa, no lugar da gasta.</p></div></li>
-      <li><span class="n">05</span><div><h3>Montado e conferido.</h3></div></li>
+      <li><span class="n">03</span><div><h3>A pastilha gastou.</h3><p class="ap">Sem a pinça, aparece: quase não sobra material de atrito.</p></div></li>
+      <li><span class="n">04</span><div><h3>O disco é medido.</h3><p class="ap">Abaixo da espessura mínima gravada nele, troca junto.</p></div></li>
+      <li><span class="n">05</span><div><h3>Pastilhas novas no lugar.</h3><p class="ap">Entram no suporte e a pinça volta.</p></div></li>
       <li><span class="n">06</span><div><blockquote>“Pessoal bem confiável, te diz a verdade. Preço justo.”<cite>G. C., cliente da All Mecânica</cite></blockquote><a class="bt" id="cta-freio" href="#os" data-sint="chiado">Montar a mensagem do chiado</a></div></li>
      </ol>
     </div>
    </div>
   </div>
-  <div class="wrap"><p class="nota">Ilustração feita em código, não é foto de peça. Chiado também pode ter outras causas: quem confirma é o mecânico, com o carro na oficina.</p></div>
+  <div class="wrap"><p class="nota">Peças em 3D feitas a partir de peças reais (créditos no rodapé). Chiado também pode ter outras causas: quem confirma é o mecânico, com o carro na oficina.</p></div>
  </section>
 
  <section class="sec" id="servicos">
@@ -490,7 +492,7 @@ fieldset.feito legend b{background:var(--la);border-color:var(--la);color:var(--
   <div class="l2">
    <span>Prévia de proposta feita para a All Mecânica · não é o site oficial</span>
    <span>Foto da fachada e logo: site antigo da All Mecânica</span>
-   <span>Freio em 3D: ilustração feita em código</span>
+   <span>Freio em 3D adaptado de <a href="https://sketchfab.com/3d-models/rx8-front-brake-caliper-99d0c89d5ded49108ff17c50bfbfa508" target="_blank" rel="noopener">pinça</a> (modception), <a href="https://sketchfab.com/3d-models/free-vented-disk-brake-rotor-b4393b994037442db7da86a4fba8fb85" target="_blank" rel="noopener">disco</a> (pao1011) e <a href="https://sketchfab.com/3d-models/brake-pad-passenger-car-094f71b8338543bd95e43da08e35a2f6" target="_blank" rel="noopener">pastilhas</a> (E12RuN), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></span>
    <span>Vídeo da abertura: carro conceito ilustrativo, gerado com IA</span>
   </div>
  </div>
@@ -637,7 +639,11 @@ if(H.classList.contains('tem3d')){
  if(H.classList.contains('ab')&&!H.classList.contains('pronto'))document.addEventListener('ab-fim',obs,{once:true});else obs();
 
  async function montar(){
-  const T=await import('three');const {RoomEnvironment}=await import('three/addons/environments/RoomEnvironment.js');
+  const T=await import('three');
+  const [{RoomEnvironment},{GLTFLoader},{MeshoptDecoder}]=await Promise.all([import('three/addons/environments/RoomEnvironment.js'),import('three/addons/loaders/GLTFLoader.js'),import('three/addons/libs/meshopt_decoder.module.js')]);
+  /* freio.glb: pinça escaneada de um carro de verdade (corpo + suporte), disco ventilado e pastilha real com mola (créditos no rodapé).
+     Unidade = 100 mm; disco no plano XY com centro na origem; pinça em cima; lado do pistão em -Z, lado da roda em +Z */
+  const gl=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('3d/freio.glb');
   const r=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'});
   r.setPixelRatio(Math.min(devicePixelRatio,1.75));r.toneMapping=T.ACESFilmicToneMapping;r.setClearColor(0,0);
   const sc=new T.Scene(),cam=new T.PerspectiveCamera(30,1,.1,60);
@@ -645,108 +651,131 @@ if(H.classList.contains('tem3d')){
   sc.add(new T.HemisphereLight(0xffffff,0x1e1f22,.3));
   const rim=new T.DirectionalLight(0xffb36b,2.4);rim.position.set(-5,4,-5);sc.add(rim);
   const key=new T.DirectionalLight(0xffffff,1);key.position.set(4,5,6);sc.add(key);
-  /* preenchimento vindo da câmera (acompanha a câmera em aplicar): a frente da pinça lê como metal cinza, não preto */
   const fill=new T.DirectionalLight(0xffffff,.6);sc.add(fill);
   const PI=Math.PI,V=(x,y,z)=>new T.Vector3(x,y,z);
   const M=(c,me,ro,o={})=>new T.MeshStandardMaterial(Object.assign({color:c,metalness:me,roughness:ro},o));
-  const mDisco=M(0xa9abaf,.9,.3),mCubo=M(0x86888c,.85,.42,{side:T.DoubleSide}),mPinca=M(0x8a9099,.3,.5,{envMapIntensity:1.4}),mFil=M(0xf7941d,.3,.45,{emissive:0xf7941d,emissiveIntensity:.35}),mBase=M(0x8f9297,.85,.38);
-  /* pastilha = placa de aço + material de atrito; a gasta acende no laranja da marca (#F7941D), a nova é grafite */
-  const mLonaV=M(0x3a3b3f,.05,.8,{emissive:0xf7941d,emissiveIntensity:0}),mBaseV=M(0x8f9297,.85,.38,{emissive:0xf7941d,emissiveIntensity:0}),mLonaN=M(0x3a3b3f,.05,.8);
-  const cGraf=new T.Color(0x3a3b3f),cAco=new T.Color(0x8f9297),cLar=new T.Color(0xf7941d);
-  const mAr=new T.LineBasicMaterial({color:0xedece9,transparent:true,opacity:.16});
-  const ext=(s,d,b,seg)=>{const g=new T.ExtrudeGeometry(s,{depth:d,bevelEnabled:b>0,bevelThickness:b,bevelSize:b,bevelSegments:2,curveSegments:seg});g.translate(0,0,-d/2);return g};
-  const anel=(R,ri)=>{const s=new T.Shape();s.absarc(0,0,R,0,PI*2,false);const h=new T.Path();h.absarc(0,0,ri,0,PI*2,true);s.holes.push(h);return s};
-  const setor=(r1,r2,a0,a1)=>{const s=new T.Shape();s.absarc(0,0,r2,a0,a1,false);s.absarc(0,0,r1,a1,a0,true);s.closePath();return s};
-  const peca=(s,d,b,seg,m)=>{const o=new T.Mesh(ext(s,d,b,seg),m),e=ext(s,d+2*b,0,seg);o.add(new T.LineSegments(new T.EdgesGeometry(e,30),mAr));e.dispose();return o};
-
+  /* disco: pista usinada clara no novo; no gasto, sulcos, marcas de calor e ferrugem na borda e no chapéu (uG = 1) */
+  const mDisco=(gasto,dq)=>{const m=M(0xb7b9bc,.9,.3,{transparent:true});m.onBeforeCompile=sh=>{
+   sh.uniforms.uG={value:gasto};sh.uniforms.uDQ={value:dq};
+   sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vL;uniform mat4 uDQ;').replace('#include <begin_vertex>','#include <begin_vertex>\nvL=(uDQ*vec4(position,1.)).xyz;');
+   sh.fragmentShader=sh.fragmentShader.replace('#include <common>',`#include <common>
+     varying vec3 vL;uniform float uG;float hs(float x){return fract(sin(x)*43758.5453);}
+     float h3(vec3 p){return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453);}
+     float vn(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+      return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}`)
+    .replace('#include <color_fragment>',`#include <color_fragment>
+     float rr=length(vL.xy),pista=step(.975,rr),face=pista*clamp(step(.112,abs(vL.z))+step(1.486,rr),0.,1.);
+     /* sulcos da pastilha: frequência baixa e somem quando ficam menores que o pixel (sem moiré) */
+     float fq=rr*320.,sulco=.5+.5*sin(fq)*clamp(1.-fwidth(fq)*.4,0.,1.);
+     float an=.5+(hs(floor(rr*50.)*1.7)-.5)*clamp(1.-fwidth(rr*50.)*1.5,0.,1.);
+     float borda=clamp(smoothstep(1.462,1.478,rr)+1.-smoothstep(.99,1.006,rr),0.,1.);
+     /* ferrugem #7A4A2A em manchas no chapéu, na borda que a pastilha não varre e nos canais de ventilação */
+     float nz=.6*vn(vL*6.)+.3*vn(vL*13.)+.1*vn(vL*29.);
+     float ferr=clamp(smoothstep(.5,.68,nz)*(1.-pista)*.85+borda*face*smoothstep(.32,.52,nz)*.8+(1.-face)*pista*.6,0.,1.);
+     vec3 base=diffuseColor.rgb,cAnel=vec3(.254,.254,.246),cFerr=vec3(.195,.069,.023);
+     vec3 cN=mix(base*.4,base*(.95+.05*sulco),face);
+     vec3 cG=mix(mix(base*.3,cAnel*(.9+.14*an)*(.97+.06*sulco),face),cFerr*(.42+.4*nz),ferr);
+     diffuseColor.rgb=mix(cN,cG,uG);`)
+    .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=mix(mix(.62,.24+.08*sulco,face),mix(mix(.75,.3+.32*sulco+.1*an,face),.92,ferr),uG);')
+    .replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\nmetalnessFactor=mix(mix(.5,.92,face),mix(mix(.4,.85,face),.08,ferr),uG);')};return m};
+  const mCorpo=M(0x80858b,.55,.58,{envMapIntensity:1.3}),mSup=M(0x5c6065,.5,.66,{transparent:true}),mMola=M(0xc9ccd0,.9,.3);
+  /* pastilha: placa de aço pintada + material de atrito; a gasta acende no laranja da marca (#F7941D) */
+  const mPlaca=M(0x2b2c2f,.5,.55),mAtr=M(0x57534e,.05,.92),mPlacaV=M(0x2b2c2f,.5,.55,{emissive:0xf7941d,emissiveIntensity:0}),mAtrV=M(0x3f3c39,.05,.75,{emissive:0xf7941d,emissiveIntensity:0,toneMapped:false});
+  const cGraf=new T.Color(0x3f3c39),cAco=new T.Color(0x2b2c2f),cLar=new T.Color(0xf7941d);
+  const no=n=>{const o=gl.scene.getObjectByName(n);o.updateMatrix();return o};
+  const vestir=(o,m)=>{o.traverse(x=>{if(x.isMesh)x.material=m[x.material.name]||x.material});return o};
   const g=new T.Group();sc.add(g);
-  /* disco ventilado: 2 pistas, aletas, cubo e 5 prisioneiros */
-  const disco=new T.Group();g.add(disco);
-  const gp=anel(1.6,.8);
-  for(const z of[.13,-.13]){const p=peca(gp,.08,.01,72,mDisco);p.position.z=z;disco.add(p)}
-  const al=new T.InstancedMesh(new T.BoxGeometry(.76,.06,.16),mCubo,30),mt=new T.Matrix4(),q=new T.Quaternion();
-  for(let i=0;i<30;i++){const a=i/30*PI*2;q.setFromAxisAngle(V(0,0,1),a);mt.compose(V(Math.cos(a)*1.2,Math.sin(a)*1.2,0),q,V(1,1,1));al.setMatrixAt(i,mt)}
-  disco.add(al);
-  const cil=new T.Mesh(new T.CylinderGeometry(.8,.8,.44,72,1,true).rotateX(PI/2),mCubo);cil.position.z=.4;disco.add(cil);
-  const tampa=peca(anel(.82,.24),.05,.01,72,mCubo);tampa.position.z=.65;disco.add(tampa);
-  const gpr=new T.CylinderGeometry(.05,.05,.34,14).rotateX(PI/2);
-  for(let i=0;i<5;i++){const a=i/5*PI*2+PI/2,p=new T.Mesh(gpr,mDisco);p.position.set(Math.cos(a)*.52,Math.sin(a)*.52,.85);disco.add(p)}
-  /* pinça compacta: arco de 44° (68°–112°), ponte por fora da borda do disco (até 1.72 = 7,5% além do raio 1.6),
-     duas laterais abraçando as pastilhas, centrada na espessura do disco (z = 0), pistões do lado de dentro */
-  const pinca=new T.Group();g.add(pinca);
-  const A0=68*PI/180,A1=112*PI/180;
-  pinca.add(peca(setor(1.61,1.7,A0,A1),.96,.02,24,mPinca));
-  /* filete laranja na borda de cima da pinça: separa a pinça (metálica, mais clara) do disco e marca a peça montada por cima */
-  for(const z of[.45,-.45]){const fl=new T.Mesh(ext(setor(1.7,1.755,A0+.01,A1-.01),.07,0,24),mFil);fl.position.z=z;pinca.add(fl)}
-  for(const z of[.42,-.42]){const p=peca(setor(.98,1.66,A0,A1),.14,.02,24,mPinca);p.position.z=z;pinca.add(p)}
-  const gpi=new T.CylinderGeometry(.16,.16,.12,32).rotateX(PI/2);
-  for(const a of[PI/2-.17,PI/2+.17]){const p=new T.Mesh(gpi,mPinca);p.position.set(Math.cos(a)*1.3,Math.sin(a)*1.3,-.55);pinca.add(p)}
-  /* pastilhas (cabem nos 44° da pinça): atrito L + placa de aço .04 + plaquinha de aviso na ponta.
-     Gasta: atrito .025, a plaquinha já encosta no disco. Nova: atrito .12, plaquinha longe do disco. */
-  const pad=(L,m,mb,tab)=>{const p=new T.Group();
-   const l=peca(setor(1.12,1.54,PI/2-.32,PI/2+.32),L,.005,24,m);l.position.z=L/2+.005;p.add(l);
-   const b=peca(setor(1.08,1.58,PI/2-.36,PI/2+.36),.04,.005,24,mb);b.position.z=L+.03;p.add(b);
-   const a=PI/2+.34,t=new T.Mesh(new T.BoxGeometry(.05,.07,tab),mb);t.position.set(Math.cos(a)*1.5,Math.sin(a)*1.5,L+.005-tab/2);t.rotation.z=a;p.add(t);
-   g.add(p);return p};
-  const vE=pad(.025,mLonaV,mBaseV,.03),vI=pad(.025,mLonaV,mBaseV,.03),nE=pad(.12,mLonaN,mBase,.04),nI=pad(.12,mLonaN,mBase,.04),PC=1.33,Z0=.18;
-  const eixo=new T.Line(new T.BufferGeometry().setFromPoints([V(0,0,-2.4),V(0,0,3.6)]),new T.LineDashedMaterial({color:0xedece9,dashSize:.16,gapSize:.08,transparent:true,opacity:0}));
-  eixo.computeLineDistances();g.add(eixo);
+  const parte=(...os)=>{const w=new T.Group();os.forEach(o=>w.add(o));g.add(w);return w};
+  const dNo=no('disco'),dq=dNo.matrix.clone(),mDV=mDisco(1,dq),mDN=mDisco(0,dq);
+  const dV=parte(vestir(dNo.clone(),{disco:mDV})),dN=parte(vestir(dNo.clone(),{disco:mDN}));
+  const corpo=parte(vestir(no('corpo').clone(),{corpo:mCorpo})),sup=parte(vestir(no('suporte').clone(),{suporte:mSup}));
+  const pad=(gasta,lado)=>{const w=parte(vestir(no(gasta?'pastilha_gasta':'pastilha').clone(),gasta?{placa:mPlacaV,atrito:mAtrV}:{placa:mPlaca,atrito:mAtr}),vestir(no(gasta?'mola_gasta':'mola').clone(),{mola:mMola}));w.scale.z=lado;return w};
+  const vI=pad(1,1),vE=pad(1,-1),nI=pad(0,1),nE=pad(0,-1),PC=1.26;
+  /* pontos de cada peça (na posição de montada), para enquadrar a câmera pelo que está na tela */
+  g.updateMatrixWorld(true);
+  const amostra=w=>{const pts=[];w.traverse(x=>{if(!x.isMesh)return;const a=x.geometry.attributes.position,st=Math.max(1,Math.floor(a.count/400));
+   for(let i=0;i<a.count;i+=st)pts.push(new T.Vector3().fromBufferAttribute(a,i).applyMatrix4(x.matrixWorld))});return pts};
+  const P={disco:amostra(dV),sup:amostra(sup),corpo:amostra(corpo),vI:amostra(vI),vE:amostra(vE),nI:amostra(nI),nE:amostra(nE)};
+  /* 03: as gastas flutuam 50 mm para fora do suporte, uma de cada lado */
+  const SAI=V(0,.6,.6),GIRO={'-1':.76,'1':.15};
+  /* fora do suporte, cada pastilha gira no eixo vertical até ficar quase de perfil, com a placa de aço virada para a câmera:
+     aparece a borda com as duas camadas (aço + material de atrito); na gasta, o atrito é só um filete */
 
   /* etiquetas com fio laranja */
   const ns='http://www.w3.org/2000/svg';
-  /* etapas: 02 = .85–1.75 · 03 = 1.75–3.25 (gasta acende e sai; some em 2.52–2.76; a nova entra em 2.78–3.1) · 04 = 3.25–4.3 · 05 = 4.3–5.2 */
-  const ETQ=[['Disco',disco,V(1.1,-1,.2),s=>s>.85&&s<5,60,52],['Pinça',pinca,V(.35,1.45,.5),s=>s>.85&&s<4.4,40,-40],['Pastilhas',vE,V(0,1.45,.04),s=>s>1.2&&s<1.8,-50,-56],
-   ['Pastilha gasta',vE,V(0,1.45,.04),s=>s>=2&&s<2.52,-50,-56],['Pastilha nova',nE,V(0,1.45,.14),s=>s>=3.15&&s<4.4,50,-56]].map(([t,o,p,on,dx,dy])=>{
+  /* etapas: 02 = .85–1.75 · 03 = 1.75–3.25 (pinça sai, gastas acendem e saem) · 04 = 3.25–4.3 (suporte sai, disco medido e trocado) · 05 = 4.3–5.2 (novas entram, pinça volta) */
+  const ETQ=[['Disco',dV,V(1.05,-1,.13),s=>s>.85&&s<1.8,60,52],['Pinça',corpo,V(.25,1.9,.1),s=>s>.85&&s<1.8,40,-40],['Suporte',sup,V(-.62,1.45,0),s=>s>1.1&&s<1.8,-56,-34],
+   ['Pastilhas',vE,V(0,1.25,-.17),s=>s>1.2&&s<1.8,56,46],['Pastilha gasta',vI,V(-.53,1.26,-.14),s=>s>=2.3&&s<2.85,-50,-56],
+   ['Abaixo do mínimo',dV,V(1.9*Math.cos(-1.25),1.9*Math.sin(-1.25),0),s=>s>=3.45&&s<3.72,44,34],['Disco novo',dN,V(1.2,-.75,.13),s=>s>=4.12&&s<4.4,56,44],['Pastilhas novas',nI,V(-.53,1.26,-.18),s=>s>=4.46&&s<4.76,-50,-56]].map(([t,o,p,on,dx,dy])=>{
    const d=document.createElement('span');d.className='etq';d.textContent=t;etqs.appendChild(d);
-   const gl=document.createElementNS(ns,'g'),ln=document.createElementNS(ns,'line'),c=document.createElementNS(ns,'circle');c.setAttribute('r',3);gl.append(ln,c);fios.appendChild(gl);
-   return{d,o,p,on,dx,dy,gl,ln,c}});
+   const gl2=document.createElementNS(ns,'g'),ln=document.createElementNS(ns,'line'),c=document.createElementNS(ns,'circle');c.setAttribute('r',3);gl2.append(ln,c);fios.appendChild(gl2);
+   return{d,o,p,on,dx,dy,gl:gl2,ln,c}});
+  /* 04: cota da espessura do disco na borda (duas linhas nas faces da pista + a cota entre elas) */
+  const CA=-1.25,cc=Math.cos(CA),cs=Math.sin(CA),cz=.1303,pr=(r,z)=>V(r*cc,r*cs,z);
+  const COTA={g:Object.assign(document.createElementNS(ns,'g'),{}),seg:[[pr(1.51,-cz),pr(2,-cz)],[pr(1.51,cz),pr(2,cz)],[pr(1.9,-cz),pr(1.9,cz)]].map(p=>{const l=document.createElementNS(ns,'line');return{p,l}})};
+  COTA.g.setAttribute('class','cota');COTA.seg.forEach(x=>COTA.g.appendChild(x.l));fios.appendChild(COTA.g);
 
-  const cl=x=>x<0?0:x>1?1:x,ez=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,mix=(a,b,t)=>a+(b-a)*t;
-  /* 05 e 06: a peça volta e fica em 3/4, no mesmo ângulo da etapa 02 (.8), sem girar de frente */
-  const K=[[0,.4],[1,.8],[2,1.08],[3.2,.98],[4.4,1.05],[5.2,.8],[6,.8]];
-  const rotS=s=>{for(let i=1;i<K.length;i++)if(s<=K[i][0]){const[a0,v0]=K[i-1],[a1,v1]=K[i];return mix(v0,v1,ez(cl((s-a0)/(a1-a0))))}return 0};
+  const cl=x=>x<0?0:x>1?1:x,ez=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,mix=(a,b,t)=>a+(b-a)*t,E=(s,a,d)=>ez(cl((s-a)/d));
+  /* câmera: [etapa, giro da peça, altura da mira, altura da câmera, distância] ou, em 03 e 05, [etapa, giro, inclinação, peças a enquadrar]:
+     de 3/4, com as pastilhas de perfil, e a distância sai da caixa do que está na tela (nada cortado) */
+  const F3=[[P.disco],[P.sup],[P.vI,SAI.clone().setZ(-SAI.z)],[P.vE,SAI]],F5=[[P.disco],[P.sup],[P.corpo],[P.nI,SAI.clone().setZ(-SAI.z)],[P.nE,SAI]];
+  const K=[[0,.45,.25,1.1,1],[.85,.8,.3,1.2,1],[1.5,.86,.5,1.5,.9],[2.05,1.12,.1,F3],[2.9,1.18,.1,F3],[3.35,.7,.22,1.15,1.02],[4.3,.62,.22,1.15,1.02],[4.65,1.12,.1,F5],[5.2,.8,.3,1.2,1],[6,.8,.3,1.2,1]];
+  let KC=[];
+  function enquadrar(ry,pit,sets,mob){
+   const R=new T.Matrix4().makeRotationFromEuler(new T.Euler(.16,ry,0,'XYZ')),k=g.scale.x,q=new T.Vector3();
+   const f=V(0,-Math.sin(pit),-Math.cos(pit)),u=V(0,Math.cos(pit),-Math.sin(pit)),rt=V(1,0,0);
+   const tv=Math.tan(cam.fov*PI/360),mg=mob?1.4:1.3,th=tv*cam.aspect/mg;
+   /* no celular só a parte de cima do quadro aparece (setViewOffset): limites de cima e de baixo diferentes */
+   const t0=tv,b0=mob?tv*(2/1.18-1):tv,c0=(t0-b0)/2,hf=(t0+b0)/2/mg,tt=c0+hf,bb=hf-c0;
+   let A=1e9,B=1e9,C=1e9,Dd=1e9;
+   for(const[pts,off]of sets)for(const p of pts){q.copy(p);if(off)q.add(off);q.applyMatrix4(R).multiplyScalar(k);
+    const px=q.x,py=q.dot(u),pz=q.dot(f);A=Math.min(A,pz-px/th);B=Math.min(B,pz+px/th);C=Math.min(C,pz-py/tt);Dd=Math.min(Dd,pz+py/bb)}
+   const qx=th*(B-A)/2,qy=(Dd-C)/(1/tt+1/bb),qz=Math.min((A+B)/2,C+qy/tt);
+   const pos=rt.multiplyScalar(qx).add(u.clone().multiplyScalar(qy)).add(f.clone().multiplyScalar(qz));
+   return{pos,tgt:pos.clone().add(f.multiplyScalar(-qz))}}
   let w=1,h=1,D=10,atual=alvo,rod=false;const v=new T.Vector3(),mira=new T.Vector3();
   function aplicar(s){
-   /* 02: a pinça sobe (sai de cima do disco, sem atravessar nada) e as pastilhas ficam à vista; 05: volta */
-   const ex=Math.min(ez(cl((s-.95)/.6)),1-ez(cl((s-4.4)/.6)));
-   /* 03: só as 2 gastas acendem em laranja e saem do lugar; depois somem (2.52–2.76) */
-   const br=ez(cl((s-1.8)/.3)),wOut=ez(cl((s-1.85)/.4)),wGone=ez(cl((s-2.52)/.24));
-   /* 04: só depois que as gastas sumiram, as novas entram e encostam no disco (2.78–3.1) */
-   const nIn=ez(cl((s-2.78)/.32));
-   const zm=ez(cl((s-1.8)/.4))*(1-ez(cl((s-2.8)/.35)));
-   const tr=cl((s-4.95)/.25),k=tr>0&&tr<1?Math.sin(PI*tr)*.04:0;
-   const ro=rotS(s);g.rotation.y=ro;g.rotation.x=.16;
-   g.position.set(-Math.sin(ro)*.75*ex,0,-Math.cos(ro)*.75*ex);
-   pinca.position.set(0,1.1*ex-k,0);
-   const kV=Math.max(.001,1-wGone),yV=.3*wOut+1*wGone,zV=Z0+.7*wOut;
-   vE.position.set(0,yV+PC*(1-kV),zV);vE.scale.set(kV,kV,kV);
-   vI.position.set(0,yV+PC*(1-kV),-zV);vI.scale.set(kV,kV,-kV);
-   const kN=Math.max(.001,nIn),yN=1*(1-nIn),zN=Z0+.5*(1-nIn);
-   nE.position.set(0,yN+PC*(1-kN),zN);nE.scale.set(kN,kN,kN);
-   nI.position.set(0,yN+PC*(1-kN),-zN);nI.scale.set(kN,kN,-kN);
-   vE.visible=vI.visible=wGone<.999;nE.visible=nI.visible=nIn>.001;
-   /* 06 = mesma montagem da 01: pinça e pastilhas novas exatamente na posição de trabalho da etapa 01
-      (pinça em 0,0,0 sem rotação própria, borda do disco entre as pastilhas, encostadas nas faces do disco em z = ±Z0); só a câmera fica em 3/4 */
-   if(s>=5.2){g.position.set(0,0,0);pinca.position.set(0,0,0);pinca.rotation.set(0,0,0);
-    nE.position.set(0,0,Z0);nE.scale.set(1,1,1);nI.position.set(0,0,-Z0);nI.scale.set(1,1,-1);
-    nE.visible=nI.visible=true;vE.visible=vI.visible=false}
-   mLonaV.color.lerpColors(cGraf,cLar,br);mLonaV.emissiveIntensity=br*.8;
-   mBaseV.color.lerpColors(cAco,cLar,br*.85);mBaseV.emissiveIntensity=br*.45;
-   eixo.material.opacity=ex*.45;
-   mira.set(0,.2+.5*ex+.35*zm,0);cam.position.set(0,1.1+.5*ex+.5*zm,D*(1-.22*zm));cam.lookAt(mira);fill.position.copy(cam.position)}
+   /* pinça: 02 sobe um pouco (aparecem as pastilhas); 03 sai de cima; 05 volta para o lugar */
+   const vb=E(s,4.94,.26),pc=(.38*E(s,.95,.6)+2.5*E(s,1.8,.45))*(1-vb);
+   corpo.position.set(0,pc,-.3*E(s,1.8,.45)*(1-vb));corpo.visible=!(E(s,1.8,.45)>.97&&vb<.03);
+   /* 03: as gastas acendem, saem do suporte 50 mm para fora (uma de cada lado), ficam de perfil e depois somem */
+   const br=E(s,1.85,.3),out=E(s,2,.45),gone=E(s,2.85,.3),kV=Math.max(.001,1-gone);
+   for(const[p,l]of[[vI,-1],[vE,1]]){p.position.set(0,SAI.y*out+.6*gone+PC*(1-kV),l*SAI.z*out);p.scale.set(kV,kV,-l*kV);p.rotation.y=GIRO[l]*out}
+   vI.visible=vE.visible=gone<.999;
+   /* 04: o suporte sai, o disco é medido; o gasto sai pelo lado da roda e o novo entra */
+   /* 03: enquanto as gastas estão fora, o suporte fica a 40% para não esconder nenhuma */
+   mSup.opacity=1-.6*E(s,2.05,.35)*(1-E(s,2.85,.3));
+   const su=E(s,3.3,.35)*(1-E(s,4.3,.3));sup.position.set(0,3.6*su,-.3*su);sup.visible=su<.97;
+   const dOut=E(s,3.72,.28),dIn=E(s,3.98,.27);
+   dV.position.z=.7*dOut;mDV.opacity=1-dOut;dV.visible=dOut<.999;
+   dN.position.z=.7*(1-dIn);mDN.opacity=dIn;dN.visible=dIn>.001;dN.rotation.z=-Math.max(0,s-5.2)*1.2;
+   mDV.depthWrite=dOut<.5;mDN.depthWrite=dIn>.5;
+   /* 05: as novas chegam de perfil pelo mesmo caminho por onde as gastas saíram (bem mais grossas) e depois deslizam para o suporte */
+   const kN=Math.max(.001,E(s,4.36,.1)),nIn=E(s,4.74,.26);
+   for(const[p,l]of[[nI,-1],[nE,1]]){p.position.set(0,SAI.y*(1-nIn)+PC*(1-kN),l*SAI.z*(1-nIn));p.scale.set(kN,kN,-l*kN);p.rotation.y=GIRO[l]*(1-nIn)}
+   nI.visible=nE.visible=s>4.36;
+   /* só o material de atrito fica laranja (#F7941D, sem brilho): a placa de aço fica escura e mostra o pouco que sobrou */
+   mAtrV.color.lerpColors(cGraf,cLar,br);mAtrV.emissiveIntensity=br*.18;
+   let i=1;while(i<KC.length-1&&s>KC[i].s)i++;const a=KC[i-1],b=KC[i],t=ez(cl((s-a.s)/(b.s-a.s)));
+   g.rotation.y=mix(a.ry,b.ry,t);g.rotation.x=.16;
+   cam.position.lerpVectors(a.pos,b.pos,t);mira.lerpVectors(a.tgt,b.tgt,t);cam.lookAt(mira);fill.position.copy(cam.position)}
   function etiquetas(s){for(const e of ETQ){const on=e.on(s);e.d.classList.toggle('on',on);e.gl.classList.toggle('on',on);if(!on)continue;
    v.copy(e.p).applyMatrix4(e.o.matrixWorld).project(cam);const x=(v.x*.5+.5)*w,y=(-v.y*.5+.5)*h;
    const lw=e.d.offsetWidth||80,lh=(e.d.offsetHeight||22)/2+16;
    const lx=e.dx<0?Math.min(w-16,Math.max(16+lw,x+e.dx)):Math.min(w-16-lw,Math.max(16,x+e.dx)),ly=Math.min(h-lh,Math.max(lh,y+e.dy));
    e.ln.setAttribute('x1',x);e.ln.setAttribute('y1',y);e.ln.setAttribute('x2',lx);e.ln.setAttribute('y2',ly);e.c.setAttribute('cx',x);e.c.setAttribute('cy',y);
-   e.d.style.transform='translate('+(e.dx<0?'calc('+lx+'px - 100%)':lx+'px')+','+ly+'px) translateY(-50%)'}}
+   e.d.style.transform='translate('+(e.dx<0?'calc('+lx+'px - 100%)':lx+'px')+','+ly+'px) translateY(-50%)'}
+   const con=s>=3.45&&s<3.72;COTA.g.classList.toggle('on',con);
+   if(con)for(const x of COTA.seg){const[p0,p1]=x.p.map(p=>{v.copy(p).applyMatrix4(dV.matrixWorld).project(cam);return[(v.x*.5+.5)*w,(-v.y*.5+.5)*h]});
+    x.l.setAttribute('x1',p0[0]);x.l.setAttribute('y1',p0[1]);x.l.setAttribute('x2',p1[0]);x.l.setAttribute('y2',p1[1])}}
   function passo(){atual+=(alvo-atual)*.14;if(Math.abs(alvo-atual)<.002)atual=alvo;aplicar(atual);r.render(sc,cam);etiquetas(atual);
    if(atual!==alvo)requestAnimationFrame(passo);else rod=false}
   return{pedir(){if(!rod){rod=true;requestAnimationFrame(passo)}},
    tam(){w=tela.clientWidth;h=tela.clientHeight;r.setSize(w,h,false);const mob=w<600;
     /* celular: renderiza a parte de cima de um quadro 18% mais alto, cortando o grafite vazio embaixo da peça */
     const H2=mob?Math.round(h*1.18):h;cam.aspect=w/H2;if(mob)cam.setViewOffset(w,H2,0,0,w,h);else cam.clearViewOffset();cam.updateProjectionMatrix();
-    D=Math.max(9.5,9.4/cam.aspect)*(mob?1.12:1); g.scale.setScalar(mob?.84:1);
+    D=Math.max(9.5,9.4/cam.aspect)*(mob?1.12:1); g.scale.setScalar(mob?.98:1);
+    KC=K.map(k=>Array.isArray(k[3])?Object.assign({s:k[0],ry:k[1]},enquadrar(k[1],k[2],k[3],mob)):{s:k[0],ry:k[1],pos:V(0,k[3],D*k[4]),tgt:V(0,k[2],0)});
     fios.setAttribute('viewBox','0 0 '+w+' '+h);this.pedir()}};
  }
 }
