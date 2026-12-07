@@ -136,8 +136,13 @@ export async function iniciar(reduz) {
     diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.86, .2, .12), uDor);
     float topo = smoothstep(.5, .7, vP.y); diffuseColor.a *= 1.0 - topo;
     float pul = pow(.5 + .5 * sin(vP.y * 13.0 + uT * 5.5), 7.0);`, 'totalEmissiveRadiance += vec3(1.0, .24, .1) * uDor * (.28 + .9 * pul);', apagaTopo);
-  const musculo = new THREE.MeshPhysicalMaterial({ color: '#b44c40', roughness: .5, sheen: .9, sheenRoughness: .45, sheenColor: new THREE.Color('#ff9f8f'), clearcoat: .35, clearcoatRoughness: .4, emissive: '#ff5a44', emissiveIntensity: 0, transparent: true, opacity: 0, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
-  comPos(musculo, {}, 'float topo = smoothstep(.655, .705, vP.y); diffuseColor.a *= 1.0 - topo;', '', apagaTopo);
+  // multífidos cortados no topo de L3, como num atlas de anatomia (antes sumiam num véu vermelho translúcido)
+  const cortaMus = new THREE.Plane(V(0, -1, 0), .668);
+  const musculo = new THREE.MeshPhysicalMaterial({ color: '#b44c40', roughness: .5, sheen: .9, sheenRoughness: .45, sheenColor: new THREE.Color('#ff9f8f'), clearcoat: .35, clearcoatRoughness: .4, emissive: '#ff5a44', emissiveIntensity: 0, transparent: true, opacity: 0, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4, side: THREE.DoubleSide, clippingPlanes: [cortaMus] });
+  comPos(musculo, {}, `
+    float corte = gl_FrontFacing ? 0.0 : 1.0;
+    float fibra = rui(vec3(vP.x * 140.0, vP.y * 18.0, vP.z * 140.0));
+    diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.50, .14, .12) * (.82 + .36 * fibra), corte);`, 'totalEmissiveRadiance += vec3(.26, .06, .05) * corte * (.8 + .4 * fibra);');
   { // músculo um pouco inflado para cobrir onde o osso atravessa a malha
     const ob = musculo.onBeforeCompile;
     musculo.onBeforeCompile = sh => { ob(sh); sh.vertexShader = sh.vertexShader.replace('vP = position;', 'vP = position;\ntransformed += objectNormal * .02;'); };
@@ -240,31 +245,39 @@ export async function iniciar(reduz) {
   const vista = document.createElement('div'); vista.className = 'vista'; vista.textContent = 'Vértebra L4 afastada para mostrar o disco'; caixa.appendChild(vista);
 
   // ---------- tamanho
-  let W = 1, H = 1;
-  const medir = () => { const r = tela.getBoundingClientRect(); W = Math.max(1, r.width); H = Math.max(1, r.height); R.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); ETQ.forEach(e => { e.w = e.el.offsetWidth; e.h = e.el.offsetHeight || 22; }); };
+  let W = 1, H = 1, ultSobe = -1;
+  const medir = () => { const r = tela.getBoundingClientRect(); W = Math.max(1, r.width); H = Math.max(1, r.height); R.setSize(W, H, false); cam.aspect = W / H; ultSobe = -1; cam.updateProjectionMatrix(); ETQ.forEach(e => { e.w = e.el.offsetWidth; e.h = e.el.offsetHeight || 22; }); };
   new ResizeObserver(medir).observe(tela); medir();
 
   // ---------- quadro
-  const pos = V(0, 0, 0), alvo = V(0, 0, 0), tmp = V(0, 0, 0), ax = V(0, 1, 0);
+  const pos = V(0, 0, 0), alvo = V(0, 0, 0), tmp = V(0, 0, 0), ax = V(0, 1, 0), oA = V(0, 0, 0), oB = V(0, 0, 0);
+  const qR = new THREE.Quaternion(), qU = new THREE.Quaternion(), qI = new THREE.Quaternion();
   let vis = true, t0 = performance.now(), ult = -1;
   new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis) loop(); }, { rootMargin: '200px 0px' }).observe(palco);
   function camera(p, t) {
     const k = Math.min(CAM.length - 1, Math.floor(p)), f = p - k, k2 = Math.min(CAM.length - 1, k + 1);
     const u = ss(.5, 1, f);
-    pos.lerpVectors(CAM[k][0], CAM[k2][0], u); alvo.lerpVectors(CAM[k][1], CAM[k2][1], u);
+    alvo.lerpVectors(CAM[k][1], CAM[k2][1], u);
+    // entre uma fase e outra a câmera gira em volta do alvo, sem chegar perto do modelo no meio do caminho
+    oA.subVectors(CAM[k][0], CAM[k][1]); oB.subVectors(CAM[k2][0], CAM[k2][1]);
+    const la = oA.length(), lb = oB.length();
+    qR.setFromUnitVectors(oA.normalize(), oB.normalize()); qU.slerpQuaternions(qI, qR, u);
     // tela em retrato: afasta para caber
     const asp = W / H, afasta = asp < 1 ? Math.pow(1 / asp, 1.3) : 1;
-    tmp.subVectors(pos, alvo).multiplyScalar(afasta);
+    tmp.copy(oA).applyQuaternion(qU).multiplyScalar((la + (lb - la) * u) * afasta);
     if (!reduz) { const gira = .05 * Math.sin(t * .25) + ss(5.9, 6.6, p) * .35 * Math.sin(t * .18); tmp.applyAxisAngle(ax, gira); }
     cam.position.copy(alvo).add(tmp); cam.lookAt(alvo);
+    // celular: nas fases sem o aviso da L4 (00, 05, 06) o modelo sobe no quadro, sem faixa vazia em cima
+    const sobe = asp < 1 ? .16 * (1 - ss(.45, .95, p) * (1 - ss(4.74, 5.05, p))) : 0;
+    if (Math.abs(sobe - ultSobe) > 1e-4) { if (sobe > 1e-4) cam.setViewOffset(W, H, 0, H * sobe, W, H); else cam.clearViewOffset(); ultSobe = sobe; }
   }
   function quadro(t) {
     const p = progresso(palco);
     U.uT.value = reduz ? 0 : t;
     // L4 sobe e some, depois volta
-    const fora = ss(.45, .95, p) * (1 - ss(4.55, 5.0, p));
+    const fora = ss(.45, .95, p) * (1 - ss(4.74, 5.05, p));
     tampa.position.y = fora * .75;
-    const opT = 1 - ss(.45, .8, p) * (1 - ss(4.6, 5.0, p));
+    const opT = 1 - ss(.45, .8, p) * (1 - ss(4.72, 4.8, p));
     for (const m of [ossoTampa, discoTampa, nervoTampa]) { m.transparent = true; m.opacity = (m === discoTampa ? .62 : 1) * opT; m.depthWrite = m !== discoTampa && opT > .98; }
     tampa.visible = opT > .01;
     cortaDisco.constant = fora > .02 ? .105 + (1 - fora) * 1.2 : 99;
@@ -296,7 +309,7 @@ export async function iniciar(reduz) {
     const inf = ss(2.95, 3.35, p) * (1 - ss(4.1, 4.6, p));
     brilho.material.opacity = inf * (.55 + (reduz ? 0 : .15 * Math.sin(t * 2.4)));
     brilho.visible = inf > .01;
-    const vem = p, vai = ss(4.45, 4.95, p);
+    const vem = p, vai = ss(4.42, 4.68, p);
     celMat.opacity = .8 * ss(2.72, 2.95, p) * (1 - vai); nucCel.opacity = celMat.opacity * 1.1;
     for (const c of cels) {
       const d = c.userData, ch = ss(2.72 + d.d, 3.18 + d.d, vem);
@@ -308,7 +321,7 @@ export async function iniciar(reduz) {
       c.visible = celMat.opacity > .01 && ch > .01;
     }
     // músculos e carga progressiva
-    const mus = ss(4.7, 5.1, p) * 1;
+    const mus = ss(4.9, 5.2, p);
     musculo.opacity = mus; musculo.depthWrite = mus > .5;
     P.MultifidoE.visible = P.MultifidoD.visible = mus > .01;
     const forca = ss(5.0, 5.6, p);
