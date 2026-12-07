@@ -54,15 +54,17 @@ section{padding:clamp(88px,11vw,150px) 0}
 /* faixa */
 .faixa{background:var(--pe);color:var(--t2);font-size:13px;line-height:1.4;text-align:center;padding:8px 16px;border-bottom:1px solid var(--bd)}
 
-/* abertura: verbos num quadro que cresce até a capa */
+/* abertura: o nome sobe pela máscara, o verbo troca embaixo, a cortina abre para a capa */
 #ab{display:none}
 .ab body{overflow:hidden}
 .ab #ab{display:block;position:fixed;inset:0;z-index:90;background:var(--gr);cursor:pointer;transition:opacity .42s ease}
 #ab.sai{opacity:0}
-.ab-q{position:absolute;left:calc(50% - 130px);top:calc(50% - 44px);width:260px;height:88px;border-radius:14px;background:var(--gr2);border:1px solid rgba(247,243,239,.32)}
-.ab-v{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;transition:opacity .25s}
-.ab-v span{grid-area:1/1;font:400 36px/1 var(--tt);color:var(--of);opacity:0}
-.ab-n{position:absolute;left:0;right:0;top:calc(50% + 66px);text-align:center;font:500 12px/1 'Jost',sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#D9D3CF;transition:opacity .25s}
+.ab-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 20px;text-align:center}
+.ab-nm{margin:0;font:400 clamp(40px,10vw,88px)/1.05 var(--tt);letter-spacing:-.01em;color:#F5F1EC;white-space:nowrap;overflow:hidden;padding-bottom:.1em}
+.ab-nm .ch{display:inline-block;white-space:pre;transform:translateY(110%)}
+.ab-v{display:grid;place-items:center;height:30px;margin-top:14px;overflow:hidden}
+.ab-v span{grid-area:1/1;font:400 18px/1.4 'Jost',sans-serif;color:rgba(245,241,236,.7);opacity:0}
+.ab-n{margin:18px 0 0;font:500 11px/1 'Jost',sans-serif;letter-spacing:.3em;text-transform:uppercase;color:rgba(245,241,236,.55);opacity:0}
 
 /* capa: card do Prudente */
 .capa{padding:12px}
@@ -216,11 +218,11 @@ html.travada{overflow:hidden}
 .mont legend{padding:0;margin-bottom:14px;font:500 12px/1.4 'Jost',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--t2)}
 .cols{display:flex;gap:6px}
 .col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:12px;height:178px;padding:10px 0 8px;border:0;border-radius:16px;background:transparent;cursor:pointer;font-size:15px;color:var(--t2);transition:background .3s,color .3s}
-.bar{position:relative;width:14px;height:var(--h);border-radius:999px;background:#DAD1CF;overflow:hidden}
-.bar b{position:absolute;inset:0;border-radius:inherit;background:var(--rc);transform:scaleY(0);transform-origin:bottom}
-.bar b.on{transform:scaleY(1);transition:transform .5s cubic-bezier(.34,1.4,.64,1) var(--d,0s)}
+.bar{position:relative;width:14px;height:100px;border-radius:999px;background:#E3B5AE;overflow:hidden}
+.col:nth-child(1) .bar{height:52px}.col:nth-child(2) .bar{height:64px}.col:nth-child(3) .bar{height:76px}.col:nth-child(4) .bar{height:88px}
+.bar b{position:absolute;inset:0;border-radius:inherit;background:#A0605A;transform:scaleY(0);transform-origin:bottom}
+.bar b.on{transform:scaleY(1);transition:transform .5s cubic-bezier(.34,1.4,.64,1)}
 .col[aria-pressed="true"]{color:var(--tx);font-weight:500;background:rgba(247,243,239,.7)}
-.col[aria-pressed="true"] .bar b{background:var(--ro)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #CDC5C2;background:var(--of);cursor:pointer;font-size:15px;transition:background .25s,border-color .25s,color .25s,transform .2s var(--e)}
 .chip[aria-pressed="true"]{background:var(--gr);border-color:var(--gr);color:var(--of)}
@@ -247,7 +249,7 @@ html.travada{overflow:hidden}
 
 /* rodapé claro */
 .rod{border-top:1px solid var(--bd);padding:72px 0 44px;background:var(--of)}
-.rod-g{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+.rod-g{display:grid;grid-template-columns:1.4fr 1fr;gap:40px}
 .rod-nm{font:400 30px/1.1 var(--tt)}
 .rod-tx{margin-top:12px;font-size:15px;color:var(--t2);max-width:34ch}
 .rod-t{font:500 12px/1.4 'Jost',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--t2);margin-bottom:10px}
@@ -258,7 +260,7 @@ html.travada{overflow:hidden}
 .rod-fim{margin-top:48px}
 .rod-l2{margin-top:44px;padding-top:22px;border-top:1px solid var(--bd);display:flex;flex-wrap:wrap;gap:8px 28px;font-size:13px;color:var(--t2)}
 .rod .cred{flex-basis:100%;font-size:10px;line-height:1.4;opacity:.7}
-.rod .cred a{color:inherit}
+.rod .cred a{color:inherit;display:inline-block;padding:12px 4px;margin:-12px -4px}
 
 /* botão fixo no celular */
 .fixo{display:none}
@@ -288,12 +290,10 @@ html.travada{overflow:hidden}
 }
 
 @media (max-width:1100px){.so-ar{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:980px){.ag-g{grid-template-columns:1fr}.rod-g{grid-template-columns:1fr 1fr}.rod-g>div:first-child{grid-column:1/-1}}
+@media (max-width:980px){.ag-g{grid-template-columns:1fr}.rod-g{grid-template-columns:1.2fr 1fr}}
 @media (max-width:860px){
  body{font-size:16px}
  .wrap{width:min(1200px,100% - 40px)}
- .ab-q{left:calc(50% - 105px);width:210px;height:78px}
- .ab-v span{font-size:30px}
  .card{display:flex;flex-direction:column;height:auto;min-height:calc(100svh - var(--fx) - 24px);background:#4A494D}
  .card::after{display:none}
  .h-foto{position:relative;right:auto;bottom:auto;flex:none;width:100%;height:42svh;min-height:270px;max-height:440px;aspect-ratio:auto;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 58%,transparent),linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(180deg,#000 58%,transparent),linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
@@ -308,15 +308,21 @@ html.travada{overflow:hidden}
  .h-txt h1{font-size:min(8.6vw,44px)}
  .h-sub{font-size:16px;margin:14px 0 22px}
  .h-txt .bp{width:100%;justify-content:space-between}
- .h-tray{position:relative;right:auto;bottom:auto;margin:18px 18px 0;border-radius:28px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
- .h-tray::-webkit-scrollbar{display:none}
- .h-pe{position:relative;left:auto;right:auto;bottom:auto;margin:16px 18px 4px}
- .h-info .lg{display:none}
+ .h-foto{flex:1 1 auto;height:auto;min-height:max(260px,44svh);max-height:none}
+ .h-tray{position:relative;right:auto;bottom:auto;margin:20px 18px 0;padding:0;flex-wrap:wrap;gap:8px;overflow:visible;background:none;border:0;border-radius:0}
+ .h-tray .tl{flex-basis:100%;margin:0 0 2px;font-size:13px;letter-spacing:.03em;color:#DCD6D2}
+ .pil{border:1px solid rgba(247,243,239,.3);padding:0 16px}
+ .pil[aria-pressed="true"]{border-color:var(--of)}
+ .h-pe{position:relative;left:auto;right:auto;bottom:auto;margin:18px 18px 6px}
+ .h-info .lg,.h-info .passo{display:none}
+ .h-info{min-height:44px}
  .so{grid-template-columns:1fr}
  .so-foto{max-width:300px}
  .so-ar{margin-top:44px;gap:18px}
+ .so-ass i{right:auto;width:56px}
+ .ag-dl{display:none}
  .cab{margin-bottom:40px}
- .js .cura-fixa{--h3d:min(62svh,calc(100svh - 318px))}
+ .js .cura-fixa{--h3d:min(66svh,calc(100svh - 304px - env(safe-area-inset-bottom,0px)))}
  .js .cura-tela{top:58px;left:0;right:0;bottom:auto;height:var(--h3d)}
  .cura-tela canvas{-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(180deg,transparent,#000 7%,#000 82%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(180deg,transparent,#000 7%,#000 82%,transparent);mask-composite:intersect}
  .js .cura-nota{margin-top:28px;position:relative}
@@ -352,6 +358,9 @@ html.travada{overflow:hidden}
  .fixo .bp{width:100%;justify-content:space-between;box-shadow:0 8px 26px rgba(46,45,48,.25)}
  .fixo.on{transform:none}
 }
+@media (max-width:600px){
+ .h-foto img{top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:62% 15%}
+}
 @media (max-width:420px){.rod-g{grid-template-columns:1fr}.cols{gap:2px}}
 @media (prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
@@ -366,8 +375,11 @@ html.travada{overflow:hidden}
 <div class="faixa" id="faixa">Prévia de proposta feita para a Thais Hunger · não é o site oficial</div>
 
 <div id="ab" aria-hidden="true">
- <div class="ab-q" id="abq"><div class="ab-v" id="abv"><span>andar</span><span>sentar</span><span>trabalhar</span><span>correr</span><span>treinar</span></div></div>
- <p class="ab-n" id="abn">Thais Hunger · Maringá</p>
+ <div class="ab-c">
+  <p class="ab-nm" id="abnm">Thais Hunger</p>
+  <div class="ab-v" id="abv"><span>andar</span><span>sentar</span><span>trabalhar</span><span>treinar</span><span>correr</span></div>
+  <p class="ab-n" id="abn">Maringá</p>
+ </div>
 </div>
 
 <div class="nav-f" id="navf">
@@ -419,9 +431,9 @@ html.travada{overflow:hidden}
     <figure class="so-foto"><img src="fotos/thais-sentada.jpg" width="814" height="955" loading="lazy" alt="Retrato da fisioterapeuta Thais Hunger, de blusa branca, em estúdio de fundo cinza-claro"></figure>
    </div>
    <div class="so-dir">
-    <blockquote class="so-frase"><p>“A reabsorção pode ocorrer de forma espontânea, porém a recuperação da força e da capacidade funcional depende da reabilitação.”</p></blockquote>
+    <blockquote class="so-frase"><p>“A reabsorção pode ocorrer de forma espontânea, porém a recuperação da força e capacidade funcional dependem da reabilitação.”</p></blockquote>
     <p class="so-cred">Do post dela sobre hérnia de disco, no Instagram.</p>
-    <p class="so-ass">Thais Hunger · fisioterapeuta formada desde 2017<i></i></p>
+    <p class="so-ass">Thais Hunger · fisioterapeuta em Maringá<i></i></p>
     <ul class="so-ar">
      <li>Terapia manual</li>
      <li>Pré e pós‑operatório</li>
@@ -538,47 +550,37 @@ html.travada{overflow:hidden}
     <fieldset>
      <legend>Quero voltar a</legend>
      <div class="cols" id="cols" role="group" aria-label="Quero voltar a">
-      <button class="col" type="button" aria-pressed="false" style="--h:34px"><span class="bar"><b></b></span>andar</button>
-      <button class="col" type="button" aria-pressed="false" style="--h:58px"><span class="bar"><b></b></span>sentar</button>
-      <button class="col" type="button" aria-pressed="false" style="--h:82px"><span class="bar"><b></b></span>trabalhar</button>
-      <button class="col" type="button" aria-pressed="true" style="--h:106px"><span class="bar"><b class="on"></b></span>correr</button>
-      <button class="col" type="button" aria-pressed="false" style="--h:130px"><span class="bar"><b></b></span>treinar</button>
+      <button class="col" type="button" aria-pressed="false"><span class="bar"><b></b></span>andar</button>
+      <button class="col" type="button" aria-pressed="false"><span class="bar"><b></b></span>sentar</button>
+      <button class="col" type="button" aria-pressed="false"><span class="bar"><b></b></span>trabalhar</button>
+      <button class="col" type="button" aria-pressed="true"><span class="bar"><b class="on"></b></span>correr</button>
+      <button class="col" type="button" aria-pressed="false"><span class="bar"><b></b></span>treinar</button>
      </div>
     </fieldset>
     <fieldset>
      <legend>Em que momento você está?</legend>
      <div class="chips" id="chips" role="group" aria-label="Em que momento você está?">
-      <button class="chip" type="button" aria-pressed="false" data-v="dor sem cirurgia">Dor sem cirurgia</button>
-      <button class="chip" type="button" aria-pressed="false" data-v="antes da cirurgia">Antes da cirurgia</button>
-      <button class="chip" type="button" aria-pressed="false" data-v="depois da cirurgia">Depois da cirurgia</button>
-      <button class="chip" type="button" aria-pressed="false" data-v="lesão no esporte">Lesão no esporte</button>
+      <button class="chip" type="button" aria-pressed="false" data-v="Estou com dor, sem cirurgia.">Dor sem cirurgia</button>
+      <button class="chip" type="button" aria-pressed="false" data-v="Estou antes da cirurgia.">Antes da cirurgia</button>
+      <button class="chip" type="button" aria-pressed="false" data-v="Estou depois da cirurgia.">Depois da cirurgia</button>
+      <button class="chip" type="button" aria-pressed="false" data-v="Tive uma lesão no esporte.">Lesão no esporte</button>
      </div>
      <p class="erro" id="erro" role="alert"></p>
     </fieldset>
-    <div class="previa" aria-live="polite"><small>Sua mensagem</small><p id="msg">Oi, Thais! Quero agendar uma avaliação. Quero voltar a correr.</p></div>
-    <a class="bp cheio" id="enviar" href="https://wa.me/5544998207727?text=Oi%2C%20Thais!%20Quero%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener"><span id="enviar-t">Agendar pelo WhatsApp</span> <span class="sc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    <div class="previa" aria-live="polite"><small>Sua mensagem</small><p id="msg">Oi, Thais! Quero agendar uma avaliação para voltar a correr.</p></div>
+    <a class="bp cheio" id="enviar" href="https://wa.me/5544998207727?text=Oi%2C%20Thais!%20Quero%20agendar%20uma%20avalia%C3%A7%C3%A3o%20para%20voltar%20a%20correr." target="_blank" rel="noopener"><span id="enviar-t">Agendar pelo WhatsApp</span> <span class="sc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
    </form>
   </div>
  </section>
 </main>
 
-<footer class="rod">
+<footer class="rod" id="rod">
  <div class="wrap">
   <div class="rod-g">
    <div>
     <p class="rod-nm">Thais Hunger</p>
     <p class="rod-tx">Fisioterapia ortopédica e desportiva, terapia manual e pré e pós‑operatório em Maringá‑PR.</p>
    </div>
-   <nav aria-label="Quero voltar a">
-    <p class="rod-t">Quero voltar a</p>
-    <ul>
-     <li><a class="rod-lk" href="#agendar" data-verbo="0">andar</a></li>
-     <li><a class="rod-lk" href="#agendar" data-verbo="1">sentar</a></li>
-     <li><a class="rod-lk" href="#agendar" data-verbo="2">trabalhar</a></li>
-     <li><a class="rod-lk" href="#agendar" data-verbo="3">correr</a></li>
-     <li><a class="rod-lk" href="#agendar" data-verbo="4">treinar</a></li>
-    </ul>
-   </nav>
    <div>
     <p class="rod-t">Contato</p>
     <a class="rod-lk nw" href="https://wa.me/5544998207727" target="_blank" rel="noopener">WhatsApp (44) 99820‑7727</a><br>
@@ -613,22 +615,26 @@ html.travada{overflow:hidden}
  var intro=H.classList.contains('ab');
  function pronto(){H.classList.add('pronto')}
  if(intro){
-  var ab=$('#ab'),q=$('#abq'),vs=$$('#abv span'),fim=false,tms=[];
+  var ab=$('#ab'),nm=$('#abnm'),vs=$$('#abv span'),fim=false,tms=[];
+  var nmTxt=nm.textContent;nm.textContent='';
+  nmTxt.split('').forEach(function(c){var s=document.createElement('span');s.className='ch';s.textContent=c;nm.appendChild(s)});
   var acabar=function(){if(fim)return;fim=true;tms.forEach(clearTimeout);try{sessionStorage.setItem('th2-abertura','1')}catch(e){}
-   ab.classList.add('sai');pronto();
-   setTimeout(function(){H.classList.remove('ab');ab.remove();intro=false;fixo()},440)};
-  var crescer=function(){var r=$('#card').getBoundingClientRect(),cs=getComputedStyle(q);
-   $('#abv').style.opacity=0;$('#abn').style.opacity=0;
-   q.animate([{left:cs.left,top:cs.top,width:cs.width,height:cs.height,borderRadius:'14px'},{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',borderRadius:'24px'}],{duration:760,easing:'cubic-bezier(.65,0,.35,1)',fill:'forwards'});
-   tms.push(setTimeout(acabar,780))};
-  var comecar=function(){var D=230;
+   pronto();
+   if(ab.animate)ab.animate([{clipPath:'inset(0 0 0 0)'},{clipPath:'inset(0 0 100% 0)'}],{duration:450,easing:'cubic-bezier(.65,0,.35,1)',fill:'forwards'});
+   else ab.classList.add('sai');
+   setTimeout(function(){H.classList.remove('ab');ab.remove();intro=false;fixo()},460)};
+  /* total: até 250 ms esperando a fonte + 1,1 s de nome e verbo + 0,45 s de cortina ≤ 1,8 s */
+  var comecar=function(){if(!ab.animate){tms.push(setTimeout(acabar,700));return}
+   Array.prototype.forEach.call(nm.querySelectorAll('.ch'),function(c,i){c.animate([{transform:'translateY(110%)'},{transform:'none'}],{duration:480,delay:i*22,easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards'})});
+   var D=150,T0=240;
    vs.forEach(function(s,i){tms.push(setTimeout(function(){
-    if(i>0)vs[i-1].animate([{transform:'none',opacity:1,filter:'blur(0)'},{transform:'translateY(-70%)',opacity:0,filter:'blur(6px)'}],{duration:200,easing:'cubic-bezier(.5,0,.75,0)',fill:'forwards'});
-    s.animate([{transform:'translateY(70%)',opacity:0,filter:'blur(6px)'},{transform:'none',opacity:1,filter:'blur(0)'}],{duration:260,easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards'})},i*D))});
-   tms.push(setTimeout(crescer,vs.length*D+160))};
-  Promise.race([document.fonts?document.fonts.ready:Promise.resolve(),new Promise(function(r){setTimeout(r,900)})]).then(function(){if(!fim)comecar()});
+    if(i>0)vs[i-1].animate([{transform:'none',opacity:1},{transform:'translateY(-125%)',opacity:0}],{duration:150,easing:'cubic-bezier(.65,0,.35,1)',fill:'forwards'});
+    s.animate([{transform:'translateY(125%)',opacity:0},{transform:'none',opacity:1}],{duration:150,easing:'cubic-bezier(.65,0,.35,1)',fill:'forwards'})},T0+i*D))});
+   tms.push(setTimeout(function(){$('#abn').animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:300,easing:'ease-out',fill:'forwards'})},760));
+   tms.push(setTimeout(acabar,1100))};
+  Promise.race([document.fonts?document.fonts.ready:Promise.resolve(),new Promise(function(r){setTimeout(r,250)})]).then(function(){if(!fim)comecar()});
   ['click','keydown','touchstart','wheel'].forEach(function(t){addEventListener(t,acabar,{passive:true,once:true})});
-  setTimeout(acabar,4500);
+  setTimeout(acabar,2400);
  }else requestAnimationFrame(pronto);
 
  /* verbo da capa (troca só quando a pessoa escolhe) */
@@ -658,15 +664,14 @@ html.travada{overflow:hidden}
  $('#ant').addEventListener('click',function(){escolher(atual-1,true)});
  $('#prox').addEventListener('click',function(){escolher(atual+1,true)});
 
- /* montador: colunas que sobem por degraus até o verbo */
+ /* montador: barras iguais; a escolhida se enche de rosé escuro */
  var chips=$$('#chips .chip'),momento='',msg=$('#msg'),enviar=$('#enviar'),erro=$('#erro'),chipsBox=$('#chips'),tm;
  function subir(anima){
   var bs=cols.map(function(c){return c.querySelector('b')});
-  bs.forEach(function(b){b.classList.remove('on');b.style.removeProperty('--d')});
-  if(anima&&!reduz)void bs[0].offsetWidth;
-  bs.forEach(function(b,k){if(k<=atual){b.style.setProperty('--d',(anima?k*.075:0)+'s');b.classList.add('on')}});
+  bs.forEach(function(b,k){if(k!==atual)b.classList.remove('on')});
+  if(!bs[atual].classList.contains('on')){if(anima&&!reduz)void bs[atual].offsetWidth;bs[atual].classList.add('on')}
  }
- function texto(){return 'Oi, Thais! Quero agendar uma avaliação.'+(momento?' Momento: '+momento+'.':'')+' Quero voltar a '+VERBOS[atual]+'.'}
+ function texto(){return 'Oi, Thais! Quero agendar uma avaliação para voltar a '+VERBOS[atual]+'.'+(momento?' '+momento:'')}
  function montar(anima){var t=texto();enviar.href='https://wa.me/5544998207727?text='+encodeURIComponent(t);
   enviar.classList.remove('ok');$('#enviar-t').textContent='Agendar pelo WhatsApp';
   if(anima&&!reduz){msg.classList.add('tr');clearTimeout(tm);tm=setTimeout(function(){msg.textContent=t;msg.classList.remove('tr')},170)}else msg.textContent=t}
@@ -679,7 +684,6 @@ html.travada{overflow:hidden}
    chipsBox.classList.remove('treme');void chipsBox.offsetWidth;chipsBox.classList.add('treme');chips[0].focus({preventScroll:true});return}
   enviar.href='https://wa.me/5544998207727?text='+encodeURIComponent(texto());
   setTimeout(function(){enviar.classList.add('ok');$('#enviar-t').textContent='Mensagem pronta no WhatsApp'},300)});
- $$('[data-verbo]').forEach(function(a){a.addEventListener('click',function(){escolher(+a.dataset.verbo,false)})});
 
  /* folha de leitura */
  $$('[data-folha]').forEach(function(b){var d=document.getElementById(b.dataset.folha);
@@ -716,9 +720,9 @@ html.travada{overflow:hidden}
 
  /* botão fixo no celular */
  var fx=$('#fixo'),vis={};
- function fixo(){fx.classList.toggle('on',!intro&&!vis.capa&&!vis.form&&!vis.cura)}
- var io2=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target.id==='cta-capa'?'capa':e.target.id==='cura-palco'?'cura':'form']=e.isIntersecting});fixo()});
- io2.observe($('#cta-capa'));io2.observe($('#mont'));io2.observe(palco);
+ function fixo(){fx.classList.toggle('on',!intro&&!vis.capa&&!vis.form&&!vis.cura&&!vis.rod)}
+ var io2=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target.id==='cta-capa'?'capa':e.target.id==='cura-palco'?'cura':e.target.id==='rod'?'rod':'form']=e.isIntersecting});fixo()});
+ io2.observe($('#cta-capa'));io2.observe($('#mont'));io2.observe(palco);io2.observe($('#rod'));
 
  escolher(3,false);
 })();
