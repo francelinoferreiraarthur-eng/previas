@@ -103,6 +103,10 @@ button{font:inherit;color:inherit}
 .hero__acoes{display:flex;align-items:center;flex-wrap:wrap;gap:16px 26px;margin-left:4%}
 .hero__botao{border-radius:var(--pao-b);background:var(--tomate);color:var(--branco);font-size:17px;rotate:-3.6deg;padding:1.02em 1.7em .82em}
 @media (hover:hover){.hero__botao:hover{background:#b02f19}}
+.hero__cardapio{border-radius:var(--pao-a);background:transparent;color:var(--pao);box-shadow:inset 0 0 0 2px rgb(245 237 223 / .55);font-size:17px;rotate:-2deg;padding:1.02em 1.6em .82em}
+@media (hover:hover){.hero__cardapio:hover{box-shadow:inset 0 0 0 2px var(--pao)}}
+.hero__acoes .prova{flex-basis:100%}
+@media (min-width:861px){a.etiqueta{display:none}}
 .prova{display:flex;align-items:center;gap:8px;font-size:15px;line-height:1.2;color:rgb(245 237 223 / .84)}
 .prova b{color:var(--pao);font-weight:800}
 .prova .est{color:var(--cheddar);letter-spacing:1px}
@@ -196,7 +200,6 @@ button{font:inherit;color:inherit}
 .painel__borda{position:absolute;z-index:30;top:0;left:0;width:100%;height:var(--rasgo);background:var(--cor);pointer-events:none;-webkit-mask:var(--borda) center/100% 100% no-repeat;mask:var(--borda) center/100% 100% no-repeat}
 .painel__recorte{position:relative;margin-top:calc(var(--rasgo) - 1px);overflow:hidden;background:var(--cor)}
 .painel__palco{position:relative;margin-inline:auto;width:calc(1440 * var(--u));display:grid;grid-template-columns:calc(600 * var(--u)) 1fr;grid-template-rows:1fr auto auto 1fr;column-gap:calc(96 * var(--u));padding:calc(96 * var(--u)) calc(130 * var(--u)) calc(80 * var(--u));align-content:center}
-.pmarca{position:absolute;z-index:0;left:50%;top:50%;translate:-50% -50%;rotate:-6deg;font-weight:800;font-size:calc(330 * var(--u));line-height:1;letter-spacing:-.04em;white-space:nowrap;font-variation-settings:'opsz' 96,'wdth' 80;color:var(--tinta);opacity:.035;pointer-events:none;user-select:none}
 .pfoto{grid-column:1;grid-row:1 / 5;align-self:center;height:calc(560 * var(--u));--acento:var(--carvao);rotate:-1.5deg}
 .painel--carvao .pfoto{--acento:var(--cheddar)}
 .painel--tomate .pfoto{--acento:var(--tomate);rotate:1.5deg}
@@ -282,6 +285,7 @@ button{font:inherit;color:inherit}
  .hero__sub{display:none}
  .hero__acoes{gap:14px 18px;margin-left:2%}
  .hero__botao{font-size:16px}
+ .hero__cardapio{display:none}
  .prova{font-size:14px}
  .tela{top:auto;bottom:3%;right:0;left:0;width:100%;height:50%;transition:translate .7s var(--sai)}
  .fixa.passou .tela{translate:0 -14svh}
@@ -307,7 +311,6 @@ button{font:inherit;color:inherit}
  .painel{--u:min(calc(100vw / 390),1px)}
  .painel__palco,.painel--tomate .painel__palco{width:100%;grid-template-columns:1fr;grid-template-rows:auto auto auto;padding:44px 24px 48px;align-content:start}
  .painel--tomate .pfoto,.painel--tomate .pcab,.painel--tomate .plista{grid-column:1}
- .pmarca{font-size:calc(140 * var(--u));top:42%}
  .pcab{grid-column:1;grid-row:1}
  .pcab .adesivo{margin-bottom:calc(12 * var(--u))}
  .pcab h2{font-size:max(28px,calc(36 * var(--u)))}
@@ -318,7 +321,6 @@ button{font:inherit;color:inherit}
  .plista small{font-size:max(12px,calc(13 * var(--u)))}
  .plista .botao{margin-top:calc(16 * var(--u))}
  .notas{grid-template-columns:1fr;gap:26px}
- .pmarca{display:none}
  #hoje{padding-bottom:90px}
  .google{padding-bottom:30px}
  .empresas{padding-block:30px 20px}
@@ -377,6 +379,7 @@ button{font:inherit;color:inherit}
      <p class="hero__sub">Comida bem feita todos os dias, na Av. João Paulino Vieira Filho. Delivery, retirada e iFood.</p>
      <div class="hero__acoes">
       <a class="botao hero__botao" data-v="hero" href="https://wa.me/5544997641579?text=Oi%2C%20Berlin!%20Quero%20fazer%20um%20pedido." target="_blank" rel="noopener">Pedir no WhatsApp <span class="botao__seta" aria-hidden="true">›</span></a>
+      <a class="botao hero__cardapio" href="#cardapio">Ver o cardápio</a>
       <p class="prova"><span class="est" aria-hidden="true">★</span><span><b>4,6</b> no Google · 65 avaliações</span></p>
      </div>
     </div>
@@ -471,7 +474,6 @@ button{font:inherit;color:inherit}
   <article class="painel painel--cheddar" style="--ordem:1" data-painel="cheddar">
    <span class="painel__borda" aria-hidden="true"></span>
    <div class="painel__recorte"><div class="painel__palco">
-    <span class="pmarca" aria-hidden="true">shawarma</span>
     <figure class="forma pfoto"><img src="fotos/shawarma-berlin.jpg" alt="Shawarma Berlin cortado ao meio, no papel da casa" width="1248" height="924" loading="lazy" decoding="async"></figure>
     <div class="pcab"><h2>Shawarma, o carro-chefe.</h2></div>
     <div class="plista">
@@ -483,7 +485,6 @@ button{font:inherit;color:inherit}
   <article class="painel painel--tomate" style="--ordem:2" data-painel="tomate">
    <span class="painel__borda" aria-hidden="true"></span>
    <div class="painel__recorte"><div class="painel__palco">
-    <span class="pmarca" aria-hidden="true">almoço</span>
     <figure class="forma pfoto"><img src="fotos/almoco.jpg" alt="Buffet do almoço com massa e gratinado" width="720" height="820" loading="lazy" decoding="async"></figure>
     <div class="pcab"><h2>Almoço no buffet.</h2></div>
     <div class="plista">
@@ -495,7 +496,6 @@ button{font:inherit;color:inherit}
   <article class="painel painel--mate" style="--ordem:3" data-painel="mate">
    <span class="painel__borda" aria-hidden="true"></span>
    <div class="painel__recorte"><div class="painel__palco">
-    <span class="pmarca" aria-hidden="true">café</span>
     <figure class="forma pfoto"><img src="fotos/cafe-colonial.jpg" alt="Café colonial com frios, queijos e cesta de pães" width="1080" height="980" loading="lazy" decoding="async">
      <figure class="forma pfoto--mini"><img src="fotos/snacks.jpg" alt="Mini sanduíches de presunto e queijo" width="1216" height="1400" loading="lazy" decoding="async"></figure>
     </figure>
@@ -509,7 +509,6 @@ button{font:inherit;color:inherit}
   <article class="painel painel--carvao" style="--ordem:4" data-painel="carvao" id="combo" data-ate="2026-12-26T00:00:00-03:00">
    <span class="painel__borda" aria-hidden="true"></span>
    <div class="painel__recorte"><div class="painel__palco">
-    <span class="pmarca" aria-hidden="true">natal</span>
     <figure class="forma pfoto"><img src="fotos/combo-natal.jpg" alt="Combo de Natal: dois shawarmas e um Chocottone com chocolate e granulado" width="1178" height="1500" loading="lazy" decoding="async"></figure>
     <div class="pcab"><span class="adesivo">Até o Natal</span><h2>Combo de Natal.</h2></div>
     <div class="plista">
