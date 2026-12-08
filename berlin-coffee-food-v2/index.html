@@ -253,7 +253,7 @@ button{font:inherit;color:inherit}
 .onde{position:relative;z-index:5;padding:calc(70 * var(--su)) 0 calc(90 * var(--su));background:var(--pao)}
 .onde__tela{width:min(100% - 2 * var(--margem),1220px);margin-inline:auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:calc(80 * var(--su));align-items:center}
 .onde__mapa{aspect-ratio:1.15;--acento:var(--mate)}
-.onde__mapa::before{clip-path:url(#forma-c)}.onde__mapa iframe{clip-path:url(#forma-c)}
+.onde__mapa::before{clip-path:url(#forma-c)}.onde__mapa .recorte{width:100%;height:100%;clip-path:url(#forma-c)}.onde__mapa iframe{clip-path:none;display:block}
 .onde .titulo{margin-bottom:30px;text-align:left}
 .onde dl div{display:grid;grid-template-columns:130px 1fr;gap:12px;padding:14px 0;border-top:2px solid rgb(22 19 15 / .12);font-size:17px;line-height:1.45}
 .onde dl div:last-child{border-bottom:2px solid rgb(22 19 15 / .12)}
@@ -543,7 +543,7 @@ button{font:inherit;color:inherit}
 
  <section class="onde" id="onde" aria-labelledby="onde-t">
   <div class="onde__tela">
-   <div class="forma onde__mapa entra" data-entra><iframe title="Mapa: Berlin Coffee &amp; Food na Av. João Paulino Vieira Filho, 843" src="https://maps.google.com/maps?q=-23.4174352,-51.9409585&amp;z=17&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+   <div class="forma onde__mapa entra" data-entra><div class="recorte"><iframe title="Mapa: Berlin Coffee &amp; Food na Av. João Paulino Vieira Filho, 843" src="https://maps.google.com/maps?q=-23.4174352,-51.9409585&amp;z=17&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div></div>
    <div>
     <h2 class="titulo" id="onde-t">Na João Paulino, Zona 7.</h2>
     <dl>
