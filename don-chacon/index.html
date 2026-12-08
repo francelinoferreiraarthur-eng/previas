@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Barbearia Don Chacon · Maringá</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Barbearia Don Chacon, Av. Cerro Azul, 1990, Maringá-PR. Cabelo, barba e barboterapia com ozônio. Agende o barbeiro e o horário pelo app.">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="icon" href="./img/dc-marca.png" type="image/png">
+  <!-- primeira pintura: nunca a página crua. A abertura liga aqui, antes de qualquer arquivo, com o CSS crítico dela
+       inline (fundo preto, textura de cabelo, nome escondido até a fonte chegar); a folha do site vem em <link> -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('abertura-on');
+      // a abertura toca sempre do topo (o navegador não devolve a rolagem antiga no recarregamento)
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      // se o JS não subir em 4 s, a abertura cai e a página aparece normal
+      setTimeout(function () { if (!window.__aberturaViva) { d.classList.remove('abertura-on'); d.classList.add('abertura-fim'); } }, 4000);
+    })();
+  </script>
+  <style>html{--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark;background:#070707}html:not(.assentou) *,html:not(.assentou) :before,html:not(.assentou) :after{transition:none!important}body{background:#070707;margin:0}.abertura-on body{overflow:hidden}html:not(.js-pronto) .cardapio{margin-top:0!important}.abertura-on .nav,.abertura-on [data-ui],.abertura-on .hero__p{opacity:0}.abertura-on .hero__cabelo{opacity:1}.hero__cabelo{opacity:0;background:#070707 50%/cover no-repeat;position:absolute;inset:0}.abertura-on .hero__cabelo{background-image:url(img/cabelo.webp)}</style>
+  <link rel="preload" href="./img/cabelo.webp" as="image" fetchpriority="high">
+  <script type="module" crossorigin src="./assets/index-B_AMh5rR.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Bz-DEQBl.css">
+</head>
+<body>
+  <p class="previa">Prévia de proposta feita para a <span class="previa__longo">Barbearia </span>Don Chacon · não é o site oficial</p>
+  <a class="pular-conteudo" href="#cardapio">Pular para os serviços</a>
+
+  <header class="nav" data-tema="escuro">
+    <a class="nav__logo" href="#topo" aria-label="Barbearia Don Chacon, voltar ao início">
+      <span class="dc-marca" aria-hidden="true"></span>
+      <span class="dc-nome" aria-hidden="true"></span>
+    </a>
+    <nav class="nav__links" aria-label="Seções">
+      <a href="#cardapio">Serviços</a>
+      <a href="#espelhos">Barbeiros</a>
+      <a href="#cortes">Cortes</a>
+      <a href="#clube">Planos</a>
+      <a href="#endereco">Endereço</a>
+    </nav>
+    <a class="botao botao--claro botao--seta nav__cta" href="https://sites.appbarber.com.br/donchacon" target="_blank" rel="noopener" data-agendar>Agendar</a>
+  </header>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="seta" viewBox="0 0 16 16"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="mais" viewBox="0 0 16 16"><path d="M8 2.5v11M2.5 8h11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    </defs>
+  </svg>
+
+  <main id="topo">
+    <!-- HERO: abre como a tela da abertura (cabelo + pente passando) e assenta na cadeira sob o foco -->
+    <section class="hero" data-cena aria-labelledby="hero-titulo">
+      <div class="hero__fixo">
+        <div class="hero__cabelo" aria-hidden="true"></div>
+        <div class="hero__foco" aria-hidden="true"></div>
+        <svg class="hero__trilha" aria-hidden="true"></svg>
+        <img class="hero__pente" src="./img/pente.svg" alt="" aria-hidden="true" decoding="async">
+
+        <h1 class="hero__nome" id="hero-titulo">
+          <span class="hero__frase" data-ui>
+            <span class="hero__frase-leve">Corte, barba e sinuca em Maringá.</span>
+            <span class="hero__frase-forte">Barbearia</span>
+          </span>
+          <span class="hero__p hero__p--1" data-t="don">don</span>
+          <span class="hero__p hero__p--2" data-t="chacon">chacon</span>
+        </h1>
+        <canvas class="hero__gl" aria-hidden="true"></canvas>
+
+        <p class="hero__status" data-ui><span class="ponto" aria-hidden="true"></span><span data-status>Aberto agora</span></p>
+        <div class="hero__base" data-ui>
+          <p class="hero__texto">Cabelo, barba e barboterapia com ozônio na Av. Cerro Azul. <strong>Escolha o barbeiro e o horário pelo app, a qualquer hora.</strong></p>
+          <div class="hero__botoes">
+            <a class="botao botao--claro botao--seta" href="https://sites.appbarber.com.br/donchacon" target="_blank" rel="noopener" data-agendar>Agendar horário</a>
+            <a class="botao botao--linha" href="#cardapio">Ver preços</a>
+          </div>
+          <p class="hero__nota"><span aria-hidden="true">★</span> 4,8 · 261 avaliações no Google</p>
+        </div>
+
+        <div class="abertura__ui" aria-hidden="true">
+          <p class="abertura__canto abertura__canto--se">Don Chacon · Barber Club</p>
+          <button class="abertura__pular" type="button" tabindex="-1">Pular →</button>
+          <p class="abertura__canto abertura__canto--ie">Cabelo · barba · sobrancelha</p>
+          <p class="abertura__canto abertura__canto--id">Pente <b data-contador>#8</b></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CARDÁPIO: serviços numerados como os pentes da máquina; a foto real do serviço segue o cursor -->
+    <section class="cardapio secao secao--clara" id="cardapio" aria-labelledby="cardapio-titulo">
+      <div class="secao__miolo">
+        <h2 class="titulo" id="cardapio-titulo" data-titulo><span class="leve">Preço na tabela,</span> <span class="forte">sem surpresa.</span></h2>
+        <p class="secao__texto">Os serviços mais pedidos. A lista completa está no app.</p>
+        <ol class="cardapio__lista" data-lista>
+          <li class="linha" data-servico="0" data-foto="cabelo">
+            <span class="linha__num">01</span>
+            <span class="linha__nome"><strong>Cabelo</strong><small>com o barbeiro que você escolher</small></span>
+            <span class="linha__tempo">30 min</span>
+            <span class="linha__preco">R$ 60</span>
+            <a class="pilula" href="https://sites.appbarber.com.br/donchacon" target="_blank" rel="noopener" data-agendar>Agendar</a>
+          </li>
+          <li class="linha" data-servico="1" data-foto="barba">
+            <span class="linha__num">02</span>
+            <span class="linha__nome"><strong>Barba</strong><small>barba feita e alinhada</small></span>
+            <span class="linha__tempo">30 min</span>
+            <span class="linha__preco">R$ 60</span>
+            <a class="pilula" href="https://sites.appbarber.com.br/donchacon" target="_blank" rel="noopener" data-agendar>Agendar</a>
+          </li>
+          <li class="linha" data-servico="2" data-foto="cabelo-barba">
+            <span class="linha__num">03</span>
+            <span class="linha__nome"><strong>Cabelo e barba</strong><small>os dois na mesma cadeira</small></span>
+            <span class="linha__tempo">60 min</span>
+            <span class="linha__preco">R$ 120</span>
+            <a class="pilula" href="https://sites.appbarber.com.br/donchacon" target="_blank" rel="noopener" data-agendar>Agendar</a>
+          </li>
+          <li class="linha" data-servico="3" data-foto="barboterapia">
+            <span class="linha__num">04</span>
+            <span class="linha__nome"><strong>Barboterapia com ozônio</strong><small>barba com tratamento de ozônio</small></span>
+            <span class="linha__tempo">30 min</span>
+            <span class="linha__preco">R$ 80</span>
+            <a class="pilula" href="https://sites.appbarber.com.br/donchacon" target="_blank" rel="noopener" data-agendar>Agendar</a>
+          </li>
+          <li class="linha" data-servico="4" data-foto="sobrancelha">
+            <span class="linha__num">05</span>
+            <span class="linha__nome"><strong>Cabelo e sobrancelha</strong><small>sobrancelha na navalha, sem pinça</small></span>
+            <span class="linha__tempo">60 min</span>
+            <span class="linha__preco">R$ 80</span>
+            <a class="pilula" href="https://sites.appbarber.com.br/donchacon" target="_blank" rel="noopener" data-agendar>Agendar</a>
+          </li>
+          <li class="linha" data-servico="5" data-foto="visagismo">
+            <span class="linha__num">06</span>
+            <span class="linha__nome"><strong>Consultoria de visagismo</strong><small>o corte e a barba pensados para o seu rosto</small></span>
+            <span class="linha__tempo">90 min</span>
+            <span class="linha__preco">R$ 299</span>
+            <a class="pilula" href="https://sites.appbarber.com.br/donchacon" target="_blank" rel="noopener" data-agendar>Agendar</a>
+          </li>
+        </ol>
+        <p class="cardapio__pe">Pix, crédito, débito, dinheiro ou plano · <a class="link-seta" href="https://sites.appbarber.com.br/donchacon" target="_blank" rel="noopener">Ver todos os serviços no app</a></p>
+      </div>
+      <div class="cardapio__ferramenta" aria-hidden="true"></div>
+    </section>
+
+    <!-- POR QUE AGENDAR: a frase e os três fatos do app, parados -->
+    <section class="manifesto manifesto--fixo secao--clara" id="porque" aria-labelledby="manifesto-titulo">
+      <h2 class="manifesto__frase" id="manifesto-titulo">
+        <span class="leve">A agenda fica aberta no app.</span>
+        <span class="forte">Você escolhe quem corta.</span>
+      </h2>
+      <ul class="manifesto__fatos">
+        <li><b>24 h</b><span>para agendar pelo app</span></li>
+        <li><b>4</b><span>barbeiros, cada um com a sua agenda</span></li>
+        <li><b>5 min</b><span>de tolerância para atraso</span></li>
+      </ul>
+    </section>
+
+    <!-- AS CADEIRAS: quatro espelhos com luminária; o escolhido abre e acende -->
+    <section class="espelhos secao secao--escura" id="espelhos" data-cena aria-labelledby="espelhos-titulo">
+      <div class="espelhos__fixo">
+        <div class="secao__miolo">
+          <h2 class="titulo" id="espelhos-titulo" data-titulo><span class="leve">Quatro barbeiros.</span> <span class="forte">Escolha o seu.</span></h2>
+          <p class="secao__texto">Cada um tem a própria agenda no app. Toque num espelho para acender a luz.</p>
+          <div class="espelhos__fila" role="tablist" aria-label="Barbeiros">
+            <button class="espelho is-ativo" type="button" role="tab" aria-selected="true" data-barbeiro="0">
+              <span class="espelho__luminaria" aria-hidden="true"><i></i></span>
+              <span class="espelho__vidro"><img src="./img/barbeiros/tiago.webp" alt="Tiago, dono da Don Chacon" loading="lazy" decoding="async"></span>
+              <span class="espelho__info"><span class="espelho__nome">Tiago</span><span class="espelho__extra">Dono da casa · @tiagosimaochacon</span></span>
+            </button>
+            <button class="espelho" type="button" role="tab" aria-selected="false" data-barbeiro="1">
+              <span class="espelho__luminaria" aria-hidden="true"><i></i></span>
+              <span class="espelho__vidro"><img src="./img/barbeiros/marcos.webp" alt="Marcos, barbeiro da Don Chacon" loading="lazy" decoding="async"></span>
+              <span class="espelho__info"><span class="espelho__nome">Marcos</span><span class="espelho__extra">8 anos de experiência · @marcos_nespolo</span></span>
+            </button>
+            <button class="espelho" type="button" role="tab" aria-selected="false" data-barbeiro="2">
+              <span class="espelho__luminaria" aria-hidden="true"><i></i></span>
+              <span class="espelho__vidro"><img src="./img/barbeiros/gustavo.webp" alt="Gustavo, barbeiro da Don Chacon" loading="lazy" decoding="async"></span>
+              <span class="espelho__info"><span class="espelho__nome">Gustavo</span><span class="espelho__extra">@ogustavoalvesbarbeiro_</span></span>
+            </button>
+            <button class="espelho" type="button" role="tab" aria-selected="false" data-barbeiro="3">
+              <span class="espelho__luminaria" aria-hidden="true"><i></i></span>
+              <span class="espelho__vidro"><img src="./img/barbeiros/filipe.webp" alt="Filipe, barbeiro da Don Chacon" loading="lazy" decoding="async"></span>
+              <span class="espelho__info"><span class="espelho__nome">Filipe</span><span class="espelho__extra">@felipeeaaquino</span></span>
+            </button>
+          </div>
+          <a class="botao botao--claro botao--seta espelhos__agendar" href="https://sites.appbarber.com.br/donchacon" target="_blank" rel="noopener" data-agendar data-agendar-com>Agendar com o Tiago</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CORTES: fotos reais do Instagram da casa -->
+    <section class="cortes secao secao--escura" id="cortes" aria-labelledby="cortes-titulo">
+      <div class="secao__miolo">
+        <h2 class="titulo" id="cortes-titulo" data-titulo><span class="leve">Saiu da cadeira</span> <span class="forte">assim.</span></h2>
+        <ul class="cortes__grade">
+          <li class="corte"><div class="corte__foto"><img src="./img/cortes/corte-1.webp" alt="Degradê com topete e barba" loading="lazy" decoding="async"></div></li>
+          <li class="corte"><div class="corte__foto"><img src="./img/cortes/corte-2.webp" alt="Degradê com risca lateral" loading="lazy" decoding="async"></div></li>
+          <li class="corte"><div class="corte__foto"><img src="./img/cortes/corte-3.webp" alt="Platinado com risca e barba" loading="lazy" decoding="async"></div></li>
+          <li class="corte"><div class="corte__foto"><img src="./img/cortes/corte-4.webp" alt="Topete com degradê e barba cheia" loading="lazy" decoding="async"></div></li>
+          <li class="corte"><div class="corte__foto"><img src="./img/cortes/corte-5.webp" alt="Franja com degradê alto" loading="lazy" decoding="async"></div></li>
+          <li class="corte"><div class="corte__foto"><img src="./img/cortes/corte-6.webp" alt="Degradê na nuca com desenho" loading="lazy" decoding="async"></div></li>
+          <li class="corte"><div class="corte__foto"><img src="./img/cortes/corte-7.webp" alt="Textura com degradê e risca" loading="lazy" decoding="async"></div></li>
+          <li class="corte"><div class="corte__foto"><img src="./img/cortes/corte-8.webp" alt="Degradê baixo com topete" loading="lazy" decoding="async"></div></li>
+        </ul>
+        <p class="cortes__pe"><a class="link-seta" href="https://www.instagram.com/barbeariadonchacon/" target="_blank" rel="noopener">Mais cortes no @barbeariadonchacon</a></p>
+      </div>
+    </section>
+
+    <!-- PLANOS: os dois planos de assinatura do app -->
+    <section class="clube secao secao--clara" id="clube" aria-labelledby="clube-titulo">
+      <div class="secao__miolo clube__miolo">
+        <div>
+          <h2 class="titulo" id="clube-titulo" data-titulo><span class="leve">Vem sempre?</span> <span class="forte">Tem plano.</span></h2>
+          <p class="secao__texto">Dois planos de assinatura no app. O que cada um inclui aparece lá, antes de assinar.</p>
+        </div>
+        <div class="clube__leque">
+          <article class="plano plano--a">
+            <h3 class="plano__nome">Plano Cabelo ou Barba</h3>
+            <p class="plano__preco"><span>R$ 50</span></p>
+            <p class="plano__itens">Cabelo ou barba, por assinatura.</p>
+            <a class="botao botao--linha botao--pequeno" href="https://sites.appbarber.com.br/donchacon" target="_blank" rel="noopener" data-agendar>Assinar no app</a>
+          </article>
+          <article class="plano plano--b">
+            <h3 class="plano__nome">Plano Cabelo e Barba</h3>
+            <p class="plano__preco"><span>R$ 100</span></p>
+            <p class="plano__itens">Cabelo e barba, por assinatura.</p>
+            <a class="botao botao--claro botao--seta" href="https://sites.appbarber.com.br/donchacon" target="_blank" rel="noopener" data-agendar>Assinar no app</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- A CASA: o salão e a sinuca -->
+    <section class="casa secao secao--escura" id="casa" aria-labelledby="casa-titulo">
+      <div class="secao__miolo casa__miolo">
+        <figure class="casa__foto casa__foto--a"><img src="./img/casa/salao.webp" alt="O salão da Don Chacon, com cadeiras, sofá e geladeira de bebidas" loading="lazy" decoding="async"></figure>
+        <div class="casa__texto">
+          <h2 class="titulo" id="casa-titulo" data-titulo><span class="leve">Cerveja gelada,</span> <span class="forte">sinuca e café.</span></h2>
+          <p class="secao__texto">Ambiente climatizado, com mesa de sinuca e bebida da água ao destilado enquanto você espera a sua vez.</p>
+        </div>
+        <figure class="casa__foto casa__foto--b"><img src="./img/casa/sinuca.webp" alt="A mesa de sinuca no meio do salão" loading="lazy" decoding="async"></figure>
+      </div>
+    </section>
+
+    <!-- AVALIAÇÕES: a nota rola como hodômetro; depoimentos reais do Google numa pilha -->
+    <section class="avaliacoes secao secao--clara" id="avaliacoes" aria-labelledby="avaliacoes-titulo">
+      <div class="secao__miolo avaliacoes__miolo">
+        <div class="avaliacoes__nota">
+          <h2 class="sr" id="avaliacoes-titulo">Nota 4,8 no Google</h2>
+          <p class="nota-grande" aria-hidden="true">4,8</p>
+          <p class="avaliacoes__fonte"><span aria-hidden="true">★</span> 261 avaliações no Google</p>
+        </div>
+        <div class="pilha" aria-roledescription="carrossel" aria-label="Avaliações do Google">
+          <blockquote class="depo"><p>“Lugar top, excelentes profissionais… Super recomendo.”</p><footer>Lucio K. · Google</footer></blockquote>
+          <blockquote class="depo"><p>“Ótimo atendimento, compromisso, ambiente climatizado, cafezinho…”</p><footer>Suliete T. · Google</footer></blockquote>
+          <blockquote class="depo"><p>“Muito bom. Sempre sou muito bem atendido pelo Gustavo.”</p><footer>Raphael R. · Google</footer></blockquote>
+          <button class="pilha__proximo" type="button"><span data-pilha-n>1 / 3</span> · Próximo →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENDEREÇO: endereço, horário (hoje marcado) e a fachada real -->
+    <section class="endereco secao secao--escura" id="endereco" aria-labelledby="endereco-titulo">
+      <div class="secao__miolo endereco__miolo">
+        <div class="endereco__texto">
+          <h2 class="titulo titulo--duas" id="endereco-titulo" data-titulo><span class="leve">Av. Cerro Azul,</span> <span class="forte">1990.</span></h2>
+          <address class="endereco__lugar">Jardim Novo Horizonte · Maringá-PR<br><a href="https://wa.me/5544984353833?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20um%20hor%C3%A1rio!" class="endereco__fone" target="_blank" rel="noopener">WhatsApp <span class="nowrap">(44) 98435-3833</span></a></address>
+          <dl class="horario">
+            <div data-dias="1"><dt>Segunda</dt><dd>13h – 19h30</dd></div>
+            <div data-dias="2-5"><dt>Terça a sexta</dt><dd>10h – 19h30</dd></div>
+            <div data-dias="6"><dt>Sábado</dt><dd>9h – 15h</dd></div>
+            <div data-dias="0"><dt>Domingo</dt><dd>Fechado</dd></div>
+          </dl>
+        </div>
+        <figure class="fachada">
+          <img src="./img/casa/fachada.webp" alt="A fachada da Don Chacon à noite, com o letreiro e a luz amarela acesos" loading="lazy" decoding="async">
+          <figcaption><a class="link-seta" href="https://www.google.com/maps/search/?api=1&amp;query=Barbearia%20Don%20Chacon%2C%20Av.%20Cerro%20Azul%2C%201990%2C%20Maring%C3%A1" target="_blank" rel="noopener">Abrir no Google Maps</a></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ANTES DE AGENDAR: perguntas em acordeão -->
+    <section class="duvidas secao secao--escura" id="duvidas" aria-labelledby="duvidas-titulo">
+      <div class="secao__miolo duvidas__miolo">
+        <h2 class="titulo duvidas__titulo" id="duvidas-titulo" data-titulo="desfoque"><span class="leve">Antes de</span> <span class="forte">agendar.</span></h2>
+        <div class="acordeao">
+          <details><summary>Como eu agendo?<svg viewBox="0 0 16 16"><use href="#mais"/></svg></summary><div class="acordeao__corpo"><p>Pelo app AppBarber ou pelo botão Agendar daqui: você escolhe o serviço, o barbeiro e o horário. Se preferir, chama no WhatsApp.</p></div></details>
+          <details><summary>E se eu me atrasar?<svg viewBox="0 0 16 16"><use href="#mais"/></svg></summary><div class="acordeao__corpo"><p>A tolerância é de 5 minutos. Se for passar disso, avisa no WhatsApp.</p></div></details>
+          <details><summary>Como eu pago?<svg viewBox="0 0 16 16"><use href="#mais"/></svg></summary><div class="acordeao__corpo"><p>Pix, crédito, débito, dinheiro ou pelo plano de assinatura.</p></div></details>
+          <details><summary>Como funcionam os planos?<svg viewBox="0 0 16 16"><use href="#mais"/></svg></summary><div class="acordeao__corpo"><p>São dois: Cabelo ou barba, R$ 50, e Cabelo e barba, R$ 100. Você assina e agenda pelo app.</p></div></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- FECHO: o horário de hoje e o botão de agendar -->
+    <section class="fecho secao--escura" id="fecho" data-fecho aria-labelledby="fecho-titulo">
+      <div class="secao__miolo fecho__linha">
+        <h2 class="fecho__titulo" id="fecho-titulo" data-titulo><span class="leve" data-fecho-leve>Aberto hoje</span> <span class="forte" data-fecho-hora>até 19h30.</span></h2>
+        <a class="botao botao--claro botao--seta" href="https://sites.appbarber.com.br/donchacon" target="_blank" rel="noopener" data-agendar>Agendar horário</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- RODAPÉ: Halftone Wordmark Footer (ProfitizeBuild), montado pelo src/secoes/rodape-halftone.js -->
+  <footer class="rodape" aria-label="Rodapé"></footer>
+
+</body>
+</html>
