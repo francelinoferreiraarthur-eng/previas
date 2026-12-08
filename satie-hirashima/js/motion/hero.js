@@ -49,6 +49,9 @@ export function hero({ reduzido }) {
 
   function carregar(i) {
     if (prontas[i]) return prontas[i];
+    // a mesma foto em outra pílula: usa a que já está no card (a expressão dela não muda, só a frase)
+    const igual = chips.findIndex((c, k) => k !== i && prontas[k] && c.dataset.foto === chips[i].dataset.foto);
+    if (igual >= 0) { fotos[i] = fotos[igual]; prontas[i] = prontas[igual]; return prontas[i]; }
     const img = new Image();
     img.className = 'hero__foto';
     img.alt = '';
@@ -102,7 +105,7 @@ export function hero({ reduzido }) {
     await carregar(i);
     if (meu !== pedido) return; // pediram outra foto enquanto esta baixava
     if (!fotos[i].classList.contains('is-pronta')) return;
-    fotos.forEach((f, k) => f && f.classList.toggle('is-ativa', k === i));
+    fotos.forEach((f) => f && f.classList.toggle('is-ativa', f === fotos[i]));
     // a seguinte já fica baixada
     carregar((i + 1) % total);
   }
