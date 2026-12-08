@@ -117,9 +117,9 @@ button{font:inherit;color:inherit}
 .ilu.fora{opacity:0}
 
 /* etiqueta e selo do modelo */
-.etiqueta{position:absolute;z-index:9;left:49%;bottom:21%;width:clamp(128px,11vw,190px);aspect-ratio:5/2.2;display:block;padding:clamp(12px,1.1vw,19px) clamp(14px,1.3vw,22px);border-radius:19% 15% 18% 21% / 32% 34% 30% 38%;background:var(--tomate);color:var(--branco);text-decoration:none;rotate:2.6deg;transition:translate 190ms,scale 190ms,opacity .45s}
+.etiqueta{position:absolute;z-index:9;left:49%;bottom:21%;display:inline-flex;align-items:center;gap:.5em;white-space:nowrap;padding:clamp(14px,1.2vw,20px) clamp(20px,1.7vw,28px);border-radius:19% 15% 18% 21% / 32% 34% 30% 38%;background:var(--tomate);color:var(--branco);text-decoration:none;rotate:2.6deg;transition:translate 190ms,scale 190ms,opacity .45s}
 .etiqueta span{display:block;font-weight:800;font-size:clamp(19px,1.65vw,30px);line-height:.98;letter-spacing:-.025em}
-.etiqueta svg{position:absolute;right:10%;bottom:14%;width:clamp(18px,1.6vw,28px);height:auto;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.etiqueta svg{flex:0 0 auto;width:clamp(18px,1.6vw,28px);height:auto;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
 @media (hover:hover){.etiqueta:hover{translate:0 -4px}}
 .etiqueta:active{scale:.97}
 .selo{position:absolute;z-index:6;top:17%;right:6%;width:clamp(120px,10.5vw,190px);aspect-ratio:1;transition:opacity .45s}
@@ -134,7 +134,8 @@ button{font:inherit;color:inherit}
 .passo__num{display:inline-flex;align-items:center;height:40px;padding:0 18px 1px;border-radius:27px 35px 25px 33px / 26px 30px 29px 33px;background:var(--cheddar);color:var(--carvao);font-weight:800;font-size:14px;letter-spacing:.06em;text-transform:uppercase;rotate:-4deg;margin-bottom:22px}
 .passo--2 .passo__num{background:var(--tomate);color:var(--branco)}
 .passo--3 .passo__num{background:var(--mate);color:var(--branco)}
-.passo h2{font-weight:800;font-size:clamp(38px,4vw,68px);line-height:.95;letter-spacing:-.03em;font-variation-settings:'opsz' 96,'wdth' 92;rotate:-2deg;transform-origin:left}
+.passo--f .passo__num{background:var(--branco);color:var(--carvao)}
+.passo h2{font-weight:800;font-size:clamp(38px,4vw,68px);line-height:.95;letter-spacing:-.02em;font-variation-settings:'opsz' 96,'wdth' 92;rotate:-2deg;transform-origin:left}
 .passo p{margin-top:22px;max-width:34ch;font-size:16px;line-height:1.45;color:rgb(245 237 223 / .78)}
 .passo .botao{margin-top:26px}
 .fixa.passou .hero__texto{opacity:0;translate:0 -54%;pointer-events:none}
@@ -159,7 +160,7 @@ button{font:inherit;color:inherit}
 .adesivo--4{background:var(--carvao);color:var(--pao);rotate:3.6deg}
 .adesivos .adesivo--1{rotate:-6deg}
 .entra{--vis:1;--sobe:0px;--cresce:1;opacity:var(--vis);translate:0 var(--sobe);scale:var(--cresce);backface-visibility:hidden}
-.titulo{font-weight:800;font-size:max(40px,calc(64 * var(--su)));line-height:1;letter-spacing:-.03em;font-variation-settings:'opsz' 96,'wdth' 92;text-wrap:balance}
+.titulo{font-weight:800;font-size:max(40px,calc(64 * var(--su)));line-height:1;letter-spacing:-.02em;font-variation-settings:'opsz' 96,'wdth' 92;text-wrap:balance}
 .hoje__grade{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:calc(80 * var(--su));align-items:center}
 .forma{--acento:var(--tomate);position:relative;isolation:isolate}
 .forma::before{content:'';position:absolute;z-index:-1;inset:6% -1.5% -6% 2%;background:var(--acento);clip-path:url(#forma-a);rotate:-2.6deg}
@@ -176,7 +177,7 @@ button{font:inherit;color:inherit}
 .estado{display:inline-flex;align-items:center;gap:9px;font-size:15px;font-weight:700;margin-bottom:14px}
 .estado::before{content:'';width:10px;height:10px;border-radius:50%;background:#9a8f80}
 .estado.aberto::before{background:var(--mate);box-shadow:0 0 0 4px rgb(59 122 60 / .18)}
-.dia-t{font-weight:800;font-size:max(30px,calc(44 * var(--su)));line-height:1.02;letter-spacing:-.025em;font-variation-settings:'opsz' 96,'wdth' 92}
+.dia-t{font-weight:800;font-size:max(30px,calc(44 * var(--su)));line-height:1.02;letter-spacing:-.015em;font-variation-settings:'opsz' 96,'wdth' 92}
 .dia-s{margin-top:10px;font-size:18px;color:#4f463c}
 .canais{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 18px}
 .canais button{min-height:44px;padding:.6em 1.1em .5em;border:2px solid var(--carvao);border-radius:var(--pao-b);background:transparent;font-weight:700;font-size:15px;cursor:pointer;transition:background-color 200ms,color 200ms}
@@ -195,7 +196,7 @@ button{font:inherit;color:inherit}
 .painel__borda{position:absolute;z-index:30;top:0;left:0;width:100%;height:var(--rasgo);background:var(--cor);pointer-events:none;-webkit-mask:var(--borda) center/100% 100% no-repeat;mask:var(--borda) center/100% 100% no-repeat}
 .painel__recorte{position:relative;margin-top:calc(var(--rasgo) - 1px);overflow:hidden;background:var(--cor)}
 .painel__palco{position:relative;margin-inline:auto;width:calc(1440 * var(--u));display:grid;grid-template-columns:calc(600 * var(--u)) 1fr;grid-template-rows:1fr auto auto 1fr;column-gap:calc(96 * var(--u));padding:calc(96 * var(--u)) calc(130 * var(--u)) calc(80 * var(--u));align-content:center}
-.pmarca{position:absolute;z-index:0;left:50%;top:50%;translate:-50% -50%;rotate:-6deg;font-weight:800;font-size:calc(330 * var(--u));line-height:1;letter-spacing:-.04em;white-space:nowrap;font-variation-settings:'opsz' 96,'wdth' 80;color:var(--tinta);opacity:.07;pointer-events:none;user-select:none}
+.pmarca{position:absolute;z-index:0;left:50%;top:50%;translate:-50% -50%;rotate:-6deg;font-weight:800;font-size:calc(330 * var(--u));line-height:1;letter-spacing:-.04em;white-space:nowrap;font-variation-settings:'opsz' 96,'wdth' 80;color:var(--tinta);opacity:.035;pointer-events:none;user-select:none}
 .pfoto{grid-column:1;grid-row:1 / 5;align-self:center;height:calc(560 * var(--u));--acento:var(--carvao);rotate:-1.5deg}
 .painel--carvao .pfoto{--acento:var(--cheddar)}
 .painel--tomate .pfoto{--acento:var(--tomate);rotate:1.5deg}
@@ -210,7 +211,7 @@ button{font:inherit;color:inherit}
 .painel--cheddar .pcab .adesivo{background:var(--carvao);color:var(--pao)}
 .painel--tomate .pcab .adesivo,.painel--mate .pcab .adesivo{background:var(--branco);color:var(--carvao)}
 .painel--carvao .pcab .adesivo{background:var(--tomate);color:var(--branco)}
-.pcab h2{font-weight:800;font-size:max(30px,calc(74 * var(--u)));line-height:.96;letter-spacing:-.03em;font-variation-settings:'opsz' 96,'wdth' 92;text-wrap:balance}
+.pcab h2{font-weight:800;font-size:max(30px,calc(74 * var(--u)));line-height:.98;letter-spacing:-.02em;font-variation-settings:'opsz' 96,'wdth' 92;text-wrap:balance}
 .plista{grid-column:2;grid-row:3;position:relative;z-index:2;margin-top:calc(30 * var(--u))}
 .plista li{padding:calc(14 * var(--u)) 0;border-top:2px solid var(--linha);font-weight:600;font-size:max(15px,calc(23 * var(--u)));line-height:1.25}
 .plista li:last-child{border-bottom:2px solid var(--linha)}
@@ -242,7 +243,7 @@ button{font:inherit;color:inherit}
 /* ===== empresas ===== */
 .empresas{position:relative;z-index:5;padding:calc(60 * var(--su)) 0 calc(80 * var(--su));background:var(--pao)}
 .empresas__card{width:min(100% - 2 * var(--margem),900px);margin-inline:auto;padding:calc(56 * var(--su)) calc(64 * var(--su));border-radius:9% 11% 8% 12% / 22% 18% 24% 20%;background:var(--tomate);color:var(--branco);rotate:-1deg;display:grid;grid-template-columns:1fr auto;gap:20px 40px;align-items:center;--foco:var(--branco)}
-.empresas__card h2{font-weight:800;font-size:max(30px,calc(46 * var(--su)));line-height:1;letter-spacing:-.025em;font-variation-settings:'opsz' 96,'wdth' 92}
+.empresas__card h2{font-weight:800;font-size:max(30px,calc(46 * var(--su)));line-height:1;letter-spacing:-.015em;font-variation-settings:'opsz' 96,'wdth' 92}
 .empresas__card p{margin-top:12px;font-size:17px;line-height:1.45}
 
 /* ===== onde ===== */
@@ -283,10 +284,11 @@ button{font:inherit;color:inherit}
  .hero__botao{font-size:16px}
  .prova{font-size:14px}
  .tela{top:auto;bottom:3%;right:0;left:0;width:100%;height:50%;transition:translate .7s var(--sai)}
- .fixa.passou .tela{translate:0 -10svh}
+ .fixa.passou .tela{translate:0 -14svh}
+ .fixa.passou[data-etapa="4"] .tela{translate:0 -9svh}
  .ilu{bottom:14px;font-size:12px}
  .selo{display:none}
- .etiqueta{left:5%;bottom:6%;width:120px;padding:12px 14px}
+ .etiqueta{left:5%;bottom:6%;padding:12px 18px}
  .etiqueta span{font-size:17px}
  .passo{top:82px;left:6%;width:88%;translate:0 12px}
  .passo.on{translate:0 0}
@@ -296,6 +298,10 @@ button{font:inherit;color:inherit}
  .passo .botao{margin-top:16px}
  .onda{height:46svh;min-height:0}
  .hoje{padding-top:20px}
+ .adesivos{gap:10px 12px;margin-bottom:22px}
+ .hoje__topo{margin-bottom:30px}
+ .adesivo{font-size:13px;padding:9px 14px 10px}
+ .titulo{font-size:clamp(34px,10vw,44px);line-height:1.02}
  .hoje__grade{grid-template-columns:1fr;gap:40px}
  .hoje__foto{width:84%;margin-inline:auto}
  .painel{--u:min(calc(100vw / 390),1px)}
@@ -325,12 +331,13 @@ button{font:inherit;color:inherit}
  .rodape{padding-bottom:84px}
  .barra{display:flex;position:fixed;z-index:50;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));justify-content:center;opacity:0;translate:0 140%;transition:opacity .3s,translate .4s var(--sai);pointer-events:none}
  .barra.on{opacity:1;translate:0 0;pointer-events:auto}
+ .barra.on.desce{opacity:0;translate:0 140%;pointer-events:none}
  .barra .botao{width:100%;min-height:54px;box-shadow:0 10px 24px rgb(22 19 15 / .28)}
 }
 @media (max-width:860px) and (min-height:760px){
  .hero__sub{display:block;margin:0 0 22px 2%;font-size:16px}
 }
-@media (max-width:860px) and (max-height:759px){.fixa.passou .tela{translate:0 -4svh}}
+@media (max-width:860px) and (max-height:759px){.fixa.passou .tela{translate:0 -4svh}.fixa.passou[data-etapa="4"] .tela{translate:0 0}}
 @media (max-width:380px){.dia{min-width:0;flex:1 1 calc(25% - 8px);padding-inline:.5em}}
 @media (prefers-reduced-motion:reduce){
  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
@@ -409,6 +416,10 @@ button{font:inherit;color:inherit}
     <div class="passo passo--2" aria-hidden="true">
      <span class="passo__num">Recheio 8 de 8</span>
      <h2>Milho, alface, tomate e repolho fresco.</h2>
+    </div>
+    <div class="passo passo--f" aria-hidden="true">
+     <span class="passo__num">Fechando</span>
+     <h2>Agora é enrolar.</h2>
     </div>
     <div class="passo passo--3" aria-hidden="true">
      <span class="passo__num">Pronto</span>
@@ -576,11 +587,11 @@ button{font:inherit;color:inherit}
 
  /* capa: o shawarma se monta com a rolagem */
  var palco=document.getElementById('inicio'),fixa=document.getElementById('fixa'),P=document.querySelectorAll('.passo'),q=0;
- var pedir3=P[2].querySelector('a');
- function etapa(n){if(n===q)return;if(q>0)P[q-1].classList.remove('on');if(n>0)P[n-1].classList.add('on');q=n;fixa.classList.toggle('passou',n>0);pedir3.tabIndex=n===3?0:-1;P[2].setAttribute('aria-hidden',String(n!==3))}
+ var pedir3=P[3].querySelector('a');
+ function etapa(n){if(n===q)return;if(q>0)P[q-1].classList.remove('on');if(n>0)P[n-1].classList.add('on');q=n;fixa.dataset.etapa=n;fixa.classList.toggle('passou',n>0);pedir3.tabIndex=n===4?0:-1;P[3].setAttribute('aria-hidden',String(n!==4))}
  var ilu=document.querySelector('.ilu');
  naRolagem(function(h){var r0=palco.getBoundingClientRect();ilu.classList.toggle('fora',r0.bottom<h*(innerWidth<=860?1.2:1.36))});
- naRolagem(function(h){if(!H.classList.contains('c3d'))return;var r=palco.getBoundingClientRect(),S=lim(-r.top/Math.max(1,r.height-h))*3.6;window.berlinS=S;etapa(S<.6?0:S<1.6?1:S<3.25?2:3)});
+ naRolagem(function(h){if(!H.classList.contains('c3d'))return;var r=palco.getBoundingClientRect(),S=lim(-r.top/Math.max(1,r.height-h))*3.6;window.berlinS=S;etapa(S<.6?0:S<1.6?1:S<2.72?2:S<3.3?3:4)});
  window.berlinSem3D=function(){etapa(0);H.classList.remove('c3d');H.classList.add('sem3d');barra()};
 
  /* abertura */
@@ -601,14 +612,14 @@ button{font:inherit;color:inherit}
 
  /* o que tem hoje */
  var D=[
-  ['domingo','Domingo abre às 16h.','Shawarma das 16h às 22h.','',3],
-  ['segunda','Segunda tem almoço e shawarma.','Almoço das 11h às 14h. Shawarma até as 22h.','',3],
-  ['terça','Terça tem almoço e shawarma.','Almoço das 11h às 14h. Shawarma até as 22h.','',3],
+  ['domingo','Domingo abre às 16h.','Shawarma das 16h às 22h.','',7],
+  ['segunda','Segunda tem almoço e shawarma.','Almoço das 11h às 14h. Shawarma até as 22h.','',4],
+  ['terça','Terça tem almoço e shawarma.','Almoço das 11h às 14h. Shawarma até as 22h.','',5],
   ['quarta','Quarta é dia de massa.','Almoço das 11h às 14h. Shawarma até as 22h.','dia de massa',0],
-  ['quinta','Quinta tem almoço e shawarma.','Almoço das 11h às 14h. Shawarma até as 22h.','',3],
+  ['quinta','Quinta tem almoço e shawarma.','Almoço das 11h às 14h. Shawarma até as 22h.','',6],
   ['sexta','Sexta é dia de feijoada.','Almoço das 11h às 14h. Shawarma até as 22h.','dia de feijoada',2],
-  ['sábado','Sábado tem shawarma.','Das 11h às 22h.','',3]];
- var FOTOS=[['fotos/buffet-massa.jpg','Buffet do Berlin com ravióli ao sugo e massa com tomate-cereja'],['fotos/almoco.jpg','Buffet do almoço com massa e gratinado'],['fotos/feijoada.jpg','Feijoada do Berlin na panela'],['fotos/shawarma-berlin.jpg','Shawarma Berlin cortado ao meio, no papel da casa']];
+  ['sábado','Sábado tem shawarma.','Das 11h às 22h.','',7]];
+ var FOTOS=[['fotos/buffet-massa.jpg','Buffet do Berlin com ravióli ao sugo e massa com tomate-cereja'],['fotos/almoco.jpg','Buffet do almoço com massa e gratinado'],['fotos/feijoada.jpg','Feijoada do Berlin na panela'],['fotos/shawarma-berlin.jpg','Shawarma Berlin cortado ao meio, no papel da casa'],['fotos/buffet-risoto.jpg','Buffet do almoço com risoto e espaguete com tomate'],['fotos/carne-mandioca.jpg','Carne de panela com mandioca no buffet do almoço'],['fotos/buffet-nhoque.jpg','Nhoque gratinado e espaguete no buffet do almoço'],['fotos/shawarma-aberto.jpg','Shawarma cortado ao meio, com carne, alface e molho']];
  FOTOS.forEach(function(f){var i=new Image();i.src=f[0]});
  var dias=document.querySelectorAll('.dia'),can=document.querySelectorAll('.canais button'),msg=document.getElementById('msg'),env=document.getElementById('enviar'),dT=document.getElementById('dia-t'),dS=document.getElementById('dia-s'),est=document.getElementById('estado'),foto=document.getElementById('dia-foto');
  var br;try{br=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Sao_Paulo'}))}catch(e){}
@@ -644,6 +655,8 @@ button{font:inherit;color:inherit}
  var io=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target.getAttribute('data-v')]=e.isIntersecting&&(e.target.getAttribute('data-v')!=='palco'||!fixa.classList.contains('passou'))});barra()});
  document.querySelectorAll('[data-v]').forEach(function(el){if(el.getAttribute('data-v')!=='palco')io.observe(el)});
  naRolagem(function(){var pr=palco.getBoundingClientRect();vis.hero=pr.bottom>innerHeight*.35;barra()});
+ /* desce: a barra sai da frente; parou ou subiu: volta */
+ var yAnt=scrollY,tDesce=0;naRolagem(function(){var y=scrollY,d=y-yAnt;yAnt=y;if(d>2){bar.classList.add('desce');clearTimeout(tDesce);tDesce=setTimeout(function(){bar.classList.remove('desce')},650)}else if(d<-2){clearTimeout(tDesce);bar.classList.remove('desce')}});
 
  quadro();barra();
 })();
@@ -673,7 +686,7 @@ function iniciar(T){
  const wrap=new T.Group(),fill=new T.Group();wrap.add(fill);cena.add(wrap);
 
  /* massa Berlin: disco fino com manchas tostadas irregulares, que se enrola */
- const tM=tx(1024,1024,(g,w,h)=>{const u=w/512,c=w/2,R0=w*.485;g.beginPath();g.arc(c,c,R0,0,PI*2);g.closePath();
+ const tM=tx(1024,1024,(g,w,h)=>{const u=w/512,c=w/2,R0=w*.485;g.fillStyle='#C99358';g.fillRect(0,0,w,h);g.beginPath();g.arc(c,c,R0,0,PI*2);g.closePath();
   const gr=g.createRadialGradient(c,c,20*u,c,c,R0);gr.addColorStop(0,'#F2DCB0');gr.addColorStop(.75,'#EBCB94');gr.addColorStop(.94,'#D9A967');gr.addColorStop(1,'#BC8146');g.fillStyle=gr;g.fill();
   g.save();g.clip();
   const mancha=(x,y,s,cor,a)=>{g.save();g.translate(x,y);g.rotate(rr(0,PI));g.scale(1,rr(.45,.85));const q=g.createRadialGradient(0,0,0,0,0,s);q.addColorStop(0,cor+a+')');q.addColorStop(.6,cor+(a*.45)+')');q.addColorStop(1,cor+'0)');g.fillStyle=q;g.beginPath();g.arc(0,0,s,0,7);g.fill();g.restore()};
@@ -681,7 +694,8 @@ function iniciar(T){
    for(let k=0;k<n;k++)mancha(x+rr(-22,22)*u,y+rr(-16,16)*u,rr(9,26)*u,'rgba(150,88,36,',rr(.16,.34))}
   for(let i=0;i<60;i++){const a=rr(0,PI*2),r=R0*Math.sqrt(rnd())*.93;mancha(c+Math.cos(a)*r,c+Math.sin(a)*r,rr(3,8)*u,'rgba(112,62,24,',rr(.15,.35))}
   for(let i=0;i<90;i++){const a=rr(0,PI*2),r=R0*rr(.86,.99);mancha(c+Math.cos(a)*r,c+Math.sin(a)*r,rr(10,24)*u,'rgba(150,90,40,',rr(.15,.3))}
-  g.restore();g.lineWidth=3*u;g.strokeStyle='#B07542';g.beginPath();g.arc(c,c,R0-1.5*u,0,PI*2);g.stroke()});
+  g.restore();g.lineWidth=2*u;g.strokeStyle='#C99358';g.beginPath();g.arc(c,c,R0-1*u,0,PI*2);g.stroke()});
+ const tAl=tx(1024,1024,(g,w,h)=>{g.fillStyle='#000';g.fillRect(0,0,w,h);g.fillStyle='#fff';g.beginPath();g.arc(w/2,h/2,w*.485,0,PI*2);g.fill()});tAl.colorSpace=T.NoColorSpace;
  const tR0=tx(256,256,(g,w,h)=>{g.fillStyle='#808080';g.fillRect(0,0,w,h);for(let i=0;i<60;i++){const x=rr(0,w),y=rr(0,h),s=rr(8,22),gr=g.createRadialGradient(x,y,0,x,y,s);gr.addColorStop(0,'rgba(255,255,255,.22)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(x-s,y-s,s*2,s*2)}});
  tR0.colorSpace=T.NoColorSpace;
  const gM=new T.PlaneGeometry(3.2,3.2,56,56);gM.rotateX(-PI/2);
@@ -694,7 +708,7 @@ function iniciar(T){
    const an=z*k,r=1/k,q=r-h+.04*Math.max(0,an)/PI;a[3*i+1]=r-q*Math.cos(an);a[3*i+2]=q*Math.sin(an)}
   P.needsUpdate=true;gM.computeVertexNormals()};
  enrola(0);
- const massa=new T.Mesh(gM,M({map:tM,bumpMap:tR0,bumpScale:.5,roughness:.86,side:T.DoubleSide,transparent:true,alphaTest:.02}));massa.renderOrder=1;wrap.add(massa);
+ const massa=new T.Mesh(gM,M({map:tM,alphaMap:tAl,bumpMap:tR0,bumpScale:.5,roughness:.86,side:T.DoubleSide,alphaTest:.5}));massa.renderOrder=1;wrap.add(massa);
  const borda=new T.Mesh(new T.CylinderGeometry(1.552,1.546,.035,128,1,true),M({color:0xC99358,roughness:.85,side:T.DoubleSide}));borda.position.y=-.012;wrap.add(borda);
  const aro={visible:false};
 
@@ -752,8 +766,9 @@ function iniciar(T){
  /* câmera: mais longe na capa (sobra espaço para os ingredientes soltos), perto na montagem */
  let dPerto=10,dLonge=13,anC=-1,dC=-1;
  const camPos=(a,d)=>{if(Math.abs(a-anC)<1e-4&&Math.abs(d-dC)<1e-4)return;anC=a;dC=d;cam.position.set(0,d*Math.sin(a),d*Math.cos(a));cam.lookAt(0,-.05,0)};
+ let cel=innerWidth<=860;
  const tam=()=>{const w=tela.clientWidth,h=tela.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;
-  const tv=Math.tan(cam.fov*PI/360),cel=innerWidth<=860;dPerto=Math.max((cel?3.7:3.5)/2/(tv*cam.aspect),3.1/2/tv);dLonge=Math.max((cel?4.9:4.8)/2/(tv*cam.aspect),4.1/2/tv);anC=-1;cam.updateProjectionMatrix()};
+  const tv=Math.tan(cam.fov*PI/360);cel=innerWidth<=860;dPerto=Math.max((cel?3.3:3.5)/2/(tv*cam.aspect),3.1/2/tv);dLonge=Math.max((cel?4.9:4.8)/2/(tv*cam.aspect),4.1/2/tv);anC=-1;cam.updateProjectionMatrix()};
  tam();if(window.ResizeObserver)new ResizeObserver(tam).observe(tela);else addEventListener('resize',tam);
 
  let vis=true,raf=0,last=0,Sd=0,t0=null,giro=.55,ok=false,tempo=0;const r1=1.6/(1.12*PI);
@@ -763,9 +778,9 @@ function iniciar(T){
   const it=t0===null?0:cl((now-t0)/1200),ie=1-(1-it)**3,ti=t0===null?-1e4:now-t0;wrap.visible=solto.visible=t0!==null;
   /* capa: massa meio dobrada só com o frango e o molho, e os outros ingredientes soltos em volta; com a rolagem eles caem, ela abre e o recheio entra camada por camada até fechar */
   giro=-.3+Math.sin(tempo*.28)*.22;const cap=1-sm(cl(Sd/.6)),tR=Math.max(sm(cl((Sd-2.7)/.75)),.38*cap);enrola(tR);borda.visible=aro.visible=tR<.015;
-  const longe=sm(cl(1-Sd/.7));camPos((25+13*sm(cl(tR/.38)))*PI/180,dPerto+(dLonge-dPerto)*longe);
+  const longe=sm(cl(1-Sd/.7));camPos(((cel?44:25)+13*sm(cl(tR/.38)))*PI/180,(dPerto+(dLonge-dPerto)*longe)*(1+(cel?.3:.14)*tR));
   wrap.rotation.set(.2*tR,giro-(1-ie)*1.6,0);wrap.scale.setScalar(.7+.3*ie);wrap.position.y=(1-ie)*1.2-r1*.65*tR;
-  fill.scale.set(1,1-.1*tR,1-.55*tR);
+  fill.scale.set(1+.62*sm(cl((tR-.4)/.6)),1-.1*tR,1-.55*tR);
   for(const u of U){const pi=cl((ti-300-(u.ini?0:u.st*350)-u.d*700)/500);
    setU(u,u.ini?pi:cl((Sd-u.st+.7-u.d)/.55))}
   const pm=Math.max(cl((ti-900)/700),cl((Sd-.6)/.55));molho.visible=pm>0;gS.setDrawRange(0,Math.floor(pm*nS/6)*6);
