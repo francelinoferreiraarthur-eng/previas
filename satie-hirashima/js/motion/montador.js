@@ -1,0 +1,86 @@
+// O montador da mensagem: o tipo de negócio e o que mais pesa viram uma mensagem pronta. Com o WhatsApp dela no
+// data-whatsapp, o envio abre a conversa com a mensagem; sem ele, a mensagem é copiada e o direct do Instagram abre.
+const DORES = {
+  custos: 'o que mais pesa hoje são os custos e a margem',
+  equipe: 'o que mais pesa hoje é organizar a equipe e a escala',
+  processos: 'o que mais pesa hoje é a rotina, que ainda depende de improviso',
+  cardapio: 'o que mais pesa hoje é o cardápio, que não vende como deveria',
+  dono: 'o que mais pesa hoje é que tudo ainda depende de mim',
+};
+
+async function copiar(texto) {
+  try {
+    await navigator.clipboard.writeText(texto);
+    return true;
+  } catch {
+    const campo = document.createElement('textarea');
+    campo.value = texto;
+    campo.setAttribute('readonly', '');
+    campo.style.cssText = 'position:fixed;opacity:0;pointer-events:none';
+    document.body.append(campo);
+    campo.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch { ok = false; }
+    campo.remove();
+    return ok;
+  }
+}
+
+export function montador() {
+  const form = document.querySelector('[data-montador]');
+  if (!form) return;
+  const saida = form.querySelector('[data-mensagem]');
+  const nota = form.querySelector('[data-nota]');
+  const rotuloEnviar = form.querySelector('[data-enviar-texto]');
+  const zap = (form.dataset.whatsapp || '').replace(/\D/g, '');
+  const insta = form.dataset.instagram;
+  const notaPadrao = nota.textContent;
+  if (zap) {
+    rotuloEnviar.textContent = 'Mandar no WhatsApp';
+    nota.textContent = 'Abre a conversa com a mensagem pronta.';
+  }
+
+  const mensagem = () => {
+    const negocio = form.elements.negocio.value;
+    const dor = DORES[form.elements.dor.value];
+    return `Oi, Satie! Tenho ${negocio} e ${dor}. Podemos conversar?`;
+  };
+  let espera;
+  const atualizar = () => {
+    saida.classList.add('is-trocando');
+    clearTimeout(espera);
+    espera = setTimeout(() => {
+      saida.textContent = mensagem();
+      saida.classList.remove('is-trocando');
+    }, 160);
+    nota.classList.remove('is-ok');
+    nota.textContent = zap ? 'Abre a conversa com a mensagem pronta.' : notaPadrao;
+  };
+  form.addEventListener('change', atualizar);
+
+  // o botão do diagnóstico já chega com "Cardápio" marcado
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('[data-dor]');
+    if (!link) return;
+    const opcao = form.querySelector(`input[name="dor"][value="${link.dataset.dor}"]`);
+    if (opcao && !opcao.checked) {
+      opcao.checked = true;
+      atualizar();
+    }
+  });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const texto = mensagem();
+    if (zap) {
+      window.open(`https://wa.me/${zap}?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
+      return;
+    }
+    // a janela abre já no clique (senão o navegador bloqueia) e a mensagem vai junto para a área de transferência
+    const janela = window.open(`https://ig.me/m/${insta}`, '_blank', 'noopener');
+    const ok = await copiar(texto);
+    nota.textContent = ok ? 'Mensagem copiada. No direct, é só colar.' : 'Abrimos o direct. Copie a mensagem acima e cole lá.';
+    nota.classList.add('is-ok');
+    if (!janela) location.href = `https://ig.me/m/${insta}`;
+  });
+}

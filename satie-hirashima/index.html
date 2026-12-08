@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Satie Hirashima · Consultoria em gestão para restaurantes em Maringá (prévia)</title>
+  <meta name="description" content="Satie Hirashima, consultora de gestão em food service. Processos, pessoas, custos e cardápio para restaurantes, cafeterias, padarias e delivery.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="marca.svg" type="image/svg+xml">
+  <link rel="preload" href="fontes/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Primeira pintura: a página já nasce na cor certa. O que entra com animação só se esconde com o JS no ar
+       (classe .js); se ele não subir em 4 s, a trava cai e a página aparece inteira. -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('reduzido');
+      else { try { if (!sessionStorage.getItem('satie-abertura')) d.classList.add('com-abertura'); } catch (e) {} }
+      setTimeout(function () { if (!window.__sitevivo) d.classList.remove('js'); }, 4000);
+    })();
+  </script>
+  <style>
+    html { background: #fff; color: #15181d; }
+    body { margin: 0; }
+  </style>
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <!-- abertura: o nome se desenha no azul da MODO 360° e a cortina sobe (uma vez por sessão; js/motion/abertura.js) -->
+  <div class="abertura" aria-hidden="true" data-abertura data-analista-abertura="0.5,1.2,2.0">
+    <svg class="abertura__nome" viewBox="0 0 640 90"><text x="320" y="64" text-anchor="middle">Satie Hirashima</text></svg>
+    <p class="abertura__sub">MODO 360° · Gestão &amp; Performance</p>
+  </div>
+  <script>
+    (function () {
+      var a = document.querySelector('[data-abertura]');
+      if (document.documentElement.classList.contains('com-abertura')) window.__aberturaInicio = performance.now();
+      else a.remove();
+    })();
+  </script>
+
+  <a class="pular" href="#sobre">Pular para o conteúdo</a>
+
+  <div class="faixa" id="faixa">Prévia de proposta feita para Satie Hirashima · não é o site oficial</div>
+  <script>
+    (function () {
+      var f = document.getElementById('faixa');
+      var medir = function () { document.documentElement.style.setProperty('--fx', f.offsetHeight + 'px'); };
+      medir();
+      addEventListener('resize', medir);
+    })();
+  </script>
+
+  <!-- a barra que volta quando a pessoa rola para cima, depois do hero -->
+  <div class="barra" data-barra>
+    <a class="barra__marca" href="#inicio" aria-label="Satie Hirashima, voltar ao início">Satie Hirashima</a>
+    <nav class="barra__menu" aria-label="Seções do site, barra fixa">
+      <a href="#sobre">Sobre</a>
+      <a href="#diagnostico">Diagnóstico</a>
+      <a href="#conteudo">Conteúdo</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a class="botao botao--escuro botao--simples" href="#contato">Conversar</a>
+  </div>
+
+  <main>
+    <section class="hero" id="inicio" aria-label="Apresentação">
+      <div class="hero__card">
+        <!-- uma foto por área: a primeira já vem no HTML; as outras o js/motion/hero.js baixa depois da carga -->
+        <div class="hero__fotos" aria-hidden="true">
+          <picture>
+            <source media="(max-width: 760px)" srcset="fotos/hero-processos-m.webp">
+            <img class="hero__foto is-ativa" src="fotos/hero-processos.webp" width="1440" height="1560" alt="" fetchpriority="high" decoding="async">
+          </picture>
+        </div>
+        <div class="hero__veu" aria-hidden="true"></div>
+
+        <header class="topo">
+          <a class="marca" href="#inicio" aria-label="Satie Hirashima, início" data-foco style="--i: 1">
+            <span class="marca__nome">Satie Hirashima</span>
+            <span class="marca__casa">MODO 360°</span>
+          </a>
+          <a class="botao botao--branco botao--simples" href="#contato" data-foco style="--i: 1.8">Conversar comigo</a>
+        </header>
+
+        <div class="hero__texto">
+          <h1 class="hero__titulo">
+            <span data-foco style="--i: 3">Gestão de restaurante,</span>
+            <span data-foco style="--i: 4">de dentro da operação.</span>
+          </h1>
+          <p class="hero__apoio" data-foco style="--i: 5.2">Administro o Kaizen, restaurante da família em Maringá, e organizo processos, equipe e custos de restaurantes, cafeterias, padarias e delivery.</p>
+          <a class="botao botao--escuro" href="#contato" data-foco style="--i: 6.2">
+            <span class="botao__texto">Conversar comigo</span>
+            <span class="botao__seta" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#seta"/></svg><svg viewBox="0 0 24 24"><use href="#seta"/></svg></span>
+          </a>
+          <p class="hero__prova" data-foco style="--i: 7">Kaizen · case do Sebrae, 2024</p>
+        </div>
+
+        <div class="tratamentos" role="group" aria-label="Áreas do trabalho: escolha uma">
+          <p class="tratamentos__frase" data-foco style="--i: 7.4"><span data-troca="texto">Rotina escrita que a equipe segue sem você precisar lembrar.</span></p>
+          <div class="tratamentos__linha">
+            <button type="button" class="chip is-ativo" data-foco style="--i: 8.0" aria-pressed="true" data-foto="hero-processos" data-texto="Rotina escrita que a equipe segue sem você precisar lembrar.">Processos</button>
+            <button type="button" class="chip" data-foco style="--i: 8.5" aria-pressed="false" data-foto="hero-pessoas" data-texto="Funções e escala claras, sem sobrecarregar ninguém.">Pessoas</button>
+            <button type="button" class="chip" data-foco style="--i: 9.0" aria-pressed="false" data-foto="hero-custos" data-texto="Ficha técnica e margem de cada prato, no papel.">Custos</button>
+            <button type="button" class="chip" data-foco style="--i: 9.5" aria-pressed="false" data-foto="hero-cardapio" data-texto="O que vende, o que dá lucro e o que sai do cardápio.">Cardápio</button>
+            <button type="button" class="chip" data-foco style="--i: 10.0" aria-pressed="false" data-foto="hero-resultado" data-texto="Saber exatamente quanto sobra no fim do mês.">Resultado</button>
+          </div>
+        </div>
+
+        <div class="hero__pe" data-foco style="--i: 9">
+          <div class="hero__linha"><span class="hero__progresso"></span></div>
+          <p class="hero__lema">Maringá · PR</p>
+          <div class="hero__passo" aria-label="Fotos das áreas">
+            <button class="hero__troca" type="button" data-passo="-1">Anterior</button>
+            <span class="hero__conta"><b data-troca="conta">01</b> / 05</span>
+            <button class="hero__troca" type="button" data-passo="1">Próximo</button>
+          </div>
+          <p class="hero__cro">MODO 360° · Gestão &amp; Performance</p>
+        </div>
+      </div>
+
+      <!-- desenhos usados pela página inteira -->
+      <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+        <symbol id="seta" viewBox="0 0 24 24"><path d="M5 12h13.5M13 6.5l5.5 5.5-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="seta-cima" viewBox="0 0 24 24"><path d="M7.5 16.5l9-9M9 7.5h7.5V15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="certo" viewBox="0 0 24 24"><path d="M5.5 12.5l4.2 4.2 8.8-9.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="play" viewBox="0 0 24 24"><path d="M9 6.8v10.4a.8.8 0 0 0 1.2.7l8.3-5.2a.8.8 0 0 0 0-1.4l-8.3-5.2a.8.8 0 0 0-1.2.7z" fill="currentColor"/></symbol>
+      </svg>
+    </section>
+
+    <section class="sobre" id="sobre" aria-labelledby="sobre-frase">
+      <div class="conteudo sobre__grade">
+        <div class="sobre__lado">
+          <p class="rotulo" data-foco>Sobre mim</p>
+          <img class="sobre__retrato" src="fotos/operacao-tacas.webp" width="830" height="870" alt="Satie no restaurante, ao lado dos pratos prontos para servir" loading="lazy" decoding="async" data-foco style="--i: 2">
+        </div>
+
+        <div class="sobre__fala">
+          <h2 class="sobre__frase" id="sobre-frase" data-varredura data-foco style="--i: 1">“O problema de muitos donos de restaurante não é falta de esforço. O que falta é transformar esforço em processo.”</h2>
+          <p class="sobre__assina" data-assina aria-label="Assinado: Satie Hirashima"><span aria-hidden="true">Satie Hirashima</span></p>
+        </div>
+
+        <div class="sobre__numeros">
+          <p class="sobre__legenda" data-foco>De onde vem o meu jeito de trabalhar</p>
+          <dl class="numeros">
+            <div data-foco style="--i: 1"><dt>Kaizen</dt><dd>restaurante da família, que eu administro em Maringá</dd></div>
+            <div data-foco style="--i: 2"><dt>Japão</dt><dd>bolsa de estudos da JICA na Universidade de Kagawa</dd></div>
+            <div data-foco style="--i: 3"><dt>Custos</dt><dd>artigo no Congresso Brasileiro de Custos</dd></div>
+          </dl>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="diag" id="diagnostico" aria-labelledby="diag-titulo">
+      <div class="conteudo diag__grade">
+        <div class="diag__texto">
+          <h2 class="titulo" id="diag-titulo" data-foco>Diagnóstico de Cardápio Lucrativo</h2>
+          <p class="apoio" data-foco style="--i: 1">Uma análise individual do seu cardápio para achar os gargalos e vender melhor, sem gastar mais com marketing.</p>
+          <ol class="sessoes">
+            <li class="sessao" data-foco style="--i: 2">
+              <span class="sessao__n" aria-hidden="true">1</span>
+              <h3>Sessão 1</h3>
+              <p>Mapeamento de dores, metas e raio-x do cardápio atual.</p>
+            </li>
+            <li class="sessao" data-foco style="--i: 3">
+              <span class="sessao__n" aria-hidden="true">2</span>
+              <h3>Sessão 2</h3>
+              <p>Diagnóstico completo, com as correções estratégicas.</p>
+            </li>
+          </ol>
+          <a class="botao botao--escuro" href="#contato" data-dor="cardapio" data-foco style="--i: 4">
+            <span class="botao__texto">Conversar sobre o diagnóstico</span>
+            <span class="botao__seta" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#seta"/></svg><svg viewBox="0 0 24 24"><use href="#seta"/></svg></span>
+          </a>
+        </div>
+
+        <figure class="diag__figura" data-foco style="--i: 2">
+          <img src="fotos/diagnostico.webp" width="1080" height="1380" alt="Satie Hirashima explicando, com as mãos, durante uma conversa" loading="lazy" decoding="async">
+          <figcaption class="raiox" data-raiox>
+            <p class="raiox__titulo">Raio-x do cardápio</p>
+            <ul>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#certo"/></svg>O que mais vende</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#certo"/></svg>O que mais dá lucro</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#certo"/></svg>Onde cada prato aparece no cardápio</li>
+            </ul>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="motivos" id="motivos" aria-labelledby="motivos-titulo">
+      <div class="painel">
+        <div class="conteudo motivos__topo">
+          <h2 class="titulo" id="motivos-titulo" data-foco>O que mudou no Kaizen</h2>
+          <div class="prova" data-foco style="--i: 1">
+            <p class="prova__num">15 <span aria-hidden="true">→</span><span class="so-leitor">para</span> 12</p>
+            <div>
+              <p class="prova__texto">colaboradores indiretos no Kaizen depois de padronizar os processos e fazer a ficha técnica de cada prato.</p>
+              <p class="prova__fonte">Case do Sebrae, 2024</p>
+            </div>
+          </div>
+        </div>
+
+        <ul class="motivos__fotos conteudo">
+          <li class="cartao cartao--foto-titulo" data-foco>
+            <h3>Comecei na operação do Kaizen</h3>
+            <img src="fotos/operacao-preparo.webp" width="830" height="870" alt="Preparo de ingredientes na cozinha do Kaizen" loading="lazy" decoding="async">
+          </li>
+          <li class="cartao cartao--foto" data-foco style="--i: 1">
+            <img src="fotos/japao-aula.webp" width="830" height="870" alt="Aula prática durante a bolsa de estudos no Japão" loading="lazy" decoding="async">
+            <p class="cartao__legenda">Bolsa de estudos da JICA no Japão</p>
+          </li>
+          <li class="cartao cartao--foto-titulo" data-foco style="--i: 2">
+            <h3>O que ninguém vê quando senta para comer</h3>
+            <img src="fotos/operacao-cozinha.webp" width="830" height="870" alt="Cozinha de restaurante em plena operação" loading="lazy" decoding="async">
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="posts" id="conteudo" aria-labelledby="posts-titulo">
+      <div class="conteudo">
+        <div class="posts__topo">
+          <h2 class="titulo" id="posts-titulo" data-foco>Gestão como ela acontece de verdade</h2>
+          <a class="posts__perfil" href="https://www.instagram.com/satie.hirashima/" target="_blank" rel="noopener" data-foco style="--i: 1">Mais no meu Instagram<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#seta-cima"/></svg></a>
+        </div>
+        <ul class="posts__lista">
+          <li data-foco style="--i: 1">
+            <a class="post" href="https://www.instagram.com/reel/Ddm4M6BhuWm/" target="_blank" rel="noopener">
+              <span class="post__quadro">
+                <img src="fotos/reel-custos.webp" width="600" height="750" alt="Satie falando sobre margem e custos" loading="lazy" decoding="async">
+                <span class="post__play" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#play"/></svg></span>
+              </span>
+              <h3>Restaurante lotado não é sinônimo de lucro</h3>
+              <span class="post__ver">Ver o vídeo<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#seta-cima"/></svg></span>
+            </a>
+          </li>
+          <li data-foco style="--i: 2">
+            <a class="post" href="https://www.instagram.com/reel/DeMohxKR-3h/" target="_blank" rel="noopener">
+              <span class="post__quadro">
+                <img src="fotos/reel-dono.webp" width="600" height="750" alt="Satie falando sobre o dono que não consegue se afastar" loading="lazy" decoding="async">
+                <span class="post__play" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#play"/></svg></span>
+              </span>
+              <h3>Você consegue se afastar um dia sem o restaurante parar?</h3>
+              <span class="post__ver">Ver o vídeo<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#seta-cima"/></svg></span>
+            </a>
+          </li>
+          <li data-foco style="--i: 3">
+            <a class="post" href="https://www.instagram.com/reel/DfDYx7GhF3j/" target="_blank" rel="noopener">
+              <span class="post__quadro">
+                <img src="fotos/reel-processos.webp" width="600" height="750" alt="Satie falando sobre processos da equipe" loading="lazy" decoding="async">
+                <span class="post__play" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#play"/></svg></span>
+              </span>
+              <h3>Gestão é o que a equipe repete sem ninguém lembrar</h3>
+              <span class="post__ver">Ver o vídeo<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#seta-cima"/></svg></span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="contato" id="contato" aria-labelledby="contato-titulo">
+      <div class="painel">
+        <div class="conteudo contato__grade">
+          <div class="contato__lado">
+            <h2 class="titulo contato__titulo" id="contato-titulo" data-foco><span>Onde o seu negócio</span><span>mais pesa hoje?</span></h2>
+            <p class="apoio" data-foco style="--i: 1">Marque as duas respostas. A mensagem fica pronta para você me mandar.</p>
+          </div>
+
+          <!-- data-whatsapp: número dela (só dígitos, com 55 e DDD), o envio abre o WhatsApp; vazio, copia e abre o direct do Instagram -->
+          <form class="montador" data-montador data-whatsapp="5544991018393" data-instagram="satie.hirashima" data-foco style="--i: 2">
+            <fieldset>
+              <legend>Seu negócio</legend>
+              <div class="opcoes">
+                <label class="opcao"><input type="radio" name="negocio" value="um restaurante" checked><span>Restaurante</span></label>
+                <label class="opcao"><input type="radio" name="negocio" value="uma cafeteria"><span>Cafeteria</span></label>
+                <label class="opcao"><input type="radio" name="negocio" value="uma padaria"><span>Padaria</span></label>
+                <label class="opcao"><input type="radio" name="negocio" value="um delivery"><span>Delivery</span></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>O que mais pesa</legend>
+              <div class="opcoes">
+                <label class="opcao"><input type="radio" name="dor" value="custos" checked><span>Custos e margem</span></label>
+                <label class="opcao"><input type="radio" name="dor" value="equipe"><span>Equipe e escala</span></label>
+                <label class="opcao"><input type="radio" name="dor" value="processos"><span>Improviso na rotina</span></label>
+                <label class="opcao"><input type="radio" name="dor" value="cardapio"><span>Cardápio</span></label>
+                <label class="opcao"><input type="radio" name="dor" value="dono"><span>Tudo depende de mim</span></label>
+              </div>
+            </fieldset>
+            <div class="montador__previa" aria-live="polite">
+              <p class="montador__rotulo">Sua mensagem</p>
+              <p class="montador__texto" data-mensagem>Oi, Satie! Tenho um restaurante e o que mais pesa hoje são os custos e a margem. Podemos conversar?</p>
+            </div>
+            <button class="botao botao--escuro montador__enviar" type="submit">
+              <span class="botao__texto" data-enviar-texto>Mandar no WhatsApp</span>
+              <span class="botao__seta" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#seta"/></svg><svg viewBox="0 0 24 24"><use href="#seta"/></svg></span>
+            </button>
+            <p class="montador__nota" data-nota>Abre a conversa com a mensagem pronta.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <a class="fixo botao botao--escuro" href="#contato" data-fixo>
+    <span class="botao__texto">Conversar comigo</span>
+    <span class="botao__seta" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#seta"/></svg><svg viewBox="0 0 24 24"><use href="#seta"/></svg></span>
+  </a>
+
+  <footer class="rodape">
+    <div class="painel">
+      <div class="conteudo rodape__grade">
+        <nav class="rodape__colunas" aria-label="Rodapé">
+          <div data-foco>
+            <p class="rodape__rotulo">Site</p>
+            <ul>
+              <li><a href="#inicio">Início</a></li>
+              <li><a href="#sobre">Sobre mim</a></li>
+              <li><a href="#diagnostico">Diagnóstico</a></li>
+              <li><a href="#conteudo">Conteúdo</a></li>
+            </ul>
+          </div>
+          <div data-foco style="--i: 1">
+            <p class="rodape__rotulo">Áreas</p>
+            <ul>
+              <li><a href="#inicio" data-tratamento="0">Processos</a></li>
+              <li><a href="#inicio" data-tratamento="1">Pessoas</a></li>
+              <li><a href="#inicio" data-tratamento="2">Custos</a></li>
+              <li><a href="#inicio" data-tratamento="3">Cardápio</a></li>
+              <li><a href="#inicio" data-tratamento="4">Resultado</a></li>
+            </ul>
+          </div>
+          <div data-foco style="--i: 2">
+            <p class="rodape__rotulo">Onde</p>
+            <ul>
+              <li>Maringá · PR</li>
+              <li>Restaurantes, cafeterias, padarias e delivery</li>
+            </ul>
+          </div>
+        </nav>
+
+        <div class="rodape__direto" data-foco style="--i: 3">
+          <p class="rodape__rotulo">Fale direto comigo</p>
+          <a class="rodape__email" href="https://wa.me/5544991018393" target="_blank" rel="noopener">(44) 99101-8393</a>
+          <p class="rodape__siga">No Instagram</p>
+          <a class="rodape__marca" href="https://www.instagram.com/satie.hirashima/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="16.6" cy="7.4" r="1" fill="currentColor"/></svg>
+            @satie.hirashima
+          </a>
+          <a class="rodape__marca" href="https://www.instagram.com/modo360consultoria/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="16.6" cy="7.4" r="1" fill="currentColor"/></svg>
+            @modo360consultoria
+          </a>
+        </div>
+      </div>
+
+      <p class="rodape__nome" aria-hidden="true" data-foco>Hirashima</p>
+
+      <div class="conteudo rodape__pe">
+        <p>© 2026 Satie Hirashima · MODO 360°</p>
+        <p>Prévia de proposta · não é o site oficial</p>
+        <a class="rodape__topo" href="#inicio">Voltar ao topo</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
