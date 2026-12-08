@@ -530,8 +530,8 @@ html:not(.js) .hero__foto.is-ativa { opacity: 1; filter: none; transform: none; 
 @media (max-width: 760px) {
   .hero { --raio-card: 24px; --pe: 12px; }
   .hero__card {
-    grid-template-rows: auto minmax(62vw, 1fr) auto auto auto; /* o vazio guarda o rosto: o título nunca sobe nele */
-    grid-template-areas: 'topo' 'vazio' 'texto' 'chips' 'pe';
+    grid-template-rows: auto minmax(62vw, 1fr) auto; /* o vazio guarda o rosto: o título nunca sobe nele */
+    grid-template-areas: 'topo' 'vazio' 'texto';
     height: auto;
     min-height: calc(100svh - var(--fx, 0px) - var(--borda) - var(--pe));
     padding: 14px 16px 12px;
@@ -566,6 +566,8 @@ html:not(.js) .hero__foto.is-ativa { opacity: 1; filter: none; transform: none; 
   .hero__lema, .hero__cro { display: none; }
   .hero__passo { gap: 8px; margin-left: -6px; }
   .hero__troca { padding: 12px 6px; min-height: 44px; }
+  /* celular: capa limpa, só nome, foto, título, apoio, botão e prova (as áreas e o botão do topo ficam no computador) */
+  .topo > .botao, .tratamentos, .hero__pe { display: none; }
 }
 
 /* ---------- sobre ---------- */
