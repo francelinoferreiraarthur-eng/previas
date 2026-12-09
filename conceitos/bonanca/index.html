@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="pt-BR" class="carregando inicio">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bonança · Viagens sob medida</title>
+<meta name="description" content="Projeto conceito da Franci & Co.: agência de viagens sob medida, com voos, hotéis e passeios num plano só.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>html,body{background:#1a1613;margin:0}html.carregando{overflow:hidden}html.inicio .nav,.palco__gl{opacity:0}html:not(.estilo) body{visibility:hidden}html:not(.estilo) *{transition:none!important}</style>
+  <script type="module" crossorigin src="./assets/index-3YNu3Ap7.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CR-CgLou.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-aviao" viewBox="0 0 24 24"><path fill="currentColor" d="M21 15.5v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8.5l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5z"/></symbol>
+  <symbol id="i-seta" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<header class="nav">
+  <a class="nav__marca" href="#" data-ir="abertura">Bonança</a>
+  <nav class="nav__links" aria-label="Seções">
+    <a class="picote" href="#destinos" data-ir="destinos">Destinos</a>
+    <a class="picote" href="#mundo" data-ir="mundo">Roteiros</a>
+    <a class="picote" href="#cartao" data-ir="cartao">Como funciona</a>
+    <a class="picote" href="#fecho" data-ir="fecho">Contato</a>
+  </nav>
+  <div class="nav__contato">
+    <span>Atendimento 7 dias</span>
+    <a class="picote" href="mailto:ola@bonanca.com.br">ola@bonanca.com.br</a>
+  </div>
+  <a class="nav__aviao btn-aviao" href="#fecho" data-ir="fecho" aria-label="Montar roteiro"><svg><use href="#i-aviao"/></svg></a>
+</header>
+
+<main>
+  <div class="palco">
+    <div class="palco__palavra" aria-hidden="true"><span>Mundo</span></div>
+    <canvas class="palco__gl" aria-hidden="true"></canvas>
+    <canvas class="palco__rotas" aria-hidden="true"></canvas>
+
+    <section class="cena abertura" id="abertura">
+      <div class="abertura__topo">
+        <h1 class="titulo abertura__titulo" data-linhas>Viagens sob medida</h1>
+        <p class="abertura__sub" data-linhas>Do roteiro ao embarque</p>
+      </div>
+      <div class="abertura__janelas" aria-hidden="true"></div>
+      <div class="abertura__pe">
+        <p class="abertura__esq" data-linhas>Voos, hotéis e passeios<br>num só plano.</p>
+        <div class="par-cta abertura__cta">
+          <a class="btn" href="#fecho" data-ir="fecho"><span class="btn__txt"><span>Montar roteiro</span><span>Montar roteiro</span></span></a>
+          <a class="btn-aviao" href="#fecho" data-ir="fecho" aria-label="Montar roteiro"><svg><use href="#i-aviao"/></svg></a>
+        </div>
+        <p class="abertura__dir" data-linhas>Um especialista acompanha<br>a viagem pelo WhatsApp.</p>
+      </div>
+    </section>
+
+    <section class="cena voo" id="voo">
+      <h2 class="titulo voo__titulo" data-linhas>Comece pelo<br>tipo de lugar.</h2>
+      <p class="voo__texto" data-linhas>Ilhas, serras, neve ou deserto.<br>O destino exato a gente acha junto.</p>
+    </section>
+
+    <section class="cena destinos" id="destinos">
+      <article class="card" data-tipo="ilhas">
+        <div class="card__foto"><img src="img/destino-ilhas.webp" alt="Ilha verde no mar azul-turquesa, vista de cima"></div>
+        <div class="card__sombra"></div>
+        <div class="card__texto"><h2 class="titulo card__titulo">Ilhas</h2><p class="card__frase">Água morna, areia branca e barco<br>até a próxima praia.</p></div>
+        <div class="card__vidro"><p class="card__dias">7 a 12 dias</p><p class="card__preco">a partir de R$ 8.900 por pessoa</p><a class="card__ir" href="#fecho" data-ir="fecho" data-tipo-escolhe="ilhas">Montar roteiro <svg><use href="#i-seta"/></svg></a></div>
+      </article>
+      <article class="card" data-tipo="serras">
+        <div class="card__foto"><img src="img/destino-serras.webp" alt="Estrada de curvas entre montanhas verdes"></div>
+        <div class="card__sombra"></div>
+        <div class="card__texto"><h2 class="titulo card__titulo">Serras</h2><p class="card__frase">Estrada de curva, lareira acesa<br>e café na varanda.</p></div>
+        <div class="card__vidro"><p class="card__dias">4 a 7 dias</p><p class="card__preco">a partir de R$ 3.400 por pessoa</p><a class="card__ir" href="#fecho" data-ir="fecho" data-tipo-escolhe="serras">Montar roteiro <svg><use href="#i-seta"/></svg></a></div>
+      </article>
+      <article class="card" data-tipo="neve">
+        <div class="card__foto"><img src="img/destino-neve.webp" alt="Montanhas com neve e pista de esqui"></div>
+        <div class="card__sombra"></div>
+        <div class="card__texto"><h2 class="titulo card__titulo">Neve</h2><p class="card__frase">Esqui de manhã, chocolate quente<br>à tarde e aula para quem nunca foi.</p></div>
+        <div class="card__vidro"><p class="card__dias">7 a 10 dias</p><p class="card__preco">a partir de R$ 14.700 por pessoa</p><a class="card__ir" href="#fecho" data-ir="fecho" data-tipo-escolhe="neve">Montar roteiro <svg><use href="#i-seta"/></svg></a></div>
+      </article>
+      <article class="card" data-tipo="deserto">
+        <div class="card__foto"><img src="img/destino-deserto.webp" alt="Dunas de areia no fim da tarde"></div>
+        <div class="card__sombra"></div>
+        <div class="card__texto"><h2 class="titulo card__titulo">Deserto</h2><p class="card__frase">Dunas no fim da tarde, jantar<br>no acampamento e céu sem luz.</p></div>
+        <div class="card__vidro"><p class="card__dias">6 a 9 dias</p><p class="card__preco">a partir de R$ 11.200 por pessoa</p><a class="card__ir" href="#fecho" data-ir="fecho" data-tipo-escolhe="deserto">Montar roteiro <svg><use href="#i-seta"/></svg></a></div>
+      </article>
+    </section>
+
+    <section class="cena mundo" id="mundo">
+      <p class="mundo__esq" data-linhas>Roteiros em 64 países,<br>com quem já esteve lá.</p>
+      <p class="mundo__dir" data-linhas>3.200 viagens planejadas<br>desde 2014.</p>
+      <div class="mundo__rotulos">
+        <span class="rotulo rotulo--casa">Você</span>
+        <button class="rotulo" type="button" data-ir="destinos" data-card="0">Ilhas</button>
+        <button class="rotulo" type="button" data-ir="destinos" data-card="1">Serras</button>
+        <button class="rotulo" type="button" data-ir="destinos" data-card="2">Neve</button>
+        <button class="rotulo" type="button" data-ir="destinos" data-card="3">Deserto</button>
+      </div>
+      <div class="par-cta mundo__cta">
+        <a class="btn" href="#fecho" data-ir="fecho"><span class="btn__txt"><span>Montar roteiro</span><span>Montar roteiro</span></span></a>
+        <a class="btn-aviao" href="#fecho" data-ir="fecho" aria-label="Montar roteiro"><svg><use href="#i-aviao"/></svg></a>
+      </div>
+    </section>
+
+    <section class="cena cartao" id="cartao">
+      <div class="bilhete">
+        <div class="bilhete__papel">
+          <canvas class="bilhete__mapa" aria-hidden="true"></canvas>
+          <div class="bilhete__corpo">
+            <div class="bilhete__cab"><span class="bilhete__marca">Bonança</span><span class="bilhete__tit">Como funciona</span><span class="bilhete__tipo">Cartão de embarque</span></div>
+            <div class="bilhete__rota">
+              <div><p class="bilhete__rot">De</p><p class="bilhete__lugar">Sua ideia</p></div>
+              <svg class="bilhete__aviao" aria-hidden="true"><use href="#i-aviao"/></svg>
+              <div><p class="bilhete__rot">Para</p><p class="bilhete__lugar">A viagem pronta</p></div>
+            </div>
+            <ol class="bilhete__campos">
+              <li class="campo"><p class="bilhete__rot">01 · Conversa</p><p class="campo__valor" data-flap="20 min">20 min</p><p class="campo__texto">Você conta o que quer, quanto quer gastar e quando pode ir.</p></li>
+              <li class="campo"><p class="bilhete__rot">02 · Roteiro</p><p class="campo__valor" data-flap="72 h">72 h</p><p class="campo__texto">Um plano dia a dia com voos, hotéis e passeios, ajustado até ficar do seu jeito.</p></li>
+              <li class="campo"><p class="bilhete__rot">03 · Viagem</p><p class="campo__valor" data-flap="7 dias">7 dias</p><p class="campo__texto">Tudo reservado antes do embarque e um especialista no WhatsApp a semana toda.</p></li>
+            </ol>
+            <div class="bilhete__baixo">
+              <a class="btn" href="#fecho" data-ir="fecho"><span class="btn__txt"><span>Montar roteiro</span><span>Montar roteiro</span></span></a>
+              <p class="bilhete__nota">Sem custo até você aprovar o roteiro.</p>
+            </div>
+          </div>
+          <button class="canhoto" type="button" aria-label="Destacar o canhoto">
+            <span class="canhoto__marca">Bonança</span>
+            <dl class="canhoto__dados">
+              <div><dt>Passageiro</dt><dd>Você</dd></div>
+              <div><dt>Assento</dt><dd>Janela</dd></div>
+              <div><dt>Embarque</dt><dd>Quando quiser</dd></div>
+            </dl>
+            <span class="canhoto__barras" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="cena fecho" id="fecho">
+      <div class="fecho__topo">
+        <h2 class="titulo fecho__titulo" data-linhas>Para onde vamos?</h2>
+        <p class="fecho__sub" data-linhas>Em até 2 horas um especialista chama você no WhatsApp.</p>
+      </div>
+      <form class="form" novalidate>
+        <div class="form__linha">
+          <label class="form__campo"><span>Nome</span><input name="nome" autocomplete="name"><em class="form__erro">Falta o nome</em></label>
+          <label class="form__campo"><span>WhatsApp</span><input name="whatsapp" inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000"><em class="form__erro">Confira o número</em></label>
+          <label class="form__campo"><span>Quando</span><select name="quando"><option>Nos próximos 3 meses</option><option>De 3 a 6 meses</option><option>Daqui a mais de 6 meses</option><option>Ainda não sei</option></select></label>
+          <label class="form__campo"><span>Pessoas</span><select name="pessoas"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5+</option></select></label>
+          <button class="btn form__enviar" type="submit"><span class="btn__txt"><span>Montar roteiro</span><span>Montar roteiro</span></span></button>
+        </div>
+        <div class="form__baixo">
+          <fieldset class="form__tipos">
+            <legend>Tipo</legend>
+            <label><input type="radio" name="tipo" value="ilhas" class="sr-only"><span>Ilhas</span></label>
+            <label><input type="radio" name="tipo" value="serras" class="sr-only"><span>Serras</span></label>
+            <label><input type="radio" name="tipo" value="neve" class="sr-only"><span>Neve</span></label>
+            <label><input type="radio" name="tipo" value="deserto" class="sr-only"><span>Deserto</span></label>
+            <label><input type="radio" name="tipo" value="nao-sei" class="sr-only" checked><span>Ainda não sei</span></label>
+          </fieldset>
+          <p class="form__ok" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </section>
+  </div>
+</main>
+
+<footer class="rodape">
+  <div class="rodape__topo">
+    <p class="rodape__marca">Bonança</p>
+    <p class="rodape__frase">Viagens sob medida,<br>do roteiro ao embarque.</p>
+  </div>
+  <div class="rodape__meio">
+    <div class="rodape__colunas">
+      <div><p class="rodape__rot">Destinos</p><ul>
+        <li><a class="picote" href="#destinos" data-ir="destinos" data-card="0">Ilhas</a></li>
+        <li><a class="picote" href="#destinos" data-ir="destinos" data-card="1">Serras</a></li>
+        <li><a class="picote" href="#destinos" data-ir="destinos" data-card="2">Neve</a></li>
+        <li><a class="picote" href="#destinos" data-ir="destinos" data-card="3">Deserto</a></li></ul></div>
+      <div><p class="rodape__rot">Agência</p><ul>
+        <li><a class="picote" href="#cartao" data-ir="cartao">Como funciona</a></li>
+        <li><a class="picote" href="#mundo" data-ir="mundo">Roteiros</a></li>
+        <li><a class="picote" href="#fecho" data-ir="fecho">Montar roteiro</a></li></ul></div>
+      <div><p class="rodape__rot">Fale com a gente</p><ul>
+        <li><a class="picote" href="#fecho" data-ir="fecho">WhatsApp</a></li>
+        <li><a class="picote" href="mailto:ola@bonanca.com.br">ola@bonanca.com.br</a></li>
+        <li><span>Atendimento 7 dias, das 8h às 22h</span></li></ul></div>
+    </div>
+    <div class="rodape__lado">
+      <img class="rodape__aviao" src="img/rodape-aviao.webp" alt="" aria-hidden="true">
+      <p class="rodape__legal">Projeto conceito da Franci &amp; Co. Marca, números e preços fictícios.<br>Imagens geradas para a demonstração.</p>
+    </div>
+  </div>
+  <div class="rodape__gravura"><img src="img/rodape-gravura.webp" alt="Gravura com ilhas, serras, neve e deserto"></div>
+</footer>
+
+</body>
+</html>

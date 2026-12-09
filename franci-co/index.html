@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Franci &amp; Co. · Sites feitos do zero</title>
+  <meta name="description" content="Estúdio de sites do Arthur e do Felipe. Cada site é feito do zero, e você vê pronto antes de falar em preço.">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="./marca.svg" type="image/svg+xml">
+  <!-- Primeira pintura. Este script decide, antes de qualquer coisa aparecer:
+       · o tema (?tema=lilas, ?tema=limao ou ?tema=laranja; sem nada, o vermelho), como classe no <html>;
+       · se a página tem a mesa (WebGL2, sem "movimento reduzido") e se toca a abertura (?pronto pula, para prints);
+       · a cor de fundo da primeira tela: o preto da abertura, ou a cor da marca quando não há abertura.
+       A folha do site vem em <link> (segura a pintura até chegar), nunca pelo JS. Se o JS não subir em 4 s, as
+       classes caem e a página aparece inteira, estática, com os fundos do CSS (se ele chegar depois, a mesa entra
+       assim mesmo, sem a abertura). -->
+  <script>
+    (function () {
+      var d = document.documentElement, q = new URLSearchParams(location.search);
+      var marcas = { vermelho: '#dedad3', lilas: '#b9a2ff', limao: '#c8f03c', laranja: '#ff6a1a' }; // as mesmas de styles/tokens.css
+      var tema = marcas[q.get('tema')] ? q.get('tema') : 'vermelho';
+      if (tema !== 'vermelho') d.classList.add('tema-' + tema);
+      // ?cor=rrggbb prova qualquer cor de marca sem criar tema
+      var cor = /^[0-9a-f]{6}$/i.test(q.get('cor') || '') ? '#' + q.get('cor').toLowerCase() : '';
+      if (cor) {
+        d.style.setProperty('--marca', cor);
+        marcas.livre = cor;
+        tema = 'livre';
+      }
+      // as entradas das seções (textos que acendem, células que sobem) só existem com movimento; o JS as solta
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('entra');
+      var mesa = !matchMedia('(prefers-reduced-motion: reduce)').matches && 'WebGL2RenderingContext' in window;
+      var abre = mesa && !q.has('pronto');
+      window.__comMesa = mesa;
+      if (mesa) d.classList.add('com-mesa');
+      if (abre) d.classList.add('abrindo');
+      d.style.backgroundColor = abre ? '#0a0a0a' : marcas[tema];
+      setTimeout(function () {
+        if (window.__siteVivo) return;
+        d.classList.remove('com-mesa', 'abrindo', 'entra');
+        d.style.backgroundColor = marcas[tema];
+      }, 4000);
+    })();
+  </script>
+  <style>html{background:#dedad3}body{margin:0}.abre{display:none}.abrindo .abre{z-index:50;pointer-events:none;place-items:center;display:grid;position:fixed;inset:0}.abre__simbolo{width:76px;height:76px;fill:var(--claro,#fcf3ea);animation:.55s cubic-bezier(.16,1,.3,1) backwards abre-nasce;overflow:visible}.abre__estrela{transform-box:fill-box;transform-origin:50%;animation:1.1s cubic-bezier(.37,0,.63,1) .55s infinite abre-pulsa}@keyframes abre-nasce{0%{transform:scale(.03)}}@keyframes abre-pulsa{0%,to{transform:scale(1)}50%{transform:scale(.7)rotate(12deg)}}@media (prefers-reduced-motion:reduce){.abre__simbolo,.abre__estrela{animation:none}}</style>
+  <script type="module" crossorigin src="./assets/index-D65wQ8XY.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CAp8bJVx.css">
+</head>
+<body>
+  <a class="pular" href="#manifesto">Pular para o conteúdo</a>
+  <canvas class="mesa" aria-hidden="true"></canvas>
+
+  <!-- o símbolo da abertura mora no HTML: aparece na primeira pintura, antes do JS. É a estrela de quatro pontas da
+       tela da TV do logo (o brilho de um tubo ligando): nasce de um ponto no preto e pulsa -->
+  <div class="abre" aria-hidden="true">
+    <svg class="abre__simbolo" viewBox="0,0,100,100"><path class="abre__estrela" fill-rule="evenodd" d="M0 0H100V100H0Z M19.98 12.51Q19.98 12.66 19.88 12.77Q19.77 12.87 19.62 12.87L19.62 12.87L13.38 12.87Q13.23 12.87 13.23 13.02L13.23 13.02L13.23 17.76Q13.23 17.91 13.38 17.91L13.38 17.91L16.95 17.91Q17.10 17.91 17.20 18.02Q17.31 18.12 17.31 18.27L17.31 18.27L17.31 21.18Q17.31 21.33 17.20 21.43Q17.10 21.54 16.95 21.54L16.95 21.54L13.38 21.54Q13.23 21.54 13.23 21.69L13.23 21.69L13.23 29.88Q13.23 30.03 13.13 30.13Q13.02 30.24 12.87 30.24L12.87 30.24L9.36 30.24Q9.21 30.24 9.11 30.13Q9 30.03 9 29.88L9 29.88L9 9.60Q9 9.45 9.11 9.34Q9.21 9.24 9.36 9.24L9.36 9.24L19.62 9.24Q19.77 9.24 19.88 9.34Q19.98 9.45 19.98 9.60L19.98 9.60L19.98 12.51ZM29.91 30.24Q29.58 30.24 29.49 29.94L29.49 29.94L27.18 21.66Q27.12 21.54 27.03 21.54L27.03 21.54L26.01 21.54Q25.86 21.54 25.86 21.69L25.86 21.69L25.86 29.88Q25.86 30.03 25.75 30.13Q25.65 30.24 25.50 30.24L25.50 30.24L21.99 30.24Q21.84 30.24 21.73 30.13Q21.63 30.03 21.63 29.88L21.63 29.88L21.63 9.60Q21.63 9.45 21.73 9.34Q21.84 9.24 21.99 9.24L21.99 9.24L28.05 9.24Q29.70 9.24 30.99 10.04Q32.28 10.83 32.98 12.27Q33.69 13.71 33.69 15.57L33.69 15.57Q33.69 17.34 33.02 18.69Q32.34 20.04 31.14 20.79L31.14 20.79Q31.08 20.82 31.05 20.86Q31.02 20.91 31.05 20.97L31.05 20.97L33.81 29.82L33.84 29.94Q33.84 30.24 33.51 30.24L33.51 30.24L29.91 30.24ZM26.01 12.87Q25.86 12.87 25.86 13.02L25.86 13.02L25.86 18.15Q25.86 18.30 26.01 18.30L26.01 18.30L27.36 18.30Q28.29 18.30 28.88 17.56Q29.46 16.83 29.46 15.60L29.46 15.60Q29.46 14.34 28.88 13.61Q28.29 12.87 27.36 12.87L27.36 12.87L26.01 12.87ZM44.73 30.24Q44.37 30.24 44.34 29.91L44.34 29.91L43.86 27.03Q43.86 26.88 43.68 26.88L43.68 26.88L39.87 26.88Q39.69 26.88 39.69 27.03L39.69 27.03L39.21 29.91Q39.18 30.24 38.82 30.24L38.82 30.24L35.31 30.24Q34.92 30.24 35.01 29.85L35.01 29.85L39.42 9.57Q39.48 9.24 39.81 9.24L39.81 9.24L43.86 9.24Q44.19 9.24 44.25 9.57L44.25 9.57L48.63 29.85L48.66 29.97Q48.66 30.24 48.33 30.24L48.33 30.24L44.73 30.24ZM40.29 23.46Q40.29 23.61 40.41 23.61L40.41 23.61L43.11 23.61Q43.26 23.61 43.23 23.46L43.23 23.46L41.82 15.27Q41.79 15.18 41.73 15.18Q41.67 15.18 41.64 15.27L41.64 15.27L40.29 23.46ZM58.95 9.60Q58.95 9.45 59.05 9.34Q59.16 9.24 59.31 9.24L59.31 9.24L62.79 9.24Q62.94 9.24 63.04 9.34Q63.15 9.45 63.15 9.60L63.15 9.60L63.15 29.88Q63.15 30.03 63.04 30.13Q62.94 30.24 62.79 30.24L62.79 30.24L58.83 30.24Q58.53 30.24 58.44 29.94L58.44 29.94L54.72 18.33Q54.69 18.24 54.61 18.25Q54.54 18.27 54.54 18.36L54.54 18.36L54.57 29.88Q54.57 30.03 54.46 30.13Q54.36 30.24 54.21 30.24L54.21 30.24L50.73 30.24Q50.58 30.24 50.47 30.13Q50.37 30.03 50.37 29.88L50.37 29.88L50.37 9.60Q50.37 9.45 50.47 9.34Q50.58 9.24 50.73 9.24L50.73 9.24L54.66 9.24Q54.96 9.24 55.05 9.54L55.05 9.54L58.80 21.15Q58.83 21.24 58.91 21.23Q58.98 21.21 58.98 21.12L58.98 21.12L58.95 9.60ZM71.46 30.48Q68.76 30.48 67.13 28.88Q65.49 27.27 65.49 24.57L65.49 24.57L65.49 14.85Q65.49 12.18 67.13 10.59Q68.76 9 71.46 9L71.46 9Q74.19 9 75.83 10.59Q77.46 12.18 77.46 14.85L77.46 14.85L77.46 15.18Q77.46 15.33 77.36 15.43Q77.25 15.54 77.10 15.54L77.10 15.54L73.59 15.69Q73.23 15.69 73.23 15.36L73.23 15.36L73.23 14.58Q73.23 13.71 72.75 13.17Q72.27 12.63 71.46 12.63L71.46 12.63Q70.68 12.63 70.20 13.17Q69.72 13.71 69.72 14.58L69.72 14.58L69.72 24.93Q69.72 25.80 70.20 26.32Q70.68 26.85 71.46 26.85L71.46 26.85Q72.27 26.85 72.75 26.32Q73.23 25.80 73.23 24.93L73.23 24.93L73.23 24.12Q73.23 23.97 73.33 23.86Q73.44 23.76 73.59 23.76L73.59 23.76L77.10 23.91Q77.25 23.91 77.36 24.02Q77.46 24.12 77.46 24.27L77.46 24.27L77.46 24.57Q77.46 27.27 75.81 28.88Q74.16 30.48 71.46 30.48L71.46 30.48ZM80.07 30.24Q79.92 30.24 79.81 30.13Q79.71 30.03 79.71 29.88L79.71 29.88L79.71 9.60Q79.71 9.45 79.81 9.34Q79.92 9.24 80.07 9.24L80.07 9.24L83.58 9.24Q83.73 9.24 83.83 9.34Q83.94 9.45 83.94 9.60L83.94 9.60L83.94 29.88Q83.94 30.03 83.83 30.13Q83.73 30.24 83.58 30.24L83.58 30.24L80.07 30.24Z M56.17 90.28Q56.26 90.40 56.26 90.52L56.26 90.52Q56.26 90.73 55.96 90.73L55.96 90.73L52.15 90.73Q51.88 90.73 51.70 90.52L51.70 90.52L50.98 89.59Q50.89 89.50 50.77 89.56L50.77 89.56Q48.58 91 45.82 91L45.82 91Q43.09 91 41.53 89.65Q39.97 88.30 39.97 85.69L39.97 85.69Q39.97 83.74 40.83 82.39Q41.68 81.04 43.18 79.90L43.18 79.90Q43.30 79.81 43.21 79.69L43.21 79.69Q41.83 77.83 41.43 76.92Q41.02 76 41.02 74.89L41.02 74.89Q41.02 72.43 42.54 70.96Q44.05 69.49 46.54 69.49L46.54 69.49Q48.19 69.49 49.51 70.18Q50.83 70.87 51.58 72.12Q52.33 73.36 52.33 74.98L52.33 74.98Q52.33 76.84 51.40 78.18Q50.47 79.51 48.85 80.65L48.85 80.65Q48.70 80.74 48.82 80.86L48.82 80.86L49.63 81.91L50.56 83.14L51.04 83.74Q51.16 83.86 51.25 83.74L51.25 83.74Q51.91 82.87 52.63 81.52L52.63 81.52Q52.78 81.19 53.11 81.37L53.11 81.37L55.72 82.84Q56.02 83.02 55.87 83.35L55.87 83.35Q54.79 85.36 53.65 86.86L53.65 86.86Q53.56 86.95 53.65 87.07L53.65 87.07L56.17 90.28ZM46.66 73.33Q46.00 73.33 45.63 73.80Q45.25 74.26 45.25 75.04L45.25 75.04Q45.25 75.58 45.43 76.05Q45.61 76.51 46.33 77.53L46.33 77.53Q46.42 77.62 46.54 77.56L46.54 77.56Q48.10 76.36 48.10 75.01L48.10 75.01Q48.10 74.26 47.70 73.80Q47.29 73.33 46.66 73.33L46.66 73.33ZM46.27 87.40Q47.17 87.40 48.43 86.62L48.43 86.62Q48.55 86.50 48.46 86.41L48.46 86.41L47.62 85.33L45.76 83.02Q45.67 82.90 45.55 82.99L45.55 82.99Q44.23 84.16 44.23 85.36L44.23 85.36Q44.23 86.23 44.76 86.81Q45.28 87.40 46.27 87.40L46.27 87.40ZM64.24 90.97Q61.54 90.97 59.91 89.37Q58.27 87.76 58.27 85.06L58.27 85.06L58.27 75.34Q58.27 72.67 59.91 71.08Q61.54 69.49 64.24 69.49L64.24 69.49Q66.97 69.49 68.61 71.08Q70.24 72.67 70.24 75.34L70.24 75.34L70.24 75.67Q70.24 75.82 70.14 75.93Q70.03 76.03 69.88 76.03L69.88 76.03L66.37 76.18Q66.01 76.18 66.01 75.85L66.01 75.85L66.01 75.07Q66.01 74.20 65.53 73.66Q65.05 73.12 64.24 73.12L64.24 73.12Q63.46 73.12 62.98 73.66Q62.50 74.20 62.50 75.07L62.50 75.07L62.50 85.42Q62.50 86.29 62.98 86.81Q63.46 87.34 64.24 87.34L64.24 87.34Q65.05 87.34 65.53 86.81Q66.01 86.29 66.01 85.42L66.01 85.42L66.01 84.61Q66.01 84.46 66.12 84.36Q66.22 84.25 66.37 84.25L66.37 84.25L69.88 84.40Q70.03 84.40 70.14 84.51Q70.24 84.61 70.24 84.76L70.24 84.76L70.24 85.06Q70.24 87.76 68.59 89.37Q66.94 90.97 64.24 90.97L64.24 90.97ZM78.25 90.97Q75.49 90.97 73.84 89.35Q72.19 87.73 72.19 85.03L72.19 85.03L72.19 75.43Q72.19 72.73 73.84 71.11Q75.49 69.49 78.25 69.49L78.25 69.49Q81.01 69.49 82.68 71.11Q84.34 72.73 84.34 75.43L84.34 75.43L84.34 85.03Q84.34 87.73 82.68 89.35Q81.01 90.97 78.25 90.97L78.25 90.97ZM78.25 87.34Q79.09 87.34 79.60 86.76Q80.11 86.17 80.11 85.21L80.11 85.21L80.11 75.25Q80.11 74.29 79.60 73.71Q79.09 73.12 78.25 73.12L78.25 73.12Q77.41 73.12 76.92 73.71Q76.42 74.29 76.42 75.25L76.42 75.25L76.42 85.21Q76.42 86.17 76.92 86.76Q77.41 87.34 78.25 87.34L78.25 87.34ZM88.63 90.85Q87.61 90.85 86.94 90.17Q86.26 89.50 86.26 88.48L86.26 88.48Q86.26 87.43 86.92 86.77Q87.58 86.11 88.63 86.11L88.63 86.11Q89.68 86.11 90.34 86.77Q91.00 87.43 91.00 88.48L91.00 88.48Q91.00 89.50 90.33 90.17Q89.65 90.85 88.63 90.85L88.63 90.85Z"/></svg>
+  </div>
+
+  <header class="barra" data-sobre="hero">
+  <!-- o logo da marca numa cor só (assim ele funciona na mistura da barra): as quatro letras e a TV de uma cor só por
+       cima, com um vão em volta dela para não emendar nas letras. Os caminhos vêm do src/logo.json -->
+  <a class="barra__marca" href="#topo" aria-label="Franci &amp; Co.: voltar ao início">
+    <svg class="logotipo" viewBox="0 0 100 100" aria-hidden="true"><path fill-rule="evenodd" d="M0 0H100V100H0Z M19.98 12.51Q19.98 12.66 19.88 12.77Q19.77 12.87 19.62 12.87L19.62 12.87L13.38 12.87Q13.23 12.87 13.23 13.02L13.23 13.02L13.23 17.76Q13.23 17.91 13.38 17.91L13.38 17.91L16.95 17.91Q17.10 17.91 17.20 18.02Q17.31 18.12 17.31 18.27L17.31 18.27L17.31 21.18Q17.31 21.33 17.20 21.43Q17.10 21.54 16.95 21.54L16.95 21.54L13.38 21.54Q13.23 21.54 13.23 21.69L13.23 21.69L13.23 29.88Q13.23 30.03 13.13 30.13Q13.02 30.24 12.87 30.24L12.87 30.24L9.36 30.24Q9.21 30.24 9.11 30.13Q9 30.03 9 29.88L9 29.88L9 9.60Q9 9.45 9.11 9.34Q9.21 9.24 9.36 9.24L9.36 9.24L19.62 9.24Q19.77 9.24 19.88 9.34Q19.98 9.45 19.98 9.60L19.98 9.60L19.98 12.51ZM29.91 30.24Q29.58 30.24 29.49 29.94L29.49 29.94L27.18 21.66Q27.12 21.54 27.03 21.54L27.03 21.54L26.01 21.54Q25.86 21.54 25.86 21.69L25.86 21.69L25.86 29.88Q25.86 30.03 25.75 30.13Q25.65 30.24 25.50 30.24L25.50 30.24L21.99 30.24Q21.84 30.24 21.73 30.13Q21.63 30.03 21.63 29.88L21.63 29.88L21.63 9.60Q21.63 9.45 21.73 9.34Q21.84 9.24 21.99 9.24L21.99 9.24L28.05 9.24Q29.70 9.24 30.99 10.04Q32.28 10.83 32.98 12.27Q33.69 13.71 33.69 15.57L33.69 15.57Q33.69 17.34 33.02 18.69Q32.34 20.04 31.14 20.79L31.14 20.79Q31.08 20.82 31.05 20.86Q31.02 20.91 31.05 20.97L31.05 20.97L33.81 29.82L33.84 29.94Q33.84 30.24 33.51 30.24L33.51 30.24L29.91 30.24ZM26.01 12.87Q25.86 12.87 25.86 13.02L25.86 13.02L25.86 18.15Q25.86 18.30 26.01 18.30L26.01 18.30L27.36 18.30Q28.29 18.30 28.88 17.56Q29.46 16.83 29.46 15.60L29.46 15.60Q29.46 14.34 28.88 13.61Q28.29 12.87 27.36 12.87L27.36 12.87L26.01 12.87ZM44.73 30.24Q44.37 30.24 44.34 29.91L44.34 29.91L43.86 27.03Q43.86 26.88 43.68 26.88L43.68 26.88L39.87 26.88Q39.69 26.88 39.69 27.03L39.69 27.03L39.21 29.91Q39.18 30.24 38.82 30.24L38.82 30.24L35.31 30.24Q34.92 30.24 35.01 29.85L35.01 29.85L39.42 9.57Q39.48 9.24 39.81 9.24L39.81 9.24L43.86 9.24Q44.19 9.24 44.25 9.57L44.25 9.57L48.63 29.85L48.66 29.97Q48.66 30.24 48.33 30.24L48.33 30.24L44.73 30.24ZM40.29 23.46Q40.29 23.61 40.41 23.61L40.41 23.61L43.11 23.61Q43.26 23.61 43.23 23.46L43.23 23.46L41.82 15.27Q41.79 15.18 41.73 15.18Q41.67 15.18 41.64 15.27L41.64 15.27L40.29 23.46ZM58.95 9.60Q58.95 9.45 59.05 9.34Q59.16 9.24 59.31 9.24L59.31 9.24L62.79 9.24Q62.94 9.24 63.04 9.34Q63.15 9.45 63.15 9.60L63.15 9.60L63.15 29.88Q63.15 30.03 63.04 30.13Q62.94 30.24 62.79 30.24L62.79 30.24L58.83 30.24Q58.53 30.24 58.44 29.94L58.44 29.94L54.72 18.33Q54.69 18.24 54.61 18.25Q54.54 18.27 54.54 18.36L54.54 18.36L54.57 29.88Q54.57 30.03 54.46 30.13Q54.36 30.24 54.21 30.24L54.21 30.24L50.73 30.24Q50.58 30.24 50.47 30.13Q50.37 30.03 50.37 29.88L50.37 29.88L50.37 9.60Q50.37 9.45 50.47 9.34Q50.58 9.24 50.73 9.24L50.73 9.24L54.66 9.24Q54.96 9.24 55.05 9.54L55.05 9.54L58.80 21.15Q58.83 21.24 58.91 21.23Q58.98 21.21 58.98 21.12L58.98 21.12L58.95 9.60ZM71.46 30.48Q68.76 30.48 67.13 28.88Q65.49 27.27 65.49 24.57L65.49 24.57L65.49 14.85Q65.49 12.18 67.13 10.59Q68.76 9 71.46 9L71.46 9Q74.19 9 75.83 10.59Q77.46 12.18 77.46 14.85L77.46 14.85L77.46 15.18Q77.46 15.33 77.36 15.43Q77.25 15.54 77.10 15.54L77.10 15.54L73.59 15.69Q73.23 15.69 73.23 15.36L73.23 15.36L73.23 14.58Q73.23 13.71 72.75 13.17Q72.27 12.63 71.46 12.63L71.46 12.63Q70.68 12.63 70.20 13.17Q69.72 13.71 69.72 14.58L69.72 14.58L69.72 24.93Q69.72 25.80 70.20 26.32Q70.68 26.85 71.46 26.85L71.46 26.85Q72.27 26.85 72.75 26.32Q73.23 25.80 73.23 24.93L73.23 24.93L73.23 24.12Q73.23 23.97 73.33 23.86Q73.44 23.76 73.59 23.76L73.59 23.76L77.10 23.91Q77.25 23.91 77.36 24.02Q77.46 24.12 77.46 24.27L77.46 24.27L77.46 24.57Q77.46 27.27 75.81 28.88Q74.16 30.48 71.46 30.48L71.46 30.48ZM80.07 30.24Q79.92 30.24 79.81 30.13Q79.71 30.03 79.71 29.88L79.71 29.88L79.71 9.60Q79.71 9.45 79.81 9.34Q79.92 9.24 80.07 9.24L80.07 9.24L83.58 9.24Q83.73 9.24 83.83 9.34Q83.94 9.45 83.94 9.60L83.94 9.60L83.94 29.88Q83.94 30.03 83.83 30.13Q83.73 30.24 83.58 30.24L83.58 30.24L80.07 30.24Z M56.17 90.28Q56.26 90.40 56.26 90.52L56.26 90.52Q56.26 90.73 55.96 90.73L55.96 90.73L52.15 90.73Q51.88 90.73 51.70 90.52L51.70 90.52L50.98 89.59Q50.89 89.50 50.77 89.56L50.77 89.56Q48.58 91 45.82 91L45.82 91Q43.09 91 41.53 89.65Q39.97 88.30 39.97 85.69L39.97 85.69Q39.97 83.74 40.83 82.39Q41.68 81.04 43.18 79.90L43.18 79.90Q43.30 79.81 43.21 79.69L43.21 79.69Q41.83 77.83 41.43 76.92Q41.02 76 41.02 74.89L41.02 74.89Q41.02 72.43 42.54 70.96Q44.05 69.49 46.54 69.49L46.54 69.49Q48.19 69.49 49.51 70.18Q50.83 70.87 51.58 72.12Q52.33 73.36 52.33 74.98L52.33 74.98Q52.33 76.84 51.40 78.18Q50.47 79.51 48.85 80.65L48.85 80.65Q48.70 80.74 48.82 80.86L48.82 80.86L49.63 81.91L50.56 83.14L51.04 83.74Q51.16 83.86 51.25 83.74L51.25 83.74Q51.91 82.87 52.63 81.52L52.63 81.52Q52.78 81.19 53.11 81.37L53.11 81.37L55.72 82.84Q56.02 83.02 55.87 83.35L55.87 83.35Q54.79 85.36 53.65 86.86L53.65 86.86Q53.56 86.95 53.65 87.07L53.65 87.07L56.17 90.28ZM46.66 73.33Q46.00 73.33 45.63 73.80Q45.25 74.26 45.25 75.04L45.25 75.04Q45.25 75.58 45.43 76.05Q45.61 76.51 46.33 77.53L46.33 77.53Q46.42 77.62 46.54 77.56L46.54 77.56Q48.10 76.36 48.10 75.01L48.10 75.01Q48.10 74.26 47.70 73.80Q47.29 73.33 46.66 73.33L46.66 73.33ZM46.27 87.40Q47.17 87.40 48.43 86.62L48.43 86.62Q48.55 86.50 48.46 86.41L48.46 86.41L47.62 85.33L45.76 83.02Q45.67 82.90 45.55 82.99L45.55 82.99Q44.23 84.16 44.23 85.36L44.23 85.36Q44.23 86.23 44.76 86.81Q45.28 87.40 46.27 87.40L46.27 87.40ZM64.24 90.97Q61.54 90.97 59.91 89.37Q58.27 87.76 58.27 85.06L58.27 85.06L58.27 75.34Q58.27 72.67 59.91 71.08Q61.54 69.49 64.24 69.49L64.24 69.49Q66.97 69.49 68.61 71.08Q70.24 72.67 70.24 75.34L70.24 75.34L70.24 75.67Q70.24 75.82 70.14 75.93Q70.03 76.03 69.88 76.03L69.88 76.03L66.37 76.18Q66.01 76.18 66.01 75.85L66.01 75.85L66.01 75.07Q66.01 74.20 65.53 73.66Q65.05 73.12 64.24 73.12L64.24 73.12Q63.46 73.12 62.98 73.66Q62.50 74.20 62.50 75.07L62.50 75.07L62.50 85.42Q62.50 86.29 62.98 86.81Q63.46 87.34 64.24 87.34L64.24 87.34Q65.05 87.34 65.53 86.81Q66.01 86.29 66.01 85.42L66.01 85.42L66.01 84.61Q66.01 84.46 66.12 84.36Q66.22 84.25 66.37 84.25L66.37 84.25L69.88 84.40Q70.03 84.40 70.14 84.51Q70.24 84.61 70.24 84.76L70.24 84.76L70.24 85.06Q70.24 87.76 68.59 89.37Q66.94 90.97 64.24 90.97L64.24 90.97ZM78.25 90.97Q75.49 90.97 73.84 89.35Q72.19 87.73 72.19 85.03L72.19 85.03L72.19 75.43Q72.19 72.73 73.84 71.11Q75.49 69.49 78.25 69.49L78.25 69.49Q81.01 69.49 82.68 71.11Q84.34 72.73 84.34 75.43L84.34 75.43L84.34 85.03Q84.34 87.73 82.68 89.35Q81.01 90.97 78.25 90.97L78.25 90.97ZM78.25 87.34Q79.09 87.34 79.60 86.76Q80.11 86.17 80.11 85.21L80.11 85.21L80.11 75.25Q80.11 74.29 79.60 73.71Q79.09 73.12 78.25 73.12L78.25 73.12Q77.41 73.12 76.92 73.71Q76.42 74.29 76.42 75.25L76.42 75.25L76.42 85.21Q76.42 86.17 76.92 86.76Q77.41 87.34 78.25 87.34L78.25 87.34ZM88.63 90.85Q87.61 90.85 86.94 90.17Q86.26 89.50 86.26 88.48L86.26 88.48Q86.26 87.43 86.92 86.77Q87.58 86.11 88.63 86.11L88.63 86.11Q89.68 86.11 90.34 86.77Q91.00 87.43 91.00 88.48L91.00 88.48Q91.00 89.50 90.33 90.17Q89.65 90.85 88.63 90.85L88.63 90.85Z"/></svg>
+  </a>
+  <nav class="barra__nav" aria-label="Seções">
+    <a class="etiqueta" href="#trabalhos"><span>Trabalhos</span></a>
+    <a class="etiqueta" href="#vitrine"><span>Vitrine</span></a>
+    <a class="etiqueta" href="#contato"><span>Contato</span></a>
+  </nav>
+</header>
+
+  <a class="zap-fixo pilula" href="https://wa.me/5544991044334?text=Oi!%20Vi%20o%20site%20da%20Franci%20%26%20Co.%20e%20quero%20um%20site%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><span>Chamar no WhatsApp</span><span class="seta" aria-hidden="true"><svg viewBox="0 0 11 11" fill="none"><path d="M1.5 9.5 9.5 1.5M3 1.5h6.5V8" stroke="currentColor" stroke-width="1.6"/></svg><svg viewBox="0 0 11 11" fill="none"><path d="M1.5 9.5 9.5 1.5M3 1.5h6.5V8" stroke="currentColor" stroke-width="1.6"/></svg></span></a>
+
+  <main>
+    <section class="hero" id="topo" data-faixa="hero" style="--ap-l: 1; --ap-a: 1.0684">
+  <!-- o nome gigante, de margem a margem, atrás do aparelho. Com a mesa, quem desenha é ela (data-tinta); o nome
+       para leitor de tela é o texto escondido -->
+  <div class="hero__bloco">
+    <h1 class="hero__nome">
+      <span class="so-leitor">Franci &amp; Co.</span>
+      <span class="hero__um" data-tinta="nome" data-cores="tinta,claro" aria-hidden="true">FRANCI</span>
+    </h1>
+  </div>
+  <p class="hero__frase" data-tinta="frase">Sites feitos do zero. Primeiro o site pronto, depois o preço.</p>
+  <a class="pilula hero__zap" href="https://wa.me/5544991044334?text=Oi!%20Vi%20o%20site%20da%20Franci%20%26%20Co.%20e%20quero%20um%20site%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener"><span>Chamar no WhatsApp</span><span class="seta" aria-hidden="true"><svg viewBox="0 0 11 11" fill="none"><path d="M1.5 9.5 9.5 1.5M3 1.5h6.5V8" stroke="currentColor" stroke-width="1.6"/></svg><svg viewBox="0 0 11 11" fill="none"><path d="M1.5 9.5 9.5 1.5M3 1.5h6.5V8" stroke="currentColor" stroke-width="1.6"/></svg></span></a>
+  <!-- o aparelho: a caixa dele (o corpo de frente, com as antenas) é um botão, para o teclado; com o mouse, vale a
+       silhueta desenhada (src/gl/estante.js). O filho é o quadro de repouso, para a página sem a mesa -->
+  <button class="hero__aparelho aparelho" type="button" data-aparelho="hero" data-modelo="tv" data-cedo aria-label="TV do estúdio: trocar de trabalho"><span class="aparelho__quadro" style="aspect-ratio: 976 / 1024; background-image: url(aparelhos/tv/cor.webp); background-size: 400% 400%; background-position: 0% 66.6667%"></span></button>
+  <!-- o complemento do nome, numa etiqueta colada em cima da palavra (é DOM comum, não muda de cor na mancha). O
+       motion/nome.js prende ela à tinta do nome, na âncora do config.js -->
+  <span class="hero__adesivo etiqueta" aria-hidden="true">&amp;CO.</span>
+</section>
+
+
+    <!-- Manifesto: o fundo da marca continua do hero (faixa "destaque": dentro da mancha o fundo fica claro e o texto,
+     que é DOM comum, segue em tinta). A frase acende linha por linha (motion/manifesto.js) -->
+<section class="manifesto" id="manifesto" data-faixa="destaque" aria-labelledby="manifesto-frase">
+  <div class="manifesto__dentro">
+    <h2 class="manifesto__frase" id="manifesto-frase">Cada site começa pelo negócio de quem pede.</h2>
+    <p class="manifesto__texto">Antes de desenhar, a gente estuda o nicho, o cliente e como ele chega até você hoje. Nada de modelo pronto: Arthur e Felipe tocam o projeto do começo ao fim.</p>
+  </div>
+</section>
+
+
+    <!-- Serviços: a lista é o seletor de canais da TV ao lado (motion/servicos.js); cada linha leva ao WhatsApp -->
+<section class="servicos" id="servicos" data-faixa="conteudo">
+  <div class="servicos__dentro">
+    <header class="servicos__topo">
+      <h2 class="titulo">Escolha o canal</h2>
+      <p class="servicos__apoio">Quatro jeitos de colocar o seu negócio na frente de quem procura.</p>
+    </header>
+    <ol class="servicos__lista">
+      <li><a class="servicos__linha" href="https://wa.me/5544991044334?text=Oi!%20Quero%20falar%20sobre%20um%20site%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">
+        <span class="servicos__canal rotulo">Canal 1</span>
+        <span class="servicos__texto"><span class="servicos__nome">Sites</span><span class="servicos__frase">Feito do zero para o seu negócio, com o seu texto e as suas fotos.</span></span>
+        <span class="servicos__prazo">Clínicas, lojas, indústria</span>
+      </a></li>
+      <li><a class="servicos__linha" href="https://wa.me/5544991044334?text=Oi!%20Quero%20falar%20sobre%20uma%20landing%20page." target="_blank" rel="noopener">
+        <span class="servicos__canal rotulo">Canal 2</span>
+        <span class="servicos__texto"><span class="servicos__nome">Landing pages</span><span class="servicos__frase">Uma página, uma oferta e um botão que leva ao seu WhatsApp.</span></span>
+        <span class="servicos__prazo">Campanhas e lançamentos</span>
+      </a></li>
+      <li><a class="servicos__linha" href="https://wa.me/5544991044334?text=Oi!%20Quero%20falar%20sobre%20um%20explorador%203D%20do%20meu%20empreendimento." target="_blank" rel="noopener">
+        <span class="servicos__canal rotulo">Canal 3</span>
+        <span class="servicos__texto"><span class="servicos__nome">Prédios em 3D</span><span class="servicos__frase">O empreendimento para girar no celular, com andares e unidades livres.</span></span>
+        <span class="servicos__prazo">Incorporadoras</span>
+      </a></li>
+      <li><a class="servicos__linha" href="https://wa.me/5544991044334?text=Oi!%20Quero%20falar%20sobre%20dom%C3%ADnio%20e%20Google." target="_blank" rel="noopener">
+        <span class="servicos__canal rotulo">Canal 4</span>
+        <span class="servicos__texto"><span class="servicos__nome">Google e domínio</span><span class="servicos__frase">Domínio registrado no nome da empresa, perfil no Google e e-mail com o seu endereço.</span></span>
+        <span class="servicos__prazo">Depois do site no ar</span>
+      </a></li>
+    </ol>
+    <!-- a TV: quem desenha é a mesa (gl/estante.js); a tela dela é só desta seção (gl/tela-canais.js) -->
+    <div class="servicos__tv aparelho" data-aparelho="servicos" data-modelo="tv" aria-hidden="true" style="--ap-l: 1; --ap-a: 1.0684"><span class="aparelho__quadro" style="aspect-ratio: 976 / 1024; background-image: url(aparelhos/tv/cor.webp); background-size: 400% 400%; background-position: 0% 66.6667%"></span></div>
+  </div>
+</section>
+
+
+    <!-- Trabalhos: uma linha por projeto (abre e fecha a própria linha). Com mouse, a mancha do cursor vira uma janela
+     para a foto do projeto sob ele (gl/mesa.js, motion/trabalhos.js). -->
+<section class="trabalhos" id="trabalhos" data-faixa="conteudo" data-janela>
+  <div class="trabalhos__dentro">
+    <header class="trabalhos__topo">
+      <h2 class="titulo">No ar</h2>
+      <p class="trabalhos__apoio">Trabalhos de verdade, abertos para você mexer.</p>
+    </header>
+    <ol class="trabalhos__lista">
+      <li class="trabalho" style="--cor: #c9b79c">
+        <button class="trabalhos__linha" type="button" aria-expanded="false" aria-controls="trabalho-0" data-i="0">
+          <span class="trabalhos__mini"><img src="casos/vetri-p.webp" alt="" width="224" height="140" loading="lazy" decoding="async"></span>
+          <span class="trabalhos__nome">Vetri 337</span>
+          <span class="trabalhos__tipo rotulo">Explorador 3D</span>
+          <span class="trabalhos__ramo">Incorporadora · João Pessoa</span>
+          <span class="trabalhos__mais" aria-hidden="true"></span>
+        </button>
+        <div class="trabalhos__painel" id="trabalho-0"><div class="trabalhos__painel-dentro">
+          <span class="trabalhos__foto"><img src="casos/vetri.webp" alt="Tela do site Vetri 337" width="1280" height="800" loading="lazy" decoding="async"></span>
+          <div class="trabalhos__texto"><p class="trabalhos__resultado">O prédio inteiro para girar no celular: andares, unidades livres, lazer, dia e noite.</p><a class="pilula trabalhos__abrir" href="https://vetri.antevistastudio.com/e/vetri-337" target="_blank" rel="noopener"><span>Abrir o site</span><span class="seta" aria-hidden="true"><svg viewBox="0 0 11 11" fill="none"><path d="M1.5 9.5 9.5 1.5M3 1.5h6.5V8" stroke="currentColor" stroke-width="1.6"/></svg><svg viewBox="0 0 11 11" fill="none"><path d="M1.5 9.5 9.5 1.5M3 1.5h6.5V8" stroke="currentColor" stroke-width="1.6"/></svg></span></a></div>
+        </div></div>
+      </li>
+      <li class="trabalho" style="--cor: #b7a48a">
+        <button class="trabalhos__linha" type="button" aria-expanded="false" aria-controls="trabalho-1" data-i="1">
+          <span class="trabalhos__mini"><img src="casos/vicenzo-p.webp" alt="" width="224" height="140" loading="lazy" decoding="async"></span>
+          <span class="trabalhos__nome">Vicenzo</span>
+          <span class="trabalhos__tipo rotulo">Explorador 3D</span>
+          <span class="trabalhos__ramo">Incorporadora · João Pessoa</span>
+          <span class="trabalhos__mais" aria-hidden="true"></span>
+        </button>
+        <div class="trabalhos__painel" id="trabalho-1"><div class="trabalhos__painel-dentro">
+          <span class="trabalhos__foto"><img src="casos/vicenzo.webp" alt="Tela do site Vicenzo" width="1280" height="800" loading="lazy" decoding="async"></span>
+          <div class="trabalhos__texto"><p class="trabalhos__resultado">Fachada, apartamento, piscina e vista aérea, com cada andar a um toque.</p><a class="pilula trabalhos__abrir" href="https://vicenzo.antevistastudio.com/e/vicenzo-residencial" target="_blank" rel="noopener"><span>Abrir o site</span><span class="seta" aria-hidden="true"><svg viewBox="0 0 11 11" fill="none"><path d="M1.5 9.5 9.5 1.5M3 1.5h6.5V8" stroke="currentColor" stroke-width="1.6"/></svg><svg viewBox="0 0 11 11" fill="none"><path d="M1.5 9.5 9.5 1.5M3 1.5h6.5V8" stroke="currentColor" stroke-width="1.6"/></svg></span></a></div>
+        </div></div>
+      </li>
+      <li class="trabalho" style="--cor: #a9805c">
+        <button class="trabalhos__linha" type="button" aria-expanded="false" aria-controls="trabalho-2" data-i="2">
+          <span class="trabalhos__mini"><img src="casos/almma-p.webp" alt="" width="224" height="140" loading="lazy" decoding="async"></span>
+          <span class="trabalhos__nome">Almma</span>
+          <span class="trabalhos__tipo rotulo">Explorador 3D</span>
+          <span class="trabalhos__ramo">Incorporadora · Balneário Camboriú</span>
+          <span class="trabalhos__mais" aria-hidden="true"></span>
+        </button>
+        <div class="trabalhos__painel" id="trabalho-2"><div class="trabalhos__painel-dentro">
+          <span class="trabalhos__foto"><img src="casos/almma.webp" alt="Tela do site Almma" width="1280" height="800" loading="lazy" decoding="async"></span>
+          <div class="trabalhos__texto"><p class="trabalhos__resultado">Coberturas, terraços e unidades disponíveis numa tela só, de frente para o mar.</p><a class="pilula trabalhos__abrir" href="https://almma.antevistastudio.com/e/almma?view=Fachada" target="_blank" rel="noopener"><span>Abrir o site</span><span class="seta" aria-hidden="true"><svg viewBox="0 0 11 11" fill="none"><path d="M1.5 9.5 9.5 1.5M3 1.5h6.5V8" stroke="currentColor" stroke-width="1.6"/></svg><svg viewBox="0 0 11 11" fill="none"><path d="M1.5 9.5 9.5 1.5M3 1.5h6.5V8" stroke="currentColor" stroke-width="1.6"/></svg></span></a></div>
+        </div></div>
+      </li>
+      <li class="trabalho" style="--cor: #13305c">
+        <button class="trabalhos__linha" type="button" aria-expanded="false" aria-controls="trabalho-3" data-i="3">
+          <span class="trabalhos__mini"><img src="casos/caldeiras-p.webp" alt="" width="224" height="140" loading="lazy" decoding="async"></span>
+          <span class="trabalhos__nome">Caldeiras Paraná</span>
+          <span class="trabalhos__tipo rotulo">Site</span>
+          <span class="trabalhos__ramo">Indústria · Sarandi, PR</span>
+          <span class="trabalhos__mais" aria-hidden="true"></span>
+        </button>
+        <div class="trabalhos__painel" id="trabalho-3"><div class="trabalhos__painel-dentro">
+          <span class="trabalhos__foto"><img src="casos/caldeiras.webp" alt="Tela do site Caldeiras Paraná" width="1280" height="800" loading="lazy" decoding="async"></span>
+          <div class="trabalhos__texto"><p class="trabalhos__resultado">A caldeira em 3D se monta enquanto você rola. No ar com domínio próprio, Google e e-mail no nome da empresa.</p><a class="pilula trabalhos__abrir" href="https://caldeirasparana.com.br/" target="_blank" rel="noopener"><span>Abrir o site</span><span class="seta" aria-hidden="true"><svg viewBox="0 0 11 11" fill="none"><path d="M1.5 9.5 9.5 1.5M3 1.5h6.5V8" stroke="currentColor" stroke-width="1.6"/></svg><svg viewBox="0 0 11 11" fill="none"><path d="M1.5 9.5 9.5 1.5M3 1.5h6.5V8" stroke="currentColor" stroke-width="1.6"/></svg></span></a></div>
+        </div></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+
+    <!-- Processo: quatro dias, quatro células entre fios. Entram uma a uma quando a seção chega (motion/entrada.js) -->
+<section class="processo" id="processo" data-faixa="conteudo" aria-labelledby="processo-titulo">
+  <div class="processo__dentro">
+    <h2 class="processo__titulo titulo" id="processo-titulo">Do primeiro oi ao site no ar</h2>
+    <ol class="processo__etapas" data-entra>
+      <li class="processo__etapa"><span class="processo__dia rotulo">Passo 1</span><h3>Conversa</h3><p>A gente entende o negócio, o cliente e como ele chega até você hoje.</p></li>
+      <li class="processo__etapa"><span class="processo__dia rotulo">Passo 2</span><h3>Estudo</h3><p>Nicho, concorrência, identidade visual e o que faz alguém comprar no seu ramo.</p></li>
+      <li class="processo__etapa"><span class="processo__dia rotulo">Passo 3</span><h3>Prévia pronta</h3><p>Você vê o site montado numa chamada de 20 minutos. Só depois se fala em preço.</p></li>
+      <li class="processo__etapa"><span class="processo__dia rotulo">Passo 4</span><h3>No ar</h3><p>Site publicado no seu domínio, pronto para aparecer no Google.</p></li>
+    </ol>
+  </div>
+</section>
+
+
+    <!-- Vitrine: os sites conceito, cada um com a gravação dele rodando em loop (como nos cartões do Profitize). Toca
+     só o que está na tela (main.js). No celular, uma faixa que desliza para o lado. -->
+<section class="vitrine" id="vitrine" data-faixa="conteudo" aria-labelledby="vitrine-titulo">
+  <div class="vitrine__dentro">
+    <header class="vitrine__topo">
+      <h2 class="titulo" id="vitrine-titulo">Um site para cada ramo.</h2>
+      <p class="vitrine__linha">Projetos conceito: o que a gente faria no seu nicho. Marcas inventadas, imagens geradas.</p>
+    </header>
+    <ul class="vitrine__grade">
+      <li class="vcard"><a class="vcard__link" href="../conceitos/bonanca/" target="_blank" rel="noopener">
+        <span class="vcard__tela">
+          <video class="vcard__video" src="vitrine/bonanca.mp4" poster="vitrine/bonanca.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+          <span class="vcard__selo">Projeto conceito</span>
+        </span>
+        <span class="vcard__pe"><span class="vcard__nome">Bonança</span><span class="vcard__nicho rotulo">Agência de viagens</span><span class="vcard__abrir">Abrir o site<span class="seta" aria-hidden="true"><svg viewBox="0 0 11 11" fill="none"><path d="M1.5 9.5 9.5 1.5M3 1.5h6.5V8" stroke="currentColor" stroke-width="1.6"/></svg><svg viewBox="0 0 11 11" fill="none"><path d="M1.5 9.5 9.5 1.5M3 1.5h6.5V8" stroke="currentColor" stroke-width="1.6"/></svg></span></span></span>
+        <span class="vcard__frase">A viagem inteira vista pela janela do avião.</span>
+      </a></li>
+      <li class="vcard"><a class="vcard__link" href="../conceitos/casa-pitanga/" target="_blank" rel="noopener">
+        <span class="vcard__tela">
+          <video class="vcard__video" src="vitrine/casa-pitanga.mp4" poster="vitrine/casa-pitanga.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+          <span class="vcard__selo">Projeto conceito</span>
+        </span>
+        <span class="vcard__pe"><span class="vcard__nome">Casa Pitanga</span><span class="vcard__nicho rotulo">Casa de temporada</span><span class="vcard__abrir">Abrir o site<span class="seta" aria-hidden="true"><svg viewBox="0 0 11 11" fill="none"><path d="M1.5 9.5 9.5 1.5M3 1.5h6.5V8" stroke="currentColor" stroke-width="1.6"/></svg><svg viewBox="0 0 11 11" fill="none"><path d="M1.5 9.5 9.5 1.5M3 1.5h6.5V8" stroke="currentColor" stroke-width="1.6"/></svg></span></span></span>
+        <span class="vcard__frase">Seis suítes em Ilhabela, com as diárias no calendário.</span>
+      </a></li>
+      <li class="vcard"><a class="vcard__link" href="../conceitos/tipuana/" target="_blank" rel="noopener">
+        <span class="vcard__tela">
+          <video class="vcard__video" src="vitrine/tipuana.mp4" poster="vitrine/tipuana.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+          <span class="vcard__selo">Projeto conceito</span>
+        </span>
+        <span class="vcard__pe"><span class="vcard__nome">Tipuana</span><span class="vcard__nicho rotulo">Incorporadora</span><span class="vcard__abrir">Abrir o site<span class="seta" aria-hidden="true"><svg viewBox="0 0 11 11" fill="none"><path d="M1.5 9.5 9.5 1.5M3 1.5h6.5V8" stroke="currentColor" stroke-width="1.6"/></svg><svg viewBox="0 0 11 11" fill="none"><path d="M1.5 9.5 9.5 1.5M3 1.5h6.5V8" stroke="currentColor" stroke-width="1.6"/></svg></span></span></span>
+        <span class="vcard__frase">A torre em 3D: toque num andar e abra a planta.</span>
+      </a></li>
+      <li class="vcard"><a class="vcard__link" href="../conceitos/esteio/" target="_blank" rel="noopener">
+        <span class="vcard__tela">
+          <video class="vcard__video" src="vitrine/esteio.mp4" poster="vitrine/esteio.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+          <span class="vcard__selo">Projeto conceito</span>
+        </span>
+        <span class="vcard__pe"><span class="vcard__nome">Esteio</span><span class="vcard__nicho rotulo">Construtora</span><span class="vcard__abrir">Abrir o site<span class="seta" aria-hidden="true"><svg viewBox="0 0 11 11" fill="none"><path d="M1.5 9.5 9.5 1.5M3 1.5h6.5V8" stroke="currentColor" stroke-width="1.6"/></svg><svg viewBox="0 0 11 11" fill="none"><path d="M1.5 9.5 9.5 1.5M3 1.5h6.5V8" stroke="currentColor" stroke-width="1.6"/></svg></span></span></span>
+        <span class="vcard__frase">A obra inteira, do desenho à chave, enquanto você rola.</span>
+      </a></li>
+    </ul>
+  </div>
+</section>
+
+
+    <!-- Dúvidas: acordeão, uma resposta aberta por vez (motion/acordeao.js) -->
+<section class="duvidas" id="duvidas" data-faixa="conteudo" aria-labelledby="duvidas-titulo">
+  <div class="duvidas__dentro">
+    <h2 class="titulo" id="duvidas-titulo">Antes de chamar</h2>
+    <ul class="duvidas__lista">
+      <li class="duvida">
+        <h3><button class="duvida__botao" type="button" id="duvida-0" aria-expanded="false" aria-controls="duvida-0-resposta"><span>Quanto custa?</span><span class="duvida__sinal" aria-hidden="true"></span></button></h3>
+        <div class="duvida__resposta" id="duvida-0-resposta" role="region" aria-labelledby="duvida-0"><div><p>Depende do tamanho do site. O valor sai na chamada, depois que você já viu a prévia pronta.</p></div></div>
+      </li>
+      <li class="duvida">
+        <h3><button class="duvida__botao" type="button" id="duvida-1" aria-expanded="false" aria-controls="duvida-1-resposta"><span>Vocês usam modelo pronto?</span><span class="duvida__sinal" aria-hidden="true"></span></button></h3>
+        <div class="duvida__resposta" id="duvida-1-resposta" role="region" aria-labelledby="duvida-1"><div><p>Não. Cada site é desenhado do zero, com o texto e as fotos do seu negócio.</p></div></div>
+      </li>
+      <li class="duvida">
+        <h3><button class="duvida__botao" type="button" id="duvida-2" aria-expanded="false" aria-controls="duvida-2-resposta"><span>Quem escreve os textos?</span><span class="duvida__sinal" aria-hidden="true"></span></button></h3>
+        <div class="duvida__resposta" id="duvida-2-resposta" role="region" aria-labelledby="duvida-2"><div><p>A gente. Você conta como o negócio funciona e revisa o texto pronto.</p></div></div>
+      </li>
+      <li class="duvida">
+        <h3><button class="duvida__botao" type="button" id="duvida-3" aria-expanded="false" aria-controls="duvida-3-resposta"><span>O domínio fica no meu nome?</span><span class="duvida__sinal" aria-hidden="true"></span></button></h3>
+        <div class="duvida__resposta" id="duvida-3-resposta" role="region" aria-labelledby="duvida-3"><div><p>Sim. Domínio, Google e e-mail ficam no nome da sua empresa.</p></div></div>
+      </li>
+      <li class="duvida">
+        <h3><button class="duvida__botao" type="button" id="duvida-4" aria-expanded="false" aria-controls="duvida-4-resposta"><span>O que são os projetos conceito?</span><span class="duvida__sinal" aria-hidden="true"></span></button></h3>
+        <div class="duvida__resposta" id="duvida-4-resposta" role="region" aria-labelledby="duvida-4"><div><p>Sites que a gente montou para mostrar o que dá para fazer em cada ramo. As marcas são inventadas e as imagens foram geradas para a demonstração.</p></div></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+  </main>
+
+  <footer class="rodape" id="contato" data-faixa="rodape">
+  <div class="rodape__cena">
+    <h2 class="rodape__chamada" aria-label="FRANCI &amp;CO.">
+      <span class="rodape__palavra" data-tinta="chamada-1">FRANCI</span><span class="rodape__vao"><button class="rodape__aparelho aparelho" type="button" data-aparelho="rodape" data-modelo="tv-retrato" data-giro="-14" aria-label="TV de bolso: trocar de canal" style="--ap-l: 0.9052; --ap-a: 1.3213"><span class="aparelho__quadro" style="aspect-ratio: 1024 / 1024; background-image: url(aparelhos/tv-retrato/cor.webp); background-size: 400% 400%; background-position: 0% 66.6667%"></span></button></span><span class="rodape__palavra" data-tinta="chamada-2">&amp;CO.</span>
+    </h2>
+    <div class="rodape__contato rodape__troca">
+      <a class="pilula rodape__zap" href="https://wa.me/5544991044334?text=Oi!%20Vi%20o%20site%20da%20Franci%20%26%20Co.%20e%20quero%20um%20site%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">
+        <span>Chamar no WhatsApp</span>
+        <span class="seta" aria-hidden="true"><svg viewBox="0 0 11 11" fill="none"><path d="M1.5 9.5 9.5 1.5M3 1.5h6.5V8" stroke="currentColor" stroke-width="1.6"/></svg><svg viewBox="0 0 11 11" fill="none"><path d="M1.5 9.5 9.5 1.5M3 1.5h6.5V8" stroke="currentColor" stroke-width="1.6"/></svg></span>
+      </a>
+    </div>
+  </div>
+  <div class="rodape__pe">
+    <div class="rodape__firma">
+      <img class="rodape__logo" src="./marca.svg" width="66" height="66" alt="" loading="lazy" decoding="async">
+      <p class="rodape__assinatura rodape__troca">Franci &amp; Co.<br>Arthur e Felipe.</p>
+    </div>
+  </div>
+</footer>
+
+
+</body>
+</html>
