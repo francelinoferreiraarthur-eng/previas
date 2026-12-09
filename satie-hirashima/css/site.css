@@ -425,7 +425,7 @@ html:not(.js) .hero__foto.is-ativa { opacity: 1; filter: none; transform: none; 
   border-radius: 8px;
 }
 .marca__nome { line-height: 1; }
-.marca__casa { font-size: max(10.5px, calc(11.5 * var(--u))); font-weight: 600; letter-spacing: 0.16em; line-height: 1; color: var(--tinta-2); }
+.marca__casa { font-size: max(12.5px, calc(12.5 * var(--u))); font-weight: 600; letter-spacing: 0.16em; line-height: 1; color: #4a4f57; }
 
 .hero__texto { grid-area: texto; align-self: center; max-width: calc(720 * var(--u)); }
 .hero__titulo {
@@ -446,7 +446,7 @@ html:not(.js) .hero__foto.is-ativa { opacity: 1; filter: none; transform: none; 
 .hero__texto .botao { --b: var(--u); margin-top: calc(30 * var(--u)); }
 /* a prova logo abaixo do botão */
 .hero__prova { display: flex; align-items: center; gap: 8px; margin-top: calc(16 * var(--u)); color: var(--tinta-2); font-size: max(13px, calc(14 * var(--u))); font-weight: 500; }
-.hero__prova::before { content: ''; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--menta); }
+.hero__prova::before { content: ''; flex: none; width: 16px; height: 2px; border-radius: 1px; background: var(--menta); }
 
 /* as áreas: pílulas numa linha só, embaixo do texto, com a frase da vez em cima delas */
 .tratamentos { grid-area: chips; justify-self: start; display: grid; justify-items: start; gap: calc(10 * var(--u)); padding-bottom: calc(4 * var(--u)); }
@@ -548,7 +548,7 @@ html:not(.js) .hero__foto.is-ativa { opacity: 1; filter: none; transform: none; 
   .hero__veu { display: none; }
   .topo > .botao { height: 44px; min-height: 44px; padding-inline: 16px; font-size: 14px; }
   .marca { font-size: 16px; gap: 4px; padding-block: 8px; margin-block: -8px; }
-  .marca__casa { font-size: 11.5px; letter-spacing: 0.17em; }
+  .marca__casa { font-size: 12.5px; letter-spacing: 0.17em; }
   .tratamentos__frase { margin: 0 0 2px; padding-inline: 16px; font-size: 14.5px; min-height: 2.7em; max-width: none; }
   .hero__texto { max-width: none; }
   .hero__titulo { font-size: clamp(29px, 8.5vw, 38px); line-height: 1.06; }
@@ -871,7 +871,7 @@ html:not(.js) .hero__foto.is-ativa { opacity: 1; filter: none; transform: none; 
 .rodape .painel { padding-bottom: calc(22 * var(--su)); border-radius: 0 0 var(--raio-painel) var(--raio-painel); }
 .rodape__grade { display: grid; grid-template-columns: minmax(0, 1fr) calc(470 * var(--su)); column-gap: calc(64 * var(--su)); align-items: start; }
 .rodape__colunas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.35fr); gap: calc(24 * var(--su)); max-width: calc(720 * var(--su)); }
-.rodape__rotulo { color: var(--tinta-3); font-size: calc(13 * var(--su)); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+.rodape__rotulo { color: #5f6570; font-size: calc(13 * var(--su)); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
 .rodape__colunas ul { display: grid; gap: calc(12 * var(--su)); margin-top: calc(18 * var(--su)); font-size: calc(16 * var(--su)); }
 .rodape__colunas li { color: var(--tinta-2); }
 .rodape__colunas a { color: var(--tinta); border-radius: 4px; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.45s var(--macio), color 0.3s var(--macio); }
@@ -928,6 +928,7 @@ html:not(.js) .hero__foto.is-ativa { opacity: 1; filter: none; transform: none; 
   .rodape__colunas { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 16px; max-width: none; }
   .rodape__colunas > div:last-child { grid-column: 1 / -1; }
   .rodape__rotulo { font-size: 12.5px; }
+  .rodape__areas { display: none; } /* no celular as áreas saíram da capa */
   .rodape__colunas ul { gap: 0; margin-top: 8px; font-size: 16px; }
   .rodape__colunas a { display: inline-block; padding-block: 10px; }
   .rodape__colunas > div:last-child ul { gap: 10px; margin-top: 14px; }

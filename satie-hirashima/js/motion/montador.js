@@ -67,7 +67,7 @@ export function montador() {
     const notaRaiox = raiox.querySelector('[data-raiox-nota]');
     raiox.addEventListener('change', () => {
       const n = raiox.querySelectorAll('input:checked').length;
-      if (notaRaiox) notaRaiox.textContent = n ? `${n} ${n === 1 ? 'sinal marcado' : 'sinais marcados'}: vai junto na mensagem.` : 'O que você marcar vai junto na mensagem.';
+      if (notaRaiox) notaRaiox.textContent = n ? `${n} ${n === 1 ? 'sinal marcado' : 'sinais marcados'}: vai junto na mensagem do fim da página.` : 'Vai junto na mensagem do fim da página.';
       atualizar();
     });
   }
