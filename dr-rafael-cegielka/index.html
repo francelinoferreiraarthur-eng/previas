@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Dr. Rafael Cegielka, Cardiologista em Florianópolis (prévia)</title>
+<meta name="description" content="Prévia de proposta: consulta cardiológica com o Dr. Rafael Cegielka no Centro de Florianópolis e em São José.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E2C4E'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial,sans-serif' font-size='26' font-weight='600' fill='%23ffffff'%3ERC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Outfit:wght@400;500&display=swap" rel="stylesheet">
+<script>
+(function(){var h=document.documentElement;var r=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!r){h.classList.add('anima');setTimeout(function(){h.classList.add('pronto')},3200);}})();
+</script>
+<style>
+:root{
+  --cor-fundo:#F5F4F0;
+  --cor-superficie:#E9EBEF;
+  --cor-superficie-2:#DCE0E7;
+  --cor-superficie-3:#CBD1DB;
+  --cor-texto:#1B2130;
+  --cor-texto-suave:#4A5263;
+  --cor-linha:#7E8696;
+  --cor-linha-fina:#CDD2DB;
+  --cor-linha-clara:rgba(255,255,255,.2);
+  --cor-destaque:#1E2C4E;
+  --cor-destaque-forte:#16213B;
+  --cor-destaque-texto:#FFFFFF;
+  --cor-escuro:#1A2540;
+  --cor-escuro-2:#243154;
+  --cor-dourado:#B98A3E;
+  --cor-papel:#F5F4F0;
+  --raio:12px;
+  --espaco-1:8px;--espaco-2:16px;--espaco-3:24px;--espaco-4:32px;--espaco-5:48px;--espaco-6:64px;--espaco-7:96px;
+  --margem:clamp(16px,4vw,56px);
+  --t-14:14px;--t-16:16px;--t-18:18px;--t-22:22px;--t-28:28px;--t-36:36px;
+  --t-titulo:clamp(36px,5vw,72px);
+  --curva:cubic-bezier(.16,1,.3,1);
+  --mola:cubic-bezier(.34,1.56,.64,1);
+  --fonte-titulo:"Outfit",system-ui,sans-serif;
+  --fonte-texto:"Inter",system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cor-fundo);color:var(--cor-texto);font-family:var(--fonte-texto);font-size:var(--t-18);line-height:1.5;font-weight:400}
+main{overflow-x:clip}
+img,svg{display:block;max-width:100%}
+h1,h2,h3{font-family:var(--fonte-titulo);font-weight:500;margin:0;letter-spacing:-.03em;line-height:1.04;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--cor-destaque);outline-offset:3px;border-radius:4px}
+.escuro :focus-visible{outline-color:var(--cor-papel)}
+.moldura{width:100%;max-width:1440px;margin-inline:auto;padding-inline:var(--margem)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.nw{white-space:nowrap}
+
+/* faixa */
+.faixa{background:var(--cor-texto);color:var(--cor-papel);font-size:var(--t-14);text-align:center;padding:10px var(--margem);line-height:1.4}
+
+/* botões: um formato só, pílula */
+.botao{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;border:0;text-decoration:none;font-family:var(--fonte-texto);font-weight:500;font-size:var(--t-18);cursor:pointer;transition:background-color .2s ease,transform .15s ease,color .2s ease;white-space:nowrap}
+.botao svg{width:20px;height:20px;flex:none}
+.botao-cheio{background:var(--cor-destaque);color:var(--cor-destaque-texto)}
+.botao-cheio:hover{background:var(--cor-destaque-forte)}
+.botao-claro{background:var(--cor-papel);color:var(--cor-destaque)}
+.botao-claro:hover{background:#FFFFFF}
+.botao:active{transform:scale(.95)}
+
+/* pílulas de escolha (toggle-group de escolha única) */
+.grupo{display:flex;flex-wrap:wrap;gap:8px}
+.pilula{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--cor-linha);background:transparent;cursor:pointer;font-size:var(--t-16);transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .15s ease}
+.pilula:hover{background:var(--cor-fundo)}
+.pilula:active{transform:scale(.95)}
+.pilula[aria-pressed="true"]{background:var(--cor-destaque);border-color:var(--cor-destaque);color:var(--cor-destaque-texto)}
+
+/* ---------- CAPA: título no creme, foto atravessando a linha d'água ---------- */
+.capa{position:relative;color:var(--cor-texto);background:var(--cor-fundo)}
+.topo-capa{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px var(--margem)}
+.marca{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.marca img{height:48px;width:auto;mix-blend-mode:multiply}
+.linguas{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--cor-superficie)}
+.linguas button{min-height:44px;min-width:44px;padding:0 16px;border:0;border-radius:999px;background:transparent;cursor:pointer;font-size:var(--t-16);transition:background-color .2s ease,color .2s ease,transform .15s ease}
+.linguas button:hover{background:var(--cor-fundo)}
+.linguas button:active{transform:scale(.95)}
+.linguas button[aria-pressed="true"]{background:var(--cor-destaque);color:var(--cor-destaque-texto)}
+.linguas .curta{display:none}
+
+/* computador: texto nas colunas 1–6, foto nas 7–12 sangrando até a borda direita */
+.capa-corpo{position:relative;z-index:2;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;grid-template-areas:"t t t t t t f f f f f f" "b b b b b b f f f f f f";grid-template-rows:1fr auto;padding-left:max(var(--margem),calc((100vw - 1440px)/2 + var(--margem)));padding-top:clamp(16px,3vh,40px)}
+.capa-titulo{grid-area:t;align-self:end;padding-right:24px;font-size:clamp(32px,3.6vw,54px);line-height:1.08;color:var(--cor-destaque);max-width:17ch;transition:opacity .4s ease-out,filter .4s ease-out}
+.capa-foto{grid-area:f;margin:0;height:min(78vh,720px);border-radius:0;overflow:hidden;background:var(--cor-superficie)}
+.capa-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 15%}
+.capa-baixo{grid-area:b;display:flex;flex-direction:column;align-items:flex-start;gap:20px;padding:32px 24px 56px 0;border-top:0}
+.capa-baixo::before{content:"";display:block;width:64px;height:1px;background:var(--cor-dourado)}
+.anima .capa-titulo{opacity:0;transform:translateY(32px)}
+.anima.pronto .capa-titulo{opacity:1;transform:none;transition:opacity .9s ease-out,transform .9s var(--curva)}
+.anima .capa-baixo{opacity:0;transform:translateY(12px)}
+.anima.pronto .capa-baixo{opacity:1;transform:none;transition:opacity .7s ease-out .55s,transform .7s var(--curva) .55s}
+.trocando{opacity:0!important;filter:blur(6px)}
+.apoio{font-size:var(--t-22);max-width:36ch;line-height:1.4;color:var(--cor-texto);transition:opacity .4s ease-out,filter .4s ease-out}
+.prova{display:flex;flex-wrap:wrap;gap:4px 8px;font-size:var(--t-16);color:var(--cor-texto-suave)}
+.prova span{white-space:nowrap}
+
+/* ---------- capítulos ---------- */
+.cap{padding-block:var(--espaco-7)}
+.cap-claro{background:var(--cor-fundo)}
+.cap-perola{background:var(--cor-superficie)}
+.escuro{background:var(--cor-escuro);color:var(--cor-papel)}
+@media (min-width:900px){.cap{min-height:90svh;display:flex;align-items:center}.cap.cap-justo{min-height:0;padding-block:96px}}
+.grade{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
+h2{font-size:var(--t-titulo)}
+
+/* formação */
+.form-topo{grid-column:1/-1;display:flex;align-items:center;gap:32px}
+.form-topo h2{max-width:16ch}
+.rosto{width:96px;height:96px;border-radius:50%;object-fit:cover;flex:none}
+.marcos{grid-column:1/-1;list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px 0}
+.marcos li{position:relative;border-left:1px solid var(--cor-linha-fina);padding:4px 24px 4px 20px;display:flex;flex-direction:column;gap:8px}
+.marcos li::before{content:"";position:absolute;left:-4px;top:12px;width:7px;height:7px;border-radius:50%;background:var(--cor-dourado)}
+.ano{font-family:var(--fonte-titulo);font-weight:500;font-size:20px;letter-spacing:-.01em;line-height:1.2;white-space:nowrap}
+.marcos .onde{font-size:var(--t-16);line-height:1.45}
+
+/* diário da pressão */
+.pedido-topo{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:16px;align-items:end;margin-bottom:48px}
+.pedido-topo h2{grid-column:1/8}
+.pedido-topo p{grid-column:8/13;color:var(--cor-texto-suave)}
+.diario{grid-column:1/8;min-width:0}
+.tabela{width:100%;border-collapse:collapse;font-size:var(--t-16)}
+.tabela th{font-weight:500;text-align:left;padding:0 4px 12px;vertical-align:bottom}
+.tabela th small{display:block;font-weight:400;font-size:var(--t-14);color:var(--cor-texto-suave)}
+.tabela td{padding:6px 4px;border-top:1px solid var(--cor-linha-fina)}
+.tabela td:first-child,.tabela th:first-child{white-space:nowrap;padding-right:12px;color:var(--cor-texto-suave)}
+.par{display:flex;align-items:center;gap:4px}
+.par span{color:var(--cor-texto-suave)}
+.par input{width:68px;min-height:44px;padding:0 4px;border:1px solid var(--cor-linha);border-radius:8px;background:var(--cor-fundo);color:var(--cor-texto);font:inherit;font-size:16px;text-align:center;transition:border-color .2s ease,background-color .2s ease}
+.par input:hover{border-color:var(--cor-destaque)}
+.par input:focus-visible{outline:3px solid var(--cor-destaque);outline-offset:1px}
+.legenda{font-size:var(--t-14);color:var(--cor-texto-suave);margin-bottom:16px}
+.acoes-tab{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;margin-top:16px}
+.link-acao{min-height:44px;padding:0;border:0;background:none;cursor:pointer;font-size:var(--t-16);font-weight:500;color:var(--cor-destaque);text-decoration:underline;text-underline-offset:4px}
+.link-acao:hover{color:var(--cor-destaque-forte)}
+.cartao-msg{grid-column:8/13;align-self:start;background:var(--cor-fundo);border-radius:var(--raio);padding:32px;display:flex;flex-direction:column;gap:20px}
+.contador{font-weight:500;font-size:var(--t-16);line-height:1.4;color:var(--cor-texto)}
+.contador.vazio{font-weight:400;color:var(--cor-texto-suave)}
+.opcoes{display:flex;flex-direction:column;gap:8px}
+.pilula-p{min-height:44px;padding:0 14px;font-size:var(--t-14)}
+.pilula-p:not([aria-pressed="true"]):hover{background:var(--cor-superficie)}
+.msg{font-size:var(--t-16);line-height:1.55;padding-top:16px;border-top:1px solid var(--cor-superficie-3);transition:opacity .4s ease-out,filter .4s ease-out}
+.lembrete{font-size:var(--t-14);color:var(--cor-texto-suave)}
+
+/* prova */
+.prova-topo{grid-column:1/-1}
+.nota{grid-column:1/-1;margin-top:48px;padding-block:32px;border-top:1px solid var(--cor-linha-clara);border-bottom:1px solid var(--cor-linha-clara);display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 32px}
+.grande{font-family:var(--fonte-titulo);font-weight:500;font-size:clamp(64px,8vw,128px);letter-spacing:-.04em;line-height:.95}
+.estrela{color:var(--cor-dourado);font-size:.5em;vertical-align:.45em;margin-right:12px}
+.nota p{font-size:var(--t-22)}
+.prova-acao{grid-column:1/-1;margin-top:32px;display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.prova-acao p{font-size:var(--t-16);flex-basis:100%;margin-top:8px}
+.botao-contorno{background:transparent;color:var(--cor-papel);box-shadow:inset 0 0 0 1px var(--cor-papel)}
+.botao-contorno:hover{background:var(--cor-escuro-2)}
+
+/* dúvidas */
+.duv-titulo{grid-column:1/5}
+.duv-lista{grid-column:5/13;display:flex;flex-direction:column;gap:8px}
+.duv-lista details{background:var(--cor-superficie);border-radius:var(--raio);transition:background-color .25s ease,color .25s ease}
+.duv-lista summary{list-style:none;cursor:pointer;min-height:72px;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-family:var(--fonte-titulo);font-weight:500;font-size:var(--t-22);letter-spacing:-.01em;border-radius:var(--raio)}
+.duv-lista summary::-webkit-details-marker{display:none}
+.duv-lista summary:hover{background:var(--cor-superficie-2)}
+.duv-lista details[open] summary:hover{background:transparent}
+.mais{position:relative;width:16px;height:16px;flex:none}
+.mais::before,.mais::after{content:"";position:absolute;left:0;top:6.5px;width:16px;height:3px;border-radius:2px;background:currentColor;transition:transform .3s var(--curva)}
+.mais::after{transform:rotate(90deg)}
+.duv-lista details[open]{background:var(--cor-destaque);color:var(--cor-destaque-texto)}
+.duv-lista details[open] .mais::after{transform:rotate(0)}
+.resp{padding:0 24px 24px;font-size:17px;max-width:52ch}
+
+/* onde */
+.onde-esq{grid-column:1/6;display:flex;flex-direction:column;gap:40px}
+.fachada{margin:0}
+.fachada img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
+.onde-txt{grid-column:7/13;display:flex;flex-direction:column;gap:24px;align-self:start}
+.locais{display:flex;flex-direction:column}
+.local{display:block;width:100%;text-align:left;background:transparent;border:0;border-top:1px solid var(--cor-linha-fina);border-radius:0;padding:20px 0;cursor:pointer;transition:border-color .2s ease,color .2s ease,transform .15s ease}
+.local:hover strong{color:var(--cor-destaque-forte)}
+.local:active{transform:scale(.99)}
+.local[aria-pressed="true"]{border-top-color:var(--cor-destaque)}
+.local strong{display:block;font-family:var(--fonte-titulo);font-weight:500;font-size:var(--t-22);letter-spacing:-.01em}
+.local span{display:block;font-size:var(--t-16);color:var(--cor-texto-suave)}
+.ver-mapa{font-size:var(--t-16);font-weight:500;color:var(--cor-destaque);text-underline-offset:4px;display:inline-flex;align-items:center;min-height:44px}
+.links-mapa{display:flex;gap:24px;flex-wrap:wrap}
+
+/* rodapé claro */
+.rodape{background:var(--cor-fundo);padding:var(--espaco-6) 0 var(--espaco-5)}
+.rod-notas{display:flex;flex-wrap:wrap;gap:8px 48px;font-size:15px;color:var(--cor-texto-suave)}
+.rod-notas strong{color:var(--cor-texto);font-weight:500}
+.rod-fone{display:block;margin-top:clamp(64px,12vh,128px);font-family:var(--fonte-titulo);font-weight:500;font-size:clamp(44px,8.4vw,132px);letter-spacing:-.045em;line-height:1;white-space:nowrap;text-decoration:none;color:var(--cor-destaque);transition:color .2s ease}
+.rod-fone:hover{color:var(--cor-destaque-forte)}
+.rod-fone small{display:block;font-family:var(--fonte-texto);font-size:var(--t-16);letter-spacing:0;color:var(--cor-texto-suave);margin-bottom:12px}
+.rod-meta{margin-top:40px;display:grid;grid-template-columns:1fr auto 1fr;gap:12px 24px;font-size:var(--t-14);color:var(--cor-texto-suave)}
+.rod-meta p:nth-child(2){text-align:center}
+.rod-meta p:last-child{text-align:right}
+
+/* botão fixo no celular */
+.fixo{display:none}
+
+@media (max-width:899px){
+  .grade,.pedido-topo{display:block}
+  .pedido-topo p{margin-top:16px}
+  .capa-corpo{display:block;padding:32px 20px 28px}
+  .capa-titulo{padding-right:0;max-width:none}
+  .capa-foto{height:auto;margin:24px -20px 0;aspect-ratio:4/5}
+  .capa-foto img{object-position:50% 12%}
+  .capa-baixo{padding:24px 0 0;gap:16px}
+  .form-topo{flex-direction:column;align-items:flex-start;gap:24px}
+  .onde-esq{gap:24px;margin-bottom:24px}
+  .fachada img{aspect-ratio:4/3}
+  .marcos{grid-template-columns:1fr;margin-top:40px}
+  .diario{margin-bottom:32px}
+  .cartao-msg{padding:24px}
+  .duv-titulo{margin-bottom:24px}
+  .duv-lista{gap:6px}
+  .duv-lista summary{min-height:64px;font-size:var(--t-18);padding:16px 20px}
+  .resp{padding:0 20px 20px;font-size:var(--t-16)}
+  .rod-meta{grid-template-columns:1fr;font-size:13px}
+  .rod-meta p:nth-child(2),.rod-meta p:last-child{text-align:left}
+}
+@media (max-width:600px){
+  body{font-size:var(--t-16)}
+  .cap{padding-block:72px}
+  .topo-capa{padding:12px var(--margem)}
+  .marca img{height:40px}
+  .linguas .longa{display:none}
+  .linguas .curta{display:inline}
+  .linguas button{padding:0 12px}
+  .capa-titulo{font-size:clamp(26px,7vw,32px)}
+  .apoio{font-size:17px}
+  .prova{gap:4px 8px;font-size:15px}
+  .capa-baixo .botao{width:100%}
+  .tabela td{padding:6px 2px}
+  .tabela td:first-child,.tabela th:first-child{padding-right:6px}
+  .par{gap:2px}
+  .par input{width:50px}
+  .rod-fone{font-size:12vw}
+  .rodape{padding-bottom:112px}
+  .fixo{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:50;transition:transform .3s var(--curva),opacity .3s ease}
+  .fixo.escondido{transform:translateY(140%);opacity:0;pointer-events:none}
+}
+
+/* abertura */
+.abertura{position:fixed;inset:0;z-index:100;background:var(--cor-destaque);color:var(--cor-papel);display:flex;align-items:center;justify-content:center;cursor:pointer;clip-path:inset(0 0 0 0);transition:clip-path .65s cubic-bezier(.76,0,.24,1)}
+.abertura.abre{clip-path:inset(0 50% 0 50%)}
+.abertura p{font-family:var(--fonte-titulo);font-weight:400;font-size:clamp(36px,7vw,96px);letter-spacing:-.035em;display:flex;overflow:hidden;padding:.1em 0;white-space:pre}
+.abertura p span{display:inline-block;transform:translateY(105%);animation:letra .6s var(--curva) forwards}
+@keyframes letra{to{transform:none}}
+
+@media print{
+  .faixa,.capa,.fixo,.rodape,.abertura,.cartao-msg,.acoes-tab,main>section:not(#pedido){display:none!important}
+  .cap{min-height:0;padding:0}
+  .diario{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-delay:0s!important}
+}
+</style>
+</head>
+<body>
+<p class="faixa">Prévia de proposta feita para o Dr. Rafael Cegielka · não é o site oficial</p>
+
+<main>
+<!-- CAPA -->
+<section class="capa" id="topo" aria-labelledby="titulo">
+  <div class="topo-capa">
+    <a class="marca" href="#topo"><img src="fotos/rafael-logo.jpg" width="950" height="318" alt="Dr. Rafael Cegielka, Cardiologia"></a>
+    <div class="linguas" role="group" aria-label="Língua da consulta">
+      <button type="button" data-lang="pt" aria-pressed="true"><span class="longa">Português</span><span class="curta" aria-hidden="true">PT</span></button>
+      <button type="button" data-lang="en" aria-pressed="false" lang="en"><span class="longa">English</span><span class="curta" aria-hidden="true">EN</span></button>
+      <button type="button" data-lang="es" aria-pressed="false" lang="es"><span class="longa">Español</span><span class="curta" aria-hidden="true">ES</span></button>
+    </div>
+  </div>
+
+  <div class="capa-corpo">
+    <h1 class="capa-titulo" id="titulo" data-t="h1">Cardiologista no Centro de Florianópolis, nota 5,0 em 215 avaliações no Google</h1>
+    <figure class="capa-foto"><img src="fotos/rafael-retrato.jpg" width="1067" height="1600" alt="Dr. Rafael Cegielka, cardiologista, de jaleco" fetchpriority="high"></figure>
+    <div class="capa-baixo">
+    <p class="apoio" data-t="apoio">Atende na Unicardio (Centro) e em São José, com convênio ou particular. Fala inglês e espanhol.</p>
+    <p class="prova"><span>CRM-SC 14424 ·</span> <span>RQE 10791 ·</span> <span>Título SBC</span></p>
+    <a class="botao botao-cheio cta" href="https://wa.me/5548991979414" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg><span data-t="cta">Pedir horário no WhatsApp</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- FORMAÇÃO -->
+<section class="cap cap-claro" aria-labelledby="t-form">
+  <div class="moldura grade">
+    <div class="form-topo">
+      <img class="rosto" src="fotos/rafael-rosto.jpg" width="530" height="530" alt="Dr. Rafael Cegielka" loading="lazy">
+      <h2 id="t-form">Da FURG à sala de aula da UNISUL</h2>
+    </div>
+    <ol class="marcos">
+      <li><span class="ano">2001–2007</span><span class="onde">Medicina na FURG</span></li>
+      <li><span class="ano">2008–2010</span><span class="onde">Residência em clínica médica no HRSJ</span></li>
+      <li><span class="ano">2011–2013</span><span class="onde">Residência em cardiologia no Instituto de Cardiologia de SC</span></li>
+      <li><span class="ano">2012–2020</span><span class="onde">Cardiologista no ICSC e professor na UNISUL</span></li>
+      <li><span class="ano">2014</span><span class="onde">Título de especialista pela Sociedade Brasileira de Cardiologia</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- PEDIDO DE HORÁRIO -->
+<section class="cap cap-perola" id="pedido" aria-labelledby="t-pedido">
+  <div class="moldura grade">
+    <div class="pedido-topo">
+      <h2 id="t-pedido">Diário da pressão para levar na consulta</h2>
+      <p>Anote a pressão de manhã e à noite durante uma semana. Depois imprima ou mostre no celular na consulta.</p>
+    </div>
+    <div class="diario" id="diario">
+      <p class="legenda">Preencha a máxima e a mínima de cada medida.</p>
+      <table class="tabela">
+        <caption class="sr">Diário da pressão: sete dias, medida da manhã e da noite, máxima e mínima</caption>
+        <thead><tr><th scope="col">Dia</th><th scope="col">Manhã<small>máx. / mín.</small></th><th scope="col">Noite<small>máx. / mín.</small></th></tr></thead>
+        <tbody id="dias"></tbody>
+      </table>
+      <div class="acoes-tab">
+        <button type="button" class="link-acao" id="imprimir">Imprimir a tabela</button>
+        <button type="button" class="link-acao" id="limpar">Apagar as medidas</button>
+        <p class="contador vazio" id="contador" aria-live="polite">Nenhuma medida anotada ainda</p>
+      </div>
+    </div>
+    <div class="cartao-msg">
+      <div class="opcoes">
+        <div class="grupo">
+          <div class="grupo" data-grupo="conv" role="group" aria-label="Particular ou convênio">
+            <button type="button" class="pilula pilula-p" data-v="particular" aria-pressed="true">Particular</button>
+            <button type="button" class="pilula pilula-p" data-v="convenio" aria-pressed="false">Convênio</button>
+          </div>
+          <div class="grupo" data-grupo="local" role="group" aria-label="Onde">
+            <button type="button" class="pilula pilula-p" data-v="centro" aria-pressed="true">Florianópolis</button>
+            <button type="button" class="pilula pilula-p" data-v="sj" aria-pressed="false">São José</button>
+          </div>
+        </div>
+      </div>
+      <p class="msg" id="msg"></p>
+      <a class="botao botao-cheio cta" id="cta-pedido" href="https://wa.me/5548991979414" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg><span data-t="cta">Pedir horário no WhatsApp</span></a>
+      <p class="lembrete">As medidas ficam só neste aparelho. Leve também seus exames e a lista de remédios.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROVA -->
+<section class="cap cap-justo escuro" aria-labelledby="t-prova">
+  <div class="moldura grade">
+    <h2 class="prova-topo" id="t-prova">Veja o que os pacientes escreveram no Google</h2>
+    <div class="nota">
+      <span class="grande"><span class="estrela" aria-hidden="true">★</span>5,0</span>
+      <p class="nw">215 avaliações no Google</p>
+    </div>
+    <div class="prova-acao">
+      <a class="botao botao-claro" href="https://www.google.com/maps/place/?q=place_id:ChIJ92M1n6c5J5URR1NJEIxiV2Q" target="_blank" rel="noopener">Ver as avaliações no Google</a>
+      <a class="botao botao-contorno cta" href="https://wa.me/5548991979414" target="_blank" rel="noopener"><span data-t="cta">Pedir horário no WhatsApp</span></a>
+      <p class="nw">CRM-SC 14424 · RQE 10791</p>
+    </div>
+  </div>
+</section>
+
+<!-- DÚVIDAS -->
+<section class="cap cap-justo cap-claro" aria-labelledby="t-duv">
+  <div class="moldura grade">
+    <h2 class="duv-titulo" id="t-duv">Antes de marcar</h2>
+    <div class="duv-lista">
+      <details name="duvidas" open><summary>Atende pelo meu convênio?<span class="mais" aria-hidden="true"></span></summary>
+        <p class="resp">Atende AMIL, ASSEFAZ, CASSI, Caberj, Gama Saúde, Golden Cross, Medial e particular. Se o seu for outro, pergunte pelo WhatsApp antes de marcar.</p></details>
+      <details name="duvidas"><summary>O que levar na primeira consulta?<span class="mais" aria-hidden="true"></span></summary>
+        <p class="resp">Documento, carteirinha do convênio, exames anteriores e a lista dos remédios que você toma, com a dose.</p></details>
+      <details name="duvidas"><summary>A consulta pode ser em inglês ou espanhol?<span class="mais" aria-hidden="true"></span></summary>
+        <p class="resp">O Dr. Rafael fala inglês e espanhol. Escreva no idioma que preferir e confirme pelo WhatsApp.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ONDE ATENDE -->
+<section class="cap cap-justo cap-perola" id="onde" aria-labelledby="t-onde">
+  <div class="moldura grade">
+    <div class="onde-esq">
+      <h2 id="t-onde">Centro de Florianópolis ou São José</h2>
+      <figure class="fachada"><img src="fotos/unicardio-fachada.jpg" width="1093" height="1600" alt="Fachada da Unicardio, no Centro de Florianópolis" loading="lazy"></figure>
+    </div>
+    <div class="onde-txt">
+      <div class="locais">
+        <button type="button" class="local" data-local="centro" aria-pressed="true"><strong>Unicardio</strong><span>Av. Rio Branco, 633, Centro, Florianópolis</span><span>CEP 88015-203</span></button>
+        <button type="button" class="local" data-local="sj" aria-pressed="false"><strong>Clínica Sagrada Família</strong><span>Av. Brasil, 597, Bela Vista, São José</span></button>
+      </div>
+      <div class="links-mapa">
+        <a class="ver-mapa" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Rio+Branco+633+Centro+Florian%C3%B3polis&amp;query_place_id=ChIJ92M1n6c5J5URR1NJEIxiV2Q" target="_blank" rel="noopener">Ver a Unicardio no mapa</a>
+        <a class="ver-mapa" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Brasil+597+Bela+Vista+S%C3%A3o+Jos%C3%A9+SC" target="_blank" rel="noopener">Ver São José no mapa</a>
+      </div>
+      <div><a class="botao botao-cheio cta" href="https://wa.me/5548991979414" target="_blank" rel="noopener"><span data-t="cta">Pedir horário no WhatsApp</span></a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="rodape">
+  <div class="moldura">
+    <div class="rod-notas">
+      <p><strong>Dr. Rafael Cegielka</strong>, cardiologista</p>
+      <p>CRM-SC 14424 · RQE 10791 (Cardiologia)</p>
+      <p>Unicardio · Av. Rio Branco, 633, Centro, Florianópolis</p>
+    </div>
+    <a class="rod-fone cta" href="https://wa.me/5548991979414" target="_blank" rel="noopener" aria-label="Pedir horário no WhatsApp: (48) 99197-9414"><small data-t="cta">Pedir horário no WhatsApp</small>(48) 99197-9414</a>
+    <div class="rod-meta">
+      <p>As informações desta página não substituem a consulta médica.</p>
+      <p>Prévia de proposta · não é o site oficial · Fotos: perfil do Dr. Rafael Cegielka no Google.</p>
+      <p>Florianópolis · 2026</p>
+    </div>
+  </div>
+</footer>
+
+<a class="botao botao-cheio fixo escondido" id="fixo" href="https://wa.me/5548991979414" target="_blank" rel="noopener"><span data-t="cta">Pedir horário no WhatsApp</span></a>
+
+<script>
+(function(){
+  var html=document.documentElement;
+  var reduz=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var WA='https://wa.me/5548991979414?text=';
+
+  /* ---------- textos por língua ---------- */
+  var T={
+    pt:{h1:'Cardiologista no Centro de Florianópolis, nota 5,0 em 215 avaliações no Google',apoio:'Atende na Unicardio (Centro) e em São José, com convênio ou particular. Fala inglês e espanhol.',cta:'Pedir horário no WhatsApp'},
+    en:{h1:'Cardiologist in downtown Florianópolis, rated 5.0 in 215 Google reviews',apoio:'Sees patients at Unicardio (downtown) and in São José, with health plans or private. Speaks English and Spanish.',cta:'Book on WhatsApp'},
+    es:{h1:'Cardiólogo en el Centro de Florianópolis, nota 5,0 en 215 opiniones en Google',apoio:'Atiende en Unicardio (Centro) y en São José, con convenio o particular. Habla inglés y español.',cta:'Pedir turno por WhatsApp'}
+  };
+  var M={
+    pt:{abre:'Olá, Dr. Rafael. Quero marcar uma consulta.',medi:function(d){return 'Medi minha pressão em casa por '+d+(d===1?' dia':' dias')+' e vou levar a tabela.';},
+        particular:'Vou como particular.',convenio:'Vou pelo convênio.',centro:'Prefiro a Unicardio, no Centro de Florianópolis.',sj:'Prefiro a Clínica Sagrada Família, em São José.'},
+    en:{abre:'Hello, Dr. Rafael. I would like to book a consultation.',medi:function(d){return 'I measured my blood pressure at home for '+d+(d===1?' day':' days')+' and will bring the chart.';},
+        particular:'I will pay privately.',convenio:'I will use my health plan.',centro:'I prefer Unicardio, downtown Florianópolis.',sj:'I prefer Clínica Sagrada Família, in São José.'},
+    es:{abre:'Hola, Dr. Rafael. Quisiera agendar una consulta.',medi:function(d){return 'Medí mi presión en casa durante '+d+(d===1?' día':' días')+' y voy a llevar la tabla.';},
+        particular:'Voy como particular.',convenio:'Voy por el convenio.',centro:'Prefiero Unicardio, en el Centro de Florianópolis.',sj:'Prefiero la Clínica Sagrada Família, en São José.'}
+  };
+  var est={lang:'pt',conv:'particular',local:'centro',dias:0,regs:0};
+
+  /* ---------- diário da pressão: 7 dias × manhã/noite, máxima/mínima ---------- */
+  var CH='rc-diario',dados={};
+  try{dados=JSON.parse(localStorage.getItem(CH)||'{}')||{};}catch(e){dados={};}
+  var corpo=document.getElementById('dias');
+  function campo(dia,per,tipo){
+    var nomes={m:'manhã',n:'noite',a:'máxima',b:'mínima'};
+    var i=document.createElement('input');
+    i.type='text';i.inputMode='numeric';i.maxLength=3;i.autocomplete='off';i.pattern='[0-9]*';
+    i.id='d'+dia+per+tipo;i.dataset.k=dia+per+tipo;
+    i.setAttribute('aria-label','Dia '+dia+', '+nomes[per]+', '+nomes[tipo]);
+    i.value=dados[i.dataset.k]||'';
+    return i;
+  }
+  for(var d=1;d<=7;d++){
+    var tr=document.createElement('tr'),td0=document.createElement('td');
+    td0.textContent='Dia '+d;tr.appendChild(td0);
+    ['m','n'].forEach(function(per){
+      var td=document.createElement('td'),par=document.createElement('div'),bar=document.createElement('span');
+      par.className='par';bar.textContent='/';bar.setAttribute('aria-hidden','true');
+      par.appendChild(campo(d,per,'a'));par.appendChild(bar);par.appendChild(campo(d,per,'b'));
+      td.appendChild(par);tr.appendChild(td);
+    });
+    corpo.appendChild(tr);
+  }
+  var contador=document.getElementById('contador');
+  function conta(){
+    var dias=0,regs=0;
+    for(var d=1;d<=7;d++){
+      var noDia=0;
+      ['m','n'].forEach(function(p){if(dados[d+p+'a']&&dados[d+p+'b'])noDia++;});
+      regs+=noDia;if(noDia)dias++;
+    }
+    est.dias=dias;est.regs=regs;
+    if(regs){
+      contador.classList.remove('vazio');
+      contador.textContent='Suas medidas: '+dias+(dias===1?' dia, ':' dias, ')+regs+(regs===1?' registro':' registros');
+    }else{
+      contador.classList.add('vazio');
+      contador.textContent='Nenhuma medida anotada ainda';
+    }
+  }
+  corpo.addEventListener('input',function(e){
+    var i=e.target;if(!i.dataset.k)return;
+    var v=i.value.replace(/\D/g,'').slice(0,3);if(v!==i.value)i.value=v;
+    if(v)dados[i.dataset.k]=v;else delete dados[i.dataset.k];
+    try{localStorage.setItem(CH,JSON.stringify(dados));}catch(err){}
+    var antes=est.regs;conta();if(est.regs!==antes)pintaMsg(false);
+  });
+  document.getElementById('imprimir').addEventListener('click',function(){window.print();});
+  document.getElementById('limpar').addEventListener('click',function(){
+    dados={};try{localStorage.removeItem(CH);}catch(err){}
+    corpo.querySelectorAll('input').forEach(function(i){i.value='';});
+    conta();pintaMsg(true);
+  });
+
+  function mensagem(){
+    var m=M[est.lang];
+    return m.abre+(est.dias?' '+m.medi(est.dias):'')+'\n'+m[est.conv]+' '+m[est.local];
+  }
+  var msgEl=document.getElementById('msg');
+  function trocaSuave(el,fn){
+    if(reduz){fn();return;}
+    el.classList.add('trocando');
+    setTimeout(function(){fn();el.classList.remove('trocando');},220);
+  }
+  function atualizaLinks(){
+    var href=WA+encodeURIComponent(mensagem());
+    document.querySelectorAll('a.cta,#fixo').forEach(function(a){a.href=href;});
+  }
+  function pintaMsg(suave){
+    var txt=mensagem();
+    var faz=function(){msgEl.textContent='';txt.split('\n').forEach(function(l,i){if(i)msgEl.appendChild(document.createElement('br'));msgEl.appendChild(document.createTextNode(l));});msgEl.lang=est.lang==='pt'?'pt-BR':est.lang;};
+    suave?trocaSuave(msgEl,faz):faz();
+    atualizaLinks();
+  }
+
+  function marcaGrupo(sel,v){
+    document.querySelectorAll(sel).forEach(function(b){b.setAttribute('aria-pressed',String((b.dataset.v||b.dataset.lang||b.dataset.local)===v));});
+  }
+  function poeLingua(l){
+    if(l===est.lang)return;
+    est.lang=l;
+    marcaGrupo('.linguas button',l);
+    marcaGrupo('[data-grupo="lang"] .pilula',l);
+    var t=T[l],h1=document.querySelector('.capa-titulo'),apoio=document.querySelector('.apoio');
+    var faz=function(){
+      document.querySelectorAll('[data-t]').forEach(function(el){var k=el.dataset.t;if(t[k])el.textContent=t[k];});
+      h1.lang=apoio.lang=(l==='pt'?'pt-BR':l);
+    };
+    if(reduz)faz();else{h1.classList.add('trocando');apoio.classList.add('trocando');setTimeout(function(){faz();h1.classList.remove('trocando');apoio.classList.remove('trocando');},220);}
+    document.querySelector('.rod-fone').setAttribute('aria-label',t.cta+': (48) 99197-9414');
+    pintaMsg(true);
+  }
+  document.querySelectorAll('.linguas button').forEach(function(b){b.addEventListener('click',function(){poeLingua(b.dataset.lang);});});
+
+  /* pílulas do pedido: escolha única, setas do teclado andam no grupo */
+  document.querySelectorAll('[data-grupo]').forEach(function(g){
+    var nome=g.dataset.grupo,bs=[].slice.call(g.querySelectorAll('.pilula'));
+    bs.forEach(function(b,i){
+      b.addEventListener('click',function(){
+        if(nome==='lang'){poeLingua(b.dataset.v);return;}
+        est[nome]=b.dataset.v;marcaGrupo('[data-grupo="'+nome+'"] .pilula',b.dataset.v);
+        if(nome==='local')poeLocal(b.dataset.v,false);
+        pintaMsg(true);
+      });
+      b.addEventListener('keydown',function(e){
+        var d=e.key==='ArrowRight'||e.key==='ArrowDown'?1:e.key==='ArrowLeft'||e.key==='ArrowUp'?-1:0;
+        if(!d)return;e.preventDefault();bs[(i+d+bs.length)%bs.length].focus();
+      });
+    });
+  });
+
+  /* onde atende: escolher o endereço muda o local da mensagem */
+  function poeLocal(v,doMapa){
+    est.local=v;
+    marcaGrupo('.local',v);
+    marcaGrupo('[data-grupo="local"] .pilula',v);
+    if(doMapa)pintaMsg(true);
+  }
+  document.querySelectorAll('.local').forEach(function(b){b.addEventListener('click',function(){poeLocal(b.dataset.local,true);});});
+  poeLocal('centro',null);
+  conta();
+  pintaMsg(false);
+
+  /* botão fixo do celular: some quando outro botão do WhatsApp está na tela */
+  var fixo=document.getElementById('fixo');
+  if('IntersectionObserver' in window){
+    var vis=new Set();
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?vis.add(e.target):vis.delete(e.target);});fixo.classList.toggle('escondido',vis.size>0);},{threshold:0});
+    document.querySelectorAll('a.cta,#diario').forEach(function(a){io.observe(a);});
+  }
+
+  /* abertura: o nome sobe letra a letra e a cortina abre (uma vez por sessão) */
+  function libera(){html.classList.add('pronto');}
+  var jaViu=false;try{jaViu=sessionStorage.getItem('rc-abertura')==='1';}catch(e){}
+  if(reduz){libera();}
+  else if(jaViu){requestAnimationFrame(function(){requestAnimationFrame(libera);});}
+  else{
+    try{sessionStorage.setItem('rc-abertura','1');}catch(e){}
+    var ab=document.createElement('div');ab.className='abertura';ab.setAttribute('aria-hidden','true');
+    var p=document.createElement('p');
+    'Rafael Cegielka'.split('').forEach(function(ch,i){var s=document.createElement('span');s.textContent=ch;s.style.animationDelay=(i*40)+'ms';p.appendChild(s);});
+    ab.appendChild(p);document.body.appendChild(ab);
+    var fim=false,t1,t2;
+    function fecha(rapido){
+      if(fim)return;fim=true;clearTimeout(t1);clearTimeout(t2);
+      if(rapido){ab.remove();libera();return;}
+      ab.classList.add('abre');libera();
+      setTimeout(function(){ab.remove();},700);
+    }
+    t1=setTimeout(function(){fecha(false);},1150);
+    ab.addEventListener('click',function(){fecha(true);});
+    window.addEventListener('keydown',function(){fecha(true);},{once:true});
+  }
+})();
+</script>
+</body>
+</html>
