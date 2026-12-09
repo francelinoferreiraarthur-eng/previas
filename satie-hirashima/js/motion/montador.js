@@ -8,6 +8,8 @@ const DORES = {
   dono: 'o que mais pesa hoje é que tudo ainda depende de mim',
 };
 
+const juntar = (itens) => (itens.length < 2 ? itens.join('') : `${itens.slice(0, -1).join(', ')} e ${itens.at(-1)}`);
+
 async function copiar(texto) {
   try {
     await navigator.clipboard.writeText(texto);
@@ -36,14 +38,16 @@ export function montador() {
   const insta = form.dataset.instagram;
   const notaPadrao = nota.textContent;
   if (zap) {
-    rotuloEnviar.textContent = 'Mandar no WhatsApp';
-    nota.textContent = 'Abre a conversa com a mensagem pronta.';
+    rotuloEnviar.textContent = 'Conversar comigo';
+    nota.textContent = 'Abre o WhatsApp com a mensagem pronta.';
   }
 
   const mensagem = () => {
     const negocio = form.elements.negocio.value;
     const dor = DORES[form.elements.dor.value];
-    return `Oi, Satie! Tenho ${negocio} e ${dor}. Podemos conversar?`;
+    const sinais = [...document.querySelectorAll('[data-raiox] input:checked')].map((c) => c.value);
+    const extra = sinais.length ? ` No cardápio: ${juntar(sinais)}.` : '';
+    return `Oi, Satie! Tenho ${negocio} e ${dor}.${extra} Podemos conversar?`;
   };
   let espera;
   const atualizar = () => {
@@ -54,9 +58,19 @@ export function montador() {
       saida.classList.remove('is-trocando');
     }, 160);
     nota.classList.remove('is-ok');
-    nota.textContent = zap ? 'Abre a conversa com a mensagem pronta.' : notaPadrao;
+    nota.textContent = zap ? 'Abre o WhatsApp com a mensagem pronta.' : notaPadrao;
   };
   form.addEventListener('change', atualizar);
+  // o raio-x rápido do diagnóstico: o que a pessoa marcar entra na mensagem
+  const raiox = document.querySelector('[data-raiox]');
+  if (raiox) {
+    const notaRaiox = raiox.querySelector('[data-raiox-nota]');
+    raiox.addEventListener('change', () => {
+      const n = raiox.querySelectorAll('input:checked').length;
+      if (notaRaiox) notaRaiox.textContent = n ? `${n} ${n === 1 ? 'sinal marcado' : 'sinais marcados'}: vai junto na mensagem.` : 'O que você marcar vai junto na mensagem.';
+      atualizar();
+    });
+  }
 
   // o botão do diagnóstico já chega com "Cardápio" marcado
   document.addEventListener('click', (e) => {
