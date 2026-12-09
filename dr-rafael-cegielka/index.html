@@ -180,8 +180,8 @@ h2{font-size:var(--t-titulo)}
 /* onde */
 .onde-esq{grid-column:1/6;display:flex;flex-direction:column;gap:40px}
 .fachada{margin:0}
-.fachada img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
-.onde-txt{grid-column:7/13;display:flex;flex-direction:column;gap:24px;align-self:start}
+.fachada img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.onde-txt{grid-column:7/13;display:flex;flex-direction:column;gap:32px;align-self:center}
 .locais{display:flex;flex-direction:column}
 .local{display:block;width:100%;text-align:left;background:transparent;border:0;border-top:1px solid var(--cor-linha-fina);border-radius:0;padding:20px 0;cursor:pointer;transition:border-color .2s ease,color .2s ease,transform .15s ease}
 .local:hover strong{color:var(--cor-destaque-forte)}
@@ -385,10 +385,10 @@ h2{font-size:var(--t-titulo)}
 <section class="cap cap-justo cap-perola" id="onde" aria-labelledby="t-onde">
   <div class="moldura grade">
     <div class="onde-esq">
-      <h2 id="t-onde">Centro de Florianópolis ou São José</h2>
       <figure class="fachada"><img src="fotos/unicardio-fachada.jpg" width="1093" height="1600" alt="Fachada da Unicardio, no Centro de Florianópolis" loading="lazy"></figure>
     </div>
     <div class="onde-txt">
+      <h2 id="t-onde">Centro de Florianópolis ou São José</h2>
       <div class="locais">
         <button type="button" class="local" data-local="centro" aria-pressed="true"><strong>Unicardio</strong><span>Av. Rio Branco, 633, Centro, Florianópolis</span><span>CEP 88015-203</span></button>
         <button type="button" class="local" data-local="sj" aria-pressed="false"><strong>Clínica Sagrada Família</strong><span>Av. Brasil, 597, Bela Vista, São José</span></button>
