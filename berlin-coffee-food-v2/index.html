@@ -110,6 +110,7 @@ button{font:inherit;color:inherit}
 .prova{display:flex;align-items:center;gap:8px;font-size:15px;line-height:1.2;color:rgb(245 237 223 / .84)}
 .prova b{color:var(--pao);font-weight:800}
 .prova .est{color:var(--cheddar);letter-spacing:1px}
+.prova__foto{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:0 0 auto;margin-right:4px;box-shadow:0 0 0 3px var(--cheddar);rotate:-6deg}
 
 /* o 3D (direita no computador, embaixo no celular) */
 .tela{position:absolute;z-index:5;top:7%;right:0;width:50%;height:86%;pointer-events:none}
@@ -340,6 +341,7 @@ button{font:inherit;color:inherit}
  .hero__sub{display:block;margin:0 0 22px 2%;font-size:16px}
 }
 @media (max-width:860px) and (max-height:759px){.fixa.passou .tela{translate:0 -4svh}.fixa.passou[data-etapa="4"] .tela{translate:0 0}}
+@media (max-width:860px){.topo__pedir{display:none}}
 @media (max-width:380px){.dia{min-width:0;flex:1 1 calc(25% - 8px);padding-inline:.5em}}
 @media (prefers-reduced-motion:reduce){
  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
@@ -371,16 +373,16 @@ button{font:inherit;color:inherit}
      <nav class="topo__nav" aria-label="Seções">
       <a href="#hoje">Hoje</a><a href="#cardapio">Cardápio</a><a href="#onde">Onde fica</a>
      </nav>
-     <a class="botao botao--tomate topo__pedir" href="https://wa.me/5544997641579?text=Oi%2C%20Berlin!%20Quero%20fazer%20um%20pedido." target="_blank" rel="noopener">Pedir <span class="botao__seta" aria-hidden="true">›</span></a>
+     <a class="botao botao--tomate topo__pedir" href="https://wa.me/5544997641579?text=Oi%2C%20Berlin!%20Quero%20fazer%20um%20pedido." target="_blank" rel="noopener">Pedir pelo WhatsApp <span class="botao__seta" aria-hidden="true">›</span></a>
     </header>
 
     <div class="hero__texto">
      <h1 class="hero__titulo" id="hero-titulo"><span>Shawarma, almoço</span><span class="h2">e café na Zona 7.</span></h1>
      <p class="hero__sub">Comida bem feita todos os dias, na Av. João Paulino Vieira Filho. Delivery, retirada e iFood.</p>
      <div class="hero__acoes">
-      <a class="botao hero__botao" data-v="hero" href="https://wa.me/5544997641579?text=Oi%2C%20Berlin!%20Quero%20fazer%20um%20pedido." target="_blank" rel="noopener">Pedir no WhatsApp <span class="botao__seta" aria-hidden="true">›</span></a>
+      <a class="botao hero__botao" data-v="hero" href="https://wa.me/5544997641579?text=Oi%2C%20Berlin!%20Quero%20fazer%20um%20pedido." target="_blank" rel="noopener">Pedir pelo WhatsApp <span class="botao__seta" aria-hidden="true">›</span></a>
       <a class="botao hero__cardapio" href="#cardapio">Ver o cardápio</a>
-      <p class="prova"><span class="est" aria-hidden="true">★</span><span><b>4,6</b> no Google · 65 avaliações</span></p>
+      <p class="prova"><img class="prova__foto" src="fotos/shawarma-berlin.jpg" alt="Shawarma Berlin de verdade, cortado ao meio" width="52" height="52" loading="eager"><span class="est" aria-hidden="true">★</span><span><b>4,6</b> no Google · 65 avaliações</span></p>
      </div>
     </div>
 
@@ -428,7 +430,7 @@ button{font:inherit;color:inherit}
      <span class="passo__num">Pronto</span>
      <h2>Enrolado e fechado. É a moda da casa.</h2>
      <p>Massa Berlin, frango no panko, bacon, ovo, milho, alface, tomate e repolho, com o molho especial.</p>
-     <a class="botao botao--cheddar" tabindex="-1" href="https://wa.me/5544997641579?text=Oi%2C%20Berlin!%20Quero%20pedir%20o%20Shawarma%20Berlin." target="_blank" rel="noopener">Pedir o Shawarma Berlin <span class="botao__seta" aria-hidden="true">›</span></a>
+     <a class="botao botao--cheddar" tabindex="-1" href="https://wa.me/5544997641579?text=Oi%2C%20Berlin!%20Quero%20pedir%20o%20Shawarma%20Berlin." target="_blank" rel="noopener">Pedir pelo WhatsApp <span class="botao__seta" aria-hidden="true">›</span></a>
     </div>
    </div>
   </div>
@@ -549,11 +551,11 @@ button{font:inherit;color:inherit}
     <dl>
      <div><dt>Endereço</dt><dd>Av. João Paulino Vieira Filho, 843, sala 06 · Zona 7 · <span class="nw">Maringá-PR</span></dd></div>
      <div><dt>Horário</dt><dd>Segunda a sábado, 11h às 22h<br>Domingo, 16h às 22h<br>Almoço de segunda a sexta, 11h às 14h</dd></div>
-     <div><dt>Pedidos</dt><dd>Delivery, retirada, iFood ou aqui no salão</dd></div>
+     <div><dt>Pedidos</dt><dd>Delivery, retirada, iFood ou aqui no salão<br>WhatsApp <span class="nw">(44) 99764-1579</span></dd></div>
      <div><dt>Acesso</dt><dd>Entrada, assento e banheiro para cadeirante</dd></div>
     </dl>
     <div class="onde__acoes">
-     <a class="botao botao--tomate" data-v="onde" href="https://wa.me/5544997641579" target="_blank" rel="noopener">(44) 99764-1579 <span class="botao__seta" aria-hidden="true">›</span></a>
+     <a class="botao botao--tomate" data-v="onde" href="https://wa.me/5544997641579?text=Oi%2C%20Berlin!%20Quero%20fazer%20um%20pedido." target="_blank" rel="noopener">Pedir pelo WhatsApp <span class="botao__seta" aria-hidden="true">›</span></a>
      <a class="lk" href="https://www.google.com/maps/place/Berlin+Coffee+%26+Food/@-23.417434,-51.9416022,19z/data=!3m1!4b1!4m6!3m5!1s0x94ecd725efc42431:0x7fc908bce5e1fda!8m2!3d-23.4174352!4d-51.9409585" target="_blank" rel="noopener">Como chegar</a>
     </div>
    </div>
@@ -570,7 +572,7 @@ button{font:inherit;color:inherit}
  <p class="gigante" id="gigante" aria-hidden="true"><span class="urso-m"></span><span>Berlin Coffee &amp; Food</span></p>
 </footer>
 
-<div class="barra" id="barra"><a class="botao botao--tomate" href="https://wa.me/5544997641579?text=Oi%2C%20Berlin!%20Quero%20fazer%20um%20pedido." target="_blank" rel="noopener" tabindex="-1">Pedir no WhatsApp <span class="botao__seta" aria-hidden="true">›</span></a></div>
+<div class="barra" id="barra"><a class="botao botao--tomate" href="https://wa.me/5544997641579?text=Oi%2C%20Berlin!%20Quero%20fazer%20um%20pedido." target="_blank" rel="noopener" tabindex="-1">Pedir pelo WhatsApp <span class="botao__seta" aria-hidden="true">›</span></a></div>
 
 <script>
 (function(){
