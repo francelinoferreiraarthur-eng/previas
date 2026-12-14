@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Domus IA | A IA de conteúdo para corretores de imóveis</title>
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Roteiro, carrossel e legenda no seu tom, treinada no seu brandbook. A IA da Domus, feita só para corretor de imóveis.">
+  <meta name="theme-color" content="#0a0f1a">
+  <!-- prévia do link quando alguém compartilha (WhatsApp, redes): ao publicar, acrescente og:image e og:url com o
+       endereço completo do site (uma imagem 1200 × 630) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Domus IA">
+  <meta property="og:title" content="Domus IA | A IA de conteúdo para corretores">
+  <meta property="og:description" content="Roteiro, carrossel e legenda no seu tom, treinada no seu brandbook.">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="./favicon.png" type="image/png">
+  <!-- primeira pintura: nunca a página crua. Até o JS montar a abertura, o hero é um bloco só da cor média do céu
+       (o primeiro degrau da imagem em pixel) e o texto espera escondido. Se o JS não subir em 4 s, tudo aparece. -->
+  <script>
+    (function () {
+      var r = document.documentElement;
+      r.classList.add('js');
+      var tema = (location.search.match(/[?&]tema=([\w-]+)/) || [])[1];
+      if (tema && tema !== 'ceu') r.classList.add('tema-' + tema);
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      var pronto = /[?&]pronto\b/.test(location.search) || matchMedia('(prefers-reduced-motion: reduce)').matches || location.hash.length > 1;
+      if (!pronto) {
+        r.classList.add('abertura');
+        setTimeout(function () { if (!window.__ceru) r.classList.remove('abertura'); }, 4000);
+      }
+    })();
+  </script>
+  <style>html{background:#0a0f1a}body{margin:0}.hero{background:#0e1830}html:not(.assentou) *,html:not(.assentou) :before,html:not(.assentou) :after{transition:none!important}.abertura:not(.abertura-viva) :is(.hero__miolo,.nav){visibility:hidden}</style>
+  <link rel="preload" as="image" href="./img/ceu-poster.jpg" fetchpriority="high">
+  <script type="module" crossorigin src="./assets/index-DKN_kArw.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DXtpZuM9.css">
+</head>
+<body>
+  <header class="nav" data-nav>
+  <a class="nav__caixa nav__logo" href="#topo" aria-label="Domus IA, voltar ao início">
+    <img class="nav__marca" src="./img/logo-domus.png" alt="Domus" width="480" height="87">
+    <span class="nav__ia">IA</span>
+  </a>
+  <nav class="nav__caixa nav__links" aria-label="Seções">
+    <a class="nav__link" href="#recursos">Comandos</a>
+    <a class="nav__link" href="#pesquisa">Sua marca</a>
+    <a class="nav__link" href="#como">Como funciona</a>
+    <a class="nav__link" href="#agentes">Ferramentas</a>
+  </nav>
+  <div class="nav__acoes">
+    <a class="nav__caixa nav__entrar" href="https://aidomus.com.br/login">Entrar</a>
+    <a class="botao nav__cta" href="#fecho">Agendar call</a>
+    <button class="nav__menu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+  </div>
+  <div class="menu" id="menu" hidden>
+    <a class="menu__link" href="#recursos">Comandos</a>
+    <a class="menu__link" href="#pesquisa">Sua marca</a>
+    <a class="menu__link" href="#como">Como funciona</a>
+    <a class="menu__link" href="#agentes">Ferramentas</a>
+    <a class="menu__link" href="https://aidomus.com.br/login">Entrar</a>
+    <a class="botao menu__cta" href="#fecho">Agendar call gratuita</a>
+  </div>
+</header>
+
+  <main>
+    <section class="hero" id="topo" aria-labelledby="hero-titulo" data-cena>
+  <div class="hero__ceu" aria-hidden="true">
+    <img class="hero__foto" src="./img/ceu-poster.jpg" alt="">
+    <canvas class="hero__gl"></canvas>
+    <video class="hero__video" muted playsinline loop preload="auto" poster="./img/ceu-poster.jpg">
+      <source src="./video/ceu.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <div class="hero__miolo">
+    <h1 class="hero__titulo" id="hero-titulo"><span class="hero__linha">O que vamos</span> <span class="hero__linha">criar hoje?</span></h1>
+    <p class="hero__sub">Roteiro, carrossel e legenda no seu tom de voz. A IA da Domus, treinada na sua marca e feita só para corretor de imóveis.</p>
+
+    <form class="conversa" data-conversa novalidate>
+      <label class="sr" for="pergunta">Mensagem para a Domus IA</label>
+      <div class="conversa__campo">
+        <textarea class="conversa__texto" id="pergunta" name="pergunta" rows="2" placeholder="Mensagem para a Domus IA" autocomplete="off" spellcheck="false"></textarea>
+        <span class="conversa__demo" aria-hidden="true"><span class="conversa__demo-txt"></span><i class="conversa__caret"></i></span>
+      </div>
+      <div class="conversa__barra">
+        <div class="conversa__grupo">
+          <button class="conversa__icone" type="button" aria-label="Anexar" data-pop="anexo" aria-expanded="false">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg>
+          </button>
+          <button class="conversa__opcao" type="button" aria-pressed="true" data-web aria-label="Usar o meu brandbook">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3.5h9.5a2 2 0 0 1 2 2v11H6a2 2 0 0 1-2-2zM4 14.5a2 2 0 0 1 2-2h9.5M7.5 7h5"/></svg>
+            <span>Meu brandbook</span>
+          </button>
+        </div>
+        <div class="conversa__grupo">
+          <button class="conversa__modelo" type="button" data-pop="modelo" aria-expanded="false" aria-haspopup="listbox">
+            <span data-modelo-nome>/roteiro</span>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg>
+          </button>
+          <button class="conversa__icone conversa__mic" type="button" aria-label="Falar em vez de digitar" aria-pressed="false" data-mic>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5a2.5 2.5 0 0 0-2.5 2.5v5a2.5 2.5 0 0 0 5 0V5A2.5 2.5 0 0 0 10 2.5ZM4.5 9.5a5.5 5.5 0 0 0 11 0M10 15v2.5"/></svg>
+            <span class="conversa__ouvindo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          </button>
+          <button class="conversa__enviar" type="submit" aria-label="Enviar">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4M5 9l5-5 5 5"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="pop" data-pop-painel="anexo" hidden>
+        <button class="pop__item" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4.5h14v11H3zM3 12l4-4 4 4 2-2 4 4"/></svg>Foto do imóvel</button>
+        <button class="pop__item" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.5h6.5L15 6v11.5H5zM11.5 2.5V6H15"/></svg>Usar um modelo de roteiro</button>
+        <button class="pop__item" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM4 17c.6-3 3-4.5 6-4.5s5.4 1.5 6 4.5"/></svg>Conte quem você é</button>
+      </div>
+      <div class="pop pop--modelo" data-pop-painel="modelo" role="listbox" aria-label="Comando" hidden>
+        <button class="pop__item" type="button" role="option" aria-selected="true" data-valor="/roteiro"><b>/roteiro</b><small>Reels com gancho, desenvolvimento e chamada</small></button>
+        <button class="pop__item" type="button" role="option" aria-selected="false" data-valor="/carrossel"><b>/carrossel</b><small>7 slides prontos pro feed</small></button>
+        <button class="pop__item" type="button" role="option" aria-selected="false" data-valor="/legenda"><b>/legenda</b><small>Pronta pra colar, com chamada e hashtags</small></button>
+        <button class="pop__item" type="button" role="option" aria-selected="false" data-valor="/revisar"><b>/revisar</b><small>Revisa um texto antes de publicar</small></button>
+      </div>
+
+      <div class="resposta" data-resposta hidden>
+        <p class="resposta__eco" data-eco></p>
+        <div class="resposta__corpo">
+          <p><b>A Domus IA já está escrevendo.</b> Ela vem junto com a assessoria da Domus. Agende a call e veja ela escrevendo pro seu perfil.</p>
+          <div class="resposta__acoes">
+            <a class="botao" href="#fecho"><span class="botao__txt"><span>Agendar call gratuita</span><span>Agendar call gratuita</span></span></a>
+            <button class="botao botao--claro" type="button" data-nova><span class="botao__txt"><span>Nova mensagem</span><span>Nova mensagem</span></span></button>
+          </div>
+        </div>
+      </div>
+    </form>
+
+    <ul class="sugestoes" aria-label="Comandos">
+      <li><button class="sugestao" type="button">/roteiro</button></li>
+      <li><button class="sugestao" type="button">/carrossel</button></li>
+      <li><button class="sugestao" type="button">/legenda</button></li>
+      <li><button class="sugestao" type="button">/ideias</button></li>
+    </ul>
+  </div>
+</section>
+
+    <section class="prova" aria-label="Os comandos da Domus IA">
+  <p class="prova__selo">
+    <span>Digite <b class="prova__barra">/</b> e escolha o que criar</span>
+  </p>
+  <div class="logos" data-logos>
+    <ul class="logos__trilho">
+      <li class="logo"><b>/roteiro</b><span>Reels com gancho e chamada</span></li>
+      <li class="logo"><b>/carrossel</b><span>7 slides pro feed</span></li>
+      <li class="logo"><b>/legenda</b><span>com chamada e hashtags</span></li>
+      <li class="logo"><b>/ideias</b><span>pauta pro seu perfil</span></li>
+      <li class="logo"><b>/explicar</b><span>termo do mercado, sem jargão</span></li>
+      <li class="logo"><b>/revisar</b><span>antes de publicar</span></li>
+    </ul>
+  </div>
+</section>
+
+    <section class="secao recursos" id="recursos" aria-labelledby="recursos-titulo">
+  <div class="secao__miolo recursos__grade">
+    <div class="recursos__texto">
+      <div class="abas" role="tablist" aria-label="O que a Domus IA faz">
+        <button class="aba" role="tab" id="aba-roteiro" aria-controls="painel-recursos" aria-selected="true" data-aba="0">Roteiro</button>
+        <button class="aba" role="tab" id="aba-carrossel" aria-controls="painel-recursos" aria-selected="false" tabindex="-1" data-aba="1">Carrossel</button>
+        <button class="aba" role="tab" id="aba-legenda" aria-controls="painel-recursos" aria-selected="false" tabindex="-1" data-aba="2">Legenda</button>
+        <button class="aba" role="tab" id="aba-direct" aria-controls="painel-recursos" aria-selected="false" tabindex="-1" data-aba="3">Direct</button>
+      </div>
+
+      <div class="recursos__painel" id="painel-recursos" role="tabpanel" aria-labelledby="aba-roteiro" data-painel>
+        <!-- o conteúdo de cada aba vem dos <template> abaixo (motion/recursos.js troca) -->
+      </div>
+    </div>
+
+    <div class="recursos__visual pixel" data-pixel-recursos>
+      <div class="recursos__cartao" data-cartao></div>
+    </div>
+  </div>
+
+  <template data-aba-conteudo="0" data-img="./img/k2-nuvens.jpg" data-foco="0.18 0.4">
+    <h2 class="recursos__titulo" id="recursos-titulo">Roteiro de Reels do gancho à chamada</h2>
+    <p class="recursos__desc">Diga o imóvel ou o tema. A IA devolve o vídeo pensado, no seu jeito de falar.</p>
+    <ul class="itens">
+      <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11 2 4 11h5l-1 7 7-9h-5z"/></svg><b>Gancho</b><span>Os primeiros segundos que seguram</span></li>
+      <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h8"/></svg><b>Desenvolvimento</b><span>O que mostrar e o que falar</span></li>
+      <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h14v9H9l-4 3v-3H3z"/></svg><b>Chamada</b><span>Leva pro direct ou pro WhatsApp</span></li>
+      <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2.5h8l4 4v11H4zM12 2.5v4h4"/></svg><b>Modelos</b><span>Estruturas prontas pra IA seguir</span></li>
+    </ul>
+    <div class="cartao-ui cartao-email">
+      <div class="cartao-ui__topo"><span>/roteiro · Reels de 45 s</span><span class="selo">No seu tom</span></div>
+      <p class="cartao-email__para">Gancho</p>
+      <p class="cartao-email__texto">"Esse apartamento tem um detalhe que quase ninguém repara na visita." Depois: varanda, luz da manhã na sala e a chamada: "Comenta VISITA que eu te mando o vídeo inteiro."</p>
+      <div class="cartao-ui__acoes"><button type="button" class="chip">Mais curto</button><button type="button" class="chip">Mais direto</button><button type="button" class="chip chip--cheio">Usar</button></div>
+    </div>
+  </template>
+
+  <template data-aba-conteudo="1" data-img="./img/k1-lago.jpg" data-foco="0.5 0.62">
+    <h2 class="recursos__titulo" id="recursos-titulo">Carrossel de 7 slides, pronto pro feed</h2>
+    <p class="recursos__desc">Do tema ao texto de cada slide, nas cores e fontes do seu brandbook.</p>
+    <ul class="itens">
+      <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h10v12H3zM15 6h2v8h-2"/></svg><b>7 slides</b><span>Capa, conteúdo e chamada</span></li>
+      <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5a7.5 7.5 0 1 0 0 15c1 0 1.5-.7 1.5-1.5 0-1.2-1-1.3-1-2.3s.8-1.7 2-1.7h2c1.2 0 2.5-1 2.5-2.5 0-4-3.4-7-7-7Z"/></svg><b>Sua identidade</b><span>Cores e fontes da sua marca</span></li>
+      <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg><b>Automático</b><span>Sai montado, não só o texto</span></li>
+      <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4 4 10-10"/></svg><b>Revisão</b><span>Você aprova antes de postar</span></li>
+    </ul>
+    <div class="cartao-ui cartao-fontes">
+      <div class="cartao-ui__topo"><span>/carrossel</span><span class="selo">7 slides</span></div>
+      <p class="cartao-fontes__texto">5 erros de quem vai comprar o primeiro imóvel</p>
+      <ul class="cartao-fontes__lista"><li><b>2</b>Olhar só o valor da parcela</li><li><b>3</b>Esquecer o ITBI e a escritura na conta</li><li><b>7</b>Comenta PRIMEIRO que eu te ajudo</li></ul>
+    </div>
+  </template>
+
+  <template data-aba-conteudo="2" data-img="./img/k4-campo.jpg" data-foco="0.5 0.5">
+    <h2 class="recursos__titulo" id="recursos-titulo">Legenda pronta pra colar</h2>
+    <p class="recursos__desc">Com chamada e hashtags. E o /revisar passa o olho antes de você publicar.</p>
+    <ul class="itens">
+      <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h14v9H9l-4 3v-3H3z"/></svg><b>Chamada</b><span>Um pedido claro no fim</span></li>
+      <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3 5 17M15 3l-2 14M3 7h14M2.5 13h14"/></svg><b>Hashtags</b><span>Da sua região e do seu público</span></li>
+      <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h9M3 15h6M14 13l2 2 3-4"/></svg><b>/revisar</b><span>Acha o erro antes do cliente</span></li>
+      <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5a7.5 7.5 0 1 0 0 15 7.5 7.5 0 0 0 0-15ZM8 8a2 2 0 1 1 2.8 1.8c-.5.3-.8.7-.8 1.2v.5M10 14v.5"/></svg><b>/explicar</b><span>Termo do mercado em palavra simples</span></li>
+    </ul>
+    <div class="cartao-ui cartao-email">
+      <div class="cartao-ui__topo"><span>/legenda</span><span class="selo">Pronta pra colar</span></div>
+      <p class="cartao-email__texto">Visita de sábado no decorado. Antes de escolher a planta, repara de que lado o sol bate às 8h.<br><br>Quer o vídeo inteiro? Comenta VISITA.</p>
+      <div class="cartao-ui__acoes"><button type="button" class="chip">Revisar</button><button type="button" class="chip chip--cheio">Copiar</button></div>
+    </div>
+  </template>
+
+  <template data-aba-conteudo="3" data-img="./img/k3-noite.jpg" data-foco="0.5 0.5">
+    <h2 class="recursos__titulo" id="recursos-titulo">Quem comenta recebe resposta na hora</h2>
+    <p class="recursos__desc">Automação de direct para post, reels, story e seguidor novo. Você chega na conversa com o cliente já interessado.</p>
+    <ul class="itens">
+      <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h14v14H3z"/></svg><b>Post</b><span>Comentou, recebeu</span></li>
+      <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3h10v14H5zM9 8l3 2-3 2z"/></svg><b>Reels</b><span>A palavra da chamada dispara</span></li>
+      <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5a7.5 7.5 0 1 0 0 15 7.5 7.5 0 0 0 0-15Z"/></svg><b>Story</b><span>Respondeu, recebeu</span></li>
+      <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM2.5 17c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5M15.5 6v5M13 8.5h5"/></svg><b>Seguidor novo</b><span>Boas-vindas no direct</span></li>
+    </ul>
+    <div class="cartao-ui cartao-rotina">
+      <div class="cartao-ui__topo"><span>Automação</span><button type="button" class="chave" role="switch" aria-checked="true" aria-label="Automação ligada"><i></i></button></div>
+      <p class="cartao-rotina__quando">Comentou VISITA no reels</p>
+      <ol class="cartao-rotina__passos"><li>Manda o vídeo inteiro no direct</li><li>Pergunta a região que ele procura</li><li>Passa o link do seu WhatsApp</li></ol>
+      <p class="cartao-rotina__prox">Vale para post, reels, story e seguidor novo</p>
+    </div>
+  </template>
+</section>
+
+    <section class="pesquisa" id="pesquisa" aria-labelledby="pesquisa-titulo" data-cena>
+  <div class="pesquisa__painel">
+    <div class="pesquisa__ceu" aria-hidden="true"><canvas class="pesquisa__gl"></canvas></div>
+
+    <div class="pesquisa__texto">
+      <p class="rotulo">Treinada no seu brandbook</p>
+      <h2 class="pesquisa__titulo" id="pesquisa-titulo">Ela escreve como você, não como robô</h2>
+      <p class="pesquisa__desc">Conte uma vez quem você é: o seu tom, os seus procedimentos, os seus clientes. A IA para de perguntar e escreve como você fala.</p>
+      <a class="botao" href="#fecho">Quero a minha<svg class="botao__seta" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></a>
+    </div>
+
+    <div class="pesquisa__pilha" aria-hidden="true">
+      <div class="cartao-ui pesquisa__card pesquisa__card--fontes">
+        <div class="fontes-icones"><i>TOM</i><i>COR</i><i>CRM</i><i>+</i></div>
+        <p><b>Seu brandbook</b><span>Meu jeito, identidade visual e clientes</span></p>
+      </div>
+      <div class="cartao-ui pesquisa__card pesquisa__card--relatorio">
+        <div class="cartao-ui__topo"><span>Meu jeito</span><span class="selo">Lido</span></div>
+        <p class="pesquisa__rel-titulo">Fala direto, sem "venha conferir" e sem exagero</p>
+        <div class="pesquisa__numero"><b>Você</b><span>no texto, do primeiro ao último post</span></div>
+      </div>
+      <div class="cartao-ui pesquisa__card pesquisa__card--exportar">
+        <p><span>Semana</span><b>5 roteiros no seu tom</b></p>
+        <span class="chip chip--cheio">Pronto</span>
+      </div>
+    </div>
+
+    <ol class="linha" aria-label="Como ela escreve">
+      <li class="linha__item"><span>Lê o seu brandbook</span></li>
+      <li class="linha__item"><span>Entende o pedido</span></li>
+      <li class="linha__item"><span>Escreve no seu tom</span></li>
+      <li class="linha__item"><span>Você revisa e posta</span></li>
+    </ol>
+  </div>
+</section>
+
+    <section class="como" id="como" aria-labelledby="como-titulo">
+  <div class="como__miolo">
+    <div class="como__topo">
+      <div>
+        <p class="rotulo rotulo--claro">Como funciona</p>
+        <h2 class="como__titulo" id="como-titulo">Do brandbook ao post, numa conversa</h2>
+      </div>
+      <p class="como__desc">Você não precisa saber escrever prompt. Digite / e escolha o que quer criar.</p>
+    </div>
+    <ol class="passos">
+      <li class="passo">
+        <span class="passo__icone" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM4 17c.6-3 3-4.5 6-4.5s5.4 1.5 6 4.5"/></svg></span>
+        <span class="passo__num">01</span>
+        <h3 class="passo__titulo">Conte quem você é</h3>
+        <p class="passo__texto">Tom, procedimentos e clientes entram uma vez. Daí pra frente, a IA já sabe.</p>
+      </li>
+      <li class="passo">
+        <span class="passo__icone" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 4h14v9H9l-4 3v-3H3z"/></svg></span>
+        <span class="passo__num">02</span>
+        <h3 class="passo__titulo">Peça com um comando</h3>
+        <p class="passo__texto">/roteiro, /carrossel, /legenda. Ou escreva do seu jeito, como pediria a alguém do time.</p>
+      </li>
+      <li class="passo">
+        <span class="passo__icone" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9"/></svg></span>
+        <span class="passo__num">03</span>
+        <h3 class="passo__titulo">Revise e publique</h3>
+        <p class="passo__texto">Confira preço, metragem e condição do imóvel. A palavra final é sempre sua.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+    <section class="secao manifesto" aria-label="Por que a Domus IA">
+  <div class="secao__miolo">
+    <p class="manifesto__texto" data-acende>Corretor bom trava na hora de escrever. A Domus IA tira esse peso: você grava, aparece e atende. O texto sai no seu tom, todo dia, sem cara de robô.</p>
+  </div>
+</section>
+
+    <section class="secao agentes" id="agentes" aria-labelledby="agentes-titulo">
+  <div class="secao__miolo">
+    <div class="topo-dividido">
+      <div>
+        <p class="rotulo">O software da Domus</p>
+        <h2 class="agentes__titulo" id="agentes-titulo">Tudo do seu conteúdo num lugar só</h2>
+      </div>
+      <p class="topo-dividido__desc">A IA é uma parte. Junto vêm o Instagram conectado, o direct no automático e os cursos.</p>
+    </div>
+
+    <ul class="grade-cortes">
+      <li class="celula">
+        <div class="celula__visual pixel" data-pixel="./img/k4-campo.jpg" data-foco="0.3 0.5">
+          <div class="vidro vidro--lista">
+            <div class="vidro__topo"><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4h12v12H4zM10 7.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5ZM13.5 6.5h.1"/></svg>Instagram</span><span>Esta semana</span></div>
+            <ul class="tarefas">
+              <li class="is-feita"><i></i><span>Reels: apartamento 3 quartos</span><em class="tag tag--cheia">No ar</em></li>
+              <li><i></i><span>Carrossel: primeiro imóvel</span><em class="tag">Agendado</em></li>
+              <li><i></i><span>Story: visita de sábado</span><em class="tag tag--vazia">Rascunho</em></li>
+            </ul>
+            <div class="vidro__campo"><span>Criar um post…</span><b>→</b></div>
+          </div>
+        </div>
+        <span class="celula__num">01</span>
+        <h3 class="celula__titulo">Integração com o Instagram</h3>
+        <p class="celula__texto">Publica e acompanha no mesmo lugar em que você cria.</p>
+      </li>
+      <li class="celula">
+        <div class="celula__visual pixel" data-pixel="./img/k4-campo.jpg" data-foco="0.55 0.5">
+          <div class="vidro vidro--fluxo">
+            <div class="fluxo__passo"><b>01</b>Comentou VISITA</div>
+            <div class="fluxo__passo"><b>02</b>Recebe o vídeo no direct</div>
+            <div class="fluxo__passo fluxo__passo--claro"><b>03</b>Chama no seu WhatsApp</div>
+            <button class="fluxo__mais" type="button" aria-label="Adicionar passo">+</button>
+          </div>
+        </div>
+        <span class="celula__num">02</span>
+        <h3 class="celula__titulo">Automação de direct</h3>
+        <p class="celula__texto">Para post, reels, story e seguidor novo. Ninguém fica sem resposta.</p>
+      </li>
+      <li class="celula">
+        <div class="celula__visual pixel" data-pixel="./img/k4-campo.jpg" data-foco="0.8 0.5">
+          <div class="vidro vidro--regras">
+            <div class="vidro__topo"><span>Cursos</span><em class="tag tag--cheia">Incluso</em></div>
+            <label class="regra"><span>Marketing digital</span><button type="button" class="chave" role="switch" aria-checked="true" aria-label="Marketing digital"><i></i></button></label>
+            <label class="regra"><span>Lançamento</span><button type="button" class="chave" role="switch" aria-checked="true" aria-label="Lançamento"><i></i></button></label>
+            <label class="regra"><span>Tráfego pago</span><button type="button" class="chave" role="switch" aria-checked="false" aria-label="Tráfego pago"><i></i></button></label>
+            <button class="vidro__botao" type="button">Continuar de onde parei</button>
+          </div>
+        </div>
+        <span class="celula__num">03</span>
+        <h3 class="celula__titulo">Cursos</h3>
+        <p class="celula__texto">Digital, lançamento e tráfego pago, para você entender o que está sendo feito.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+    <section class="secao acao" id="acao" aria-labelledby="acao-titulo">
+  <div class="secao__miolo">
+    <div class="topo-dividido">
+      <div>
+        <p class="rotulo rotulo--acento">Um clique</p>
+        <h2 class="acao__titulo" id="acao-titulo">Do roteiro ao feed, sem trocar de aba</h2>
+      </div>
+      <div class="topo-dividido__lado">
+        <p class="topo-dividido__desc">Ficou bom? Agende ali mesmo. Nada de copiar, colar e perder o texto no bloco de notas.</p>
+        <a class="botao botao--escuro" href="#fecho">Agendar call gratuita</a>
+      </div>
+    </div>
+
+    <div class="acao__visual pixel" data-pixel="./img/k2-nuvens.jpg" data-foco="0.5 0.45">
+      <div class="acao__cartao cartao-ui" data-acao>
+        <div class="acao__cabeca">
+          <div><small>/roteiro · apartamento 3 quartos</small><p>Roteiro pronto para gravar</p></div>
+          <span class="selo selo--acento"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>Revisado</span>
+        </div>
+        <dl class="acao__numeros">
+          <div><dt><i style="--c: var(--acento)"></i>Gancho</dt><dd>1</dd></div>
+          <div><dt><i style="--c: var(--px-5)"></i>Cenas</dt><dd>4</dd></div>
+          <div><dt><i style="--c: var(--px-6)"></i>Chamada</dt><dd>1</dd></div>
+          <div><dt><i style="--c: var(--px-3)"></i>Segundos</dt><dd>45</dd></div>
+        </dl>
+        <div class="acao__botoes">
+          <button class="acao__enviar" type="button" data-enviar><span data-rotulo>Agendar no Instagram</span></button>
+          <button class="acao__editar" type="button">Editar</button>
+          <p class="acao__aviso" data-aviso aria-live="polite"></p>
+        </div>
+        <div class="anotacao" aria-hidden="true"><svg viewBox="0 0 40 70"><path d="M20 0v62" stroke-dasharray="2 4"/><rect x="16" y="62" width="8" height="8"/></svg><span>Um clique e vai pro feed</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+    <section class="fecho" id="fecho" aria-labelledby="fecho-titulo" data-fecho>
+  <div class="fecho__visual pixel" data-pixel="./img/k1-lago.jpg" data-foco="0.5 0.7"></div>
+  <div class="fecho__miolo">
+    <h2 class="fecho__titulo" id="fecho-titulo">A Domus IA vem junto com a assessoria</h2>
+    <p class="fecho__desc">Ela não é vendida sozinha. Na call gratuita a gente mostra ela escrevendo pro seu perfil.</p>
+    <div class="fecho__acoes">
+      <a class="botao" href="../domus/#contato">Agendar call gratuita</a>
+      <a class="botao botao--claro" href="https://aidomus.com.br/login">Já sou cliente</a>
+    </div>
+  </div>
+</section>
+
+  </main>
+  <footer class="rodape">
+  <div class="rodape__miolo">
+    <div class="rodape__marca">
+      <a class="rodape__logo" href="#topo" aria-label="Domus IA, voltar ao início">
+        <img class="rodape__marca-img" src="./img/logo-domus.png" alt="Domus" width="480" height="87">
+        <span class="nav__ia">IA</span>
+      </a>
+      <p>A IA de conteúdo da Domus, feita para corretor de imóveis.</p>
+    </div>
+    <nav class="rodape__colunas" aria-label="Rodapé">
+      <div><h3>Domus IA</h3><a href="#recursos">Comandos</a><a href="#pesquisa">Sua marca</a><a href="#como">Como funciona</a><a href="#agentes">Ferramentas</a></div>
+      <div><h3>Domus</h3><a href="../domus/">Assessoria</a><a href="https://www.instagram.com/domus.creators/" target="_blank" rel="noopener">Instagram</a><a href="https://aidomus.com.br/login">Entrar</a></div>
+    </nav>
+  </div>
+  <div class="rodape__base">
+    <span>© 2026 Domus</span>
+    <span>A Domus IA pode errar. Revise preço, metragem e condição do imóvel antes de publicar.</span>
+  </div>
+</footer>
+
+</body>
+</html>
