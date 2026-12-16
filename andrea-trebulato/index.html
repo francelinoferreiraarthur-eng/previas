@@ -3,49 +3,69 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Andrea Tribulato · Consultora de viagens Virtuoso</title>
+<title>Alleretour · Andrea Tribulato, viagens sob medida</title>
 <meta name="description" content="Andrea Tribulato, consultora de viagens Virtuoso em São Paulo. Lua de mel, família, cruzeiros e hotéis com benefícios.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{--parede:#1a1613;--funda:#100d0b;--moldura:#ebe5dc;--claro:#f4efe7;--claro2:#a59a8e;--papel:#f2ede4;--tinta:#1b1714;--luz:#f6cf98;--mar:#35b9c4;--g:clamp(16px,4vw,48px)}
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>:root{--parede:#0e1633;--funda:#090f25;--navy:#1c2b5e;--moldura:#eef0f4;--claro:#f4f5f8;--claro2:#a3abc2;--cinza:#c9ccd3;--papel:#f4f3ef;--tinta:#141c38;--luz:#f6cf98;--mar:#e63a35;--g:clamp(16px,3.2vw,48px)}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%}
 body{background:var(--parede);color:var(--claro);font:400 16px/1.6 Manrope,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
 img{display:block;max-width:100%}
 a{color:inherit}
-.faixa{background:var(--luz);color:var(--tinta);font-size:12.5px;font-weight:600;text-align:center;padding:7px 12px}
-h1,h2,.marca,.cv{font-family:Unbounded,sans-serif;font-weight:560;letter-spacing:-.025em;line-height:1.1}
+.faixa{position:relative;z-index:30;background:var(--claro);color:var(--tinta);font-size:12.5px;font-weight:600;text-align:center;padding:7px 12px}
+h1,h2,h3,.cv{font-family:Outfit,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.08}
 .rot{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--claro2);font-weight:600}
-.nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:14px var(--g);background:rgba(26,22,19,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:box-shadow .3s}
-.nav.sombra{box-shadow:0 8px 24px rgba(0,0,0,.35)}
-.marca{font-size:17px;font-weight:600;text-decoration:none}
-.marca small{display:block;font:600 10.5px Manrope;letter-spacing:.14em;text-transform:uppercase;color:var(--claro2);margin-top:3px}
-.nav ul{display:flex;gap:26px;list-style:none;font-size:15px}
-.nav ul a{text-decoration:none;opacity:.85}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;background:var(--moldura);color:var(--tinta);font:700 15px Manrope;text-decoration:none;border:0;cursor:pointer;position:relative;overflow:hidden;transition:transform .18s}
-.btn::before{content:"";position:absolute;inset:0;background:var(--luz);border-bottom:2px solid #dfa962;transform:translateY(-101%);transition:transform .5s cubic-bezier(.16,1,.3,1)}
-.btn span{position:relative}
-.btn:active{transform:scale(.97)}
-@media(hover:hover){.btn:hover::before{transform:none}.nav ul a:hover{opacity:1}}
+.logo{height:40px;width:auto;display:block}
+.l-txt{font:600 25px Outfit,sans-serif;fill:#f4f5f8;letter-spacing:-.3px}.l-sub{font:600 9.5px Manrope,sans-serif;fill:#a3abc2;letter-spacing:.4px}
+.nav{position:fixed;left:0;right:0;top:33px;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px var(--g);transition:transform .45s cubic-bezier(.16,1,.3,1),background .3s,top .3s}
+.nav.solida{background:rgba(14,22,51,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);top:0}
+.nav.some{transform:translateY(-110%)}
+.marca{text-decoration:none}
+.nav ul{display:flex;gap:28px;list-style:none;font-size:15px}
+.nav ul a,.nav__zap{text-decoration:none;opacity:.85;font-size:15px;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .5s cubic-bezier(.16,1,.3,1),opacity .3s}
+@media(hover:hover){.nav ul a:hover,.nav__zap:hover{opacity:1;background-size:100% 1px}}
+.nav__av{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:999px;background:var(--moldura);color:var(--tinta);font:700 15px Manrope;text-decoration:none;border:0;cursor:pointer;position:relative;overflow:hidden;transition:transform .18s}
+.btn::before{content:"";position:absolute;inset:0;background:#fff;border-bottom:2px solid var(--mar);transform:translateY(-101%);transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.btn span{position:relative}.btn:active{transform:scale(.97)}
+.btn-aviao{width:50px;height:50px;border-radius:50%;display:inline-grid;place-items:center;background:var(--mar);color:#fff;flex:none;transition:box-shadow .5s,transform .18s;overflow:hidden}
+.btn-aviao svg{transform:rotate(45deg);transition:transform .5s cubic-bezier(.16,1,.3,1)}
+@media(hover:hover){.btn:hover::before{transform:none}.btn-aviao:hover{box-shadow:0 0 0 6px rgba(230,58,53,.22),0 0 30px rgba(230,58,53,.5)}.btn-aviao:hover svg{transform:rotate(45deg) translateY(-3px)}}
+.btn-aviao:active{transform:scale(.94)}
 .btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--mar);outline-offset:3px}
-.btn.sm{min-height:44px;padding:0 18px;font-size:14px}
-/* hero */
-.hero{padding:clamp(40px,7vw,80px) var(--g) 56px;text-align:center;background:radial-gradient(60% 50% at 50% 62%,rgba(246,207,152,.16),transparent 70%)}
-.hero h1{font-size:clamp(30px,6vw,68px);max-width:16ch;margin:12px auto 14px}
-.hero p.sub{color:var(--claro2);max-width:40ch;margin:0 auto}
-.janelas{display:flex;justify-content:center;align-items:center;gap:clamp(14px,3vw,40px);margin:44px auto 40px;max-width:980px}
-.jan{position:relative;width:clamp(90px,22vw,250px);aspect-ratio:.72;border-radius:46%/34%;padding:clamp(8px,1.4vw,16px);background:linear-gradient(160deg,#f4efe7,#cfc6b8);box-shadow:0 0 70px rgba(246,207,152,.22),inset 0 -6px 14px rgba(0,0,0,.18)}
-.jan .vid{position:relative;width:100%;height:100%;border-radius:46%/34%;overflow:hidden;box-shadow:inset 0 4px 14px rgba(0,0,0,.45)}
-.jan img{width:100%;height:100%;object-fit:cover}
-.jan .pers{position:absolute;left:0;right:0;top:0;height:100%;background:linear-gradient(#d8cfc2,#cdc3b4);border-bottom:3px solid #b6aa98;animation:sobe 1.55s cubic-bezier(.34,1.3,.5,1) forwards}
-.jan .pers{transition:height 1.55s cubic-bezier(.34,1.3,.5,1);animation:none}
-.jan:nth-child(1) .pers{transition-delay:.3s}.jan:nth-child(2) .pers{transition-delay:.66s}.jan:nth-child(3) .pers{transition-delay:1.02s}
-.aberto .jan:nth-child(1) .pers{height:34%}.aberto .jan:nth-child(2) .pers{height:0}.aberto .jan:nth-child(3) .pers{height:24%}
-.jan.meio{width:clamp(120px,28vw,300px)}
-.ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.btn.vaz{background:transparent;color:var(--claro);box-shadow:inset 0 0 0 1px rgba(244,239,231,.35)}
-.btn.vaz::before{background:rgba(244,239,231,.1);border:0}
+/* filme */
+.filme{height:330vh;position:relative}
+.palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(70% 55% at 50% 62%,#1b2a5c 0%,var(--parede) 70%)}
+.palco::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(40% 30% at 50% 60%,rgba(246,207,152,var(--brilho,0)),transparent 70%);transition:background .8s}
+.abertura__topo{position:absolute;left:0;right:0;top:calc(33px + 96px);text-align:center;padding:0 var(--g);z-index:3}
+.abertura__topo h1{font-size:clamp(34px,6.2vw,92px);white-space:nowrap}
+.abertura__topo .sub{color:var(--claro2);font-size:clamp(16px,1.6vw,22px);margin-top:6px}
+.janelas{position:absolute;left:50%;top:58%;display:flex;align-items:center;gap:clamp(18px,3vw,46px);transform:translate(-50%,-50%);transform-origin:50% 50%;will-change:transform;z-index:2}
+.jan{position:relative;width:clamp(120px,15vw,230px);aspect-ratio:.7;border-radius:47%/33%;padding:clamp(10px,1.2vw,16px);background:linear-gradient(165deg,#ffffff,#cfd3dc);box-shadow:0 0 90px rgba(246,207,152,.18),inset 0 -8px 16px rgba(0,0,0,.18),0 20px 40px rgba(0,0,0,.35)}
+.jan.meio{width:clamp(150px,19vw,290px)}
+.vid{position:absolute;inset:clamp(10px,1.2vw,16px);border-radius:47%/33%;overflow:hidden;background:#7fb6d1 url(fotos/maldivas.jpg) no-repeat;box-shadow:inset 0 5px 16px rgba(0,0,0,.5)}
+.pers{position:absolute;inset:clamp(10px,1.2vw,16px);border-radius:47%/33%;overflow:hidden;pointer-events:none}
+.pers::before{content:"";position:absolute;left:0;right:0;top:0;height:100%;background:linear-gradient(#e4e6ec,#c9ccd3);border-bottom:3px solid var(--mar);transition:height 1.55s cubic-bezier(.34,1.28,.5,1)}
+.jan:nth-child(1) .pers::before{transition-delay:.25s}.jan:nth-child(2) .pers::before{transition-delay:.61s}.jan:nth-child(3) .pers::before{transition-delay:.97s}
+.aberto .jan:nth-child(1) .pers::before{height:33%}.aberto .jan:nth-child(2) .pers::before{height:0}.aberto .jan:nth-child(3) .pers::before{height:25%}
+.pe{position:absolute;left:0;right:0;bottom:28px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;padding:0 var(--g);z-index:3;font-size:15px;color:var(--claro2)}
+.pe .dir{text-align:right}.par{display:flex;gap:8px;align-items:center}
+.fora{position:absolute;inset:0;background:url(fotos/maldivas.jpg) center/cover;opacity:0;z-index:1}
+.fora::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(9,15,37,.45),transparent 45%)}
+.voo{position:absolute;left:0;right:0;top:calc(33px + 110px);text-align:center;z-index:4;padding:0 var(--g);opacity:0;transform:translateY(24px);transition:opacity .8s,transform 1s cubic-bezier(.16,1,.3,1);pointer-events:none;text-shadow:0 2px 24px rgba(9,15,37,.5)}
+.voo.on{opacity:1;transform:none}
+.voo h2{font-size:clamp(32px,5vw,70px);margin:0 auto 12px;max-width:none}
+.voo p{font-size:clamp(15px,1.4vw,19px)}
+.saiu{opacity:0!important;transform:translateY(-14px);transition:opacity .4s,transform .4s}
+.abertura__topo,.pe{transition:opacity .5s,transform .5s}
+@media(max-width:820px){
+ .nav ul,.nav__zap{display:none}.nav__av{display:inline-grid;width:44px;height:44px}
+ .logo{height:34px}
+ .abertura__topo{top:calc(33px + 84px)}
+ .janelas{top:55%;gap:16px}.jan{width:30vw}.jan.meio{width:62vw}
+ .pe{grid-template-columns:1fr;text-align:center;bottom:22px;gap:12px}.pe p{display:none}.par{justify-content:center}
+}
 /* seções */
 section{padding:clamp(64px,9vw,112px) var(--g)}
 .wrap{max-width:1120px;margin:0 auto}
@@ -63,7 +83,7 @@ h2{font-size:clamp(26px,4vw,44px);margin:10px 0 14px;max-width:20ch}
 .card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
 .card::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(16,13,11,.85))}
 .card .t{position:absolute;left:20px;right:20px;bottom:18px;z-index:1}
-.card h3{font:560 22px Unbounded;letter-spacing:-.02em}
+.card h3{font:600 22px Outfit;letter-spacing:-.02em}
 .card p{font-size:14px;color:#e5ddd2;margin-top:4px}
 @media(hover:hover){.card:hover img{transform:translateX(-3%) scale(1.06)}}
 .card:active{transform:scale(.985)}
@@ -80,7 +100,7 @@ h2{font-size:clamp(26px,4vw,44px);margin:10px 0 14px;max-width:20ch}
 .bilhete{margin-top:36px;display:grid;grid-template-columns:1fr 230px;background:var(--papel);color:var(--tinta);border-radius:22px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.45)}
 .b-corpo{padding:clamp(22px,3.4vw,38px)}
 .b-cab{display:flex;justify-content:space-between;gap:12px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#7d7266;border-bottom:1px dashed #cfc5b7;padding-bottom:14px}
-.b-rota{display:flex;align-items:center;gap:14px;margin:18px 0 6px;font:560 clamp(17px,2.4vw,24px) Unbounded;letter-spacing:-.02em}
+.b-rota{display:flex;align-items:center;gap:14px;margin:18px 0 6px;font:600 clamp(17px,2.4vw,24px) Outfit;letter-spacing:-.02em}
 .b-rota i{flex:1;height:0;border-top:2px dashed var(--mar);position:relative}
 .campos{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:22px;list-style:none}
 .campos .cv{font-size:22px;margin:4px 0 6px}
@@ -123,33 +143,41 @@ footer .marca{color:var(--claro);font-size:22px}
 <div class="faixa">Prévia de proposta feita para Andrea Tribulato · não é o site oficial</div>
 
 <header class="nav" id="nav">
-  <a class="marca" href="#topo">Andrea Tribulato<small>Consultora Virtuoso</small></a>
-  <ul><li><a href="#sobre">Sobre</a></li><li><a href="#destinos">Destinos</a></li><li><a href="#hoteis">Hotéis</a></li><li><a href="#como">Como funciona</a></li></ul>
-  <a class="btn sm" href="#montar"><span>Planejar viagem</span></a>
+  <a class="marca" href="#topo" aria-label="Alleretour, início"><svg class="logo" viewBox="0 0 210 50" role="img" aria-label="alleretour Boutique de Viagens"><polygon points="14,15 40,3 40,10 22,17" fill="#f4f5f8" class="l-nav"/><polygon points="24,19 40,12 40,19 31,21" fill="#c9ccd3"/><polygon points="33,23 40,21 40,30" fill="#e63a35"/><text x="48" y="27" class="l-txt">alleretour</text><text x="49" y="42" class="l-sub">Boutique de Viagens</text></svg></a>
+  <ul><li><a href="#destinos">Destinos</a></li><li><a href="#sobre">A Andrea</a></li><li><a href="#hoteis">Hotéis</a></li><li><a href="#como">Como funciona</a></li></ul>
+  <a class="nav__zap" href="https://wa.me/554499721055?text=Ol%C3%A1%2C%20Andrea!%20Quero%20planejar%20uma%20viagem." target="_blank" rel="noopener">WhatsApp (44) 9972-1055</a>
+  <a class="btn-aviao nav__av" href="#montar" aria-label="Planejar viagem"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></a>
 </header>
 
 <main id="topo">
-<section class="hero">
-  <p class="rot">Viagens sob medida · São Paulo</p>
-  <h1>A viagem pronta, sem você montar nada</h1>
-  <p class="sub">Lua de mel, férias em família e cruzeiros planejados por quem faz isso desde 1998.</p>
-  <div class="janelas" aria-hidden="true">
-    <div class="jan"><div class="vid"><img src="fotos/capadocia.jpg" alt=""><div class="pers"></div></div></div>
-    <div class="jan meio"><div class="vid"><img src="fotos/maldivas.jpg" alt=""><div class="pers"></div></div></div>
-    <div class="jan"><div class="vid"><img src="fotos/portugal.jpg" alt=""><div class="pers"></div></div></div>
+<div class="filme" id="filme"><div class="palco">
+  <div class="fora" id="fora"></div>
+  <div class="abertura__topo" id="topoTxt">
+    <h1>Viagens sob medida</h1>
+    <p class="sub">Do roteiro ao embarque</p>
   </div>
-  <div class="ctas"><a class="btn" href="#montar"><span>Planejar minha viagem</span></a><a class="btn vaz" href="#destinos"><span>Ver destinos</span></a></div>
-</section>
+  <div class="janelas" id="janelas" aria-hidden="true">
+    <div class="jan"><div class="vid"></div><div class="pers"></div></div>
+    <div class="jan meio"><div class="vid"></div><div class="pers"></div></div>
+    <div class="jan"><div class="vid"></div><div class="pers"></div></div>
+  </div>
+  <div class="pe" id="pe">
+    <p>Voos, hotéis e passeios<br>num só plano.</p>
+    <div class="par"><a class="btn" href="#montar"><span>Montar roteiro</span></a><a class="btn-aviao" href="#montar" aria-label="Montar roteiro"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></a></div>
+    <p class="dir">Uma consultora Virtuoso<br>acompanha pelo WhatsApp.</p>
+  </div>
+  <div class="voo" id="voo"><h2>Comece pelo<br>tipo de lugar.</h2><p>Praia, montanha, cidade ou safári.<br>O destino exato a gente acha junto.</p></div>
+</div></div>
 
 <section id="sobre"><div class="wrap sobre">
   <div class="foto-a"><img src="fotos/andrea.jpg" alt="Andrea Tribulato, consultora de viagens"></div>
   <div>
     <p class="rot">Quem planeja</p>
     <h2>Andrea Tribulato</h2>
-    <p class="lead">Consultora da rede Virtuoso pela Embark Beyond Brasil. Cuida de cada detalhe para você só aproveitar.</p>
+    <p class="lead">À frente da Alleretour, boutique de viagens afiliada à Virtuoso. Cuida de cada detalhe para você só aproveitar.</p>
     <ul class="fatos">
       <li><b>Planejando viagens</b><span>desde 1998</span></li>
-      <li><b>Rede</b><span>Virtuoso · Embark Beyond</span></li>
+      <li><b>Agência</b><span>Alleretour, desde 2006 em Maringá-PR</span></li><li><b>Rede</b><span>Virtuoso by Embark Beyond</span></li>
       <li><b>Atende em</b><span>português, inglês e francês</span></li>
       <li><b>Citada pelo</b><span>Forbes Travel Guide</span></li>
     </ul>
@@ -183,7 +211,7 @@ footer .marca{color:var(--claro);font-size:22px}
       <li>Crédito para usar no hotel</li>
       <li>Check-in cedo e saída mais tarde, se possível</li>
     </ul>
-    <p class="nota">Benefícios variam por hotel.</p>
+    <p class="nota">Benefícios variam por hotel.</p><p style="margin-top:22px"><a class="btn" href="../andrea-trebulato-hospedagem/"><span>Ver a curadoria de hotéis no Brasil</span></a></p>
   </div>
 </div></section>
 
@@ -218,25 +246,38 @@ footer .marca{color:var(--claro);font-size:22px}
     <button class="chip" aria-pressed="false">Nos próximos 3 meses</button><button class="chip" aria-pressed="false">Ainda este ano</button><button class="chip" aria-pressed="false">Só sonhando por enquanto</button>
   </div>
   <p class="pedido" id="pedido" aria-live="polite">Escolha o tipo de viagem e quando.</p>
-  <a class="btn" id="enviar" href="https://www.virtuoso.com/advisor/andrtrib13854/travel" target="_blank" rel="noopener"><span>Falar com a Andrea</span></a>
-  <p class="nota">Na versão final, o botão abre o WhatsApp dela com o pedido escrito.</p>
+  <a class="btn" id="enviar" href="https://wa.me/554499721055?text=Ol%C3%A1%2C%20Andrea!%20Quero%20planejar%20uma%20viagem." target="_blank" rel="noopener"><span>Mandar no WhatsApp</span></a>
+  
 </div></section>
 </main>
 
 <footer><div class="wrap">
-  <div><div class="marca">Andrea Tribulato</div><p>Consultora de viagens · Virtuoso · Embark Beyond Brasil · São Paulo</p></div>
-  <p>Contato: [preencher WhatsApp e e-mail]<br>Fotos de destinos ilustrativas (Unsplash).</p>
+  <div><div class="marca"><svg class="logo" viewBox="0 0 210 50" role="img" aria-label="alleretour Boutique de Viagens"><polygon points="14,15 40,3 40,10 22,17" fill="#f4f5f8" class="l-nav"/><polygon points="24,19 40,12 40,19 31,21" fill="#c9ccd3"/><polygon points="33,23 40,21 40,30" fill="#e63a35"/><text x="48" y="27" class="l-txt">alleretour</text><text x="49" y="42" class="l-sub">Boutique de Viagens</text></svg></div><p>Andrea Tribulato · Consultora Virtuoso by Embark Beyond · desde 2006 em Maringá-PR</p></div>
+  <p><a href="https://wa.me/554499721055?text=Ol%C3%A1%2C%20Andrea!%20Quero%20planejar%20uma%20viagem.">WhatsApp (44) 9972-1055</a> · <a href="https://www.instagram.com/viaje.alleretour/">@viaje.alleretour</a><br>Fotos de destinos ilustrativas (Unsplash).</p>
 </div></footer>
 
 <script>
-requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelector('.janelas').classList.add('aberto')));
-setTimeout(()=>document.querySelector('.janelas').classList.add('aberto'),400);
-const nav=document.getElementById('nav');addEventListener('scroll',()=>nav.classList.toggle('sombra',scrollY>10),{passive:true});
+const nav=document.getElementById('nav'),J=document.getElementById('janelas'),F=document.getElementById('filme'),fora=document.getElementById('fora'),voo=document.getElementById('voo'),topoT=document.getElementById('topoTxt'),pe=document.getElementById('pe'),palco=document.querySelector('.palco');
+const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+setTimeout(()=>{J.classList.add('aberto');palco.style.setProperty('--brilho','.16')},250);
+let mx=0,my=0,tx=0,ty=0;
+function pano(){const r=J.getBoundingClientRect(),sc=J._s||1,W=r.width/sc,H=r.height/sc;const bw=Math.max(W*1.25,H*1.25/1.25);J.querySelectorAll('.vid').forEach(v=>{const vr=v.getBoundingClientRect();const ox=(vr.left-r.left)/sc,oy=(vr.top-r.top)/sc;v.style.backgroundSize=bw+'px auto';v.style.backgroundPosition=(-ox-(bw-W)/2+tx)+'px '+(-oy-bw*0.35+ty)+'px'})}
+addEventListener('mousemove',e=>{mx=(e.clientX/innerWidth-.5);my=(e.clientY/innerHeight-.5)},{passive:true});
+let last=0;
+function loop(){tx+=((red?0:-mx*30)-tx)*.06;ty+=((red?0:-my*18)-ty)*.06;
+ const r=F.getBoundingClientRect(),tot=F.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,-r.top/tot));
+ const meio=J.querySelector('.meio'),s=1+Math.pow(Math.max(0,(p-.08)/.5),2.2)*Math.max(innerWidth/meio.offsetWidth,innerHeight/meio.offsetHeight)*1.4;
+ J._s=s;J.style.transform='translate(-50%,-50%) scale('+Math.min(s,40)+')';
+ fora.style.opacity=Math.min(1,Math.max(0,(p-.42)/.14));
+ topoT.classList.toggle('saiu',p>.03);pe.classList.toggle('saiu',p>.03);voo.classList.toggle('on',p>.6&&p<.99);
+ const y=scrollY;nav.classList.toggle('solida',y>F.offsetHeight-innerHeight);nav.classList.toggle('some',y>last+2&&y>200);if(y<last-2)nav.classList.remove('some');last=y;
+ pano();requestAnimationFrame(loop)}
+loop();
 const esc={tipo:null,quando:null},ped=document.getElementById('pedido');
 function grupo(id,k){document.querySelectorAll('#'+id+' .chip').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#'+id+' .chip').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');esc[k]=b.textContent;fala()}))}
 function marca(id,t){document.querySelectorAll('#'+id+' .chip').forEach(x=>x.setAttribute('aria-pressed',x.textContent===t?'true':'false'))}
 function fala(){if(!esc.tipo&&!esc.quando){ped.textContent='Escolha o tipo de viagem e quando.';return}
- ped.textContent='"Oi, Andrea! Quero planejar uma viagem'+(esc.tipo?' de '+esc.tipo.toLowerCase():'')+(esc.quando?', '+esc.quando.toLowerCase():'')+'."'}
+ const m='Oi, Andrea! Quero planejar uma viagem'+(esc.tipo?' de '+esc.tipo.toLowerCase():'')+(esc.quando?', '+esc.quando.toLowerCase():'')+'.';ped.textContent='"'+m+'"';document.getElementById('enviar').href='https://wa.me/554499721055?text='+encodeURIComponent(m)}
 grupo('tipo','tipo');grupo('quando','quando');
 document.querySelectorAll('[data-escolhe]').forEach(c=>c.addEventListener('click',()=>{esc.tipo=c.dataset.escolhe;marca('tipo',esc.tipo);fala()}));
 </script>
