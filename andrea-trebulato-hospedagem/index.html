@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alleretour · Curadoria de hotéis no Brasil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="fotos/lobby.jpg">
+<style>
+:root{--night:#0e1633;--sand:#f3f2ef;--sand2:#e7e6e1;--line:#d3d2cc;--ink:#141c38;--muted:#5f6680;--paper:#f4f5f8;--accent:#e63a35;--g:clamp(16px,3vw,48px)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--sand);color:var(--ink);font:400 16px/1.6 Manrope,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+img{display:block;max-width:100%}a{color:inherit}
+.faixa{position:relative;z-index:40;background:var(--paper);color:var(--ink);font-size:12.5px;font-weight:600;text-align:center;padding:7px 12px}
+.mono{font:500 12px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase}
+.disp{font-family:Outfit,sans-serif;font-weight:800;text-transform:uppercase;line-height:.92;letter-spacing:-.01em}
+.logo{height:36px;width:auto;display:block}
+.l-txt{font:600 25px Outfit,sans-serif;letter-spacing:-.3px}.l-sub{font:600 9.5px Manrope,sans-serif;letter-spacing:.4px}
+/* nav */
+.nav{position:fixed;left:0;right:0;top:33px;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px var(--g);color:var(--paper);transition:background .3s,color .3s,top .3s,transform .45s cubic-bezier(.16,1,.3,1)}
+.nav .l-txt{fill:currentColor}.nav .l-sub{fill:currentColor;opacity:.7}.nav .l-a{fill:currentColor}
+.nav.claro{top:0;background:rgba(243,242,239,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--ink);border-bottom:1px solid var(--line)}
+.nav.some{transform:translateY(-110%)}
+.etapa b{color:var(--accent);font-weight:500}.nav.claro .etapa{opacity:0}
+.nav ul{display:flex;gap:22px;list-style:none}.nav ul a{text-decoration:none;opacity:.85}
+.reservar{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid var(--accent);text-decoration:none;font:500 12px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;transition:background .3s,color .3s}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;background:var(--accent);color:#fff;border:0;text-decoration:none;font:700 15px Manrope;cursor:pointer;transition:transform .18s,filter .3s}
+.btn:active,.reservar:active{transform:scale(.97)}
+@media(hover:hover){.reservar:hover{background:var(--accent);color:#fff}.btn:hover{filter:brightness(1.08)}.nav ul a:hover{opacity:1}}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+/* hero */
+.hero{height:450vh;position:relative;background:var(--night)}
+.tela{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;color:var(--paper)}
+.quadro{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.08);transition:opacity .9s,transform 6s linear}
+.quadro.on{opacity:1;transform:scale(1)}
+.tela::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(9,15,37,.55),transparent 22%,transparent 45%,rgba(9,15,37,.8)),linear-gradient(90deg,rgba(9,15,37,var(--esq,.25)),transparent 65%);pointer-events:none}
+.st{position:absolute;left:var(--g);right:var(--g);bottom:110px;z-index:2}
+.st .line{display:block;overflow:hidden;padding-bottom:.06em}.st .line>span{display:block;transform:translateY(110%);transition:transform .9s cubic-bezier(.16,1,.3,1)}
+.st.on .line>span{transform:none}.st.on .line:nth-child(2)>span{transition-delay:.08s}.st.on .line:nth-child(3)>span{transition-delay:.16s}
+.st p,.st .rotulo,.st .btn{opacity:0;transition:opacity .6s .3s}.st.on p,.st.on .rotulo,.st.on .btn{opacity:1}
+.st.sai .line>span{transform:translateY(-110%);transition:transform .45s cubic-bezier(.7,0,.84,0)}
+.gigante{font-size:min(14vw,200px)}
+.st h2{font-size:clamp(30px,4.6vw,72px);margin:10px 0 12px}
+.rotulo::before{content:"●";color:var(--accent);margin-right:8px}
+.st p{max-width:46ch;font-size:16px;margin-top:10px;color:#dfe3ee}
+.pe{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:0 var(--g) 18px;display:grid;grid-template-columns:1fr auto 1fr;gap:12px;color:#dfe3ee}
+.pe .fio{grid-column:1/-1;height:1px;background:rgba(244,245,248,.25);margin-bottom:12px;position:relative}
+.pe .fio i{position:absolute;left:0;top:0;bottom:0;background:var(--accent);width:0}
+.pe .cont{text-align:right}
+/* seções */
+section{padding:clamp(72px,10vw,128px) var(--g)}
+.cab{display:flex;gap:20px;align-items:baseline;margin-bottom:40px}
+.cab h2{font-size:clamp(28px,4.2vw,58px)}
+.cab .mono{color:var(--accent);flex:none}
+.dados{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line);padding:0}
+.dados div{padding:28px var(--g);border-right:1px solid var(--line)}.dados div:last-child{border-right:0}
+.dados .mono{color:var(--muted)}.dados b{display:block;font:700 clamp(22px,3vw,38px) Outfit;margin-top:6px}
+.estilos{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px)}
+.item{min-height:46vh;border-top:1px solid var(--line);padding:26px 0;opacity:.35;transition:opacity .5s}
+.item.on{opacity:1}.item .n{color:var(--muted)}.item.on .n{color:var(--accent)}
+.item h3{font:800 clamp(24px,3vw,40px)/1 Outfit;text-transform:uppercase;margin:10px 0 12px}
+.item p{max-width:42ch;color:var(--muted)}.item .mono{margin-top:12px;display:block}
+.item img{display:none}
+.fixa{position:sticky;top:110px;height:72vh;overflow:hidden}
+.fixa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .8s,transform 1.4s cubic-bezier(.16,1,.3,1)}
+.fixa img.on{opacity:1;transform:none}
+.fixa .leg{position:absolute;left:14px;bottom:14px;background:var(--sand);padding:6px 10px;z-index:2}
+.dia{background:var(--night);color:var(--paper)}
+.arco{position:relative;height:180px;margin:10px 0 30px}
+.arco svg{width:100%;height:100%;overflow:visible}
+.horas{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid rgba(244,245,248,.2)}
+.horas li{list-style:none;padding:18px 14px 0 0;opacity:.35;transition:opacity .5s}.horas li.on{opacity:1}
+.horas .mono{color:var(--accent)}.horas b{display:block;font:600 18px Outfit;margin:6px 0 4px}.horas p{font-size:14px;color:#c3c9da}
+.tabela{width:100%;border-collapse:collapse}
+.tabela td,.tabela th{text-align:left;padding:18px 12px 18px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.tabela th{font:500 12px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tabela td:first-child{font:700 18px Outfit}
+.beneficios{background:var(--sand2)}
+.linha{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:20px}
+.linha::before{content:"";position:absolute;left:0;right:12%;top:46px;height:2px;background:var(--ink);transform-origin:left;transform:scaleX(0);transition:transform 1.6s cubic-bezier(.16,1,.3,1)}
+.linha.on::before{transform:none}
+.par{padding-right:16px}.par .mono{color:var(--muted);display:block;height:28px}
+.par i{display:block;width:14px;height:14px;border-radius:50%;background:var(--sand);border:2px solid var(--ink);margin:6px 0 16px;position:relative;z-index:1}
+.par:last-child i{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 6px rgba(230,58,53,.2)}
+.par b{font:700 20px Outfit;display:block}.par p{color:var(--muted);font-size:14.5px}
+.faq{display:grid;grid-template-columns:1fr 1.4fr;gap:40px}
+details{border-top:1px solid var(--line);padding:18px 0}details:last-child{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;font:600 18px Outfit;display:flex;justify-content:space-between;gap:16px;min-height:44px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--accent);font-size:26px;transition:transform .4s}details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);margin-top:8px;max-width:56ch}
+.fecho{position:relative;background:var(--night);color:var(--paper);overflow:hidden}
+.fecho .bg{position:absolute;inset:0;background:url(fotos/rio.jpg) center/cover;opacity:.35}
+.fecho .in{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.fecho h2{font-size:clamp(28px,4.2vw,58px)}
+.form{background:rgba(14,22,51,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(244,245,248,.18);padding:26px;display:grid;gap:14px}
+.form label{display:grid;gap:6px;font:500 11.5px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#c3c9da}
+.form input{min-height:48px;padding:0 14px;background:rgba(244,245,248,.06);border:1px solid rgba(244,245,248,.25);color:var(--paper);font:500 16px Manrope}
+.form .duas{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rodape{background:var(--night);color:var(--paper);padding:30px var(--g) 26px;border-top:1px solid rgba(244,245,248,.12)}
+.rodape .disp{font-size:min(13vw,190px);line-height:.85}
+.rodape .mono{color:#a3abc2;margin-top:16px;display:block;line-height:1.8}
+.nota{font-size:12px;color:var(--muted);margin-top:14px}
+@media(max-width:820px){
+ .nav ul,.etapa{display:none}.logo{height:30px}
+ .gigante{font-size:12.4vw}.st{bottom:96px}
+ .pe .hint{display:none}.pe{grid-template-columns:1fr 1fr}
+ .dados{grid-template-columns:1fr}.dados div{border-right:0;border-bottom:1px solid var(--line)}
+ .estilos{grid-template-columns:1fr}.fixa{display:none}.item{min-height:0;opacity:1}.item img{display:block;margin-top:16px;aspect-ratio:3/2;object-fit:cover;width:100%}
+ .horas{grid-template-columns:1fr}.horas li{display:grid;grid-template-columns:70px 1fr;padding:14px 0;border-bottom:1px solid rgba(244,245,248,.12)}.horas li p{grid-column:2}
+ .linha{grid-template-columns:1fr;padding-left:28px}.linha::before{left:6px;right:auto;top:0;bottom:0;width:2px;height:auto;transform-origin:top;transform:scaleY(0)}
+ .par{position:relative;padding-bottom:20px}.par i{position:absolute;left:-28px;top:2px;margin:0}.par .mono{height:auto}
+ .faq,.fecho .in{grid-template-columns:1fr}.form .duas{grid-template-columns:1fr}
+ .tabela td,.tabela th{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="faixa">Prévia de proposta feita para Andrea Tribulato · não é o site oficial</div>
+
+<header class="nav" id="nav">
+  <a href="#topo" aria-label="Alleretour, início"><svg class="logo" viewBox="0 0 210 50" role="img" aria-label="alleretour Boutique de Viagens"><polygon class="l-a" points="14,15 40,3 40,10 22,17"/><polygon points="24,19 40,12 40,19 31,21" fill="#c9ccd3"/><polygon points="33,23 40,21 40,30" fill="#e63a35"/><text x="48" y="27" class="l-txt">alleretour</text><text x="49" y="42" class="l-sub">Boutique de Viagens</text></svg></a>
+  <span class="etapa mono" id="etapa"><b>01</b> / Chegada</span>
+  <ul class="mono"><li><a href="#estilos">Hotéis</a></li><li><a href="#dia">Um dia</a></li><li><a href="#beneficios">Benefícios</a></li><li><a href="#perguntas">Dúvidas</a></li></ul>
+  <a class="reservar" href="#reservar">Reservar</a>
+</header>
+
+<main id="topo">
+<section class="hero" id="hero" style="padding:0"><div class="tela">
+  <div class="quadro on" style="background-image:url(fotos/lobby.jpg)"></div>
+  <div class="quadro" style="background-image:url(fotos/quarto.jpg)"></div>
+  <div class="quadro" style="background-image:url(fotos/deck.jpg)"></div>
+  <div class="quadro" style="background-image:url(fotos/rio.jpg)"></div>
+  <div class="st on"><h1 class="disp gigante"><span class="line"><span>Alleretour</span></span></h1><p>Curadoria de hotéis brasileiros.<br>Escolhidos de perto, reservados com benefícios.</p></div>
+  <div class="st"><span class="rotulo mono">02 · Quarto</span><h2 class="disp"><span class="line"><span>O quarto certo</span></span><span class="line"><span>para a sua viagem.</span></span></h2></div>
+  <div class="st"><span class="rotulo mono">03 · Piscina</span><h2 class="disp"><span class="line"><span>Do café à piscina,</span></span><span class="line"><span>tudo conferido antes.</span></span></h2><p>A gente indica o hotel que combina com quem vai.</p></div>
+  <div class="st"><span class="rotulo mono">04 · Destino</span><h2 class="disp"><span class="line"><span>Do Rio ao Sul,</span></span><span class="line"><span>hotéis que conhecemos.</span></span></h2><a class="btn" href="#reservar">Pedir uma indicação</a></div>
+  <div class="pe mono"><div class="fio"><i id="fio"></i></div><span>Maringá-PR · desde 2006</span><span class="hint" id="hint">[ role para entrar ]</span><span class="cont" id="cont">01/04</span></div>
+</div></section>
+
+<div class="dados"><div><span class="mono">Desde</span><b>2006</b></div><div><span class="mono">Base</span><b>Maringá-PR</b></div><div><span class="mono">Rede</span><b>Virtuoso</b></div></div>
+
+<section id="estilos">
+  <div class="cab"><span class="mono">01</span><h2 class="disp">Quatro jeitos<br>de se hospedar.</h2></div>
+  <div class="estilos">
+    <div>
+      <article class="item on" data-i="0"><span class="mono n">01</span><h3>Pé na areia</h3><p>Pousadas e resorts de frente para o mar, do Nordeste ao litoral do Sul.</p><span class="mono">Para casal e família</span><img src="fotos/praia.jpg" alt="Praia ao entardecer" loading="lazy"></article>
+      <article class="item" data-i="1"><span class="mono n">02</span><h3>Cidade</h3><p>Hotéis clássicos no Rio e em São Paulo, perto do que você quer ver.</p><span class="mono">Fim de semana e trabalho</span><img src="fotos/rio.jpg" alt="Vista do Rio de Janeiro" loading="lazy"></article>
+      <article class="item" data-i="2"><span class="mono n">03</span><h3>Serra</h3><p>Chalés com lareira e silêncio, para quem quer desligar.</p><span class="mono">Frio de junho a agosto</span><img src="fotos/serra.jpg" alt="Chalé na mata" loading="lazy"></article>
+      <article class="item" data-i="3"><span class="mono n">04</span><h3>Resort</h3><p>Tudo num lugar só: piscina, restaurante e atividade para as crianças.</p><span class="mono">Férias escolares</span><img src="fotos/deck.jpg" alt="Deck de piscina com palmeiras" loading="lazy"></article>
+    </div>
+    <div class="fixa" aria-hidden="true">
+      <img class="on" src="fotos/praia.jpg" alt=""><img src="fotos/rio.jpg" alt=""><img src="fotos/serra.jpg" alt=""><img src="fotos/deck.jpg" alt="">
+      <span class="leg mono" id="leg">Pé na areia</span>
+    </div>
+  </div>
+  <p class="nota">Fotos ilustrativas (Unsplash). Na versão final, entram os hotéis da curadoria.</p>
+</section>
+
+<section class="dia" id="dia">
+  <div class="cab"><span class="mono">02</span><h2 class="disp">Do café ao jantar,<br>sem preocupação.</h2></div>
+  <div class="arco"><svg viewBox="0 0 1000 180" preserveAspectRatio="none"><path d="M0 170 Q500 -60 1000 170" fill="none" stroke="rgba(244,245,248,.3)" stroke-dasharray="4 8"/><path id="arcoV" d="M0 170 Q500 -60 1000 170" fill="none" stroke="#e63a35" stroke-width="2"/><circle id="sol" r="12" fill="#e63a35" style="filter:drop-shadow(0 0 12px #e63a35)"/></svg></div>
+  <ol class="horas" id="horas">
+    <li><span class="mono">07:30</span><b>Café da manhã</b><p>Incluído para dois nos hotéis Virtuoso.</p></li>
+    <li><span class="mono">10:00</span><b>Passeio</b><p>Reservado antes de você chegar.</p></li>
+    <li><span class="mono">13:30</span><b>Almoço</b><p>Mesa indicada por quem já foi.</p></li>
+    <li><span class="mono">17:00</span><b>Saída tarde</b><p>Late check-out, se o hotel puder.</p></li>
+    <li><span class="mono">20:30</span><b>Jantar</b><p>Com crédito do hotel, quando houver.</p></li>
+  </ol>
+</section>
+
+<section class="beneficios" id="beneficios">
+  <div class="cab"><span class="mono">03</span><h2 class="disp">O mesmo hotel,<br>com mais incluído.</h2></div>
+  <table class="tabela"><tr><th>Benefício</th><th>Como funciona</th></tr>
+    <tr><td>Café para dois</td><td>Todos os dias da estadia</td></tr>
+    <tr><td>Upgrade</td><td>Quando há quarto disponível</td></tr>
+    <tr><td>Crédito no hotel</td><td>Para restaurante ou spa</td></tr>
+    <tr><td>Entrada e saída</td><td>Mais cedo ou mais tarde, se possível</td></tr>
+  </table>
+  <p class="nota">Benefícios da rede Virtuoso; variam por hotel.</p>
+  <div class="cab" style="margin-top:72px"><span class="mono">04</span><h2 class="disp">Como reservar.</h2></div>
+  <div class="linha" id="linha">
+    <div class="par"><span class="mono">2 min</span><i></i><b>Você conta</b><p>Data, cidade e quem vai.</p></div>
+    <div class="par"><span class="mono">mesmo dia</span><i></i><b>A curadoria</b><p>Duas ou três opções que combinam.</p></div>
+    <div class="par"><span class="mono">você escolhe</span><i></i><b>A reserva</b><p>Com os benefícios já garantidos.</p></div>
+    <div class="par"><span class="mono">chegada</span><i></i><b>Check-in</b><p>O hotel já sabe quem você é.</p></div>
+  </div>
+</section>
+
+<section id="perguntas"><div class="faq">
+  <div class="cab" style="display:block"><span class="mono">05</span><h2 class="disp">Perguntas.</h2></div>
+  <div>
+    <details><summary>Fica mais caro reservar com vocês?</summary><p>Na maioria dos hotéis da rede, o preço é o mesmo do site do hotel, com os benefícios a mais. [confirmar com a Andrea]</p></details>
+    <details><summary>Só hotéis no Brasil?</summary><p>Esta página é dos hotéis no Brasil. Para viagem ao exterior, veja a página de viagens.</p></details>
+    <details><summary>Atendem casamento ou grupo?</summary><p>Sim. Conte o tamanho do grupo pelo WhatsApp.</p></details>
+    <details><summary>Como é o pagamento?</summary><p>[preencher com a Andrea]</p></details>
+  </div>
+</div></section>
+
+<section class="fecho" id="reservar"><div class="bg"></div><div class="in">
+  <div><h2 class="disp">Diga quando.<br>A gente acha o hotel.</h2><p style="margin-top:14px;color:#c3c9da">Resposta pelo WhatsApp (44) 9972-1055.</p></div>
+  <form class="form" id="form">
+    <div class="duas"><label>Chegada<input type="date" name="ch"></label><label>Saída<input type="date" name="sa"></label></div>
+    <label>Cidade ou região<input name="ci" placeholder="Ex.: Rio de Janeiro"></label>
+    <label>Hóspedes<input name="hs" inputmode="numeric" placeholder="2"></label>
+    <button class="btn" type="submit">Pedir indicação no WhatsApp</button>
+  </form>
+</div></section>
+</main>
+
+<footer class="rodape"><div class="disp">Alleretour</div><span class="mono">Boutique de Viagens · Maringá-PR · desde 2006 · Virtuoso by Embark Beyond<br><a href="https://wa.me/554499721055">WhatsApp (44) 9972-1055</a> · <a href="https://www.instagram.com/viaje.alleretour/">@viaje.alleretour</a> · <a href="../andrea-trebulato/">Viagens sob medida →</a></span></footer>
+
+<script>
+const H=document.getElementById('hero'),Q=[...document.querySelectorAll('.quadro')],S=[...document.querySelectorAll('.st')],nav=document.getElementById('nav'),et=document.getElementById('etapa'),ct=document.getElementById('cont'),fio=document.getElementById('fio'),hint=document.getElementById('hint');
+const nomes=['Chegada','Quarto','Piscina','Destino'];let atual=0,last=0;
+const arco=document.getElementById('arcoV'),L=arco.getTotalLength(),sol=document.getElementById('sol'),hs=[...document.querySelectorAll('#horas li')],dia=document.getElementById('dia');
+arco.style.strokeDasharray=L;
+function tick(){const y=scrollY,tot=H.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,(y-H.offsetTop)/tot));
+ const i=p<.15?0:p<.4?1:p<.66?2:3;
+ if(i!==atual){S[atual].classList.remove('on');S[atual].classList.add('sai');const o=atual;setTimeout(()=>S[o].classList.remove('sai'),500);S[i].classList.add('on');Q.forEach((q,k)=>q.classList.toggle('on',k===i));atual=i;et.innerHTML='<b>0'+(i+1)+'</b> / '+nomes[i];ct.textContent='0'+(i+1)+'/04'}
+ H.style.setProperty('--esq',i>0?.55:.25);fio.style.width=(p*100)+'%';hint.style.opacity=p>.01?0:1;
+ nav.classList.toggle('claro',y>H.offsetTop+tot);nav.classList.toggle('some',y>last+2&&y>H.offsetTop+tot+200);if(y<last-2)nav.classList.remove('some');last=y;
+ const r=dia.getBoundingClientRect(),d=Math.min(1,Math.max(0,(innerHeight*.8-r.top)/(r.height)));arco.style.strokeDashoffset=L*(1-d);const pt=arco.getPointAtLength(L*d);sol.setAttribute('cx',pt.x);sol.setAttribute('cy',pt.y);hs.forEach((h,k)=>h.classList.toggle('on',d>=k/5));
+ requestAnimationFrame(tick)}
+tick();
+const itens=[...document.querySelectorAll('.item')],imgs=[...document.querySelectorAll('.fixa img')],leg=document.getElementById('leg');
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=+e.target.dataset.i;itens.forEach((t,k)=>t.classList.toggle('on',k===i));imgs.forEach((t,k)=>t.classList.toggle('on',k===i));leg.textContent=e.target.querySelector('h3').textContent}}),{rootMargin:'-45% 0px -45% 0px'}).observe&&itens.forEach(t=>new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=+e.target.dataset.i;itens.forEach((x,k)=>x.classList.toggle('on',k===i));imgs.forEach((x,k)=>x.classList.toggle('on',k===i));leg.textContent=e.target.querySelector('h3').textContent}}),{rootMargin:'-45% 0px -45% 0px'}).observe(t));
+new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('on')),{threshold:.4}).observe(document.getElementById('linha'));
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);const m='Olá! Quero indicação de hotel'+(f.get('ci')?' em '+f.get('ci'):'')+(f.get('ch')?', de '+f.get('ch').split('-').reverse().join('/'):'')+(f.get('sa')?' a '+f.get('sa').split('-').reverse().join('/'):'')+(f.get('hs')?', para '+f.get('hs')+' pessoas':'')+'.';open('https://wa.me/554499721055?text='+encodeURIComponent(m),'_blank')});
+</script>
+</body>
+</html>
