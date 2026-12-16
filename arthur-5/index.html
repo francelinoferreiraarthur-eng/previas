@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ateliê Alba · Penteados em Maringá (modelo conceito)</title>
+<meta name="description" content="Penteado e maquiagem para noiva, formatura e madrinha em Maringá. Monte o seu dia e descubra a que horas chegar.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Marcellus&display=swap" rel="stylesheet">
+<script>
+  document.documentElement.classList.add('js');
+  if (/[?&]estatico/.test(location.search) || matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('estatico');
+  if (matchMedia('(hover: none)').matches) document.documentElement.classList.add('toque');
+  setTimeout(function(){ document.documentElement.classList.add('estatico'); }, 6000); /* rede de segurança: nada fica escondido */
+</script>
+<style>
+:root{
+  --fundo:#F7F3EF; --fundo-2:#ECE8E9; --tinta:#2E2D30; --apoio:#625B5F; --linha:rgb(46 45 48 / .14);
+  --escuro:#3A2C26; --sobre-escuro:#F5EFE8; --apoio-escuro:rgb(245 239 232 / .74); --linha-escura:rgb(245 239 232 / .2);
+  --acento:#C9A57F;
+  --f-titulo:'Marcellus', Georgia, serif; --f-texto:'Jost', system-ui, sans-serif;
+  --sai-bem:cubic-bezier(.25,1,.5,1);
+  --su:min(1px, 100vw / 1280);
+  --margem:clamp(20px,3.4vw,56px);
+  --folga:calc(136 * var(--su));
+  --s-h2:calc(56 * var(--su));
+}
+@media (max-width:760px){ :root{ --su:min(1px,100vw / 390); --margem:20px; --folga:84px; --s-h2:34px; } }
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+.estatico{scroll-behavior:auto}
+body{background:var(--fundo);color:var(--tinta);font-family:var(--f-texto);font-size:17px;line-height:1.55;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+ul{list-style:none}
+:focus-visible{outline:2px solid var(--acento);outline-offset:3px;border-radius:4px}
+.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.nw{white-space:nowrap}
+.caixa{max-width:1200px;margin:0 auto;padding:0 var(--margem)}
+.titulo{font-family:var(--f-titulo);font-weight:400;font-size:var(--s-h2);line-height:1.08;letter-spacing:-.01em}
+.titulo .ln{display:block;overflow:clip;padding-bottom:.08em;margin-bottom:-.08em}
+.titulo .ln>span{display:inline-block}
+.titulo .ln + .ln>span{color:var(--apoio)}
+.sobre-escuro .titulo .ln + .ln>span,.escuro .titulo .ln + .ln>span{color:var(--acento)}
+
+/* entradas (só com JS; ?estatico e movimento reduzido mostram tudo) */
+.js:not(.estatico) .marco .ln>span{translate:0 120%;transition:translate .95s var(--sai-bem);transition-delay:calc(var(--i,0) * .09s)}
+.js:not(.estatico) .marco .sobe{opacity:0;translate:0 22px;transition:opacity .8s var(--sai-bem),translate .9s var(--sai-bem);transition-delay:calc(.15s + var(--i,0) * .08s)}
+.js:not(.estatico) .marco.entrou .ln>span{translate:0 0}
+.js:not(.estatico) .marco.entrou .sobe{opacity:1;translate:0 0}
+
+/* botões */
+.botao{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;font-size:16px;font-weight:500;letter-spacing:.01em;position:relative;overflow:hidden;isolation:isolate;transition:color .35s var(--sai-bem),scale .2s var(--sai-bem)}
+.botao::before{content:'';position:absolute;inset:0;z-index:-1;background:var(--acento);translate:0 101%;transition:translate .45s var(--sai-bem)}
+.botao--cheio{background:var(--tinta);color:var(--fundo)}
+.botao--claro{background:var(--sobre-escuro);color:var(--tinta)}
+.botao--contorno{box-shadow:inset 0 0 0 1.5px currentColor}
+:where(html:not(.toque)) .botao:hover::before{translate:0 0}
+:where(html:not(.toque)) .botao--cheio:hover,:where(html:not(.toque)) .botao--claro:hover{color:var(--tinta)}
+.botao:active{scale:.97}
+.botao svg{width:18px;height:18px;flex:none}
+
+/* faixa e topo */
+.faixa{background:var(--tinta);color:var(--fundo);font-size:13px;text-align:center;padding:8px 16px;padding-top:max(8px,env(safe-area-inset-top));line-height:1.4}
+.topo{position:sticky;top:0;z-index:20;background:rgb(247 243 239 / .96);transition:box-shadow .3s}
+.topo.sombra{box-shadow:0 6px 24px rgb(46 45 48 / .08)}
+.topo__in{display:flex;align-items:center;justify-content:space-between;gap:20px;height:64px;max-width:1320px;margin:0 auto;padding:0 var(--margem)}
+.topo__marca{font-family:var(--f-titulo);font-size:26px;letter-spacing:.04em;min-height:44px;display:flex;align-items:center}
+.topo__links{display:flex;gap:28px;font-size:15px}
+.topo__links a{position:relative;padding:10px 0}
+.topo__links a::after{content:'';position:absolute;left:0;right:0;bottom:4px;height:1.5px;background:currentColor;scale:0 1;transform-origin:right;transition:scale .4s var(--sai-bem)}
+:where(html:not(.toque)) .topo__links a:hover::after{scale:1 1;transform-origin:left}
+.topo .botao{min-height:44px;padding:0 18px;font-size:15px}
+@media (max-width:860px){.topo__links{display:none}}
+@media (max-width:380px){.topo .botao span{display:none}.topo .botao{width:44px;padding:0}}
+
+/* hero (Shade: retrato em tela cheia, nome no meio, frase no pé) */
+.hero{position:relative;height:min(calc(100svh - 96px),980px);min-height:560px;overflow:clip;background:var(--escuro);color:#F8F2EB}
+.hero__foto{position:absolute;inset:0;will-change:transform}
+.hero__foto img{width:100%;height:100%;object-fit:cover;object-position:50% 38%}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgb(30 22 18 / .18),rgb(30 22 18 / .05) 35%,rgb(30 22 18 / .55));pointer-events:none}
+.hero__miolo{position:absolute;z-index:1;left:0;right:0;top:30%;display:flex;flex-direction:column;align-items:center;text-align:center;will-change:transform}
+.hero__logo{font-family:var(--f-titulo);font-weight:400;font-size:clamp(96px,17vw,250px);line-height:.9;letter-spacing:.02em;text-shadow:0 2px 40px rgb(30 22 18 / .25)}
+.hero__tipo{margin-top:18px;font-size:14px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;text-shadow:0 1px 12px rgb(20 14 10 / .7),0 0 2px rgb(20 14 10 / .5)}
+.hero__pe{position:absolute;z-index:1;left:0;right:0;bottom:calc(36px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center;padding:0 20px}
+.hero__frase{text-shadow:0 1px 14px rgb(20 14 10 / .6);font-family:var(--f-titulo);font-size:clamp(22px,2.2vw,30px);line-height:1.25;max-width:24em}
+.js:not(.estatico) .hero__logo,.js:not(.estatico) .hero__tipo,.js:not(.estatico) .hero__pe>*{opacity:0;translate:0 18px;transition:opacity .9s var(--sai-bem),translate 1s var(--sai-bem)}
+.js:not(.estatico) .hero.montado .hero__logo,.js:not(.estatico) .hero.montado .hero__tipo,.js:not(.estatico) .hero.montado .hero__pe>*{opacity:1;translate:0 0}
+.hero.montado .hero__tipo{transition-delay:.35s}.hero.montado .hero__frase{transition-delay:.55s}.hero.montado .hero__pe .botao{transition-delay:.7s}
+@media (max-width:760px){
+  .hero{height:min(calc(100svh - 100px),760px);min-height:520px}
+  .hero__foto img{object-position:50% 40%}
+  .hero__miolo{top:22%}
+  .hero__tipo{font-size:12px;letter-spacing:.2em}
+  .hero__frase{font-size:21px}
+}
+
+/* monte seu dia */
+.dia{padding:var(--folga) 0}
+.dia__grade{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:calc(64 * var(--su));align-items:start}
+.dia__cabeca p{margin-top:16px;color:var(--apoio);max-width:30em}
+.dia__form{margin-top:36px;display:grid;gap:28px}
+.campo__nome{display:block;font-size:15px;font-weight:500;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;cursor:pointer;margin:0}
+.chip span{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:999px;background:var(--fundo-2);font-size:16px;transition:background-color .25s,color .25s,scale .2s var(--sai-bem)}
+.chip input:checked + span{background:var(--tinta);color:var(--fundo)}
+.chip input:focus-visible + span{outline:2px solid var(--acento);outline-offset:3px}
+:where(html:not(.toque)) .chip:hover input:not(:checked) + span{background:#E2DCDB}
+.chip:active span{scale:.96}
+.chip small{font-size:13px;opacity:.75}
+.dupla{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.entrada{width:100%;min-height:50px;padding:0 14px;border-radius:12px;border:1.5px solid var(--linha);background:#fff;font-size:16px;appearance:none;-webkit-appearance:none}
+select.entrada{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232E2D30' stroke-width='1.5'/%3E%3C/svg%3E") right 14px center / 12px no-repeat;padding-right:36px}
+.entrada:focus{outline:2px solid var(--acento);outline-offset:1px}
+
+.ficha{position:sticky;top:88px;background:var(--escuro);color:var(--sobre-escuro);border-radius:20px;padding:clamp(24px,3vw,40px);overflow:hidden}
+.ficha__rotulo{font-size:15px;color:var(--apoio-escuro)}
+.ficha__hora{font-family:var(--f-titulo);font-size:clamp(64px,8vw,104px);line-height:1;margin-top:6px;letter-spacing:-.01em;transition:opacity .25s}
+.ficha__data{margin-top:8px;color:var(--apoio-escuro)}
+.roteiro{margin-top:26px;border-top:1px solid var(--linha-escura)}
+.roteiro li{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--linha-escura);font-size:16px}
+.roteiro li b{font-weight:500;font-variant-numeric:tabular-nums}
+.roteiro li i{font-style:normal;color:var(--apoio-escuro);font-size:14px;white-space:nowrap}
+.roteiro li.fim{color:var(--acento)}
+.ficha__valor{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:20px}
+.ficha__valor strong{font-family:var(--f-titulo);font-weight:400;font-size:30px}
+.ficha__aviso{margin-top:6px;font-size:13px;color:var(--apoio-escuro)}
+.ficha__alerta{margin-top:14px;font-size:14px;color:var(--acento)}
+.ficha .botao{width:100%;margin-top:22px;white-space:normal;text-align:center;padding:10px 20px}
+.ficha.mudou .ficha__hora{animation:pisca .5s var(--sai-bem)}
+@keyframes pisca{from{opacity:.25;translate:0 6px}to{opacity:1;translate:0 0}}
+@media (max-width:860px){
+  .dia__grade{grid-template-columns:1fr;gap:32px}
+  .ficha{position:relative;top:0}
+  .roteiro li{grid-template-columns:56px 1fr auto}
+}
+
+/* preços por ocasião (Shade: três colunas desencontradas no café) */
+.escuro{background:var(--escuro);color:var(--sobre-escuro)}
+.servicos{padding:var(--folga) 0}
+.servicos__titulo{text-align:center}
+.servicos__colunas{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(56 * var(--su));align-items:start;max-width:1040px;margin:calc(52 * var(--su)) auto 0}
+.servico{margin-top:calc(var(--desce) * 42 * var(--su))}
+.servico__foto{position:relative;aspect-ratio:5/6;overflow:hidden;border-radius:6px;background:#4a3830}
+.servico__foto img{position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover;will-change:transform}
+.servico__nome{position:relative;z-index:1;margin:calc(-30 * var(--su)) 0 0 calc(-6 * var(--su));font-family:var(--f-titulo);font-weight:400;font-size:calc(44 * var(--su));line-height:1}
+.precos{margin-top:calc(24 * var(--su))}
+.precos li{position:relative;display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:13px 0;border-top:1px solid var(--linha-escura);font-size:16px}
+.precos li::before{content:'';position:absolute;left:0;top:-1px;width:100%;height:1px;background:var(--acento);scale:0 1;transform-origin:left;transition:scale .5s var(--sai-bem)}
+.precos b{font-weight:400;color:var(--apoio-escuro);white-space:nowrap;transition:translate .4s var(--sai-bem),color .3s}
+.precos b small{font-size:13px}
+:where(html:not(.toque)) .precos li:hover::before{scale:1 1}
+:where(html:not(.toque)) .precos li:hover b{translate:-4px 0;color:var(--sobre-escuro)}
+.servicos__nota{text-align:center;margin-top:48px;font-size:14px;color:var(--apoio-escuro)}
+@media (max-width:760px){
+  .servicos__colunas{grid-template-columns:1fr;gap:40px;margin-top:36px}
+  .servico{margin-top:0;display:grid;grid-template-columns:112px 1fr;column-gap:18px;align-items:end}
+  .servico:nth-child(2){grid-template-columns:1fr 112px}
+  .servico:nth-child(2) .servico__foto{grid-column:2;grid-row:1}
+  .servico:nth-child(2) .servico__nome{grid-column:1;grid-row:1;text-align:right}
+  .servico__foto{aspect-ratio:3/4;border-radius:8px}
+  .servico__nome{font-size:34px;margin:0 0 6px}
+  .servico .precos{grid-column:1/-1;margin-top:14px}
+  .precos li{font-size:15px;padding:12px 0}
+}
+
+/* antes e depois (Shade: cartão com a alça arrastável) */
+.cor{padding:var(--folga) var(--margem) 0}
+.cor__cartao{display:grid;grid-template-columns:55fr 45fr;max-width:1320px;margin:0 auto;min-height:min(86svh,760px);border-radius:20px;overflow:hidden;background:var(--fundo-2)}
+.cor__texto{display:flex;flex-direction:column;justify-content:center;padding:calc(64 * var(--su)) calc(72 * var(--su))}
+.cor__texto p{margin-top:20px;color:var(--apoio);max-width:28em}
+.cor__lista{margin-top:28px;border-top:1px solid var(--linha);max-width:30em}
+.cor__lista li{padding:12px 0;border-bottom:1px solid var(--linha);font-size:16px}
+.cor__texto .botao{margin-top:32px;align-self:flex-start}
+.cor__foto{position:relative;display:flex;flex-direction:column;padding:14px 14px 14px 0}
+.cor__abas{position:absolute;z-index:2;top:30px;left:16px;right:30px;display:flex;flex-wrap:wrap;gap:6px}
+.cor__aba{position:relative;height:36px;padding:0 15px;border-radius:999px;background:rgb(30 22 18 / .5);color:#F5EFE8;font-size:14px;font-weight:500;transition:background-color .3s,color .3s,scale .2s var(--sai-bem)}
+.cor__aba::after{content:'';position:absolute;inset:-5px -2px}
+.cor__aba[aria-selected=true]{background:#F5EFE8;color:var(--tinta)}
+:where(html:not(.toque)) .cor__aba[aria-selected=false]:hover{background:rgb(30 22 18 / .8)}
+.cor__aba:active{scale:.96}
+.ad{position:relative;flex:1;min-height:440px;border-radius:14px;overflow:hidden;background:#3a2c26;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize}
+.ad img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;transition:opacity .3s}
+.ad__antes{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.ad.anima .ad__antes{transition:clip-path .5s var(--sai-bem)}
+.ad.anima .ad__alca{transition:left .5s var(--sai-bem)}
+.ad.trocando img{opacity:0}
+.ad__alca{position:absolute;top:0;bottom:0;left:var(--pos);width:44px;margin-left:-22px;display:grid;place-items:center;outline:none}
+.ad__fio{position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:#F5EFE8}
+.ad__pilula{position:relative;display:flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:999px;background:#F5EFE8;color:var(--tinta);font-size:13px;font-weight:500;white-space:nowrap;transition:scale .3s var(--sai-bem)}
+.ad__pilula i{width:1px;height:14px;background:var(--linha)}
+.ad__pilula b{font-weight:500}
+:where(html:not(.toque)) .ad:hover .ad__pilula,.ad.arrastando .ad__pilula{scale:1.06}
+.ad__alca:focus-visible .ad__pilula{outline:2px solid var(--acento);outline-offset:3px}
+@media (max-width:860px){
+  .cor{padding:var(--folga) 12px 0}
+  .cor__cartao{grid-template-columns:1fr;min-height:0}
+  .cor__foto{order:-1;padding:10px 10px 0}
+  .ad{aspect-ratio:4/5;min-height:0;flex:none}
+  .cor__abas{top:20px;left:20px;right:20px}
+  .cor__texto{padding:32px 18px 36px}
+  .cor__texto .botao{align-self:stretch}
+}
+
+/* portfólio (Shade: trio de fotos de tamanhos diferentes) */
+.trabalhos{padding:var(--folga) 0 0}
+.trabalhos__cabeca{text-align:center}
+.trio{display:grid;grid-template-columns:.72fr 1fr .85fr;gap:calc(40 * var(--su));align-items:end;max-width:960px;margin:calc(52 * var(--su)) auto 0}
+.trio figure{display:flex;flex-direction:column;gap:10px}
+.trio figcaption{font-size:14px;color:var(--apoio);font-weight:500}
+.trio__moldura{position:relative;overflow:hidden;border-radius:10px;background:var(--fundo-2)}
+.trio__moldura img{position:absolute;left:0;top:-6%;width:100%;height:112%;object-fit:cover;will-change:transform}
+.trio__a .trio__moldura{aspect-ratio:4/5}
+.trio__b .trio__moldura{aspect-ratio:2/3}
+.trio__c{display:flex;flex-direction:column;gap:calc(28 * var(--su))}
+.trio__c .trio__moldura{aspect-ratio:4/5;width:80%}
+.trio__texto{font-family:var(--f-titulo);font-size:21px;line-height:1.35;max-width:15em}
+@media (max-width:760px){
+  .trio{grid-template-columns:1fr 1fr;gap:14px;margin-top:32px;align-items:start}
+  .trio__c{gap:14px}
+  .trio__c .trio__moldura{width:100%}
+  .trio__b{grid-column:1/-1;grid-row:2;width:84%;margin:14px auto 0}
+  .trio__texto{font-size:18px}
+  .trio figcaption{font-size:13px}
+}
+
+/* avaliações do Google (lugar reservado) */
+.google{padding:var(--folga) 0 0}
+.google__caixa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center;border-radius:20px;background:var(--fundo-2);padding:clamp(28px,4vw,56px)}
+.google__vaga{display:grid;gap:12px}
+.google__vaga div{display:flex;align-items:center;gap:14px;background:#fff;border-radius:14px;padding:16px 18px;color:var(--apoio);font-size:15px}
+.google__vaga div::before{content:'';flex:none;width:40px;height:40px;border-radius:50%;background:var(--fundo-2)}
+.google__vaga span{display:block;height:10px;border-radius:5px;background:var(--fundo-2);flex:1}
+.google p{margin-top:16px;color:var(--apoio);max-width:30em}
+@media (max-width:760px){.google__caixa{grid-template-columns:1fr;gap:24px}}
+
+/* onde + dúvidas */
+.onde{padding:var(--folga) 0 0}
+.onde__grade{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:calc(64 * var(--su));align-items:start}
+.onde__foto{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:14px}
+.onde__foto img{position:absolute;left:0;top:-6%;width:100%;height:112%;object-fit:cover;will-change:transform}
+.onde__info{margin-top:24px;display:grid;gap:6px;font-size:17px}
+.onde__info .botao{margin-top:18px;justify-self:start}
+.duvidas{margin-top:28px;border-top:1px solid var(--linha)}
+.duvidas details{border-bottom:1px solid var(--linha)}
+.duvidas summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:60px;padding:12px 0;font-size:18px}
+.duvidas summary::-webkit-details-marker{display:none}
+.duvidas summary::after{content:'+';font-size:26px;line-height:1;color:var(--apoio);transition:rotate .3s var(--sai-bem)}
+.duvidas details[open] summary::after{rotate:45deg}
+.duvidas details p{padding:0 0 18px;color:var(--apoio);max-width:34em}
+@media (max-width:760px){.onde__grade{grid-template-columns:1fr;gap:36px}.onde__foto{aspect-ratio:4/3}.onde__info .botao{justify-self:stretch}}
+
+/* rodapé (Shade: cartão café com o nome de borda a borda) */
+.rodape{padding:var(--folga) 12px 12px}
+.rodape__cartao{display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:var(--escuro);color:var(--sobre-escuro);padding:clamp(36px,5vw,72px) var(--margem) 22px}
+.rodape__colunas{display:grid;grid-template-columns:minmax(0,1fr) repeat(2,minmax(0,240px));gap:40px}
+.rodape__chamada{display:flex;flex-direction:column;align-items:flex-start;gap:24px}
+.rodape__frase{font-family:var(--f-titulo);font-size:clamp(28px,2.6vw,38px);line-height:1.15}
+.rodape__frase span{color:var(--acento)}
+.rodape__col{display:flex;flex-direction:column;align-items:flex-start;gap:6px;font-size:15px}
+.rodape__col h3{font-weight:500;font-size:15px;color:var(--apoio-escuro);margin-bottom:6px}
+.rodape__col a{min-height:40px;display:inline-flex;align-items:center}
+.rodape__marca{margin-top:56px;font-family:var(--f-titulo);font-size:clamp(120px,31vw,460px);line-height:.8;letter-spacing:.02em;text-align:center;color:var(--sobre-escuro);opacity:.92}
+.rodape__pe{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;padding-top:18px;margin-top:24px;border-top:1px solid var(--linha-escura);font-size:13px;color:var(--apoio-escuro)}
+@media (max-width:760px){
+  .rodape{padding:var(--folga) 8px 8px}
+  .rodape__colunas{grid-template-columns:1fr 1fr;gap:28px 20px}
+  .rodape__chamada{grid-column:1/-1}
+  .rodape__chamada .botao{width:100%}
+  .rodape__frase{font-size:28px}
+  .rodape__marca{margin-top:40px}
+}
+@media (max-width:1000px){.rodape__colunas{grid-template-columns:1fr 1fr}.rodape__chamada{grid-column:1/-1}}
+@media (max-width:400px){:root{--s-h2:29px}.hero__tipo{letter-spacing:.14em}}
+</style>
+</head>
+<body>
+
+<p class="faixa">Modelo conceito · Franci Stat · marca, fotos e preços ilustrativos</p>
+
+<header class="topo" data-topo>
+  <div class="topo__in">
+    <a class="topo__marca" href="#inicio">Alba</a>
+    <nav class="topo__links" aria-label="Principal">
+      <a href="#dia">Monte seu dia</a>
+      <a href="#precos">Preços</a>
+      <a href="#portfolio">Penteados</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+    <a class="botao botao--cheio" data-wa href="#" target="_blank" rel="noopener" aria-label="Pedir horário no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span>Pedir horário no WhatsApp</span></a>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="inicio" data-hero>
+  <div class="hero__foto" data-foto>
+    <img src="fotos/hero.jpg" width="1800" height="2400" alt="Coque baixo e solto com pequenas flores brancas presas no cabelo loiro" fetchpriority="high">
+  </div>
+  <div class="hero__miolo" data-nome>
+    <h1 class="hero__logo">Alba</h1>
+    <p class="hero__tipo">( Ateliê de penteados · Maringá )</p>
+  </div>
+  <div class="hero__pe">
+    <p class="hero__frase">Penteado e maquiagem para o seu dia, com a hora certa de chegar.</p>
+    <a class="botao botao--claro" href="#dia">Montar meu dia</a>
+  </div>
+</section>
+
+<section class="dia" id="dia" aria-labelledby="dia-titulo">
+  <div class="caixa dia__grade">
+    <div>
+      <div class="dia__cabeca marco">
+        <h2 class="titulo" id="dia-titulo"><span class="ln"><span>Monte seu dia</span></span></h2>
+        <p class="sobe">Diga a ocasião e a hora em que precisa estar pronta. O site calcula a que horas chegar.</p>
+      </div>
+      <form class="dia__form" data-dia onsubmit="return false">
+        <fieldset style="border:0">
+          <legend class="campo__nome">Ocasião</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="ocasiao" value="noiva" checked><span>Noiva</span></label>
+            <label class="chip"><input type="radio" name="ocasiao" value="formatura"><span>Formatura</span></label>
+            <label class="chip"><input type="radio" name="ocasiao" value="madrinha"><span>Madrinha</span></label>
+            <label class="chip"><input type="radio" name="ocasiao" value="dia"><span>Dia a dia</span></label>
+          </div>
+        </fieldset>
+        <fieldset style="border:0">
+          <legend class="campo__nome">Serviços</legend>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" name="servico" value="penteado" checked><span>Penteado</span></label>
+            <label class="chip"><input type="checkbox" name="servico" value="maquiagem" checked><span>Maquiagem</span></label>
+            <label class="chip"><input type="checkbox" name="servico" value="escova"><span>Escova</span></label>
+            <label class="chip"><input type="checkbox" name="servico" value="babyliss"><span>Babyliss</span></label>
+          </div>
+        </fieldset>
+        <div class="dupla">
+          <label><span class="campo__nome">Data</span><input class="entrada" type="date" name="data" required></label>
+          <label><span class="campo__nome">Pronta às</span><select class="entrada" name="pronta"></select></label>
+        </div>
+      </form>
+    </div>
+
+    <aside class="ficha" aria-live="polite" data-ficha>
+      <p class="ficha__rotulo">Chegue ao salão às</p>
+      <p class="ficha__hora" data-chegada>12h15</p>
+      <p class="ficha__data" data-quando>sábado</p>
+      <ol class="roteiro" data-roteiro></ol>
+      <div class="ficha__valor"><span>Valor estimado</span><strong data-valor>R$ 800</strong></div>
+      <p class="ficha__aviso">Preços ilustrativos. O salão confirma o horário pelo WhatsApp.</p>
+      <p class="ficha__alerta" data-alerta hidden></p>
+      <a class="botao botao--claro" data-wa-dia href="#" target="_blank" rel="noopener">Pedir este horário no WhatsApp</a>
+    </aside>
+  </div>
+</section>
+
+<section class="servicos escuro" id="precos" aria-labelledby="precos-titulo">
+  <div class="caixa">
+    <h2 class="titulo servicos__titulo marco" id="precos-titulo">
+      <span class="ln" style="--i:0"><span>Penteado por ocasião,</span></span>
+      <span class="ln" style="--i:1"><span>com preço na mesa</span></span>
+    </h2>
+    <div class="servicos__colunas">
+      <article class="servico marco" style="--desce:0">
+        <figure class="servico__foto"><img data-paralaxe="0.06" src="fotos/noiva.jpg" width="1200" height="1800" alt="Trança embutida com flores e véu" loading="lazy" decoding="async"></figure>
+        <h3 class="servico__nome">Noiva</h3>
+        <ul class="precos sobe">
+          <li><span>Penteado</span><b><small>a partir de</small> R$ 450</b></li>
+          <li><span>Maquiagem</span><b>R$ 350</b></li>
+          <li><span>Prévia do penteado</span><b>R$ 180</b></li>
+        </ul>
+      </article>
+      <article class="servico marco" style="--desce:1">
+        <figure class="servico__foto"><img data-paralaxe="0.1" src="fotos/formatura.jpg" width="1200" height="1500" alt="Penteado alto e volumoso com colar brilhante" loading="lazy" decoding="async"></figure>
+        <h3 class="servico__nome">Formatura</h3>
+        <ul class="precos sobe">
+          <li><span>Penteado</span><b><small>a partir de</small> R$ 220</b></li>
+          <li><span>Maquiagem</span><b>R$ 180</b></li>
+          <li><span>Babyliss</span><b>R$ 90</b></li>
+        </ul>
+      </article>
+      <article class="servico marco" style="--desce:2">
+        <figure class="servico__foto"><img data-paralaxe="0.14" src="fotos/madrinha.jpg" width="1200" height="1500" alt="Semipreso com ondas e flores miúdas" loading="lazy" decoding="async"></figure>
+        <h3 class="servico__nome">Madrinha</h3>
+        <ul class="precos sobe">
+          <li><span>Penteado</span><b><small>a partir de</small> R$ 180</b></li>
+          <li><span>Maquiagem</span><b>R$ 160</b></li>
+          <li><span>Escova</span><b>R$ 70</b></li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="cor" aria-labelledby="ad-titulo">
+  <div class="cor__cartao">
+    <div class="cor__texto marco">
+      <h2 class="titulo" id="ad-titulo">
+        <span class="ln" style="--i:0"><span>Do primeiro grampo</span></span>
+        <span class="ln" style="--i:1"><span>à foto da festa</span></span>
+      </h2>
+      <p class="sobe" style="--i:1">Arraste a linha e veja o começo e o fim do atendimento.</p>
+      <ul class="cor__lista sobe" style="--i:2">
+        <li>Prévia do penteado com o seu acessório</li>
+        <li>Fixação para a festa inteira</li>
+        <li>Noivas também em casa ou no hotel</li>
+      </ul>
+      <a class="botao botao--cheio sobe" style="--i:3" href="#dia">Montar meu dia</a>
+    </div>
+    <div class="cor__foto" data-antes-depois>
+      <div class="cor__abas" role="tablist" aria-label="Ocasiões">
+        <button class="cor__aba" role="tab" aria-selected="true" data-par="noiva">Noiva</button>
+        <button class="cor__aba" role="tab" aria-selected="false" data-par="formatura" tabindex="-1">Formatura</button>
+        <button class="cor__aba" role="tab" aria-selected="false" data-par="madrinha" tabindex="-1">Madrinha</button>
+      </div>
+      <div class="ad" data-ad style="--pos:50%">
+        <img src="fotos/ad-noiva-depois.jpg" alt="Pronta: noiva com coque baixo e flores" width="1200" height="1800" loading="lazy" decoding="async" data-depois>
+        <div class="ad__antes"><img src="fotos/ad-noiva-antes.jpg" alt="Começo: noiva se arrumando para o casamento" width="1200" height="1800" loading="lazy" decoding="async" data-antes></div>
+        <div class="ad__alca" role="slider" tabindex="0" aria-label="Comparar começo e fim" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" data-alca>
+          <span class="ad__fio" aria-hidden="true"></span>
+          <span class="ad__pilula" aria-hidden="true"><b>Começo</b><i></i><b>Pronta</b></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="trabalhos" id="portfolio" aria-labelledby="portfolio-titulo">
+  <div class="caixa">
+    <div class="trabalhos__cabeca marco">
+      <h2 class="titulo" id="portfolio-titulo">
+        <span class="ln" style="--i:0"><span>Penteados da semana,</span></span>
+        <span class="ln" style="--i:1"><span>para salvar e mostrar</span></span>
+      </h2>
+    </div>
+    <div class="trio">
+      <figure class="trio__a marco">
+        <div class="trio__moldura"><img data-paralaxe="0.05" src="fotos/coque-flores.jpg" width="1200" height="1798" alt="Coque baixo com flores secas presas na lateral" loading="lazy" decoding="async"></div>
+        <figcaption class="sobe">Coque com flores secas · 1 h 30</figcaption>
+      </figure>
+      <figure class="trio__b marco">
+        <div class="trio__moldura"><img data-paralaxe="0.08" src="fotos/coque-pente.jpg" width="1400" height="933" alt="Coque baixo e liso com pente de cristal" loading="lazy" decoding="async"></div>
+        <figcaption class="sobe">Coque liso com pente de cristal · 1 h 40</figcaption>
+      </figure>
+      <div class="trio__c marco">
+        <p class="trio__texto sobe">Gostou de um? Mande o print no WhatsApp e a gente faz no seu cabelo.</p>
+        <figure>
+          <div class="trio__moldura"><img data-paralaxe="0.05" src="fotos/semipreso.jpg" width="1200" height="1800" alt="Semipreso com ondas e grampo de pérolas" loading="lazy" decoding="async"></div>
+          <figcaption class="sobe">Semipreso com ondas · 1 h 10</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="google" aria-labelledby="google-titulo">
+  <div class="caixa">
+    <div class="google__caixa marco">
+      <div>
+        <h2 class="titulo" id="google-titulo"><span class="ln"><span>O que dizem no Google</span></span></h2>
+        <p class="sobe">Aqui entram as avaliações reais do salão, com a nota e o nome de quem escreveu. Atualiza sozinho.</p>
+      </div>
+      <div class="google__vaga sobe" aria-hidden="true">
+        <div><span></span></div><div><span></span></div><div><span></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="onde" id="duvidas" aria-labelledby="onde-titulo">
+  <div class="caixa onde__grade">
+    <div class="marco">
+      <figure class="onde__foto"><img data-paralaxe="0.06" src="fotos/salao.jpg" width="900" height="1600" alt="Salão claro com cadeiras e espelhos em arco" loading="lazy" decoding="async"></figure>
+      <div class="onde__info sobe">
+        <h2 class="titulo" id="onde-titulo" style="font-size:calc(var(--s-h2) * .7)">Onde estamos</h2>
+        <p>Av. Exemplo, 000 · Maringá</p>
+        <p>Terça a sábado, das 8h às 19h</p>
+        <a class="botao botao--cheio" data-wa href="#" target="_blank" rel="noopener">Pedir horário no WhatsApp</a>
+      </div>
+    </div>
+    <div class="marco">
+      <h2 class="titulo"><span class="ln"><span>Dúvidas</span></span></h2>
+      <div class="duvidas sobe">
+        <details><summary>Com quanto tempo eu marco?</summary><p>Noivas, de 3 a 6 meses antes. Formatura e madrinha, umas 3 semanas, porque sábado lota.</p></details>
+        <details><summary>Preciso fazer prévia?</summary><p>Para noiva, sim. Testamos o penteado com o seu acessório e ajustamos antes do grande dia.</p></details>
+        <details><summary>Venho de cabelo lavado?</summary><p>Lave na noite anterior e venha com ele seco, sem creme nem óleo.</p></details>
+        <details><summary>Vocês vão até a minha casa?</summary><p>Para noivas, sim. A taxa de deslocamento é combinada pelo WhatsApp.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="rodape">
+  <div class="rodape__cartao">
+    <div class="rodape__colunas">
+      <div class="rodape__chamada">
+        <p class="rodape__frase">Seu penteado pronto,<br><span>na hora certa.</span></p>
+        <a class="botao botao--claro" data-wa href="#" target="_blank" rel="noopener">Pedir horário no WhatsApp</a>
+      </div>
+      <nav class="rodape__col" aria-label="Rodapé">
+        <h3>Navegar</h3>
+        <a href="#dia">Monte seu dia</a>
+        <a href="#precos">Preços</a>
+        <a href="#portfolio">Penteados</a>
+      </nav>
+      <div class="rodape__col">
+        <h3>Horário</h3>
+        <p>Ter a sáb · <span class="nw">8h às 19h</span></p>
+        <p>Dom e seg · com hora marcada</p>
+      </div>
+    </div>
+    <p class="rodape__marca" aria-hidden="true">Alba</p>
+    <div class="rodape__pe">
+      <p>Ateliê Alba é uma marca fictícia · Fotos ilustrativas (Unsplash)</p>
+      <a href="#inicio">Voltar ao topo ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var html = document.documentElement, estatico = html.classList.contains('estatico');
+
+  /* WhatsApp geral */
+  var msgGeral = 'Olá! Vi o site do Ateliê Alba e quero pedir um horário.';
+  document.querySelectorAll('[data-wa]').forEach(function(a){ a.href = 'https://wa.me/?text=' + encodeURIComponent(msgGeral); });
+
+  /* topo com sombra */
+  var topo = document.querySelector('[data-topo]');
+  addEventListener('scroll', function(){ topo.classList.toggle('sombra', scrollY > 10); }, {passive:true});
+
+  /* hero entra */
+  var hero = document.querySelector('[data-hero]');
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ hero.classList.add('montado'); }); });
+
+  /* entradas */
+  var marcos = document.querySelectorAll('.marco');
+  if (estatico || !('IntersectionObserver' in window)) marcos.forEach(function(m){ m.classList.add('entrou'); });
+  else {
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('entrou'); io.unobserve(e.target); } }); }, {rootMargin:'0px 0px -10% 0px'});
+    marcos.forEach(function(m){ io.observe(m); });
+    document.addEventListener('focusin', function(e){ var m = e.target.closest('.marco'); if (m) m.classList.add('entrou'); });
+  }
+
+  /* paralaxe das fotos + saída do hero (só transform) */
+  if (!estatico){
+    var par = [].map.call(document.querySelectorAll('[data-paralaxe]'), function(el){ return {el:el, f:parseFloat(el.dataset.paralaxe)}; });
+    var foto = hero.querySelector('[data-foto]'), nome = hero.querySelector('[data-nome]'), pedido = false;
+    function quadro(){
+      pedido = false; var h = innerHeight, y = scrollY;
+      if (y < h * 1.2){ foto.style.transform = 'translate3d(0,' + (y * .12).toFixed(1) + 'px,0)'; nome.style.transform = 'translate3d(0,' + (-y * .08).toFixed(1) + 'px,0)'; }
+      par.forEach(function(o){
+        var r = o.el.parentElement.getBoundingClientRect(); if (r.bottom < -100 || r.top > h + 100) return;
+        if (o.sobra == null) o.sobra = Math.max(0, (o.el.offsetHeight - r.height) / 2 / o.el.offsetHeight * 100 - .4);
+        var c = (r.top + r.height / 2 - h / 2) / h, d = Math.max(-o.sobra, Math.min(o.sobra, -c * o.f * 100));
+        o.el.style.transform = 'translate3d(0,' + d.toFixed(2) + '%,0)';
+      });
+    }
+    addEventListener('scroll', function(){ if (!pedido){ pedido = true; requestAnimationFrame(quadro); } }, {passive:true});
+    addEventListener('resize', function(){ par.forEach(function(o){ o.sobra = null; }); quadro(); });
+    quadro();
+  }
+
+  /* antes e depois (Shade) */
+  (function(){
+    var raiz = document.querySelector('[data-antes-depois]'), ad = raiz.querySelector('[data-ad]'), alca = raiz.querySelector('[data-alca]');
+    var imgA = raiz.querySelector('[data-antes]'), imgD = raiz.querySelector('[data-depois]'), abas = [].slice.call(raiz.querySelectorAll('.cor__aba')), pos = 50, arr = false;
+    var ALT = { noiva:['Começo: noiva se arrumando para o casamento','Pronta: noiva com coque baixo e flores'], formatura:['Começo: escova com secador e escova redonda','Pronta: penteado alto e volumoso'], madrinha:['Começo: cabeleireira prendendo os grampos','Pronta: semipreso com tiara de flores'] };
+    function por(p, anim){ pos = Math.max(0, Math.min(100, p)); ad.classList.toggle('anima', !!anim); ad.style.setProperty('--pos', pos + '%'); alca.setAttribute('aria-valuenow', Math.round(pos)); }
+    function x(e){ var r = ad.getBoundingClientRect(); return (e.clientX - r.left) / r.width * 100; }
+    ad.addEventListener('pointerdown', function(e){ if (e.button !== 0) return; arr = true; ad.setPointerCapture(e.pointerId); ad.classList.add('arrastando'); por(x(e), !alca.contains(e.target)); });
+    ad.addEventListener('pointermove', function(e){ if (arr) por(x(e)); });
+    ['pointerup','pointercancel'].forEach(function(t){ ad.addEventListener(t, function(){ arr = false; ad.classList.remove('arrastando'); }); });
+    alca.addEventListener('keydown', function(e){ var d = {ArrowLeft:-5,ArrowRight:5,ArrowDown:-5,ArrowUp:5,Home:-100,End:100}[e.key]; if (d === undefined) return; e.preventDefault(); por(pos + d, true); });
+    abas.forEach(function(aba, i){
+      aba.addEventListener('click', function(){ escolher(i); });
+      aba.addEventListener('keydown', function(e){ var d = {ArrowRight:1,ArrowLeft:-1}[e.key]; if (!d) return; e.preventDefault(); var j = (i + d + abas.length) % abas.length; escolher(j); abas[j].focus(); });
+    });
+    function escolher(i){
+      if (abas[i].getAttribute('aria-selected') === 'true') return;
+      abas.forEach(function(a, j){ a.setAttribute('aria-selected', String(i === j)); a.tabIndex = i === j ? 0 : -1; });
+      var p = abas[i].dataset.par; ad.classList.add('trocando');
+      setTimeout(function(){
+        var a = new Image(), d = new Image(); a.src = 'fotos/ad-' + p + '-antes.jpg'; d.src = 'fotos/ad-' + p + '-depois.jpg';
+        Promise.all([a.decode().catch(function(){}), d.decode().catch(function(){})]).then(function(){
+          imgA.src = a.src; imgA.alt = ALT[p][0]; imgD.src = d.src; imgD.alt = ALT[p][1]; por(50, true); ad.classList.remove('trocando');
+        });
+      }, 280);
+    }
+  })();
+
+  /* monte seu dia */
+  (function(){
+    var f = document.querySelector('[data-dia]'), ficha = document.querySelector('[data-ficha]');
+    var NOME = {penteado:'Penteado', maquiagem:'Maquiagem', escova:'Escova', babyliss:'Babyliss'};
+    var OCAS = {noiva:'Noiva', formatura:'Formatura', madrinha:'Madrinha', dia:'Dia a dia'};
+    var MIN = { penteado:{noiva:120,formatura:80,madrinha:70,dia:50}, maquiagem:{noiva:90,formatura:60,madrinha:60,dia:50}, escova:{noiva:45,formatura:45,madrinha:45,dia:45}, babyliss:{noiva:40,formatura:40,madrinha:40,dia:40} };
+    var PRECO = { penteado:{noiva:450,formatura:220,madrinha:180,dia:120}, maquiagem:{noiva:350,formatura:180,madrinha:160,dia:130}, escova:{noiva:70,formatura:70,madrinha:70,dia:70}, babyliss:{noiva:90,formatura:90,madrinha:90,dia:90} };
+    var ORDEM = ['escova','babyliss','maquiagem','penteado'], FOLGA = 15, ABRE = 7 * 60;
+    var sel = f.pronta;
+    for (var m = 8 * 60; m <= 22 * 60; m += 30){ var o = document.createElement('option'); o.value = m; o.textContent = hh(m); sel.appendChild(o); }
+    sel.value = 16 * 60;
+    var hoje = new Date(), sab = new Date(hoje); sab.setDate(hoje.getDate() + ((6 - hoje.getDay() + 7) % 7 || 7));
+    f.data.value = iso(sab); f.data.min = iso(hoje);
+    function iso(d){ return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
+    function hh(m){ var h = Math.floor(m / 60), mm = m % 60; return h + 'h' + (mm ? String(mm).padStart(2,'0') : ''); }
+    function dur(m){ var h = Math.floor(m / 60), mm = m % 60; return (h ? h + ' h' : '') + (h && mm ? ' ' : '') + (mm ? mm + ' min' : ''); }
+    function quando(v){ if (!v) return ''; var p = v.split('-'), d = new Date(+p[0], p[1] - 1, +p[2]); return d.toLocaleDateString('pt-BR', {weekday:'long', day:'numeric', month:'long'}); }
+    function reais(n){ return 'R$ ' + n.toLocaleString('pt-BR'); }
+    var ultimo = '';
+    function calc(){
+      var oc = f.querySelector('[name=ocasiao]:checked').value;
+      var svs = ORDEM.filter(function(s){ return f.querySelector('[name=servico][value=' + s + ']').checked; });
+      var pronta = +sel.value, total = 0, valor = 0;
+      svs.forEach(function(s){ total += MIN[s][oc]; valor += PRECO[s][oc]; });
+      var chegada = pronta - total - FOLGA, t = chegada, linhas = '';
+      svs.forEach(function(s){ linhas += '<li><b>' + hh(t) + '</b><span>' + NOME[s] + '</span><i>' + dur(MIN[s][oc]) + '</i></li>'; t += MIN[s][oc]; });
+      var el = ficha.querySelector('[data-chegada]'), alerta = ficha.querySelector('[data-alerta]'), btn = ficha.querySelector('[data-wa-dia]');
+      if (!svs.length){
+        el.textContent = '—'; ficha.querySelector('[data-roteiro]').innerHTML = '<li><b></b><span>Escolha pelo menos um serviço</span><i></i></li>';
+        ficha.querySelector('[data-valor]').textContent = 'R$ 0'; alerta.hidden = true; btn.setAttribute('aria-disabled','true'); btn.style.opacity = .5; btn.removeAttribute('href'); return;
+      }
+      btn.removeAttribute('aria-disabled'); btn.style.opacity = '';
+      linhas += '<li class="fim"><b>' + hh(t) + '</b><span>Folga para retoque e fotos</span><i>' + FOLGA + ' min</i></li>';
+      linhas += '<li class="fim"><b>' + hh(pronta) + '</b><span>Pronta</span><i></i></li>';
+      var txt = hh(chegada);
+      if (txt !== ultimo){ ficha.classList.remove('mudou'); void ficha.offsetWidth; ficha.classList.add('mudou'); ultimo = txt; }
+      el.textContent = txt;
+      ficha.querySelector('[data-quando]').textContent = quando(f.data.value) + ' · ' + OCAS[oc];
+      ficha.querySelector('[data-roteiro]').innerHTML = linhas;
+      var temA = svs.indexOf('penteado') > -1 ? 'a partir de ' : '';
+      ficha.querySelector('[data-valor]').textContent = reais(valor);
+      if (chegada < ABRE){ alerta.hidden = false; alerta.textContent = 'Começa antes das 7h. Chame no WhatsApp: para noivas, abrimos mais cedo.'; } else alerta.hidden = true;
+      var msg = 'Olá! Montei meu dia no site do Ateliê Alba e quero pedir este horário:\n'
+        + 'Ocasião: ' + OCAS[oc] + '\n'
+        + 'Serviços: ' + svs.map(function(s){ return NOME[s]; }).join(', ') + '\n'
+        + 'Data: ' + quando(f.data.value) + '\n'
+        + 'Preciso estar pronta às ' + hh(pronta) + '\n'
+        + 'Chegada sugerida pelo site: ' + txt + '\n'
+        + 'Valor estimado: ' + temA + reais(valor) + '\n'
+        + 'Pode confirmar se tem esse horário?';
+      btn.href = 'https://wa.me/?text=' + encodeURIComponent(msg);
+    }
+    f.addEventListener('change', calc); f.addEventListener('input', calc);
+    calc();
+  })();
+})();
+</script>
+</body>
+</html>
