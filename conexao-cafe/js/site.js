@@ -2,11 +2,26 @@
 // as seções sobem com o topo em cúpula, o cardápio troca no círculo e o "Para levar" monta o pedido.
 (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const lerp = (a, b, t) => a + (b - a) * t;
   const io = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  /* ---------- abertura: o logo grande, uma vez por sessão ---------- */
+  const intro = $('[data-intro]');
+  if (intro) {
+    let viu = false; try { viu = sessionStorage.getItem('conexao-intro') === '1'; } catch {}
+    if (reduced || viu) intro.remove();
+    else {
+      try { sessionStorage.setItem('conexao-intro', '1'); } catch {}
+      document.documentElement.classList.add('abrindo');
+      requestAnimationFrame(() => intro.classList.add('is-in'));
+      setTimeout(() => { intro.classList.add('is-out'); document.documentElement.classList.remove('abrindo'); }, 1500);
+      setTimeout(() => intro.remove(), 2200);
+    }
+  }
 
   /* ---------- 1. hero: miniatura → tela cheia ---------- */
   const filme = $('[data-filme]');
@@ -63,7 +78,7 @@
     if (desce && y > H * 0.5) nav.classList.add('is-hidden');
     if (sobe) nav.classList.remove('is-hidden');
     const lv = levar.getBoundingClientRect();
-    fixo.classList.toggle('is-off', y < H * 0.6 || (lv.top < H && lv.bottom > 0));
+    fixo.classList.toggle('is-off', lv.top < H && lv.bottom > 0);
     ultimoY = y;
   }
 
@@ -74,11 +89,12 @@
   addEventListener('resize', () => { medir(); pedir(); });
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { medir(); quadro(); });
   medir(); quadro();
+  addEventListener('load', () => { medir(); quadro(); });
 
   /* ---------- 2. cardápio no círculo ---------- */
   const GRUPOS = [
     { nome: 'Pão de queijo', foto: 'fotos/mesa11.webp', alt: 'Pães de queijo no prato',
-      pe: 'Tamanhos da linha Don Colonial. Preços da loja: [preencher].',
+      pe: 'Tamanhos da linha Don Colonial · preços da loja: [preencher].',
       itens: [
         ['Tradicional', '25 g', 'O clássico, para o café da manhã ou da tarde.'],
         ['Quatro queijos', '25 g', 'Mais queijo na massa.'],
@@ -87,12 +103,12 @@
         ['Super lanche', '80 g', 'O maior da linha.'],
       ] },
     { nome: 'Recheados', foto: 'fotos/forno11.webp', alt: 'Pão de queijo dourado na assadeira',
-      pe: 'Sabores recheados da Don Colonial. Quais entram na loja: [preencher].',
+      pe: 'Recheados da linha Don Colonial · quais entram na loja e preços: [preencher].',
       itens: [
         ['Requeijão', '', ''], ['Calabresa', '', ''], ['Frango', '', ''], ['Doce de leite', '', ''], ['Goiabada', '', ''],
       ] },
     { nome: 'Café', foto: 'fotos/latte11.webp', alt: 'Café com leite visto de cima, sobre grãos',
-      pe: 'Café da Amiste. Cardápio e preços: [preencher].',
+      pe: 'Café da Amiste · cardápio e preços: [preencher].',
       itens: [
         ['Espresso', '', ''], ['Coado', '', ''], ['Cappuccino', '', ''], ['Café com leite', '', ''],
       ] },
@@ -105,7 +121,7 @@
     abas.forEach((b, k) => b.setAttribute('aria-selected', String(k === i)));
     titulo.innerHTML = `<span><em>${g.nome}</em></span>`;
     lista.innerHTML = g.itens.map(([n, p, d], k) =>
-      `<li style="animation-delay:${animar ? k * 0.06 : 0}s"><span class="item">${n}<i></i><small>${p ? p + ' · ' : ''}[preço]</small></span>${d ? `<p>${d}</p>` : ''}</li>`).join('');
+      `<li style="animation-delay:${animar ? k * 0.06 : 0}s"><span class="item">${n}<i></i>${p ? `<small>${p}</small>` : ''}</span>${d ? `<p>${d}</p>` : ''}</li>`).join('');
     pe.textContent = g.pe;
     if (!animar) return;
     const img = new Image();
@@ -139,7 +155,7 @@
       return [['400', '400 g', !pode400], ['1000', '1 kg', false]];
     }
     if (!['6', '12', '24'].includes(estado.qtd)) estado.qtd = '12';
-    qtdRot.textContent = 'Quantos';
+    qtdRot.textContent = 'Quantidade';
     return [['6', '6 un.'], ['12', '12 un.'], ['24', '24 un.']];
   }
   function desenhar() {
@@ -147,7 +163,7 @@
     for (const [v, txt, off] of qtdOpcoes()) {
       const b = document.createElement('button');
       b.className = 'pilula'; b.dataset.v = v; b.textContent = txt; b.disabled = !!off;
-      if (off) b.title = 'Só no pacote de 1 kg';
+      if (off) { b.title = 'Este tamanho só vem em 1 kg'; b.setAttribute('aria-label', txt + ', só em 1 kg para este tamanho'); }
       qtdBox.append(b);
     }
     $$('[data-grupo]').forEach((g) => $$('.pilula', g).forEach((p) => p.setAttribute('aria-pressed', String(p.dataset.v === estado[g.dataset.grupo]))));
@@ -157,7 +173,7 @@
       ? `Rende cerca de <b>${un}</b> pães de queijo.`
       : `<b>${un}</b> pães de queijo quentinhos, prontos para levar.`;
     $('[data-p-sabor]').textContent = estado.sabor;
-    $('[data-p-tam]').textContent = `${NOME_TAM[estado.tam]} · ${estado.tam} g`;
+    $('[data-p-tam]').textContent = `${NOME_TAM[estado.tam] === estado.sabor ? 'Tamanho tradicional' : NOME_TAM[estado.tam]} · ${estado.tam} g`;
     $('[data-p-peso]').textContent = congelado ? (estado.qtd === '1000' ? '1 kg' : '400 g') : `${estado.qtd} un.`;
   }
   $$('[data-grupo]').forEach((g) => g.addEventListener('click', (e) => {
