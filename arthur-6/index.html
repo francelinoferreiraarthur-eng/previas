@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sereno Odontologia · dentista em Maringá (modelo conceito)</title>
+<meta name="description" content="Conte o que está sentindo, entenda o que pode ser e agende pelo WhatsApp. Modelo conceito Franci Stat.">
+<meta name="theme-color" content="#14292a">
+<script>document.documentElement.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('reduzido');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Marcellus&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papel:#f9f9f8; --gelo:#f0f1ef; --gelo-2:#e8e9e4; --linha:#dfe0da; --linha-forte:#c6c9c2;
+  --tinta:#141a1a; --tinta-2:#4a5453; --tinta-3:#7d8786;
+  --acento:#1c7a69; --acento-forte:#14614f; --acento-suave:#e2efeb; --sobre-acento:#fff;
+  --hero-fundo:#14292a; --hero-veu:10 30 29;
+  --f:'Jost',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-titulo:'Marcellus','Jost',serif;
+  --macio:cubic-bezier(.22,1,.36,1); --vai-volta:cubic-bezier(.65,0,.35,1); --sai:cubic-bezier(.5,0,.75,0);
+  --su:min(1px,100vw/1280);
+  --u:min(100vw/1440,100svh/900,1.3px);
+  --borda:12px;
+  --lado:max(calc(80*var(--su)),(100vw - 1280px)/2);
+  --lado-hero:max(calc(80*var(--su)),calc(80*var(--u)));
+  --raio:calc(28*var(--su)); --raio-painel:calc(32*var(--su));
+}
+@media (min-width:761px) and (min-height:700px){:root{--u:max(.72px,min(100vw/1440,100svh/900,1.3px))}}
+@media (max-width:760px){:root{--su:min(1px,100vw/390);--u:min(100vw/390,100svh/844);--borda:8px;--lado:20px;--lado-hero:24px;--raio:22px;--raio-painel:24px}}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:var(--papel)}
+.reduzido{scroll-behavior:auto}
+body{margin:0;font-family:var(--f);font-size:17px;line-height:1.55;color:var(--tinta);background:var(--papel);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--acento);outline-offset:3px;border-radius:6px}
+.conteudo{padding-inline:max(var(--lado),env(safe-area-inset-left));max-width:1440px;margin-inline:auto}
+
+/* entrada em foco (Prudente) */
+.js [data-foco]{opacity:0;filter:blur(calc(14*var(--su)));transform:translate3d(0,calc(26*var(--su)),0)}
+.js.assentou [data-foco]{transition:opacity .75s var(--macio),filter .9s var(--macio),transform 1.05s var(--macio);transition-delay:calc(var(--i,0)*85ms)}
+.js [data-foco].is-visto{opacity:1;filter:blur(0);transform:none}
+.reduzido [data-foco]{opacity:1!important;filter:none!important;transform:none!important;transition:none!important}
+
+/* faixa do conceito */
+.faixa{padding:7px max(16px,env(safe-area-inset-left));padding-top:max(7px,env(safe-area-inset-top));text-align:center;font-size:13px;line-height:1.4;color:var(--tinta-2);background:var(--gelo)}
+
+/* botão em pílula (Prudente) */
+.botao{--b:var(--su);display:inline-flex;align-items:center;gap:calc(14*var(--b));height:calc(54*var(--b));min-height:48px;padding:0 calc(8*var(--b)) 0 calc(24*var(--b));padding-left:max(20px,calc(24*var(--b)));border-radius:999px;font-size:max(15px,calc(16*var(--b)));font-weight:500;white-space:nowrap;cursor:pointer;transition:background-color .35s var(--macio),color .35s var(--macio),transform .35s var(--macio)}
+.botao:active{transform:scale(.965);transition-duration:.12s}
+.botao--simples{padding-inline:max(18px,calc(24*var(--b)))}
+.botao__seta{position:relative;flex:none;width:calc(38*var(--b));height:calc(38*var(--b));min-width:34px;min-height:34px;border-radius:50%;overflow:hidden;transition:background-color .35s var(--macio),color .35s var(--macio)}
+.botao__seta svg{position:absolute;inset:0;margin:auto;width:52%;height:52%;transition:transform .5s var(--macio)}
+.botao__seta svg+svg{transform:translateX(-190%)}
+.botao--claro{background:#fff;color:var(--tinta)}
+.botao--claro .botao__seta{background:var(--acento);color:#fff}
+.botao--acento{background:var(--acento);color:#fff}
+.botao--acento .botao__seta{background:#fff;color:var(--tinta)}
+@media (hover:hover){
+  .botao:hover .botao__seta svg{transform:translateX(190%)}
+  .botao:hover .botao__seta svg+svg{transform:none}
+  .botao--claro:hover{background:var(--acento);color:#fff}
+  .botao--claro:hover .botao__seta{background:#fff;color:var(--tinta)}
+  .botao--acento:hover{background:var(--acento-forte)}
+}
+.hero .botao:focus-visible,.hero .chip:focus-visible,.hero .marca:focus-visible,.hero__troca:focus-visible{outline-color:#fff}
+
+/* ===== HERO (Prudente: card de foto, pílulas que trocam a foto) ===== */
+.hero{--raio-card:calc(28*var(--u));--pe:var(--borda);--serrilha:.5px;position:relative;isolation:isolate;padding:var(--borda) var(--borda) var(--pe)}
+.hero__card{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto auto;grid-template-areas:'topo' 'texto' 'chips' 'pe';height:calc(100svh - var(--borda) - var(--pe) - 34px);min-height:560px;padding:calc(20*var(--u)) calc(var(--lado-hero) - var(--borda)) calc(16*var(--u));overflow:clip;background:var(--hero-fundo);color:#fff}
+.hero::before,.hero::after{--ponta:calc(var(--raio-card) + 1px);--dentro:calc(var(--raio-card) - var(--serrilha));--fora:calc(var(--raio-card) + var(--serrilha));content:'';position:absolute;left:calc(var(--borda) - 1px);right:calc(var(--borda) - 1px);z-index:2;height:var(--ponta);background-repeat:no-repeat;background-size:var(--ponta) var(--ponta);background-position:0 0,100% 0;pointer-events:none}
+.hero::before{top:calc(var(--borda) - 1px);background-image:radial-gradient(circle at 100% 100%,transparent var(--dentro),var(--papel) var(--fora)),radial-gradient(circle at 0 100%,transparent var(--dentro),var(--papel) var(--fora))}
+.hero::after{bottom:calc(var(--pe) - 1px);background-image:radial-gradient(circle at 100% 0,transparent var(--dentro),var(--papel) var(--fora)),radial-gradient(circle at 0 0,transparent var(--dentro),var(--papel) var(--fora))}
+@media (min-resolution:1.5dppx){.hero{--serrilha:.25px}}
+.hero__fotos{position:absolute;inset:0;z-index:-2}
+.hero__foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--x,66%) var(--y,40%);opacity:0;filter:blur(calc(22*var(--u)));transform:scale(1.08);transition:opacity .7s var(--vai-volta) .3s,filter 1s var(--sai),transform 1.4s var(--vai-volta)}
+.hero__foto.is-ativa{z-index:1;opacity:1;filter:blur(0);transform:none;transition:opacity .75s var(--macio),filter 1.15s var(--macio),transform 1.6s var(--macio)}
+.reduzido .hero__foto{transition:opacity .2s linear}
+.hero__veu{position:absolute;inset:0;z-index:-1;background:
+  linear-gradient(90deg,rgb(var(--hero-veu)/.72) 0%,rgb(var(--hero-veu)/.4) 42%,rgb(var(--hero-veu)/0) 70%),
+  linear-gradient(0deg,rgb(var(--hero-veu)/.8) 0%,rgb(var(--hero-veu)/.3) 22%,rgb(var(--hero-veu)/0) 42%),
+  linear-gradient(180deg,rgb(var(--hero-veu)/.45) 0%,rgb(var(--hero-veu)/0) 20%),
+  radial-gradient(55% 60% at 100% 100%,rgb(var(--hero-veu)/.7) 0%,rgb(var(--hero-veu)/.4) 45%,rgb(var(--hero-veu)/0) 100%)}
+.topo{grid-area:topo;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.marca{display:inline-flex;align-items:baseline;gap:.45em;font-family:var(--f-titulo);font-size:max(20px,calc(26*var(--u)));letter-spacing:.01em;white-space:nowrap}
+.marca small{font-family:var(--f);font-size:.52em;letter-spacing:.08em;opacity:.8}
+.topo .botao{--b:var(--u);height:max(44px,calc(50*var(--u)))}
+.hero__texto{grid-area:texto;align-self:center}
+.hero__titulo{font-family:var(--f-titulo);font-weight:400;font-size:calc(70*var(--u));line-height:1.06;letter-spacing:-.01em}
+.hero__titulo span{display:block;width:fit-content;padding-bottom:.04em}
+.hero__apoio{max-width:27em;margin-top:calc(20*var(--u));font-size:max(15px,calc(18*var(--u)));line-height:1.55;color:rgb(255 255 255/.9);text-wrap:pretty}
+.hero__texto .botao{--b:var(--u);margin-top:calc(28*var(--u))}
+.sintomas{grid-area:chips;justify-self:end;display:grid;justify-items:end;gap:calc(10*var(--u));max-width:min(100%,calc(820*var(--u)))}
+.sintomas__rotulo{font-size:max(14px,calc(16*var(--u)));font-weight:500;color:#fff}
+.sintomas__frase{display:flex;align-items:flex-end;justify-content:flex-end;max-width:24em;min-height:2.8em;text-align:right;font-size:max(14px,calc(16*var(--u)));line-height:1.38;color:rgb(255 255 255/.94);text-shadow:0 1px 14px rgb(var(--hero-veu)/.7);text-wrap:balance}
+.sintomas__linha{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:calc(8*var(--u))}
+.chip{display:inline-grid;place-items:center;height:max(44px,calc(46*var(--u)));padding-inline:max(16px,calc(20*var(--u)));border-radius:999px;border:1px solid rgb(255 255 255/.1);background:rgb(255 255 255/.15);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);color:rgb(255 255 255/.95);font-size:max(14.5px,calc(16*var(--u)));white-space:nowrap;transition:background-color .4s var(--macio),color .4s var(--macio),transform .35s var(--macio)}
+.chip.is-ativo{background:#fff;border-color:#fff;color:var(--tinta);font-weight:500}
+.chip:active{transform:scale(.95);transition-duration:.1s}
+.hero__pe{grid-area:pe;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin-top:calc(20*var(--u));font-size:max(13px,calc(15*var(--u)));color:rgb(255 255 255/.86)}
+.hero__linha{grid-column:1/-1;position:relative;height:1px;margin-bottom:calc(10*var(--u));background:rgb(255 255 255/.26)}
+.hero__progresso{position:absolute;left:0;top:-.5px;width:100%;height:2px;border-radius:2px;background:#fff;transform-origin:0 50%;transform:scaleX(var(--p,0))}
+.hero__passo{display:flex;align-items:center;gap:calc(14*var(--u))}
+.hero__troca{padding:8px 6px;min-height:44px;color:rgb(255 255 255/.86)}
+.hero__conta{font-variant-numeric:tabular-nums;color:rgb(255 255 255/.72)}
+.hero__conta b{color:#fff;font-weight:500}
+.hero__lugar{justify-self:end}
+[data-troca]{transition:opacity .3s var(--macio),filter .3s var(--macio)}
+[data-troca].is-saindo{opacity:0;filter:blur(6px);transition-duration:.2s}
+@media (hover:hover){.chip:not(.is-ativo):hover{background:rgb(255 255 255/.3);color:#fff}.hero__troca:hover{color:#fff}}
+@media (max-width:760px){
+  .hero{--raio-card:24px;--pe:12px}
+  .hero__card{grid-template-rows:auto 1fr auto auto auto;grid-template-areas:'topo' 'vazio' 'texto' 'chips' 'pe';height:auto;min-height:calc(100svh - 50px);padding:14px 16px 12px}
+  .hero__fotos{bottom:auto;height:min(52%,108vw);-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 55%,transparent 100%)}
+  .hero__foto{object-position:var(--xm,50%) 40%}
+  .hero__veu{background:linear-gradient(180deg,rgb(var(--hero-veu)/.55) 0%,rgb(var(--hero-veu)/0) 18%)}
+  .marca{font-size:21px}
+  .marca small{display:none}
+  .faixa{font-size:13px}
+  .topo .botao{height:44px;padding-inline:14px;font-size:14px}
+  .hero__titulo{font-size:clamp(28px,8vw,40px)}
+  .hero__apoio{margin-top:12px;font-size:16px}
+  .hero__texto .botao{margin-top:18px}
+  .sintomas{justify-self:stretch;justify-items:start;max-width:none;margin:24px -16px 0;gap:8px}
+  .sintomas__rotulo{padding-inline:16px}
+  .sintomas__frase{display:flex;justify-content:flex-start;text-align:left;min-height:2.9em;padding-inline:16px;font-size:15px}
+  .sintomas__linha{flex-wrap:nowrap;justify-content:flex-start;width:100%;overflow-x:auto;padding:0 16px 2px;scrollbar-width:none;overscroll-behavior-x:contain}
+  .sintomas__linha::-webkit-scrollbar{display:none}
+  .chip{flex:none;height:44px;font-size:15px}
+  .hero__pe{grid-template-columns:1fr auto;margin-top:14px;font-size:13px}
+  .hero__lema{display:none}
+}
+
+/* ===== seções ===== */
+.secao{padding-block:calc(150*var(--su))}
+.titulo{font-family:var(--f-titulo);font-weight:400;font-size:clamp(32px,4.2vw,54px);line-height:1.08;letter-spacing:-.005em;text-wrap:balance}
+.apoio{margin-top:16px;max-width:34em;font-size:clamp(17px,1.4vw,19px);color:var(--tinta-2);text-wrap:pretty}
+
+/* RELATO: a interação-assinatura */
+.relato__grade{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-areas:'a e' 'b m';column-gap:calc(64*var(--su));row-gap:24px;align-items:start}
+.relato__a{grid-area:a}.relato__b{grid-area:b}.relato__e{grid-area:e}.relato__m{grid-area:m;align-self:end}
+.relato__a .apoio{margin-bottom:4px}
+.ficha__msg-rot{margin-top:0!important}
+.pergunta{margin-top:26px}
+.pergunta__nome{display:block;margin-bottom:10px;font-size:15px;font-weight:500;color:var(--tinta-2)}
+.opcoes{display:flex;flex-wrap:wrap;gap:8px}
+.op{min-height:44px;padding:9px 18px;border-radius:999px;background:var(--gelo);color:var(--tinta);font-size:16px;line-height:1.2;transition:background-color .3s var(--macio),color .3s var(--macio),transform .3s var(--macio)}
+.op[aria-pressed=true]{background:var(--acento);color:#fff}
+.op:active{transform:scale(.96)}
+@media (hover:hover){.op[aria-pressed=false]:hover{background:var(--gelo-2)}}
+.campo{width:100%;max-width:360px;height:50px;padding:0 18px;border:0;border-radius:999px;background:var(--gelo);font:inherit;font-size:16px;color:var(--tinta)}
+.campo::placeholder{color:var(--tinta-3)}
+.ficha{border-radius:var(--raio-painel);background:var(--hero-fundo);color:#fff;padding:calc(36*var(--su));padding:max(22px,calc(36*var(--su)))}
+.ficha__molde dd{color:rgb(255 255 255/.35)}
+.ficha__nome{font-family:var(--f-titulo);font-size:clamp(26px,2.4vw,34px);line-height:1.1}
+.ficha__abas{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.ficha__aba{min-height:36px;padding:6px 14px;border-radius:999px;background:rgb(255 255 255/.1);font-size:14.5px;color:rgb(255 255 255/.85)}
+.ficha__aba[aria-selected=true]{background:#fff;color:var(--tinta)}
+.ficha dl{display:grid;gap:16px;margin-top:20px}
+.ficha dt{font-size:14px;color:#9fd3c6;font-weight:500}
+.ficha dd{font-size:17px;line-height:1.45;color:rgb(255 255 255/.94)}
+.ficha__msg{margin-top:26px;padding:16px 18px;border-radius:18px 18px 18px 4px;background:#dcf3e7;color:#1d2b25;font-size:15px;line-height:1.5;white-space:pre-line}
+.ficha__msg-rot{margin-top:24px;font-size:14px;color:rgb(255 255 255/.7)}
+.ficha .botao{margin-top:18px}
+.ficha__aviso{margin-top:18px;font-size:14px;color:rgb(255 255 255/.66)}
+.troca-in{animation:entra .45s var(--macio)}
+@keyframes entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.reduzido .troca-in{animation:none}
+
+/* MEDO: Prudente "primeira consulta" (foto alta + ficha encaixada) */
+.medo{background:var(--gelo)}
+.medo__grade{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:calc(72*var(--su));align-items:center}
+.medo__lista{margin-top:30px;display:grid;gap:22px}
+.medo__lista li{display:grid;grid-template-columns:28px 1fr;gap:14px}
+.medo__lista svg{width:28px;height:28px;color:var(--acento);margin-top:2px}
+.medo__lista b{display:block;font-weight:500;font-size:18px}
+.medo__lista span{color:var(--tinta-2)}
+.sala{position:relative;padding-bottom:70px}
+.sala img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--raio)}
+.sala__ficha{position:absolute;left:-28px;right:28px;bottom:0;padding:22px 24px;border-radius:22px;background:#fff;}
+.sala__ficha::before{content:'';position:absolute;inset:-10px 18px auto;height:20px;border-radius:22px 22px 0 0;background:var(--gelo-2);z-index:-1}
+.sala__ficha p{font-size:14px;color:var(--tinta-2)}
+.sala__ficha strong{display:block;margin-top:4px;font-family:var(--f-titulo);font-weight:400;font-size:22px;line-height:1.2}
+
+/* TRATAMENTOS: abrir/fechar */
+.trat__grade{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:calc(72*var(--su));align-items:start}
+.trat__foto{margin-top:32px;border-radius:var(--raio);aspect-ratio:4/3;object-fit:cover;object-position:20% 75%;width:100%;max-width:480px}
+.lista-abre details{border-radius:22px;background:var(--gelo);margin-bottom:8px;transition:background-color .3s}
+.lista-abre details[open]{background:var(--acento-suave)}
+.lista-abre summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding:14px 22px;cursor:pointer;list-style:none;font-size:19px;font-weight:500}
+.lista-abre summary::-webkit-details-marker{display:none}
+.mais{position:relative;flex:none;width:30px;height:30px;border-radius:50%;background:#fff}
+.mais::before,.mais::after{content:'';position:absolute;inset:0;margin:auto;width:12px;height:1.6px;background:var(--tinta);transition:transform .35s var(--macio)}
+.mais::after{transform:rotate(90deg)}
+details[open] .mais::after{transform:rotate(0)}
+.lista-abre details p{padding:0 22px 20px;color:var(--tinta-2);max-width:36em}
+
+/* GOOGLE: lugar das avaliações reais */
+.google{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px 48px;align-items:center;padding:calc(56*var(--su));padding:max(26px,calc(56*var(--su)));border-radius:var(--raio-painel);background:var(--acento-suave)}
+.google__estrelas{display:flex;gap:6px;color:var(--acento)}
+.google__estrelas svg{width:34px;height:34px}
+.google .titulo{font-size:clamp(28px,3.2vw,42px)}
+
+/* ONDE */
+.onde{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:36px}
+.onde>div{padding:26px;border-radius:var(--raio);background:var(--gelo)}
+.onde b{display:block;font-weight:500;margin-bottom:6px}
+.onde p{color:var(--tinta-2)}
+.onde a{display:inline-flex;align-items:center;min-height:44px;color:var(--acento);font-weight:500;text-decoration:underline;text-underline-offset:4px}
+
+/* FIM + rodapé (Prudente: nome gigante quase da cor do fundo) */
+.fim{padding-top:calc(150*var(--su))}
+.fim__painel{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:end;padding:max(28px,calc(56*var(--su)));border-radius:var(--raio-painel);background:var(--hero-fundo);color:#fff}
+.fim__painel .apoio{color:rgb(255 255 255/.82)}
+.gigante{margin-top:calc(60*var(--su));font-family:var(--f-titulo);font-size:min(25vw,330px);line-height:.8;letter-spacing:-.02em;color:var(--gelo-2);white-space:nowrap;user-select:none;transition:color .5s var(--macio)}
+.gigante span{color:var(--linha-forte);transition:color .5s var(--macio)}
+@media (hover:hover){.gigante:hover span{color:var(--acento)}}
+.rodape{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;padding-block:22px max(26px,env(safe-area-inset-bottom));font-size:14px;color:var(--tinta-3)}
+.rodape a{display:inline-flex;align-items:center;min-height:44px}
+
+@media (max-width:900px){
+  .relato__grade,.medo__grade,.trat__grade{grid-template-columns:minmax(0,1fr)}
+  .relato__grade{grid-template-areas:'a' 'e' 'b' 'm'}
+  .relato__e{min-height:0}
+  .onde{grid-template-columns:minmax(0,1fr)}
+  .google,.fim__painel{grid-template-columns:minmax(0,1fr)}
+  .sala__ficha{left:16px;right:16px}
+  .trat__foto{display:none}
+}
+@media (max-width:760px){
+  .secao{padding-block:88px}
+  .fim{padding-top:88px}
+  .medo__grade{gap:44px}
+  .sala img{aspect-ratio:1}
+  .fim__painel .botao{justify-self:start}
+}
+</style>
+</head>
+<body>
+<div class="faixa">Modelo conceito · Franci Stat · marca, fotos e preços ilustrativos</div>
+
+<section class="hero" id="inicio" aria-label="Apresentação">
+  <div class="hero__card">
+    <div class="hero__fotos" aria-hidden="true">
+      <img class="hero__foto is-ativa" src="fotos/consultorio.jpg" width="1600" height="1067" alt="" fetchpriority="high">
+    </div>
+    <div class="hero__veu" aria-hidden="true"></div>
+
+    <header class="topo">
+      <a class="marca" href="#inicio" data-foco style="--i:1">Sereno <small>odontologia</small></a>
+      <a class="botao botao--claro botao--simples" data-wa href="#" data-foco style="--i:1.8">Agendar pelo WhatsApp</a>
+    </header>
+
+    <div class="hero__texto">
+      <h1 class="hero__titulo">
+        <span data-foco style="--i:3">Dentista perto de casa,</span>
+        <span data-foco style="--i:4">sem susto.</span>
+      </h1>
+      <p class="hero__apoio" data-foco style="--i:5.2">Toque no que está incomodando e entenda o que pode ser antes de sentar na cadeira.</p>
+      <a class="botao botao--claro" data-wa href="#" data-foco style="--i:6.2">
+        <span>Agendar pelo WhatsApp</span>
+        <span class="botao__seta" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#seta"/></svg><svg viewBox="0 0 24 24"><use href="#seta"/></svg></span>
+      </a>
+    </div>
+
+    <div class="sintomas" role="group" aria-labelledby="sint-rot">
+      <p class="sintomas__rotulo" id="sint-rot" data-foco style="--i:7">O que você está sentindo?</p>
+      <p class="sintomas__frase" data-foco style="--i:7.4" aria-live="polite"><span data-troca="texto"></span></p>
+      <div class="sintomas__linha" data-foco style="--i:8"></div>
+    </div>
+
+    <div class="hero__pe" data-foco style="--i:9">
+      <div class="hero__linha"><span class="hero__progresso"></span></div>
+      <p class="hero__lema">Clínica geral no bairro</p>
+      <div class="hero__passo">
+        <button class="hero__troca" type="button" data-passo="-1">Anterior</button>
+        <span class="hero__conta"><b data-troca="conta">01</b> / <span data-total>07</span></span>
+        <button class="hero__troca" type="button" data-passo="1">Próximo</button>
+      </div>
+      <p class="hero__lugar">Maringá · PR</p>
+    </div>
+  </div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="seta" viewBox="0 0 24 24"><path d="M5 12h13.5M13 6.5l5.5 5.5-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ok" viewBox="0 0 28 28"><circle cx="14" cy="14" r="12.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8.5 14.5l3.6 3.4 7.4-7.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="estrela" viewBox="0 0 24 24"><path d="M12 3.2l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6-4.5-4.2 6.1-.7z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  </svg>
+</section>
+
+<section class="secao" id="relato" aria-labelledby="relato-t">
+  <div class="conteudo relato__grade">
+    <div class="relato__a">
+      <h2 class="titulo" id="relato-t" data-foco>Conte o que sente. A mensagem sai pronta.</h2>
+      <p class="apoio" data-foco style="--i:1">Pode marcar mais de um. A gente recebe seu relato e já chega na consulta sabendo por onde começar.</p>
+      <div class="pergunta" data-foco style="--i:2">
+        <span class="pergunta__nome" id="p-sint">O que incomoda</span>
+        <div class="opcoes" role="group" aria-labelledby="p-sint" data-grupo="sintomas"></div>
+      </div>
+    </div>
+
+    <div class="ficha relato__e" aria-live="polite" data-foco style="--i:1.5">
+      <div id="ficha-corpo"></div>
+      <p class="ficha__aviso">É uma orientação, não um diagnóstico. Só o exame confirma.</p>
+    </div>
+
+    <div class="relato__b">
+      <div class="pergunta" data-foco style="--i:2.5">
+        <span class="pergunta__nome" id="p-desde">Desde quando</span>
+        <div class="opcoes" role="group" aria-labelledby="p-desde" data-unico="desde">
+          <button class="op" type="button" aria-pressed="false">Começou hoje</button>
+          <button class="op" type="button" aria-pressed="false">Esta semana</button>
+          <button class="op" type="button" aria-pressed="false">Faz mais de um mês</button>
+        </div>
+      </div>
+      <div class="pergunta" data-foco style="--i:3">
+        <span class="pergunta__nome" id="p-quanto">Quanto incomoda</span>
+        <div class="opcoes" role="group" aria-labelledby="p-quanto" data-unico="quanto">
+          <button class="op" type="button" aria-pressed="false">Pouco</button>
+          <button class="op" type="button" aria-pressed="false">Atrapalha</button>
+          <button class="op" type="button" aria-pressed="false">Muito</button>
+        </div>
+      </div>
+      <div class="pergunta" data-foco style="--i:3.5">
+        <span class="pergunta__nome" id="p-hora">Melhor horário</span>
+        <div class="opcoes" role="group" aria-labelledby="p-hora" data-unico="hora">
+          <button class="op" type="button" aria-pressed="false">Manhã</button>
+          <button class="op" type="button" aria-pressed="false">Tarde</button>
+          <button class="op" type="button" aria-pressed="false">Fim do dia</button>
+        </div>
+      </div>
+      <div class="pergunta" data-foco style="--i:4">
+        <label class="pergunta__nome" for="nome">Seu nome</label>
+        <input class="campo" id="nome" type="text" autocomplete="given-name" placeholder="Como podemos te chamar">
+      </div>
+    </div>
+
+    <div class="ficha relato__m" data-foco style="--i:1">
+      <p class="ficha__msg-rot">Sua mensagem, pronta para enviar</p>
+      <p class="ficha__msg" id="msg"></p>
+      <a class="botao botao--claro" data-wa href="#">
+        <span>Agendar pelo WhatsApp</span>
+        <span class="botao__seta" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#seta"/></svg><svg viewBox="0 0 24 24"><use href="#seta"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="secao medo" id="consulta" aria-labelledby="medo-t">
+  <div class="conteudo medo__grade">
+    <div>
+      <h2 class="titulo" id="medo-t" data-foco>Medo de dor e de preço?</h2>
+      <p class="apoio" data-foco style="--i:.5">A gente explica tudo antes de começar.</p>
+      <ul class="medo__lista">
+        <li data-foco style="--i:1"><svg aria-hidden="true"><use href="#ok"/></svg><div><b>Você vê o que a gente viu</b><span>Foto do dente na tela, explicada sem palavra difícil.</span></div></li>
+        <li data-foco style="--i:2"><svg aria-hidden="true"><use href="#ok"/></svg><div><b>Orçamento por escrito</b><span>Você leva para casa e decide com calma.</span></div></li>
+        <li data-foco style="--i:3"><svg aria-hidden="true"><use href="#ok"/></svg><div><b>Anestesia sem pressa</b><span>Levantou a mão, a gente para.</span></div></li>
+      </ul>
+    </div>
+    <figure class="sala" data-foco style="--i:1">
+      <img src="fotos/explica.jpg" width="1600" height="1067" alt="Dentista mostrando a radiografia dos dentes" loading="lazy">
+      <figcaption class="sala__ficha"><p>Primeira consulta</p><strong>Conversa, exame e plano na mão</strong></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="secao" id="tratamentos" aria-labelledby="trat-t">
+  <div class="conteudo trat__grade">
+    <div>
+      <h2 class="titulo" id="trat-t" data-foco>Cada tratamento, em palavras simples</h2>
+      <img class="trat__foto" src="fotos/escovas.jpg" width="1600" height="1600" alt="Escovas de bambu num copo de vidro" loading="lazy" data-foco style="--i:1">
+    </div>
+    <div class="lista-abre" data-foco style="--i:1">
+      <details><summary>Limpeza<span class="mais" aria-hidden="true"></span></summary><p>Tira o tártaro que a escova não alcança. Recomendado a cada seis meses.</p></details>
+      <details><summary>Restauração<span class="mais" aria-hidden="true"></span></summary><p>Remove a cárie e fecha o dente com resina da cor dele.</p></details>
+      <details><summary>Canal<span class="mais" aria-hidden="true"></span></summary><p>Quando a cárie chega no nervo: limpa por dentro e salva o dente.</p></details>
+      <details><summary>Clareamento<span class="mais" aria-hidden="true"></span></summary><p>No consultório ou com moldeira em casa, depois da limpeza.</p></details>
+      <details><summary>Implante e prótese<span class="mais" aria-hidden="true"></span></summary><p>Repõe o dente que falta, fixo ou removível, conforme o seu caso.</p></details>
+      <details><summary>Aparelho e alinhador<span class="mais" aria-hidden="true"></span></summary><p>Fixo ou transparente. A avaliação diz qual serve para você.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="conteudo" aria-labelledby="google-t">
+  <div class="google" data-foco>
+    <div class="google__estrelas" aria-hidden="true"><svg><use href="#estrela"/></svg><svg><use href="#estrela"/></svg><svg><use href="#estrela"/></svg><svg><use href="#estrela"/></svg><svg><use href="#estrela"/></svg></div>
+    <div>
+      <h2 class="titulo" id="google-t">Sua nota do Google aqui</h2>
+      <p class="apoio">As avaliações reais do perfil do seu consultório: o site puxa a nota e os comentários do seu perfil. Quem procura “dentista perto de mim” passa a achar você, com nome e foto.</p>
+    </div>
+  </div>
+</section>
+
+<section class="secao" id="onde" aria-labelledby="onde-t">
+  <div class="conteudo">
+    <h2 class="titulo" id="onde-t" data-foco>Fácil de achar, fácil de marcar</h2>
+    <div class="onde">
+      <div data-foco style="--i:1"><b>Endereço</b><p>Av. Exemplo, 000 · Maringá</p><a href="https://www.google.com/maps/search/?api=1&query=Maring%C3%A1%20PR" target="_blank" rel="noopener">Abrir no mapa</a></div>
+      <div data-foco style="--i:2"><b>Horário</b><p>Segunda a sexta, 8h às 19h<br>Sábado, 8h às 12h</p></div>
+      <div data-foco style="--i:3"><b>Dor forte agora?</b><p>Mande “urgência” no WhatsApp que a gente tenta encaixar no mesmo dia.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="conteudo" id="duvidas" aria-labelledby="duv-t">
+  <div class="trat__grade">
+    <h2 class="titulo" id="duv-t" data-foco>Dúvidas de quem chega</h2>
+    <div class="lista-abre" data-foco style="--i:1">
+      <details><summary>Quanto custa?<span class="mais" aria-hidden="true"></span></summary><p>Depende do que o exame mostrar. Você recebe o orçamento por escrito antes de começar qualquer coisa.</p></details>
+      <details><summary>Vai doer?<span class="mais" aria-hidden="true"></span></summary><p>Quase tudo é feito com anestesia. Você combina um sinal e a gente para quando precisar.</p></details>
+      <details><summary>Atende criança?<span class="mais" aria-hidden="true"></span></summary><p>Sim, a partir dos primeiros dentes, com consulta mais curta e tranquila.</p></details>
+      <details><summary>Faz tempo que não vou. Tem problema?<span class="mais" aria-hidden="true"></span></summary><p>Nenhum. A primeira consulta é justamente para recomeçar sem bronca.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="fim conteudo" aria-labelledby="fim-t">
+  <div class="fim__painel" data-foco>
+    <div>
+      <h2 class="titulo" id="fim-t">Conte o que incomoda.</h2>
+      <p class="apoio">A gente responde, explica e marca no horário que fica bom para você.</p>
+    </div>
+    <a class="botao botao--claro" data-wa href="#">
+      <span>Agendar pelo WhatsApp</span>
+      <span class="botao__seta" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#seta"/></svg><svg viewBox="0 0 24 24"><use href="#seta"/></svg></span>
+    </a>
+  </div>
+  <p class="gigante" aria-hidden="true">Ser<span>eno</span></p>
+  <footer class="rodape">
+    <span>Sereno Odontologia · Clínica geral · Maringá</span>
+    <span>Fotos ilustrativas (Unsplash)</span>
+    <a href="#inicio">Voltar ao topo</a>
+  </footer>
+</section>
+
+<script>
+(function(){
+const reduzido = document.documentElement.classList.contains('reduzido');
+const MARCA = 'Sereno Odontologia';
+const S = [
+ {id:'revisao', nome:'Só uma revisão', foto:'consultorio', x:'60%', xm:'38%',
+  frase:'Faz tempo que não vai? Limpeza e exame completo, sem pressa.',
+  pode:'Talvez nada. Mas cárie e tártaro começam sem doer.', trat:'Limpeza e exame completo.', dor:'Não dói. A limpeza pode incomodar um pouco a gengiva.', tempo:'Uma consulta.'},
+ {id:'dor', nome:'Dor ao mastigar', foto:'explica', x:'64%', xm:'70%',
+  frase:'Pode ser cárie funda ou dente trincado. O exame mostra qual.',
+  pode:'Cárie funda, restauração quebrada ou uma trinca no dente.', trat:'Restauração. Se chegou no nervo, tratamento de canal.', dor:'Feito com anestesia. Você combina um sinal e a gente para.', tempo:'De uma a três consultas.'},
+ {id:'sensibilidade', nome:'Sensibilidade ao gelado', foto:'espelho', x:'60%', xm:'62%',
+  frase:'Pode ser gengiva retraída ou esmalte gasto. Tem tratamento simples.',
+  pode:'Gengiva retraída, esmalte gasto ou uma cárie começando.', trat:'Verniz que protege o dente ou uma pequena restauração.', dor:'Não dói.', tempo:'Uma ou duas consultas.'},
+ {id:'amarelado', nome:'Dente amarelado', foto:'sala', x:'55%', xm:'55%',
+  frase:'Café, chá e o tempo mancham. Limpeza primeiro, clareamento depois.',
+  pode:'Manchas de café, chá ou cigarro, ou a cor natural que escurece com a idade.', trat:'Limpeza e, se quiser, clareamento no consultório ou em casa com moldeira.', dor:'Pode dar sensibilidade passageira, que a gente controla.', tempo:'Algumas semanas.'},
+ {id:'faltando', nome:'Dente faltando', foto:'implante', x:'50%', xm:'50%',
+  frase:'O espaço vazio entorta os vizinhos. Dá para repor, fixo ou removível.',
+  pode:'Os dentes vizinhos tendem a se mexer para o espaço vazio.', trat:'Implante, prótese fixa ou removível. A gente mostra as opções.', dor:'Com anestesia. O pós é parecido com o de uma extração.', tempo:'Alguns meses, em etapas.'},
+ {id:'gengiva', nome:'Gengiva sangrando', foto:'escovas', x:'40%', xm:'40%',
+  frase:'Quase sempre é gengivite, e ela tem volta.',
+  pode:'Gengivite: placa acumulada na linha da gengiva.', trat:'Limpeza com raspagem e ajuste na escova e no fio.', dor:'Pouco incômodo. Anestesia local se precisar.', tempo:'Uma ou duas consultas.'},
+ {id:'alinhar', nome:'Quero alinhar', foto:'alinhador', x:'62%', xm:'50%',
+  frase:'Aparelho fixo ou alinhador transparente. A avaliação diz qual serve.',
+  pode:'Dentes tortos, com espaço ou mordida fora do lugar.', trat:'Aparelho fixo ou alinhador transparente, conforme o caso.', dor:'Aperta nos primeiros dias de cada ajuste e passa.', tempo:'Varia. Você sai da avaliação com a previsão.'}
+];
+const estado = {sint:new Set(), ver:null, desde:'', quanto:'', hora:'', nome:''};
+
+/* ---------- HERO (Prudente: foto por pílula, troca sozinha) ---------- */
+const card = document.querySelector('.hero__card');
+const palco = card.querySelector('.hero__fotos');
+const linhaChips = card.querySelector('.sintomas__linha');
+const frase = card.querySelector('[data-troca="texto"]');
+const conta = card.querySelector('[data-troca="conta"]');
+const prog = card.querySelector('.hero__progresso');
+card.querySelector('[data-total]').textContent = String(S.length).padStart(2,'0');
+const chips = S.map((s,k)=>{
+  const b = document.createElement('button');
+  b.type='button'; b.className='chip'+(k===0?' is-ativo':''); b.textContent=s.nome; b.setAttribute('aria-pressed', k===0);
+  linhaChips.append(b); return b;
+});
+frase.textContent = S[0].frase;
+const fotos = [palco.querySelector('.hero__foto')];
+const posicao = (img,s)=>{img.style.setProperty('--x',s.x);img.style.setProperty('--xm',s.xm);};
+posicao(fotos[0],S[0]);
+function carregar(i){
+  if(fotos[i]) return fotos[i];
+  const img = new Image(); img.className='hero__foto'; img.alt=''; img.decoding='async';
+  img.src='fotos/'+S[i].foto+'.jpg'; posicao(img,S[i]); palco.append(img); fotos[i]=img; return img;
+}
+function trocar(el,valor){
+  if(!el || el.dataset.alvo===valor) return; el.dataset.alvo=valor;
+  if(reduzido){el.textContent=valor;return;}
+  if(el.classList.contains('is-saindo')) return;
+  el.classList.add('is-saindo');
+  setTimeout(()=>{el.textContent=el.dataset.alvo;el.classList.remove('is-saindo');},210);
+}
+let atual=0, inicio=performance.now(), dedo=-1e4, parado=false;
+linhaChips.addEventListener('touchstart',()=>{dedo=performance.now();},{passive:true});
+function ir(i,{foco=false}={}){
+  i=((i%S.length)+S.length)%S.length; atual=i; inicio=performance.now();
+  chips.forEach((c,k)=>{c.classList.toggle('is-ativo',k===i);c.setAttribute('aria-pressed',k===i);});
+  if(foco) chips[i].focus({preventScroll:true});
+  if(linhaChips.scrollWidth>linhaChips.clientWidth && performance.now()-dedo>2500){
+    linhaChips.scrollTo({left:chips[i].offsetLeft-linhaChips.clientWidth/2+chips[i].offsetWidth/2,behavior:reduzido?'auto':'smooth'});
+  }
+  trocar(frase,S[i].frase); trocar(conta,String(i+1).padStart(2,'0'));
+  const img=carregar(i);
+  const mostrar=()=>{fotos.forEach(f=>f&&f.classList.toggle('is-ativa',f===img)); carregar((i+1)%S.length);};
+  if(img.complete) mostrar(); else img.addEventListener('load',mostrar,{once:true});
+  if(reduzido) prog.style.setProperty('--p',((i+1)/S.length).toFixed(4));
+}
+chips.forEach((c,k)=>c.addEventListener('click',()=>{
+  ir(k); parado=true; // tocou: a foto fica, e o relato já começa marcado
+  if(!estado.sint.has(S[k].id)){estado.sint.add(S[k].id);} estado.ver=S[k].id; render();
+}));
+card.querySelectorAll('[data-passo]').forEach(b=>b.addEventListener('click',()=>ir(atual+Number(b.dataset.passo))));
+linhaChips.addEventListener('keydown',e=>{const p={ArrowRight:1,ArrowLeft:-1}[e.key]; if(p){e.preventDefault();ir(atual+p,{foco:true});}});
+if(reduzido){prog.style.setProperty('--p',(1/S.length).toFixed(4));}
+else{
+  let naTela=true, quadro=0; const TEMPO=6000;
+  const desenhar=(agora)=>{quadro=0; if(!naTela||document.hidden) return;
+    const t=Math.min(1,(agora-inicio)/TEMPO);
+    prog.style.setProperty('--p',((atual+(parado?1:t))/S.length).toFixed(4));
+    if(t>=1 && !parado) ir(atual+1);
+    quadro=requestAnimationFrame(desenhar);};
+  const acordar=()=>{if(quadro||!naTela||document.hidden) return; inicio=performance.now(); quadro=requestAnimationFrame(desenhar);};
+  new IntersectionObserver(([e])=>{naTela=e.isIntersecting;acordar();},{threshold:.25}).observe(card);
+  document.addEventListener('visibilitychange',acordar);
+}
+addEventListener('load',()=>carregar(1),{once:true});
+
+/* ---------- RELATO (a interação-assinatura) ---------- */
+const grupoS = document.querySelector('[data-grupo="sintomas"]');
+const ops = S.map(s=>{const b=document.createElement('button');b.type='button';b.className='op';b.textContent=s.nome;b.setAttribute('aria-pressed','false');
+  b.addEventListener('click',()=>{ if(estado.sint.has(s.id)){estado.sint.delete(s.id); if(estado.ver===s.id) estado.ver=[...estado.sint].pop()||null;} else {estado.sint.add(s.id); estado.ver=s.id;} render(); });
+  grupoS.append(b); return b;});
+document.querySelectorAll('[data-unico]').forEach(g=>{
+  const chave=g.dataset.unico; const bs=[...g.querySelectorAll('.op')];
+  bs.forEach(b=>b.addEventListener('click',()=>{estado[chave]= estado[chave]===b.textContent?'':b.textContent; bs.forEach(x=>x.setAttribute('aria-pressed',estado[chave]===x.textContent)); render();}));
+});
+document.getElementById('nome').addEventListener('input',e=>{estado.nome=e.target.value.trim(); render(false);});
+const corpo=document.getElementById('ficha-corpo'), msgEl=document.getElementById('msg');
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function lista(arr){return arr.length<2?arr.join(''):arr.slice(0,-1).join(', ')+' e '+arr[arr.length-1];}
+function mensagem(){
+  const linhas=['Olá! Vi o site da '+MARCA+' e quero agendar uma avaliação.'];
+  const nomes=S.filter(s=>estado.sint.has(s.id)).map(s=>s.nome.toLowerCase());
+  if(nomes.length) linhas.push('O que sinto: '+lista(nomes)+'.');
+  const extra=[]; if(estado.desde) extra.push('Começou: '+estado.desde.toLowerCase()); if(estado.quanto) extra.push('Incomoda: '+estado.quanto.toLowerCase());
+  if(extra.length) linhas.push(extra.join('. ')+'.');
+  if(estado.hora) linhas.push('Melhor horário: '+estado.hora.toLowerCase()+'.');
+  if(estado.nome) linhas.push('Meu nome é '+estado.nome+'.');
+  return linhas.join('\n');
+}
+let chaveAnt='';
+function render(animar=true){
+  ops.forEach((b,k)=>b.setAttribute('aria-pressed',estado.sint.has(S[k].id)));
+  const marcados=S.filter(s=>estado.sint.has(s.id));
+  const chave=estado.ver+'|'+marcados.map(m=>m.id).join(',');
+  if(chave!==chaveAnt){
+    const mudouVer=chaveAnt.split('|')[0]!==String(estado.ver);
+    chaveAnt=chave;
+    const s=S.find(x=>x.id===estado.ver);
+    if(!s){corpo.innerHTML='<p class="ficha__nome">Toque no que incomoda</p><dl class="ficha__molde"><div><dt>O que pode ser</dt><dd>…</dd></div><div><dt>Tratamento provável</dt><dd>…</dd></div><div><dt>Dói?</dt><dd>…</dd></div></dl>';}
+    else{
+      const abas=marcados.length>1?'<div class="ficha__abas" role="tablist" aria-label="Ver explicação">'+marcados.map(m=>'<button type="button" role="tab" class="ficha__aba" data-ver="'+m.id+'" aria-selected="'+(m.id===s.id)+'">'+esc(m.nome)+'</button>').join('')+'</div>':'';
+      corpo.innerHTML=abas+'<p class="ficha__nome">'+esc(s.nome)+'</p><dl><div><dt>O que pode ser</dt><dd>'+esc(s.pode)+'</dd></div><div><dt>Tratamento provável</dt><dd>'+esc(s.trat)+'</dd></div><div><dt>Dói?</dt><dd>'+esc(s.dor)+'</dd></div><div><dt>Quanto tempo</dt><dd>'+esc(s.tempo)+'</dd></div></dl>';
+      corpo.querySelectorAll('[data-ver]').forEach(b=>b.addEventListener('click',()=>{estado.ver=b.dataset.ver;render();}));
+    }
+    if(animar&&mudouVer){corpo.classList.remove('troca-in');void corpo.offsetWidth;corpo.classList.add('troca-in');}
+  }
+  const m=mensagem(); msgEl.textContent=m;
+  const href='https://wa.me/?text='+encodeURIComponent(m);
+  document.querySelectorAll('[data-wa]').forEach(a=>{a.href=href;a.target='_blank';a.rel='noopener';});
+}
+render(false);
+
+/* ---------- entrada em foco (Prudente) ---------- */
+const mostra=p=>{p.classList.add('is-visto');};
+const pecas=[...document.querySelectorAll('[data-foco]')];
+const assentar=()=>{
+  document.documentElement.classList.add('assentou');
+  requestAnimationFrame(()=>{
+    if(!('IntersectionObserver' in window)){pecas.forEach(mostra);return;}
+    const olho=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting||e.boundingClientRect.bottom<0){mostra(e.target);olho.unobserve(e.target);}}},{rootMargin:'0px 0px -6% 0px',threshold:.02});
+    pecas.forEach(p=>p.closest('.hero')?mostra(p):olho.observe(p));
+  });
+};
+const img0=fotos[0];
+Promise.race([Promise.all([document.fonts?document.fonts.ready:0, img0.decode?img0.decode().catch(()=>{}):0]), new Promise(r=>setTimeout(r,1200))]).then(assentar);
+// sem script nenhum, nada fica escondido: a classe js só existe com script
+})();
+</script>
+</body>
+</html>
