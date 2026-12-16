@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Conexão · Café &amp; Pão de Queijo · Maringá</title>
+<meta name="description" content="Café e pão de queijo no Centro de Maringá. O pão de queijo da fábrica Don Colonial, assado na hora ou congelado para levar.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2a1a12">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Fontes da marca Conexão (Crimson Pro + DM Sans), tiradas dos posts dela. Pedido do Arthur: manter. -->
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<div class="faixa">Prévia de proposta feita para a Conexão · não é o site oficial</div>
+
+<header class="nav" data-nav>
+  <a class="nav__logo" href="#topo" aria-label="Conexão, voltar ao topo"><img src="fotos/logo-conexao.webp" alt="" width="40" height="40"></a>
+  <span class="nav__status"><i></i>Inauguração em breve</span>
+  <nav class="nav__links" aria-label="Seções">
+    <a class="ulink" href="#cardapio">Cardápio</a>
+    <a class="ulink" href="#levar">Para levar</a>
+    <a class="ulink" href="#onde">Onde fica</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- 1. Hero e o filme -->
+<section class="filme" id="topo" data-filme>
+  <div class="filme__stage">
+    <div class="filme__frame" data-frame><img src="fotos/mesa169.webp" alt="Pão de queijo no prato com xícara de café ao fundo" width="1920" height="1080" fetchpriority="high"></div>
+    <div class="filme__shade" data-shade></div>
+
+    <h1 class="hero__line" aria-label="Conexão, café e pão de queijo">
+      <span class="hero__word hero__word--a" data-w="a" aria-hidden="true">Conexão</span>
+      <span class="hero__thumb" data-thumb aria-hidden="true"></span>
+      <span class="hero__word hero__word--b" data-w="b" aria-hidden="true"><em>Pão de queijo</em></span>
+    </h1>
+
+    <div class="hero__foot" data-foot>
+      <p>Café &amp; pão de queijo no Centro de Maringá.<br>O pão de queijo vem da fábrica Don Colonial.</p>
+      <p class="hero__links"><a class="ulink" href="#cardapio">(Cardápio)</a> <a class="ulink" href="#levar">(Para levar)</a></p>
+    </div>
+
+    <div class="cap" data-cap>
+      <p class="rotulo">01 — Da fábrica</p>
+      <h2 class="cap__t"><span class="line"><span>Direto da fábrica</span></span><span class="line"><span><em>pra sua mesa.</em></span></span></h2>
+      <p class="cap__p"><span class="line"><span>O mesmo pão de queijo que abastece postos, padarias e mercados. Aqui ele sai do forno quentinho.</span></span></p>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Cardápio -->
+<section class="cardapio claro" id="cardapio" data-dome>
+  <div class="cardapio__grid">
+    <div class="cardapio__nome">
+      <p class="rotulo">(Cardápio)</p>
+      <h2 class="cardapio__titulo" data-cat-titulo><em>Pão de queijo</em></h2>
+      <div class="cardapio__abas" role="tablist" aria-label="Grupos do cardápio">
+        <button role="tab" aria-selected="true" data-cat="0">01 Pão de queijo</button>
+        <button role="tab" aria-selected="false" data-cat="1">02 Recheados</button>
+        <button role="tab" aria-selected="false" data-cat="2">03 Café</button>
+      </div>
+    </div>
+    <div class="cardapio__foto" data-cat-foto>
+      <div class="anel" aria-hidden="true"></div>
+      <img src="fotos/mesa11.webp" alt="Pães de queijo no prato" width="900" height="900" loading="lazy">
+    </div>
+    <ul class="cardapio__lista" data-cat-lista aria-live="polite"></ul>
+  </div>
+  <p class="cardapio__pe" data-cat-pe>Tamanhos da linha Don Colonial. Preços da loja: [preencher].</p>
+</section>
+
+<!-- 3. A fábrica -->
+<section class="fabrica kraft" id="fabrica" data-dome>
+  <div class="fabrica__topo">
+    <p class="rotulo">(De onde vem)</p>
+    <h2 class="titulo">Quem faz <em>é quem vende.</em></h2>
+  </div>
+  <ol class="fabrica__passos">
+    <li><b>01</b><h3>A fábrica</h3><p>Don Colonial, na Cidade Alta, em Maringá. Pão de queijo congelado em quatro tamanhos.</p></li>
+    <li><b>02</b><h3>A revenda</h3><p>Vai para postos, padarias, mercados e conveniências.</p></li>
+    <li><b>03</b><h3>A Conexão</h3><p>Chega direto a você: assado na hora, com café, ou congelado para levar.</p></li>
+  </ol>
+  <figure class="fabrica__foto"><img src="fotos/forno169.webp" alt="Pão de queijo recém-assado na assadeira" width="1600" height="1000" loading="lazy"></figure>
+</section>
+
+<!-- 4. Para levar: a interação -->
+<section class="levar escuro" id="levar" data-dome>
+  <div class="levar__grid">
+    <div class="pacote" data-pacote aria-hidden="true">
+      <div class="pacote__saco">
+        <img class="pacote__selo" src="fotos/logo-conexao.webp" alt="" width="120" height="120">
+        <p class="pacote__sabor" data-p-sabor>Tradicional</p>
+        <p class="pacote__tam" data-p-tam>Tradicional · 25 g</p>
+        <p class="pacote__peso" data-p-peso>1 kg</p>
+      </div>
+      <p class="pacote__nota">Embalagem ilustrativa</p>
+    </div>
+
+    <div class="levar__form">
+      <p class="rotulo">(Para levar)</p>
+      <h2 class="titulo">Leve congelado, <em>asse em casa.</em></h2>
+
+      <div class="opcoes" data-grupo="modo">
+        <span>Como</span>
+        <button class="pilula" aria-pressed="true" data-v="congelado">Congelado</button>
+        <button class="pilula" aria-pressed="false" data-v="assado">Assado na hora</button>
+      </div>
+      <div class="opcoes" data-grupo="sabor">
+        <span>Sabor</span>
+        <button class="pilula" aria-pressed="true" data-v="Tradicional">Tradicional</button>
+        <button class="pilula" aria-pressed="false" data-v="Quatro queijos">Quatro queijos</button>
+      </div>
+      <div class="opcoes" data-grupo="tam">
+        <span>Tamanho</span>
+        <button class="pilula" aria-pressed="false" data-v="15">Coquetel 15 g</button>
+        <button class="pilula" aria-pressed="true" data-v="25">Tradicional 25 g</button>
+        <button class="pilula" aria-pressed="false" data-v="50">Lanche 50 g</button>
+        <button class="pilula" aria-pressed="false" data-v="80">Super 80 g</button>
+      </div>
+      <div class="opcoes" data-grupo="qtd">
+        <span data-qtd-rotulo>Pacote</span>
+      </div>
+
+      <p class="levar__rende" data-rende>Rende cerca de <b>40</b> pães de queijo.</p>
+      <button class="botao" data-reservar>Reservar pelo Instagram <span aria-hidden="true">→</span></button>
+      <p class="levar__nota" data-reservar-nota>Preço: [preencher]. A mensagem vai pronta: é só colar no direct.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Onde fica -->
+<section class="onde claro" id="onde" data-dome>
+  <div class="onde__grid">
+    <figure class="onde__reel">
+      <video src="fotos/reel-conexao.mp4" poster="fotos/reelposter.webp" muted loop playsinline autoplay preload="metadata" aria-label="Vídeo do Instagram da Conexão mostrando o pão de queijo"></video>
+      <figcaption>Do Instagram da Conexão</figcaption>
+    </figure>
+    <div class="onde__info">
+      <p class="rotulo">(Onde fica)</p>
+      <h2 class="titulo">Abre em breve, <em>no Centro.</em></h2>
+      <p class="onde__status"><i></i>Em implantação · inauguração [preencher data]</p>
+      <dl class="onde__dados">
+        <div><dt>Endereço</dt><dd>Av. João Paulino Vieira Filho, 512 · Loja 07 · Centro, Maringá-PR</dd></div>
+        <div><dt>Horário</dt><dd>[preencher]</dd></div>
+        <div><dt>Instagram</dt><dd><a class="ulink" href="https://www.instagram.com/conexaocafeepaodequeijo/" target="_blank" rel="noopener">@conexaocafeepaodequeijo</a></dd></div>
+      </dl>
+      <div class="onde__botoes">
+        <a class="botao botao--escuro" href="https://www.instagram.com/conexaocafeepaodequeijo/" target="_blank" rel="noopener">Seguir e saber da inauguração</a>
+        <a class="botao botao--linha" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Jo%C3%A3o+Paulino+Vieira+Filho%2C+512%2C+Maring%C3%A1" target="_blank" rel="noopener">Ver no mapa</a>
+      </div>
+
+      <div class="duvidas">
+        <details><summary>Dá para encomendar para festa ou empresa?</summary><p>[preencher: quantidade mínima e prazo]. O pedido sai pelo mesmo direct.</p></details>
+        <details><summary>Como assar o congelado em casa?</summary><p>Direto do freezer para o forno, sem descongelar. Tempo e temperatura: [preencher, da embalagem].</p></details>
+        <details><summary>Quero revender. Com quem falo?</summary><p>Com a fábrica Don Colonial: <a class="ulink" href="tel:+554430801300">(44) 3080-1300</a>.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="rodape" data-dome>
+  <img class="rodape__logo" src="fotos/logo-conexao.webp" alt="Logo da Conexão, Café &amp; Pão de Queijo" width="1080" height="1080" loading="lazy">
+  <div class="rodape__cols">
+    <div><p class="rotulo">(Visite)</p><p>Av. João Paulino Vieira Filho, 512<br>Loja 07 · Centro · Maringá-PR</p></div>
+    <div><p class="rotulo">(Siga)</p><p><a class="ulink" href="https://www.instagram.com/conexaocafeepaodequeijo/" target="_blank" rel="noopener">@conexaocafeepaodequeijo</a></p></div>
+    <div><p class="rotulo">(A fábrica)</p><p><a class="ulink" href="https://www.doncolonial.com.br" target="_blank" rel="noopener">Don Colonial</a> · revenda<br>(44) 3080-1300</p></div>
+  </div>
+  <p class="rodape__base">Fotos de pão de queijo e café: Unsplash, ilustrativas. Logo e vídeo: Instagram da Conexão.<br><a class="ulink" href="#topo">Voltar ao topo ↑</a></p>
+</footer>
+
+<a class="fixo" href="#levar" data-fixo>Reservar para levar</a>
+
+<script src="js/site.js" defer></script>
+</body>
+</html>
