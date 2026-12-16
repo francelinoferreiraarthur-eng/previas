@@ -16,13 +16,13 @@
 </head>
 <body>
 
-<div class="intro" data-intro aria-hidden="true"><img src="fotos/selo-conexao.webp" alt="" width="1080" height="1080"><p><span>Café &amp;</span> <em>pão de queijo</em></p></div>
+<div class="intro" data-intro aria-hidden="true"><img src="fotos/logo-conexao.webp" alt="" width="1080" height="1080"><p><span>Café &amp;</span> <em>pão de queijo</em></p></div>
 
 <div class="faixa">Prévia de proposta feita para a Conexão · não é o site oficial</div>
 
 <header class="nav" data-nav>
-  <a class="nav__logo" href="#topo" aria-label="Conexão, voltar ao topo"><img src="fotos/selo-conexao.webp" alt="" width="40" height="40"></a>
-  <span class="nav__status"><i></i>Inauguração em breve</span>
+  <a class="nav__logo" href="#topo" aria-label="Conexão, voltar ao topo"><img src="fotos/logo-conexao.webp" alt="" width="40" height="40"></a>
+  <span class="nav__status">Inauguração em breve</span>
   <nav class="nav__links" aria-label="Seções">
     <a class="ulink" href="#cardapio">Cardápio</a>
     <a class="ulink" href="#levar">Para levar</a>
@@ -35,7 +35,7 @@
 <!-- 1. Hero e o filme -->
 <section class="filme" id="topo" data-filme>
   <div class="filme__stage">
-    <div class="filme__frame" data-frame><img src="fotos/mesa169.webp" alt="Pão de queijo no prato com xícara de café ao fundo" width="1920" height="1080" fetchpriority="high"></div>
+    <div class="filme__frame" data-frame><picture><source media="(max-width:700px)" srcset="fotos/mesa-cel.webp" width="1120" height="2000"><img src="fotos/mesa169.webp" alt="Pão de queijo no prato com xícara de café ao fundo" width="1920" height="1080" fetchpriority="high"></picture></div>
     <div class="filme__shade" data-shade></div>
 
     <h1 class="hero__line" aria-label="Conexão, café e pão de queijo">
@@ -45,7 +45,7 @@
     </h1>
 
     <div class="hero__foot" data-foot>
-      <p>Do forno da Don Colonial, no Centro de Maringá.<br>Inauguração em breve.</p>
+      <p>Direto da fábrica Don Colonial pra sua mesa,<br>no Centro de Maringá.</p>
       <p class="hero__links"><a class="ulink" href="#cardapio">Ver o cardápio ↓</a> <a class="ulink" href="#levar">Para levar</a></p>
     </div>
 
@@ -60,7 +60,6 @@
 <section class="cardapio claro" id="cardapio" data-dome>
   <div class="cardapio__grid">
     <div class="cardapio__nome">
-      <p class="rotulo">(Cardápio)</p>
       <h2 class="cardapio__titulo" data-cat-titulo><em>Pão de queijo</em></h2>
       <div class="cardapio__abas" role="tablist" aria-label="Grupos do cardápio">
         <button role="tab" aria-selected="true" data-cat="0">01 Pão de queijo</button>
@@ -80,7 +79,6 @@
 <!-- 3. A fábrica -->
 <section class="fabrica kraft" id="fabrica" data-dome>
   <div class="fabrica__topo">
-    <p class="rotulo">(De onde vem)</p>
     <h2 class="titulo">Quem faz <em>é quem vende.</em></h2>
   </div>
   <ol class="fabrica__passos">
@@ -96,7 +94,7 @@
   <div class="levar__grid">
     <div class="pacote" data-pacote aria-hidden="true">
       <div class="pacote__saco">
-        <img class="pacote__selo" src="fotos/selo-conexao.webp" alt="" width="120" height="120">
+        <img class="pacote__selo" src="fotos/logo-conexao.webp" alt="" width="1080" height="1080">
         <p class="pacote__sabor" data-p-sabor>Tradicional</p>
         <p class="pacote__tam" data-p-tam>Tradicional · 25 g</p>
         <p class="pacote__peso" data-p-peso>1 kg</p>
@@ -105,7 +103,6 @@
     </div>
 
     <div class="levar__form">
-      <p class="rotulo">(Para levar)</p>
       <h2 class="titulo">Leve congelado, <em>asse em casa.</em></h2>
 
       <div class="opcoes" data-grupo="modo">
@@ -140,11 +137,10 @@
 <section class="onde claro" id="onde" data-dome>
   <div class="onde__grid">
     <figure class="onde__reel">
-      <video src="fotos/reel-conexao.mp4" poster="fotos/reelposter.webp" muted loop playsinline autoplay preload="metadata" aria-label="Vídeo do Instagram da Conexão mostrando o pão de queijo"></video>
+      <video src="fotos/reel-conexao.mp4" poster="fotos/reelposter.webp" muted loop playsinline preload="none" data-reel aria-label="Vídeo do Instagram da Conexão mostrando o pão de queijo"></video>
       <figcaption>Do Instagram da Conexão</figcaption>
     </figure>
     <div class="onde__info">
-      <p class="rotulo">(Onde fica)</p>
       <h2 class="titulo">Abre em breve, <em>no Centro.</em></h2>
       <p class="onde__status"><i></i>Em implantação · inauguração [preencher data]</p>
       <dl class="onde__dados">
@@ -170,11 +166,11 @@
 </main>
 
 <footer class="rodape claro">
-  <img class="rodape__logo" src="fotos/selo-conexao.webp" alt="Logo da Conexão, Café &amp; Pão de Queijo" width="1080" height="1080" loading="lazy">
+  <img class="rodape__logo" src="fotos/logo-conexao.webp" alt="Logo da Conexão, Café &amp; Pão de Queijo" width="1080" height="1080" loading="lazy">
   <div class="rodape__cols">
-    <div><p class="rotulo">(Visite)</p><p>Av. João Paulino Vieira Filho, 512<br>Loja 07 · Centro · Maringá-PR</p></div>
-    <div><p class="rotulo">(Siga)</p><p><a class="ulink" href="https://www.instagram.com/conexaocafeepaodequeijo/" target="_blank" rel="noopener">@conexaocafeepaodequeijo</a></p></div>
-    <div><p class="rotulo">(A fábrica)</p><p><a class="ulink" href="https://www.doncolonial.com.br" target="_blank" rel="noopener">Don Colonial</a> · revenda<br>(44) 3080-1300</p></div>
+    <div><p class="rodape__tit">Visite</p><p>Av. João Paulino Vieira Filho, 512<br>Loja 07 · Centro · Maringá-PR</p></div>
+    <div><p class="rodape__tit">Siga</p><p><a class="ulink" href="https://www.instagram.com/conexaocafeepaodequeijo/" target="_blank" rel="noopener">@conexaocafeepaodequeijo</a></p></div>
+    <div><p class="rodape__tit">A fábrica</p><p><a class="ulink" href="https://www.doncolonial.com.br" target="_blank" rel="noopener">Don Colonial</a> · revenda<br>(44) 3080-1300</p></div>
   </div>
   <p class="rodape__base">Fotos de pão de queijo e café: Unsplash, ilustrativas. Logo e vídeo: Instagram da Conexão.<br><a class="ulink" href="#topo">Voltar ao topo ↑</a></p>
 </footer>

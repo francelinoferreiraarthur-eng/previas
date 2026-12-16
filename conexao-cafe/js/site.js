@@ -90,6 +90,8 @@
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { medir(); quadro(); });
   medir(); quadro();
   addEventListener('load', () => { medir(); quadro(); });
+  const reel = $('[data-reel]');
+  if (reel && 'IntersectionObserver' in window) new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { if (!reduced) reel.play().catch(() => {}); } else reel.pause(); }), { rootMargin: '200px' }).observe(reel);
 
   /* ---------- 2. cardápio no círculo ---------- */
   const GRUPOS = [
@@ -108,9 +110,9 @@
         ['Requeijão', '', ''], ['Calabresa', '', ''], ['Frango', '', ''], ['Doce de leite', '', ''], ['Goiabada', '', ''],
       ] },
     { nome: 'Café', foto: 'fotos/latte11.webp', alt: 'Café com leite visto de cima, sobre grãos',
-      pe: 'Café da Amiste · cardápio e preços: [preencher].',
+      pe: 'Bebidas e preços do café: [preencher].',
       itens: [
-        ['Espresso', '', ''], ['Coado', '', ''], ['Cappuccino', '', ''], ['Café com leite', '', ''],
+        ['Café especial', 'SCA 80+', 'Grãos da Amiste Café, de Maringá.'], ['Bebidas da casa', '', '[preencher]'],
       ] },
   ];
   const titulo = $('[data-cat-titulo]'), fotoBox = $('[data-cat-foto]'), lista = $('[data-cat-lista]'), pe = $('[data-cat-pe]'), anel = $('.anel', fotoBox);
@@ -173,7 +175,7 @@
       ? `Rende cerca de <b>${un}</b> pães de queijo.`
       : `<b>${un}</b> pães de queijo quentinhos, prontos para levar.`;
     $('[data-p-sabor]').textContent = estado.sabor;
-    $('[data-p-tam]').textContent = `${NOME_TAM[estado.tam] === estado.sabor ? 'Tamanho tradicional' : NOME_TAM[estado.tam]} · ${estado.tam} g`;
+    $('[data-p-tam]').textContent = `Pão de queijo · ${estado.tam} g`;
     $('[data-p-peso]').textContent = congelado ? (estado.qtd === '1000' ? '1 kg' : '400 g') : `${estado.qtd} un.`;
   }
   $$('[data-grupo]').forEach((g) => g.addEventListener('click', (e) => {

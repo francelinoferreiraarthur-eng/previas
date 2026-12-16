@@ -4,7 +4,7 @@
   --texto:#f6efe4; --cinza:#bba995;
   --creme:#f4ece0; --tinta:#24160f; --tinta-cinza:#6d5d50; --fio-claro:#dccfbd;
   --kraft:#dcc29a; --kraft-cinza:#5a4a3b;
-  --dourado:#d9a63a; --dourado-escuro:#8f5f12; --laranja:#e98a22; /* só na faixa de prévia (cor do Arthur) */
+  --dourado:#d9a63a; --dourado-escuro:#8f5f12; --laranja:#e98a22; /* faixa de prévia; o laranja do logo é da marca e fica como está */
   --serif:'Crimson Pro', Georgia, serif;
   --sans:'DM Sans', system-ui, sans-serif;
   --e-out:cubic-bezier(.12,.75,.22,1); --e-in:cubic-bezier(.6,0,.86,.3); --e-io:cubic-bezier(.72,0,.14,1);
@@ -62,7 +62,9 @@ em{ font-style:italic; }
 .filme{ position:relative; z-index:1; height:calc(var(--lvh) * 3.6); background:var(--cafe); }
 .filme__stage{ position:sticky; top:0; height:var(--lvh); overflow:hidden; }
 .filme__frame{ position:absolute; overflow:hidden; border-radius:6px; background:#120a06; will-change:left,top,width,height; }
+.filme__frame picture{ display:block; width:100%; height:100%; }
 .filme__frame img{ width:100%; height:100%; object-fit:cover; }
+.rodape__tit{ font:700 14px/1.2 var(--sans); margin:0 0 10px; color:var(--tinta); }
 .filme__shade{ position:absolute; inset:0; pointer-events:none; opacity:0; background:linear-gradient(180deg,rgba(20,12,8,.55) 0%,rgba(20,12,8,0) 30%,rgba(20,12,8,0) 45%,rgba(20,12,8,.88) 100%); }
 .hero__line{ position:absolute; left:0; right:0; top:50%; transform:translateY(-58%); margin:0; display:flex; justify-content:center; align-items:center; gap:.16em;
   font:600 min(8.4vw,16vh)/1 var(--serif); letter-spacing:-.02em; white-space:nowrap; }
@@ -150,7 +152,7 @@ em{ font-style:italic; }
   display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; color:#2a1407; padding:40px 28px; transform-origin:50% 100%; }
 .pacote__saco.balanca{ animation:balanca .6s var(--e-out); }
 @keyframes balanca{ 30%{ transform:rotate(-2.5deg); } 65%{ transform:rotate(1.5deg); } }
-.pacote__selo{ width:50%; height:auto; margin-bottom:22px; filter:drop-shadow(0 6px 10px rgba(0,0,0,.25)); }
+.pacote__selo{ width:48%; height:auto; margin-bottom:22px; box-shadow:0 8px 18px -8px rgba(0,0,0,.45); }
 .pacote__sabor{ margin:0; font:600 30px/1.05 var(--serif); }
 .pacote__tam{ margin:6px 0 0; font:500 14px var(--sans); letter-spacing:.06em; text-transform:uppercase; }
 .pacote__peso{ position:absolute; right:18px; bottom:16px; margin:0; background:var(--creme); padding:6px 12px; border-radius:999px; font:700 14px var(--sans); }
@@ -214,10 +216,10 @@ em{ font-style:italic; }
   .hero__line{ flex-wrap:wrap; font-size:min(15vw,11vh); row-gap:.12em; padding:0 18px; white-space:normal; }
   .hero__word--a{ width:100%; text-align:center; }
   .hero__word--b{ white-space:nowrap; }
-  .hero__line{ font-size:min(13.5vw,10vh); top:40%; }
-  .hero__thumb{ width:120px; height:84px; }
-  .filme__frame img{ object-position:40% 75%; }
-  .hero__foot{ left:20px; right:20px; top:calc(40% + 26vw); bottom:auto; flex-direction:column; align-items:center; text-align:center; gap:10px; font-size:16px; color:#e2d3c0; }
+  .hero__line{ font-size:min(13.5vw,10vh); top:36%; }
+  .hero__thumb{ width:min(52vw,210px); height:min(34vw,140px); }
+  .filme__frame img{ object-position:50% 70%; }
+  .hero__foot{ left:20px; right:20px; top:calc(36% + 40vw); bottom:auto; flex-direction:column; align-items:center; text-align:center; gap:10px; font-size:16px; color:#e2d3c0; }
   .hero__links a + a{ display:none; }
   .hero__links a{ min-height:44px; display:inline-flex; align-items:center; color:var(--dourado); }
   .cap{ left:20px; right:20px; bottom:calc(84px + env(safe-area-inset-bottom)); }
