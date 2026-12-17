@@ -50,7 +50,7 @@ em{ font-style:italic; }
 .nav.is-up{ top:14px; }
 .nav.is-hidden{ transform:translate(-50%,-160%); }
 .nav__logo{ flex:none; display:block; }
-.nav__logo img{ width:44px; height:44px; max-width:none; transition:transform .4s var(--e-out); }
+.nav__logo img{ width:44px; height:44px; max-width:none; border-radius:9px; transition:transform .4s var(--e-out); }
 .nav__logo:hover img{ transform:rotate(-6deg); }
 .nav__status{ display:flex; align-items:center; gap:8px; font:500 12px/1 var(--sans); letter-spacing:.08em; text-transform:uppercase; white-space:nowrap; }
 .nav__status i, .onde__status i{ width:8px; height:8px; border-radius:50%; background:var(--dourado-escuro); box-shadow:0 0 0 0 rgba(217,166,58,.6); }
@@ -59,11 +59,11 @@ em{ font-style:italic; }
 .nav__links a{ padding:12px 2px; }
 
 /* 1. hero + filme */
-.filme{ position:relative; z-index:1; height:calc(var(--lvh) * 3.6); background:var(--cafe); }
+.filme{ position:relative; z-index:1; height:calc(var(--lvh) * 2.4); background:var(--cafe); }
 .filme__stage{ position:sticky; top:0; height:var(--lvh); overflow:hidden; }
-.filme__frame{ position:absolute; overflow:hidden; border-radius:6px; background:#120a06; will-change:left,top,width,height; }
+.filme__frame{ position:absolute; inset:0; overflow:hidden; background:#120a06; will-change:clip-path; }
 .filme__frame picture{ display:block; width:100%; height:100%; }
-.filme__frame img{ width:100%; height:100%; object-fit:cover; }
+.filme__frame img{ width:100%; height:100%; object-fit:cover; transform-origin:0 0; will-change:transform; }
 .rodape__tit{ font:700 14px/1.2 var(--sans); margin:0 0 10px; color:var(--tinta); }
 .filme__shade{ position:absolute; inset:0; pointer-events:none; opacity:0; background:linear-gradient(180deg,rgba(20,12,8,.55) 0%,rgba(20,12,8,0) 30%,rgba(20,12,8,0) 45%,rgba(20,12,8,.88) 100%); }
 .hero__line{ position:absolute; left:0; right:0; top:50%; transform:translateY(-58%); margin:0; display:flex; justify-content:center; align-items:center; gap:.16em;
@@ -108,7 +108,7 @@ em{ font-style:italic; }
 /* cúpula entre seções */
 [data-dome]{ position:relative; margin-top:-18vh; padding-top:calc(18vh + 96px); }
 .cardapio{ z-index:2; } .fabrica{ z-index:3; } .levar{ z-index:4; } .onde{ z-index:5; } .rodape{ z-index:6; }
-.cardapio[data-dome]{ margin-top:calc(var(--lvh) * -1); }
+.cardapio[data-dome]{ margin-top:calc(var(--lvh) * -0.5); }
 .claro{ background:var(--creme); color:var(--tinta); }
 .claro .rotulo{ color:var(--tinta-cinza); }
 .kraft{ background:var(--kraft); color:var(--tinta); }

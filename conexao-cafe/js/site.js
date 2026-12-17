@@ -27,6 +27,7 @@
   const filme = $('[data-filme]');
   const frame = $('[data-frame]', filme);
   const thumb = $('[data-thumb]', filme);
+  const fimg = $('img', frame);
   const wA = $('[data-w="a"]', filme), wB = $('[data-w="b"]', filme);
   const foot = $('[data-foot]', filme), shade = $('[data-shade]', filme), cap = $('[data-cap]', filme);
   let r0 = { x: 0, y: 0, w: 0, h: 0 }, W = 0, H = 0;
@@ -39,9 +40,13 @@
   }
   function hero() {
     const desceu = -filme.getBoundingClientRect().top;
-    const e = reduced ? (desceu > H * 0.3 ? 1 : 0) : io(clamp(desceu / (H * 0.8)));
+    const e = reduced ? (desceu > H * 0.3 ? 1 : 0) : io(clamp(desceu / (H * 0.55)));
     const x = lerp(r0.x, 0, e), y = lerp(r0.y, 0, e), w = lerp(r0.w, W, e), h = lerp(r0.h, H, e);
-    frame.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:${lerp(6, 0, e)}px`;
+    const s = Math.max(w / W, h / H);
+    const fy = W < 900 ? 0.66 : 0.5;
+    const ty = Math.min(y, Math.max(y + h - H * s, y + h / 2 - H * s * fy));
+    fimg.style.transform = `translate(${(x + w / 2 - W * s / 2).toFixed(1)}px,${ty.toFixed(1)}px) scale(${s.toFixed(4)})`;
+    frame.style.clipPath = `inset(${y.toFixed(1)}px ${(W - x - w).toFixed(1)}px ${(H - y - h).toFixed(1)}px ${x.toFixed(1)}px round ${lerp(6, 0, e).toFixed(1)}px)`;
     const mobile = W < 900;
     if (mobile) {
       wA.style.transform = `translateY(${-(r0.y - y) * 1.2}px)`;
@@ -53,7 +58,7 @@
     wA.style.opacity = wB.style.opacity = String(1 - clamp((e - 0.55) / 0.35));
     foot.style.opacity = String(1 - clamp(e / 0.35));
     shade.style.opacity = String(clamp((e - 0.3) / 0.7));
-    cap.classList.toggle('is-on', desceu > H * 0.85 && desceu < H * 1.55);
+    cap.classList.toggle('is-on', desceu > H * 0.6 && desceu < H * 1.3);
   }
 
   /* ---------- cúpulas entre seções ---------- */
@@ -63,6 +68,8 @@
     const R = W < 900 ? 10 : 18;
     for (const s of domes) {
       const top = s.getBoundingClientRect().top;
+      if (top > H || top < -2) { if (s._r !== 0) { s.style.clipPath = top > H ? `inset(0 round 50% 50% 0 0 / ${R}vh ${R}vh 0 0)` : 'none'; s._r = 0; } continue; }
+      s._r = 1;
       const t = io(clamp(1 - top / H));
       const r = R * (1 - t);
       s.style.clipPath = r < 0.05 ? 'none' : `inset(0 round 50% 50% 0 0 / ${r.toFixed(2)}vh ${r.toFixed(2)}vh 0 0)`;
