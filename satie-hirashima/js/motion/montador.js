@@ -64,10 +64,12 @@ export function montador() {
   // o raio-x rápido do diagnóstico: o que a pessoa marcar entra na mensagem
   const raiox = document.querySelector('[data-raiox]');
   if (raiox) {
-    const notaRaiox = raiox.querySelector('[data-raiox-nota]');
+    const notaRaiox = document.querySelector('[data-raiox-nota]');
+    const textoRaiox = notaRaiox && notaRaiox.querySelector('[data-raiox-texto]');
     raiox.addEventListener('change', () => {
       const n = raiox.querySelectorAll('input:checked').length;
-      if (notaRaiox) notaRaiox.textContent = n ? `${n} ${n === 1 ? 'sinal marcado' : 'sinais marcados'}: vai junto na mensagem do fim da página.` : 'Vai junto na mensagem do fim da página.';
+      if (textoRaiox) textoRaiox.textContent = n ? `${n} ${n === 1 ? 'sinal marcado vai' : 'sinais marcados vão'} junto na sua mensagem.` : 'Marque o raio-x da foto: ele vai junto na sua mensagem.';
+      if (notaRaiox) notaRaiox.classList.toggle('is-marcado', n > 0);
       atualizar();
     });
   }
