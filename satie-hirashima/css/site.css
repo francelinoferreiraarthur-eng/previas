@@ -1038,3 +1038,68 @@ html:not(.js) .barra { display: none; }
   .plataforma__itens li { font-size: 13px; padding: 9px 12px; }
   .plataforma__figura { order: -1; }
 }
+
+/* ---------- Ajustes de encaixe (21/12, pedido do Arthur) ---------- */
+/* sobre: foto à esquerda; à direita, a frase em cima e o "jeito de trabalhar" embaixo, alinhados com a foto */
+@media (min-width: 761px) {
+  .sobre__grade { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: calc(80 * var(--su)); row-gap: 0; align-items: stretch; }
+  .sobre__retrato { width: 100%; max-width: none; height: 100%; min-height: calc(520 * var(--su)); aspect-ratio: auto; object-fit: cover; object-position: 50% 0%; }
+  .sobre__direita { display: flex; flex-direction: column; justify-content: space-between; gap: calc(56 * var(--su)); padding-block: calc(8 * var(--su)) 0; }
+  .sobre__fala .rotulo { margin-bottom: calc(24 * var(--su)); }
+  .sobre__frase { font-size: calc(40 * var(--su)); }
+  .sobre__numeros { grid-column: auto; grid-row: auto; padding-top: calc(28 * var(--su)); border-top: 1px solid var(--linha); }
+  .numeros { gap: calc(32 * var(--su)); }
+  .numeros dt { font-size: calc(34 * var(--su)); }
+  .numeros dd { font-size: calc(15 * var(--su)); }
+}
+@media (max-width: 760px) {
+  .sobre__direita { display: contents; }
+  .sobre__fala { order: 1; margin-top: 0; }
+  .sobre__fala .rotulo { margin-bottom: 18px; }
+  .sobre__retrato { order: 2; object-position: 50% 0%; }
+}
+
+/* diagnóstico: o aviso do raio-x fica junto do botão */
+.diag__acao { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.diag__nota { display: flex; align-items: center; gap: 10px; max-width: 19em; font-size: 14px; line-height: 1.4; font-weight: 500; color: var(--tinta-2); }
+.diag__ponto { flex: none; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--linha-forte); transition: background-color .25s var(--macio), border-color .25s var(--macio); }
+.diag__nota.is-marcado { color: var(--menta-texto); }
+.diag__nota.is-marcado .diag__ponto { background: var(--menta); border-color: var(--menta); }
+.diag__figura img { aspect-ratio: 1080 / 1300; object-position: 50% 12%; }
+
+/* Kaizen: três cartões iguais, todos com o mesmo movimento no hover */
+.motivos__topo { align-items: center; }
+.motivos .prova { padding: calc(28 * var(--su)) calc(32 * var(--su)); border: 1px solid rgb(255 255 255 / 0.12); border-radius: calc(24 * var(--su)); background: rgb(255 255 255 / 0.03); align-items: center; }
+.motivos__fotos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(20 * var(--su)); }
+.motivos__fotos .cartao { display: flex; flex-direction: column; height: calc(420 * var(--su)); padding: calc(22 * var(--su)) calc(16 * var(--su)) calc(16 * var(--su)); }
+.motivos__fotos .cartao h3 { min-height: 2.5em; padding-inline: calc(6 * var(--su)); font-size: calc(22 * var(--su)); font-weight: 650; line-height: 1.22; letter-spacing: -0.028em; text-wrap: balance; }
+.cartao__foto { flex: 1; min-height: 0; margin-top: calc(16 * var(--su)); border-radius: calc(14 * var(--su)); overflow: hidden; }
+.cartao__foto img { width: 100%; height: 100%; object-fit: cover; }
+@media (hover: hover) {
+  .cartao__foto img { transition: transform 1s var(--macio); }
+  .motivos__fotos .cartao:hover .cartao__foto img { transform: scale(1.05); }
+}
+@media (max-width: 760px) {
+  .motivos .prova { padding: 20px; border-radius: 20px; }
+  .motivos__fotos { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .motivos__fotos .cartao { height: auto; padding: 18px 12px 12px; border-radius: 22px; }
+  .motivos__fotos .cartao h3 { min-height: 0; font-size: 20px; }
+  .cartao__foto { flex: none; aspect-ratio: 4 / 3; margin-top: 12px; }
+}
+
+/* contato: o lado esquerdo explica o caminho em 3 passos */
+.contato__grade { align-items: center; }
+.passos { list-style: none; padding: 0; margin: calc(36 * var(--su)) 0 0; display: grid; gap: calc(14 * var(--su)); }
+.passos li { display: flex; align-items: center; gap: 14px; font-size: calc(18 * var(--su)); font-weight: 500; color: var(--tinta); }
+.passos li span { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--papel); border: 1px solid var(--linha-forte); font-size: 14px; font-weight: 700; }
+.passos li:last-child span { background: var(--menta); border-color: var(--menta); color: var(--acento); }
+.contato__direto { margin-top: calc(32 * var(--su)); padding-top: calc(24 * var(--su)); border-top: 1px solid var(--linha-forte); max-width: 26em; color: var(--tinta-2); font-size: calc(16 * var(--su)); }
+.contato__direto a { color: var(--tinta); font-weight: 700; text-decoration: underline; text-decoration-color: var(--menta); text-underline-offset: 4px; }
+@media (max-width: 760px) {
+  .passos { margin-top: 24px; gap: 10px; }
+  .passos li { font-size: 16px; }
+  .contato__direto { margin-top: 20px; padding-top: 16px; font-size: 15px; }
+}
+@media (min-width: 761px) {
+  .sobre__retrato { height: auto; min-height: 0; aspect-ratio: 830 / 870; align-self: start; }
+}
