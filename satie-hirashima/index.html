@@ -132,25 +132,24 @@
 
     <section class="sobre" id="sobre" aria-labelledby="sobre-frase">
       <div class="conteudo sobre__grade">
-        <div class="sobre__lado">
-          <p class="rotulo" data-foco>Sobre mim</p>
-          <img class="sobre__retrato" src="fotos/operacao-tacas.webp" width="830" height="870" alt="Satie no restaurante, ao lado dos pratos prontos para servir" loading="lazy" decoding="async" data-foco style="--i: 2">
-        </div>
+        <img class="sobre__retrato" src="fotos/operacao-tacas.webp" width="830" height="870" alt="Satie no restaurante, ao lado dos pratos prontos para servir" loading="lazy" decoding="async" data-foco>
 
-        <div class="sobre__fala">
-          <h2 class="sobre__frase" id="sobre-frase" data-varredura data-foco style="--i: 1">“O problema de muitos donos de restaurante não é falta de esforço. O que falta é transformar esforço em processo.”</h2>
-          <p class="sobre__assina" data-assina aria-label="Assinado: Satie Hirashima"><span aria-hidden="true">Satie Hirashima</span></p>
-        </div>
+        <div class="sobre__direita">
+          <div class="sobre__fala">
+            <p class="rotulo" data-foco>Sobre mim</p>
+            <h2 class="sobre__frase" id="sobre-frase" data-varredura data-foco style="--i: 1">“O problema de muitos donos de restaurante não é falta de esforço. O que falta é transformar esforço em processo.”</h2>
+            <p class="sobre__assina" data-assina aria-label="Assinado: Satie Hirashima"><span aria-hidden="true">Satie Hirashima</span></p>
+          </div>
 
-        <div class="sobre__numeros">
-          <p class="sobre__legenda" data-foco>De onde vem o meu jeito de trabalhar</p>
-          <dl class="numeros">
-            <div data-foco style="--i: 1"><dt>Kaizen</dt><dd>restaurante da família, que eu administro em Maringá</dd></div>
-            <div data-foco style="--i: 2"><dt>Japão</dt><dd>bolsa de estudos da JICA na Universidade de Kagawa</dd></div>
-            <div data-foco style="--i: 3"><dt>Custos</dt><dd>artigo no Congresso Brasileiro de Custos</dd></div>
-          </dl>
+          <div class="sobre__numeros">
+            <p class="sobre__legenda" data-foco>De onde vem o meu jeito de trabalhar</p>
+            <dl class="numeros">
+              <div data-foco style="--i: 1"><dt>Kaizen</dt><dd>restaurante da família, que eu administro em Maringá</dd></div>
+              <div data-foco style="--i: 2"><dt>Japão</dt><dd>bolsa de estudos da JICA na Universidade de Kagawa</dd></div>
+              <div data-foco style="--i: 3"><dt>Custos</dt><dd>artigo no Congresso Brasileiro de Custos</dd></div>
+            </dl>
+          </div>
         </div>
-
       </div>
     </section>
 
@@ -185,14 +184,17 @@
               <p>Eu passo o valor na conversa, depois de entender o seu negócio.</p>
             </details>
           </div>
-          <a class="botao botao--escuro" href="#contato" data-dor="cardapio" data-foco style="--i: 6">
-            <span class="botao__texto">Conversar comigo</span>
-            <span class="botao__seta" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#seta"/></svg><svg viewBox="0 0 24 24"><use href="#seta"/></svg></span>
-          </a>
+          <div class="diag__acao" data-foco style="--i: 6">
+            <a class="botao botao--escuro" href="#contato" data-dor="cardapio">
+              <span class="botao__texto">Conversar comigo</span>
+              <span class="botao__seta" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#seta"/></svg><svg viewBox="0 0 24 24"><use href="#seta"/></svg></span>
+            </a>
+            <p class="diag__nota" data-raiox-nota aria-live="polite"><span class="diag__ponto" aria-hidden="true"></span><span data-raiox-texto>Marque o raio-x da foto: ele vai junto na sua mensagem.</span></p>
+          </div>
         </div>
 
         <figure class="diag__figura" data-foco style="--i: 2">
-          <img src="fotos/diagnostico.webp" width="1080" height="1380" alt="Satie Hirashima explicando, com as mãos, durante uma conversa" loading="lazy" decoding="async">
+          <img src="fotos/hero-processos.webp" width="1440" height="1560" alt="Satie Hirashima sorrindo, sentada em uma poltrona" loading="lazy" decoding="async">
           <fieldset class="raiox" data-raiox>
             <legend class="raiox__titulo">Raio-x rápido: marque o que acontece aí</legend>
             <ul>
@@ -201,7 +203,6 @@
               <li><label><input type="checkbox" value="o que mais vende não é o que mais dá lucro"><span class="raiox__marca" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#certo"/></svg></span>O que mais vende não é o que mais dá lucro</label></li>
               <li><label><input type="checkbox" value="faz tempo que nada sai do cardápio"><span class="raiox__marca" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#certo"/></svg></span>Faz tempo que nada sai do cardápio</label></li>
             </ul>
-            <p class="raiox__nota" data-raiox-nota>Vai junto na mensagem do fim da página.</p>
           </fieldset>
         </figure>
       </div>
@@ -252,17 +253,17 @@
         </div>
 
         <ul class="motivos__fotos conteudo">
-          <li class="cartao cartao--foto-titulo" data-foco>
+          <li class="cartao" data-foco>
             <h3>Comecei na operação do Kaizen</h3>
-            <img src="fotos/operacao-preparo.webp" width="830" height="870" alt="Preparo de ingredientes na cozinha do Kaizen" loading="lazy" decoding="async">
+            <div class="cartao__foto"><img src="fotos/operacao-preparo.webp" width="830" height="870" alt="Preparo de ingredientes na cozinha do Kaizen" loading="lazy" decoding="async"></div>
           </li>
-          <li class="cartao cartao--foto" data-foco style="--i: 1">
-            <img src="fotos/japao-aula.webp" width="830" height="870" alt="Aula prática durante a bolsa de estudos no Japão" loading="lazy" decoding="async">
-            <p class="cartao__legenda">Bolsa de estudos da JICA no Japão</p>
+          <li class="cartao" data-foco style="--i: 1">
+            <h3>Fui estudar no Japão, com bolsa da JICA</h3>
+            <div class="cartao__foto"><img src="fotos/estudos-sala.webp" width="830" height="870" alt="Aula em sala durante a bolsa de estudos no Japão" loading="lazy" decoding="async"></div>
           </li>
-          <li class="cartao cartao--foto-titulo" data-foco style="--i: 2">
-            <h3>O que ninguém vê quando senta para comer</h3>
-            <img src="fotos/operacao-cozinha.webp" width="830" height="870" alt="Cozinha de restaurante em plena operação" loading="lazy" decoding="async">
+          <li class="cartao" data-foco style="--i: 2">
+            <h3>Hoje cada prato tem processo e ficha técnica</h3>
+            <div class="cartao__foto"><img src="fotos/operacao-cozinha.webp" width="830" height="870" alt="Cozinha do restaurante com os pratos montados em sequência" loading="lazy" decoding="async"></div>
           </li>
         </ul>
       </div>
@@ -314,7 +315,12 @@
         <div class="conteudo contato__grade">
           <div class="contato__lado">
             <h2 class="titulo contato__titulo" id="contato-titulo" data-foco><span>Onde o seu negócio</span><span>mais pesa hoje?</span></h2>
-            <p class="apoio" data-foco style="--i: 1">Marque as duas respostas. A mensagem fica pronta para você me mandar.</p>
+            <ol class="passos" data-foco style="--i: 1">
+              <li><span>1</span>Marque o seu negócio</li>
+              <li><span>2</span>Marque o que mais pesa</li>
+              <li><span>3</span>Envie a mensagem pronta no WhatsApp</li>
+            </ol>
+            <p class="contato__direto" data-foco style="--i: 2">Prefere ligar? <a href="tel:+5544991018393">(44) 99101-8393</a></p>
           </div>
 
           <!-- data-whatsapp: número dela (só dígitos, com 55 e DDD), o envio abre o WhatsApp; vazio, copia e abre o direct do Instagram -->
