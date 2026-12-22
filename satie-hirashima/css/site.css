@@ -36,8 +36,8 @@
   --acento-forte: #3a4882;
   --sobre-acento: #ffffff;
   /* verde-menta: logo e detalhes; verde-claro: marca-texto */
-  --menta: #2ed39a;
-  --menta-texto: #127a57;
+  --menta: #a8efd3;      /* verde-água claro: o menta forte (#2ED39A) lembrava o verde do Spotify no site */
+  --menta-texto: #2e3a6b; /* textos de confirmação no azul-caneta, não em verde escuro */
   --menta-suave: #e4f8f0;
   --marca-texto: #a8efd3;
   /* roxo: numeração e detalhes, sempre pouco */
@@ -1259,3 +1259,10 @@ mark {
 .caso h3 { font-size: max(19px, calc(24 * var(--su))); }
 .caso__txt, .sobre__texto { font-size: max(15px, calc(16 * var(--su))); }
 .caso__num { font-size: max(30px, calc(46 * var(--su))); }
+/* um "Conversar comigo" só, no fim da página (pedido da Satie, 22/12): a barra fica só com o nome e o menu */
+.barra { padding: 0 20px; }
+.hero__texto .hero__provas { margin-top: calc(26 * var(--u)); }
+.diag__acao { margin-top: 4px; }
+/* traços pequenos no azul-caneta: o verde-água claro some no bege */
+.hero__provas li::before, .plataforma__selo::before { background: var(--acento); }
+.diag__nota.is-marcado .diag__ponto { background: var(--acento); border-color: var(--acento); }
