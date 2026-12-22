@@ -3,22 +3,16 @@
 <link rel="icon" href="data:,"><meta name="robots" content="noindex"><title>Elpis · Consultório de Psicologia em Maringá</title>
 <meta name="description" content="Consultório de psicologia na Zona 01, em Maringá.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--t:#1f2f33;--t2:#4b5f63;--mar:#27545a;--papel:#fbf8f2;--fio:#dcd9ce}
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{font:400 18px/1.6 "Nunito Sans",sans-serif;color:var(--t);background:var(--papel);-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:Lora,serif;font-weight:500;line-height:1.14;letter-spacing:-.015em;text-wrap:balance}h2{font-size:clamp(31px,4vw,50px)}h3{font-size:27px}
+h1,h2,h3{font-family:Lora,serif;font-weight:600;line-height:1.12;letter-spacing:-.015em;text-wrap:balance}h2{font-size:clamp(31px,4vw,50px)}h3{font-size:27px}
 a{color:inherit}img,svg{display:block}.cx{max-width:1120px;margin:auto;padding:0 24px}section{padding:clamp(64px,9vw,116px) 0}
 .faixa{background:var(--mar);color:#fff;text-align:center;font-size:14px;padding:7px 16px}
 .bt{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:14px;background:var(--mar);color:#fff;font:700 17px "Nunito Sans";text-decoration:none;transition:background .2s,transform .15s}.bt:active,.op button:active{transform:scale(.97)}
 :focus-visible{outline:3px solid #d98f5c;outline-offset:3px}@media(hover:hover){.bt:hover{background:#173a3f}.op button:hover{border-color:var(--mar)}}
-/* capa: paisagem em camadas (Profitize Colina), desenhada em SVG */
-.capa{position:relative;min-height:min(800px,calc(100svh - 36px));background:linear-gradient(#bfdcdf,#e6ebdf 46%,#f8e3c6 72%);overflow:hidden;padding-bottom:clamp(250px,34vh,330px)}
-.capa svg{position:absolute;left:0;bottom:-1px;width:100%;height:clamp(290px,46vh,430px)}
-.sobe{position:absolute;right:max(6vw,calc(50vw - 536px));bottom:120px;width:min(31vw,410px);height:auto;aspect-ratio:.74;object-fit:cover;object-position:50% 50%;border-radius:200px 200px 0 0}.topo{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;padding-top:20px}.nome{font:600 27px/1 Lora}.nome small{display:block;font:400 14px "Nunito Sans";margin-top:6px}
-.capa .tx{position:relative;z-index:1;padding-top:clamp(40px,8vh,84px)}.capa h1{font-size:clamp(39px,6vw,76px);max-width:9.2em}.capa p{font-size:20px;margin:18px 0 28px;max-width:27em}
-.passo{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(32px,6vw,84px);align-items:start}.passo p.i{color:var(--t2);margin-top:16px}
 fieldset{border:0;padding:0;margin-bottom:24px}legend,label{display:block;font-weight:700;padding:0;margin-bottom:10px}.op{display:flex;flex-wrap:wrap;gap:8px}
 input{width:100%;min-height:52px;border:1px solid #a9b4b1;border-radius:12px;background:#fff;padding:0 16px;font:400 18px "Nunito Sans";color:var(--t);margin-bottom:24px}
 .op button{min-height:46px;padding:0 17px;border-radius:12px;border:1px solid #bcc5c1;background:#fff;color:var(--t);font:600 16px "Nunito Sans";cursor:pointer;transition:background .2s,border-color .2s,transform .15s}.op button[aria-pressed=true]{background:var(--mar);border-color:var(--mar);color:#fff}
@@ -26,40 +20,109 @@ input{width:100%;min-height:52px;border:1px solid #a9b4b1;border-radius:12px;bac
 .sala{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(32px,6vw,84px);align-items:center}.sala img{width:100%;aspect-ratio:1.25;object-fit:cover;border-radius:20px}.sala p{margin-top:16px;color:var(--t2)}.sala small{display:block;margin-top:8px;color:var(--t2);font-size:14px}.sala a:not(.bt){display:inline-flex;min-height:44px;align-items:center;margin-top:8px}
 summary{list-style:none;display:flex;justify-content:space-between;gap:16px}summary::-webkit-details-marker{display:none}summary:after{content:"+";font-size:26px;line-height:1;color:var(--mar)}details[open] summary:after{content:"–"}details{border-top:1px solid var(--fio)}details:last-child{border-bottom:1px solid var(--fio)}summary{cursor:pointer;padding:20px 0;font-weight:700;font-size:19px}details p{padding:0 0 22px;color:var(--t2);max-width:38em}
 footer{border-top:1px solid var(--fio);padding:52px 0 100px}footer .cx{display:grid;grid-template-columns:1fr 1.2fr auto;gap:32px;align-items:start}footer .cvv{grid-column:1/-1;border-top:1px solid var(--fio);padding-top:22px;font-size:16px}
-@media(max-width:800px){.passo,.sala,footer .cx{grid-template-columns:1fr}.topo .bt{min-height:44px;padding:0 16px;font-size:16px}.capa{padding-bottom:440px}.capa svg{height:210px}.sobe{width:250px;right:24px;bottom:60px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 .abre{position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:#fbf8f2;pointer-events:none;animation:sobe .5s cubic-bezier(.7,0,.2,1) 1.05s forwards}.abre svg{width:min(78vw,620px);height:auto;overflow:visible}
 @keyframes sobe{to{transform:translateY(-101%);visibility:hidden}}@keyframes traco{to{stroke-dashoffset:0}}@keyframes enche{to{fill-opacity:1}}
 .abre text{fill-opacity:0;stroke-width:1;stroke-dasharray:420;stroke-dashoffset:420;animation:traco .8s ease-out forwards,enche .35s .6s ease-out forwards}
 .fixo{display:none}@media(max-width:800px){.fixo{display:flex;position:fixed;left:16px;right:16px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:50;transition:transform .25s,visibility .25s}.fixo.fora{transform:translateY(160%);visibility:hidden}.curto{display:none}}
 @media(prefers-reduced-motion:reduce){.abre{display:none}}
-.capa{background:#3a2a1c;color:#fff;padding-bottom:0;display:flex;flex-direction:column;min-height:min(820px,calc(100svh - 36px))}.fundo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}.capa:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(24,38,38,.8),rgba(24,38,38,.42) 50%,transparent 78%),linear-gradient(rgba(24,38,38,.5),transparent 26%)}
-.capa .cx{z-index:2;width:100%}.capa .topo{margin:0 auto}.capa .tx{margin:auto;padding:60px 24px}.capa .bt{background:#fff;color:var(--t)}.ilu{position:absolute;right:16px;bottom:12px;z-index:2;font-size:14px}
-.onde{background:#263b3d;color:#fff}.onde .cx{display:grid;grid-template-columns:1.1fr 1fr;gap:32px 84px;align-items:end}.onde a{display:inline-flex;min-height:44px;align-items:center;margin-top:8px}
-@media(max-width:800px){.capa{padding-bottom:0}.capa:after{background:linear-gradient(0deg,rgba(24,38,38,.94) 30%,rgba(24,38,38,.45) 62%,rgba(24,38,38,.45))}.capa .tx{margin:auto 0 0;padding:40px 24px 52px}.onde .cx{grid-template-columns:1fr}}
+
+/* paisagem viva que amanhece com a rolagem e com as respostas (ideia da paisagem: Profitize Colina) */
+body{background:linear-gradient(#16343c,#5b7f80 55%,#e9a87a) fixed}.cena{position:fixed;inset:0;width:100%;height:100lvh;z-index:-1;display:block}
+.capa .topo{margin:0 auto}.topo{display:flex;justify-content:space-between;align-items:center;padding-top:20px}.nome{font:600 27px/1 Lora}.nome small{display:block;font:400 14px "Nunito Sans";margin-top:6px}
+.capa{color:#fff;min-height:calc(100svh - 36px);display:flex;flex-direction:column}.capa .cx{width:100%;max-width:1240px}.capa .tx{margin:0 auto;padding-top:clamp(48px,11vh,120px)}.capa h1{font-size:clamp(43px,6.6vw,92px);max-width:9.4em}.capa p{font-size:clamp(18px,1.6vw,21px);margin:20px 0 30px;max-width:25em}
+.capa .bt{background:#fff;color:var(--t)}
+.palavra{height:270vh;padding:0;color:#fff}.preso{position:sticky;top:0;height:100svh;display:grid;align-items:start;padding-top:12vh}.preso .cx{margin:0 auto;width:100%;max-width:1240px}.frase{font:600 clamp(35px,5vw,74px)/1.16 Lora;letter-spacing:-.015em;max-width:14em}.frase span{display:block}.frase i{font-style:normal;text-shadow:0 1px 22px #0e2a3166;opacity:.26;transition:opacity .6s}.frase i.on{opacity:1}
+#passo{padding:clamp(60px,9vw,120px) 0}.passo{max-width:1240px}.cartao{margin-left:auto;width:min(620px,100%);background:var(--papel);border-radius:28px;padding:clamp(24px,3.4vw,46px)}.cartao h2{font-size:clamp(30px,3.3vw,42px)}.cartao .i{color:var(--t2);margin:12px 0 26px}
+.msg{position:relative;border-radius:18px 18px 4px 18px;transition:background .5s}.msg.pop{animation:pop .45s cubic-bezier(.2,.8,.3,1)}@keyframes pop{40%{transform:translateY(-4px) scale(1.015)}}
+.papel{background:var(--papel)}.papel section+section{padding-top:0}.sala img{height:auto}
+.fecho{min-height:92svh;display:grid;align-content:center;justify-items:center;text-align:center;padding:72px 24px}.fecho h2{max-width:13em}.resp{width:clamp(170px,19vw,230px);aspect-ratio:1;border:0;border-radius:50%;margin:clamp(68px,10vh,104px) 0;background:radial-gradient(circle,#fffdf6 30%,#ffe9bf 100%);box-shadow:0 0 0 16px #fff6de88,0 0 0 38px #fff6de55;color:var(--t);font:700 19px "Nunito Sans";cursor:pointer;transition:transform 1s cubic-bezier(.4,0,.4,1);animation:vive 5s ease-in-out infinite}.resp.puxa{animation:none;transform:scale(1.2);transition-duration:4s}.resp.solta{animation:none;transform:scale(1);transition-duration:6s}@keyframes vive{50%{transform:scale(1.045)}}
+footer{background:var(--papel)}
+@media(max-width:800px){.sala,footer .cx{grid-template-columns:1fr}.topo .bt{min-height:44px;padding:0 16px;font-size:16px}#passo{padding:46vh 0 60px}.passo{padding:0 12px}.preso{padding-top:11vh}.frase{font-size:7.2vw;line-height:1.3}.palavra{height:230vh}}
+@media(prefers-reduced-motion:reduce){.resp,.msg.pop{animation:none!important}}
 </style></head><body>
 <div class="abre" aria-hidden="true"><svg viewBox="0 0 600 120"><text x="300" y="80" text-anchor="middle" font-family="Lora" font-size="66" fill="#27545a" stroke="#27545a">Elpis</text></svg></div>
+<canvas class="cena" aria-hidden="true"></canvas>
 <div class="faixa">Prévia de proposta feita para a Elpis · não é o site oficial</div>
-<main><div class="capa"><img class="fundo" src="fotos/poltronas.jpg" alt="Duas poltronas claras em uma sala tranquila" width="2400" height="1725" fetchpriority="high">
-<div class="cx topo"><div class="nome">Elpis<small>Consultório de Psicologia</small></div><a class="bt" href="#passo">Marcar<span class="curto">&nbsp;primeira</span>&nbsp;conversa</a></div>
-<small class="ilu">Foto ilustrativa</small><div class="cx tx"><h1>O primeiro passo pode ser uma mensagem.</h1><p>Psicologia na Zona 01, em Maringá. Você não precisa explicar tudo para começar.</p><a class="bt" href="#passo">Marcar primeira conversa</a></div></div>
-<section id="passo"><div class="cx passo"><div><h2>Não sabe o que escrever?</h2><p class="i">Escolha só o que quiser responder. O motivo da conversa fica entre você e a psicóloga.</p></div><div>
+<main><div class="capa ceu"><div class="cx topo"><div class="nome">Elpis<small>Consultório de Psicologia</small></div><a class="bt" href="#passo">Marcar<span class="curto">&nbsp;primeira</span>&nbsp;conversa</a></div>
+<div class="cx tx"><h1>O primeiro passo pode ser uma mensagem.</h1><p>Psicologia na Zona 01, em Maringá. Você não precisa explicar tudo para começar.</p><a class="bt" href="#passo">Marcar primeira conversa</a></div></div>
+<section class="palavra ceu"><div class="preso"><div class="cx"><p class="frase"><span><i>Elpis</i> <i>é</i> <i>uma</i> <i>palavra</i> <i>grega.</i></span><span><i>Quer</i> <i>dizer</i> <i>esperança.</i></span><span><i>Ela</i> <i>não</i> <i>chega</i> <i>de</i> <i>uma</i> <i>vez.</i></span><span><i>Vai</i> <i>clareando.</i></span></p></div></div></section>
+<section id="passo" class="ceu"><div class="cx passo"><div class="cartao"><h2>Não sabe o que escrever?</h2><p class="i">Escolha só o que quiser responder. O motivo da conversa fica entre você e a psicóloga.</p>
 <label for="n">Como quer ser chamado?</label><input id="n" maxlength="40" autocomplete="off" placeholder="Pode ser um apelido">
 <fieldset><legend>O atendimento é para</legend><div class="op" data-g="p"><button data-v="para mim">Mim</button><button data-v="para outra pessoa">Outra pessoa</button></div></fieldset>
 <fieldset><legend>Melhor período</legend><div class="op" data-g="h"><button data-v="de manhã">Manhã</button><button data-v="à tarde">Tarde</button><button data-v="no fim do dia">Fim do dia</button></div></fieldset>
 <p class="msg" id="t" aria-live="polite"></p><a class="bt" id="z" href="https://wa.me/5544991138242">Marcar primeira conversa</a><p class="nota">Este site não guarda nada do que você escreveu.</p></div></div></section>
-<section class="onde"><div class="cx"><h2>No 7º andar, na Zona 01</h2><div><p>Centro Empresarial Evolution, sala 702. Rua Vereador Basílio Sautchuk, 856.</p><a href="https://www.google.com/maps/search/?api=1&query=Rua+Vereador+Bas%C3%ADlio+Sautchuk+856+Maring%C3%A1">Ver no mapa</a></div></div></section>
+<div class="papel"><section><div class="cx sala"><div><img src="fotos/poltronas.jpg" alt="Duas poltronas claras em uma sala tranquila" width="2400" height="1725" loading="lazy"><small>Foto ilustrativa</small></div><div><h2>No 7º andar, na Zona 01</h2><p>Centro Empresarial Evolution, sala 702. Rua Vereador Basílio Sautchuk, 856.</p><a href="https://www.google.com/maps/search/?api=1&query=Rua+Vereador+Bas%C3%ADlio+Sautchuk+856+Maring%C3%A1">Ver no mapa</a></div></div></section>
 <section><div class="cx"><h2 style="margin-bottom:32px">Antes da primeira conversa</h2>
 <details><summary>Preciso saber o que dizer?</summary><p>Não. Você pode começar dizendo só isso, que não sabe por onde começar.</p></details>
 <details><summary>O que eu contar fica em sigilo?</summary><p>Sim. O sigilo é um dever da profissão. Se tiver dúvida sobre como ele funciona, pergunte logo na primeira conversa.</p></details>
-<details><summary>O que quer dizer Elpis?</summary><p>É uma palavra grega. Quer dizer esperança.</p></details></div></section></main>
+</div></section></div>
+<section class="fecho ceu"><h2>Antes de escrever, respire uma vez.</h2><button class="resp" aria-live="polite"><b>Tocar e respirar</b></button><a class="bt" href="#passo">Marcar primeira conversa</a></section></main>
+
 <footer><div class="cx"><div class="nome">Elpis<small>Consultório de Psicologia</small></div><div><a style="display:inline-flex;min-height:44px;align-items:center" href="https://wa.me/5544991138242?text=Oi!%20Queria%20marcar%20uma%20primeira%20conversa%20na%20Elpis.">(44) 99113-8242</a><br>R. Ver. Basílio Sautchuk, 856, sala 702 · Maringá</div><a class="bt" href="#passo">Marcar primeira conversa</a><p class="cvv">Este consultório não atende emergências. Em crise, ligue 188 (CVV), 24 horas e de graça.</p></div></footer>
 <a class="bt fixo fora" href="#passo">Marcar primeira conversa</a>
 <script>
 const e={p:"",h:""},$=s=>document.querySelector(s);
-function m(){const n=$("#n").value.trim();let t="Oi!"+(n?" Pode me chamar de "+n+".":"")+" Queria marcar uma primeira conversa na Elpis"+(e.p?" "+e.p:"")+"."+(e.h?" Prefiro "+e.h+".":"")+" Quais horários vocês têm?";$("#t").textContent=t;$("#z").href="https://wa.me/5544991138242?text="+encodeURIComponent(t)}
+function m(){const n=$("#n").value.trim();let t="Oi!"+(n?" Pode me chamar de "+n+".":"")+" Queria marcar uma primeira conversa na Elpis"+(e.p?" "+e.p:"")+"."+(e.h?" Prefiro "+e.h+".":"")+" Quais horários vocês têm?";const T=$("#t");if(T.textContent&&T.textContent!==t){T.classList.remove("pop");void T.offsetWidth;T.classList.add("pop")}T.textContent=t;window.elpis&&(elpis.resp=!!n+!!e.p+!!e.h);$("#z").href="https://wa.me/5544991138242?text="+encodeURIComponent(t)}
 $("#n").oninput=m;document.querySelectorAll("[data-g]").forEach(g=>{const bs=[...g.children],k=g.dataset.g;bs.forEach(b=>{b.setAttribute("aria-pressed","false");b.onclick=()=>{const on=e[k]!==b.dataset.v;e[k]=on?b.dataset.v:"";bs.forEach(x=>x.setAttribute("aria-pressed",x===b&&on));m()}})});m();
 
 const vis=new Set(),fx=$(".fixo"),io=new IntersectionObserver(l=>{l.forEach(x=>x.isIntersecting?vis.add(x.target):vis.delete(x.target));fx.classList.toggle("fora",vis.size>0)});
-document.querySelectorAll(".capa .bt:not(.topo .bt),#z,footer .bt,form,.form,#aula,#passo").forEach(x=>io.observe(x));
+document.querySelectorAll(".capa .bt:not(.topo .bt),#z,footer .bt,.fecho,form,.form,#aula,#passo").forEach(x=>io.observe(x));
+</script><script>(()=>{
+const c=document.querySelector('.cena'),R=matchMedia('(prefers-reduced-motion: reduce)').matches,cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const F=`#version 300 es
+precision highp float;uniform vec2 S;uniform float T,P,X,B;uniform vec2 M;out vec4 o;
+float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+float fb(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*n(p);p=p*2.03+17.;a*=.5;}return s;}
+vec3 tr(vec3 a,vec3 b,vec3 c){return P<.5?mix(a,b,P*2.):mix(b,c,P*2.-1.);}
+void main(){vec2 u=gl_FragCoord.xy/S;float r=S.x/S.y;vec2 q=vec2(u.x*r,u.y);
+vec3 topo=tr(vec3(.045,.12,.16),vec3(.13,.33,.39),vec3(.45,.70,.75)),meio=tr(vec3(.16,.27,.32),vec3(.33,.46,.49),vec3(.78,.87,.85)),hor=tr(vec3(.72,.40,.31),vec3(.95,.62,.42),vec3(1.,.90,.74));
+float y=(u.y-.36)/.64;vec3 k=mix(hor,meio,smoothstep(0.,.42,y));k=mix(k,topo,smoothstep(.3,1.,y));
+vec2 s=vec2(X*r,mix(.37,.80,pow(P,1.6)));float d=length(q-s);
+k+=vec3(1.,.62,.34)*exp(-d*3.4)*mix(.42,.30,P)*(1.+.5*B);
+float st=step(.9972,h(floor(gl_FragCoord.xy/2.)*.7131+.37))*smoothstep(.55,.95,u.y)*(1.-smoothstep(.05,.3,P));k+=st*(.45+.35*sin(T*1.6+u.x*90.));
+float nu=fb(vec2(q.x*1.5+T*.014,u.y*5.2-T*.004));nu=smoothstep(.50,.80,nu)*smoothstep(.42,.6,u.y)*(1.-.35*u.y);
+k=mix(k,mix(hor,vec3(1.),.25+.5*P),nu*.62*mix(.55,1.,P));
+k=mix(k,mix(vec3(1.,.80,.56),vec3(1.,.97,.88),P),smoothstep(.062,.058,d)*(1.-nu*.4));
+vec3 long_=mix(hor,meio,.45),perto=tr(vec3(.022,.065,.075),vec3(.05,.17,.17),vec3(.13,.33,.29));
+for(int i=0;i<6;i++){float z=float(i)/5.;float par=mix(.006,.05,z);
+float x=q.x*mix(1.5,.85,z)+float(i)*7.3+M.x*par;
+float a=mix(.115,.10,z),b=mix(.40,.06,z)+M.y*par*.4+P*mix(0.,.012,z);
+float e=b+a*(fb(vec2(x*1.7,float(i)*3.1))*1.7-.55);
+if(i<2)e+=.028*abs(fb(vec2(x*7.,2.))-.5);
+if(i>2){float f=mix(46.,26.,(z-.6)*2.5),g=x*f,id=floor(g),v=h(vec2(id,float(i)));float w=.06*sin(T*.9+id*.7)*(1.-z*.3);
+float t=1.-abs(fract(g)-.5+w*max(0.,(u.y-e)*20.))*2.;e+=step(.42,v)*pow(max(t,0.),1.25)*mix(.018,.055,(z-.6)*2.5)*(.4+v*.8);}
+float m=smoothstep(e+1.4/S.y,e-1.4/S.y,u.y);
+vec3 cor=mix(long_,perto,pow(z,.72)*.96+.02);
+float lz=exp(-abs(q.x-s.x)*2.2)*(1.-z)*.35;cor+=vec3(1.,.62,.36)*lz*.5;
+float ne=smoothstep(e-.15,e-.01,u.y);ne=(1.-ne)*(.35+.65*fb(vec2(q.x*2.2-T*.03*(1.+z),u.y*7.+float(i))));
+cor=mix(cor,mix(hor,vec3(1.),.12+.25*P),ne*mix(.62,.0,z)*mix(.9,.75,P));
+k=mix(k,cor,m);}
+k+=(h(gl_FragCoord.xy+fract(T))-.5)/90.;o=vec4(k,1);}`;
+let g=null;try{g=c.getContext('webgl2',{antialias:false,alpha:false,powerPreference:'low-power'})}catch(e){}
+let U={},ok=false,Q=1;
+if(g){const mk=(t,s)=>{const x=g.createShader(t);g.shaderSource(x,s);g.compileShader(x);if(!g.getShaderParameter(x,g.COMPILE_STATUS))console.error(g.getShaderInfoLog(x));return x},p=g.createProgram();
+g.attachShader(p,mk(g.VERTEX_SHADER,`#version 300 es
+in vec2 a;void main(){gl_Position=vec4(a,0,1);}`));g.attachShader(p,mk(g.FRAGMENT_SHADER,F));g.linkProgram(p);
+if(g.getProgramParameter(p,g.LINK_STATUS)){ok=true;g.useProgram(p);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);const a=g.getAttribLocation(p,'a');g.enableVertexAttribArray(a);g.vertexAttribPointer(a,2,g.FLOAT,false,0,0);for(const k of 'STPXBM')U[k]=g.getUniformLocation(p,k)}}
+const pal=document.querySelector('.palavra'),passo=document.querySelector('#passo'),ws=[...document.querySelectorAll('.frase i')],jan=[...document.querySelectorAll('.ceu')];
+let W=0,H=0,p=0,x=innerWidth<801?.68:.84,mx=0,my=0,ax=0,ay=0,antes=0,lento=0,ult=-1;
+const tam=()=>{const w=c.clientWidth,h=c.clientHeight;const e=Math.min(1.25,devicePixelRatio||1,Math.sqrt(1.1e6/(w*h)))*Q;W=Math.round(w*e);H=Math.round(h*e);c.width=W;c.height=H;g&&g.viewport(0,0,W,H);ult=-1};
+window.elpis={resp:0,b:0};
+addEventListener('resize',tam);if(!R)addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5}},{passive:true});
+function q(t){requestAnimationFrame(q);const dt=Math.min(.05,(t-antes)/1000||.016);antes=t;const vh=innerHeight,cel=innerWidth<801;
+const a=pal.getBoundingClientRect(),b=passo.getBoundingClientRect(),f=cl(-a.top/(a.height-vh));
+ws.forEach((w,i)=>w.classList.toggle('on',f>.06+i*.74/ws.length));
+const e=cl(1-b.top/vh),alvo=.10*cl(1-a.top/vh)+.42*f+e*.16+elpis.resp*.08+(b.bottom<vh*.4?1:0);
+const xa=b.bottom<vh*.1?1.3:cel?.68:.84+(.24-.84)*e;
+const s=R?1:1-Math.exp(-dt*3.2);p+=(cl(alvo)-p)*s;x+=(xa-x)*s;ax+=(mx-ax)*s;ay+=(my-ay)*s;elpis.p=p;
+if(!ok||document.hidden||!jan.some(j=>{const r=j.getBoundingClientRect();return r.bottom>0&&r.top<vh}))return;
+if(R&&Math.abs(p-ult)<.002)return;ult=p;
+g.uniform2f(U.S,W,H);g.uniform1f(U.T,R?20:t/1000);g.uniform1f(U.P,p);g.uniform1f(U.X,x);g.uniform1f(U.B,elpis.b);g.uniform2f(U.M,ax,ay);g.drawArrays(g.TRIANGLES,0,3);
+lento=lento*.95+dt*.05;if(lento>.03&&Q>.5&&t>4000){Q*=.8;lento=.016;tam()}}
+tam();requestAnimationFrame(q);
+const bo=document.querySelector('.resp'),tx=bo.querySelector('b');let vivo=0;
+bo.onclick=()=>{if(vivo)return;vivo=1;const fim=(s,k)=>setTimeout(k,s);bo.className='resp puxa';tx.textContent='Puxe o ar';elpis.b=1;fim(4000,()=>{bo.className='resp solta';tx.textContent='Solte devagar';elpis.b=0;fim(6000,()=>{bo.className='resp';tx.textContent='De novo';vivo=0})})};
+})();
 </script></body></html>
