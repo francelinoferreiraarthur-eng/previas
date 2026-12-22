@@ -1266,3 +1266,14 @@ mark {
 /* traços pequenos no azul-caneta: o verde-água claro some no bege */
 .hero__provas li::before, .plataforma__selo::before { background: var(--acento); }
 .diag__nota.is-marcado .diag__ponto { background: var(--acento); border-color: var(--acento); }
+
+/* Diagnóstico da operação (22/12/2026): dados da conversa em linhas */
+.diag__dados { max-width: max(calc(520 * var(--su)), 420px); margin: calc(36 * var(--su)) 0; border-top: 1px solid var(--linha); }
+.diag__dados > div { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--linha); font-size: max(15px, calc(16 * var(--su))); line-height: 1.4; }
+.diag__dados dt { color: var(--tinta-2); }
+.diag__dados dd { margin: 0; font-weight: 600; color: var(--tinta); }
+.diag__dados .nw { white-space: nowrap; }
+@media (max-width: 760px) {
+  .diag__dados { max-width: none; margin: 26px 0 24px; }
+  .diag__dados > div { grid-template-columns: 6.9em minmax(0, 1fr); gap: 12px; }
+}
