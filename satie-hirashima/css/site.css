@@ -2,47 +2,52 @@
    MODO 360° (azul quase preto e menta) e o creme das fotos dela. Uma folha só, ligada no <head>. */
 
 @font-face {
-  font-family: 'Jakarta';
-  src: url(../fontes/jakarta-latin.woff2) format('woff2');
-  font-weight: 400 800;
+  font-family: 'Outfit';
+  src: url(../fontes/outfit-latin.woff2) format('woff2');
+  font-weight: 300 700;
   font-display: swap;
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: 'Jakarta';
-  src: url(../fontes/jakarta-latin-ext.woff2) format('woff2');
-  font-weight: 400 800;
+  font-family: 'Outfit';
+  src: url(../fontes/outfit-latin-ext.woff2) format('woff2');
+  font-weight: 300 700;
   font-display: swap;
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 /* ---------- tokens ---------- */
 :root {
-  --papel: #ffffff;
-  --gelo: #f6f3ec;
-  --gelo-2: #ede8de;
-  --linha: #e7e1d6;
-  --linha-forte: #d2cabd;
+  /* identidade da MODO 360° (guia de fontes e cores da Satie, 21/12/2026) */
+  --papel: #fbfaf8;      /* off-white: fundo da página */
+  --branco: #ffffff;     /* cartões */
+  --gelo: #efebe4;       /* bege: painéis (substitui os fundos pretos) */
+  --gelo-2: #e6e0d6;
+  --linha: #ded8cd;
+  --linha-forte: #cfc7b9;
 
-  --tinta: #15181d;
-  --tinta-2: #565a61;
-  --tinta-3: #85888e;
-  --apagado: #d8d3ca;
+  --tinta: #2b2838;      /* texto principal */
+  --tinta-2: #66616f;    /* texto secundário (o #77727F do guia, um tom abaixo para ler bem no bege) */
+  --tinta-3: #77727f;
+  --apagado: #d8d2c8;
 
-  /* azul quase preto da MODO 360°: botões, cartão de cor */
-  --acento: #141b27;
-  --acento-forte: #25314a;
+  /* azul-caneta: botões e o que era preto */
+  --acento: #2e3a6b;
+  --acento-forte: #3a4882;
   --sobre-acento: #ffffff;
-  /* menta da marca: só destaque (seta do botão, linha, sublinhado) */
-  --menta: #2ed3a0;
-  --menta-texto: #0c7e5d;
-  --menta-suave: #e2f6ef;
+  /* verde-menta: logo e detalhes; verde-claro: marca-texto */
+  --menta: #2ed39a;
+  --menta-texto: #127a57;
+  --menta-suave: #e4f8f0;
+  --marca-texto: #a8efd3;
+  /* roxo: numeração e detalhes, sempre pouco */
+  --roxo: #6a2bd8;
 
-  /* o card do hero: o creme das fotos dela */
-  --hero-fundo: #f4f0e6;
-  --hero-veu: 244 240 230;
+  /* o card do hero: o bege da marca */
+  --hero-fundo: #efebe4;
+  --hero-veu: 239 235 228;
 
-  --f: 'Jakarta', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f: 'Outfit', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   --macio: cubic-bezier(0.22, 1, 0.36, 1);
   --vai-volta: cubic-bezier(0.65, 0, 0.35, 1);
@@ -238,7 +243,7 @@ ol, ul { list-style: none; }
 .botao--escuro { background: var(--acento); color: var(--sobre-acento); }
 .botao--escuro .botao__seta { background: var(--menta); color: var(--acento); }
 /* branco com fio: o botão do topo do hero, que não disputa com o principal */
-.botao--branco { background: #fff; color: var(--tinta); box-shadow: 0 0 0 1px rgb(20 27 39 / 0.08), 0 6px 18px -10px rgb(20 27 39 / 0.3); }
+.botao--branco { background: #fff; color: var(--tinta); box-shadow: 0 0 0 1px rgb(43 40 56 / 0.08), 0 6px 18px -10px rgb(43 40 56 / 0.3); }
 
 @media (hover: hover) {
   .botao:hover .botao__seta svg { transform: translateX(190%); }
@@ -295,7 +300,7 @@ ol, ul { list-style: none; }
   font-weight: 650;
   letter-spacing: -0.03em;
   fill: transparent;
-  stroke: #f4f0e8;
+  stroke: #fbfaf8;
   stroke-width: 1.1;
   stroke-dasharray: 260;
   stroke-dashoffset: 260;
@@ -312,7 +317,7 @@ ol, ul { list-style: none; }
   animation: aparece 0.45s var(--macio) 0.9s forwards;
 }
 @keyframes traco { to { stroke-dashoffset: 0; } }
-@keyframes enche { to { fill: #f4f0e8; stroke-width: 0; } }
+@keyframes enche { to { fill: #fbfaf8; stroke-width: 0; } }
 @keyframes aparece { to { opacity: 1; transform: none; } }
 @keyframes cortina { to { clip-path: inset(0 0 100% 0); } }
 @media (max-width: 760px) { .abertura__sub { font-size: 10.5px; letter-spacing: 0.16em; } }
@@ -425,7 +430,7 @@ html:not(.js) .hero__foto.is-ativa { opacity: 1; filter: none; transform: none; 
   border-radius: 8px;
 }
 .marca__nome { line-height: 1; }
-.marca__casa { font-size: max(12.5px, calc(12.5 * var(--u))); font-weight: 600; letter-spacing: 0.16em; line-height: 1; color: #4a4f57; }
+.marca__casa { font-size: max(12.5px, calc(12.5 * var(--u))); font-weight: 600; letter-spacing: 0.16em; line-height: 1; color: var(--tinta-2); }
 
 .hero__texto { grid-area: texto; align-self: center; max-width: calc(720 * var(--u)); }
 .hero__titulo {
@@ -469,7 +474,7 @@ html:not(.js) .hero__foto.is-ativa { opacity: 1; filter: none; transform: none; 
   min-height: 36px;
   padding-inline: calc(20 * var(--u));
   border-radius: 999px;
-  border: 1px solid rgb(20 27 39 / 0.12);
+  border: 1px solid rgb(43 40 56 / 0.12);
   background: rgb(255 255 255 / 0.55);
   color: var(--tinta);
   font-size: max(13px, calc(15.5 * var(--u)));
@@ -491,7 +496,7 @@ html:not(.js) .hero__foto.is-ativa { opacity: 1; filter: none; transform: none; 
   font-size: max(12px, calc(14 * var(--u)));
   color: var(--tinta-2);
 }
-.hero__linha { grid-column: 1 / -1; position: relative; height: 1px; margin-bottom: calc(10 * var(--u)); background: rgb(20 27 39 / 0.14); }
+.hero__linha { grid-column: 1 / -1; position: relative; height: 1px; margin-bottom: calc(10 * var(--u)); background: rgb(43 40 56 / 0.14); }
 .hero__progresso {
   position: absolute;
   left: 0;
@@ -515,7 +520,7 @@ html:not(.js) .hero__foto.is-ativa { opacity: 1; filter: none; transform: none; 
 [data-troca].is-saindo { opacity: 0; filter: blur(6px); transition-duration: 0.2s; }
 
 @media (hover: hover) {
-  .chip:not(.is-ativo):hover { background: #fff; border-color: rgb(20 27 39 / 0.3); }
+  .chip:not(.is-ativo):hover { background: #fff; border-color: rgb(43 40 56 / 0.3); }
   .hero__troca:hover { color: var(--tinta); }
 }
 
@@ -678,7 +683,7 @@ html:not(.js) .hero__foto.is-ativa { opacity: 1; filter: none; transform: none; 
   padding: calc(18 * var(--su)) calc(20 * var(--su)) calc(20 * var(--su));
   border-radius: calc(18 * var(--su));
   background: rgb(255 255 255 / 0.94);
-  box-shadow: 0 12px 30px -16px rgb(20 27 39 / 0.35);
+  box-shadow: 0 12px 30px -16px rgb(43 40 56 / 0.35);
 }
 .raiox { border: 0; margin: 0; min-inline-size: 0; }
 .raiox__titulo { float: left; width: 100%; padding: 0; font-size: calc(14 * var(--su)); font-weight: 600; color: var(--tinta-2); }
@@ -721,7 +726,7 @@ html:not(.js) .hero__foto.is-ativa { opacity: 1; filter: none; transform: none; 
   /* no celular a ficha fica embaixo da foto, encostando de leve, para não cobrir o rosto */
   .diag__figura { overflow: visible; background: none; }
   .diag__figura img { aspect-ratio: 4 / 4.2; border-radius: var(--raio); object-position: 50% 12%; }
-  .raiox { position: relative; left: auto; right: auto; bottom: auto; margin: 12px 0 0; padding: 14px 16px 16px; border-radius: 16px; background: #fff; box-shadow: none; border: 1px solid var(--linha, rgb(20 27 39 / 0.1)); }
+  .raiox { position: relative; left: auto; right: auto; bottom: auto; margin: 12px 0 0; padding: 14px 16px 16px; border-radius: 16px; background: #fff; box-shadow: none; border: 1px solid var(--linha, rgb(43 40 56 / 0.1)); }
   .raiox__titulo { font-size: 13px; }
   .raiox ul { gap: 0; }
   .raiox label { min-height: 44px; font-size: 15px; gap: 12px; }
@@ -735,7 +740,7 @@ html:not(.js) .hero__foto.is-ativa { opacity: 1; filter: none; transform: none; 
 /* ---------- motivos: a seção escura do meio ---------- */
 /* O azul da MODO 360° de ponta a ponta do painel, com a prova grande no topo e três fotos lado a lado. */
 .motivos { padding: 12px var(--borda); }
-.motivos .painel { padding-block: calc(96 * var(--su)) calc(96 * var(--su)); background: var(--acento); color: #f4f0e8; }
+.motivos .painel { padding-block: calc(96 * var(--su)) calc(96 * var(--su)); background: var(--acento); color: #fbfaf8; }
 .motivos .conteudo { padding-inline: calc(var(--lado) - var(--borda)); }
 .motivos__topo { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: calc(48 * var(--su)); align-items: end; }
 .motivos__topo .titulo { max-width: 8em; }
@@ -803,7 +808,7 @@ html:not(.js) .hero__foto.is-ativa { opacity: 1; filter: none; transform: none; 
 /* um quadro do próprio vídeo, com o play no canto */
 .post__quadro { position: relative; display: block; overflow: hidden; border-radius: calc(16 * var(--su)); background: var(--gelo-2); }
 .post__quadro img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; transition: transform 0.9s var(--macio); }
-.post__play { position: absolute; right: calc(14 * var(--su)); bottom: calc(14 * var(--su)); display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: rgb(255 255 255 / 0.94); color: var(--acento); box-shadow: 0 6px 18px -8px rgb(20 27 39 / 0.45); }
+.post__play { position: absolute; right: calc(14 * var(--su)); bottom: calc(14 * var(--su)); display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: rgb(255 255 255 / 0.94); color: var(--acento); box-shadow: 0 6px 18px -8px rgb(43 40 56 / 0.45); }
 .post__play svg { width: 20px; height: 20px; margin-left: 2px; }
 .post h3 { margin-top: calc(20 * var(--su)); padding-inline: calc(10 * var(--su)); font-size: calc(22 * var(--su)); font-weight: 650; line-height: 1.2; letter-spacing: -0.028em; text-wrap: balance; }
 .post__ver { margin-top: auto; padding: calc(18 * var(--su)) calc(10 * var(--su)) 0; font-size: calc(15 * var(--su)); }
@@ -838,7 +843,7 @@ html:not(.js) .hero__foto.is-ativa { opacity: 1; filter: none; transform: none; 
 .contato__lado .apoio { max-width: 22em; margin-top: calc(20 * var(--su)); }
 
 /* o montador da mensagem: duas perguntas, a mensagem pronta e o envio */
-.montador { display: grid; gap: calc(22 * var(--su)); padding: calc(26 * var(--su)); border-radius: calc(26 * var(--su)); background: var(--papel); box-shadow: 0 1px 2px rgb(20 27 39 / 0.04), 0 18px 40px -28px rgb(20 27 39 / 0.25); }
+.montador { display: grid; gap: calc(22 * var(--su)); padding: calc(26 * var(--su)); border-radius: calc(26 * var(--su)); background: var(--papel); box-shadow: 0 1px 2px rgb(43 40 56 / 0.04), 0 18px 40px -28px rgb(43 40 56 / 0.25); }
 .montador legend { margin-bottom: calc(10 * var(--su)); font-size: calc(14 * var(--su)); font-weight: 600; color: var(--tinta-2); }
 .opcoes { display: flex; flex-wrap: wrap; gap: calc(8 * var(--su)); }
 .opcao { position: relative; }
@@ -871,7 +876,7 @@ html:not(.js) .hero__foto.is-ativa { opacity: 1; filter: none; transform: none; 
 .rodape .painel { padding-bottom: calc(22 * var(--su)); border-radius: 0 0 var(--raio-painel) var(--raio-painel); }
 .rodape__grade { display: grid; grid-template-columns: minmax(0, 1fr) calc(470 * var(--su)); column-gap: calc(64 * var(--su)); align-items: start; }
 .rodape__colunas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.35fr); gap: calc(24 * var(--su)); max-width: calc(720 * var(--su)); }
-.rodape__rotulo { color: #5f6570; font-size: calc(13 * var(--su)); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+.rodape__rotulo { color: var(--tinta-2); font-size: calc(13 * var(--su)); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
 .rodape__colunas ul { display: grid; gap: calc(12 * var(--su)); margin-top: calc(18 * var(--su)); font-size: calc(16 * var(--su)); }
 .rodape__colunas li { color: var(--tinta-2); }
 .rodape__colunas a { color: var(--tinta); border-radius: 4px; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.45s var(--macio), color 0.3s var(--macio); }
@@ -955,7 +960,7 @@ html:not(.js) .hero__foto.is-ativa { opacity: 1; filter: none; transform: none; 
   background: rgb(255 255 255 / 0.92);
   -webkit-backdrop-filter: blur(16px) saturate(1.4);
   backdrop-filter: blur(16px) saturate(1.4);
-  box-shadow: 0 0 0 1px rgb(20 27 39 / 0.06), 0 14px 34px -14px rgb(20 27 39 / 0.28);
+  box-shadow: 0 0 0 1px rgb(43 40 56 / 0.06), 0 14px 34px -14px rgb(43 40 56 / 0.28);
   white-space: nowrap;
   transform: translate3d(-50%, -90px, 0);
   opacity: 0;
@@ -993,7 +998,7 @@ html:not(.js) .barra { display: none; }
     height: 54px;
     padding: 0 7px 0 22px;
     font-size: 16px;
-    box-shadow: 0 14px 30px -12px rgb(20 27 39 / 0.5), 0 0 0 1px rgb(255 255 255 / 0.22);
+    box-shadow: 0 14px 30px -12px rgb(43 40 56 / 0.5), 0 0 0 1px rgb(255 255 255 / 0.22);
     opacity: 0;
     visibility: hidden;
     transform: translateY(16px);
@@ -1006,7 +1011,7 @@ html:not(.js) .barra { display: none; }
 
 /* ---------- Três linhas + Sistema Modo 360 (21/12) ---------- */
 .plataforma { padding: 0 var(--borda) 12px; }
-.plataforma__caixa { background: #f0eae5; border-radius: var(--raio-painel); padding: calc(80 * var(--su)) calc(var(--lado) - var(--borda)); }
+.plataforma__caixa { background: var(--gelo); border-radius: var(--raio-painel); padding: calc(80 * var(--su)) calc(var(--lado) - var(--borda)); }
 .plataforma__topo .titulo { max-width: 12em; }
 .linhas { list-style: none; padding: 0; margin: calc(40 * var(--su)) 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .linhas li { background: #fff; border: 1px solid var(--linha); border-radius: 20px; padding: 24px; }
@@ -1103,3 +1108,154 @@ html:not(.js) .barra { display: none; }
 @media (min-width: 761px) {
   .sobre__retrato { height: auto; min-height: 0; aspect-ratio: 830 / 870; align-self: start; }
 }
+
+/* ---------- Versão nova (22/12/2026): identidade da MODO 360° ---------- */
+/* Outfit em todo o site. Títulos leves (400) com a palavra-chave em 600 e marca-texto verde-claro, como no
+   Instagram dela. Fundos claros (sem preto), botões no azul-caneta, roxo só na numeração e nas etiquetas. */
+mark {
+  padding: 0 0.1em;
+  margin: 0 -0.03em;
+  border-radius: 0.12em;
+  background: linear-gradient(transparent 14%, var(--marca-texto) 14%, var(--marca-texto) 90%, transparent 90%);
+  color: inherit;
+  font-weight: 600;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.titulo, .hero__titulo, .sobre__frase, .contato__titulo { font-weight: 400; letter-spacing: -0.02em; }
+.hero__titulo { line-height: 1.1; }
+.marca, .barra__marca { font-weight: 600; letter-spacing: -0.015em; }
+.botao { font-weight: 500; letter-spacing: 0; }
+.abertura__nome text { font-weight: 500; letter-spacing: -0.01em; }
+.sessao h3, .linhas h3, .post h3, .plataforma__titulo, .cartao h3 { font-weight: 600; letter-spacing: -0.01em; }
+.numeros dt { font-weight: 500; letter-spacing: -0.02em; }
+.sobre__assina { font-weight: 600; }
+.rodape__nome { font-weight: 600; }
+
+/* capa: as provas do Kaizen embaixo do botão */
+.hero__provas { margin-top: calc(18 * var(--u)); color: var(--tinta-2); font-size: max(13px, calc(14 * var(--u))); line-height: 1.45; }
+.hero__provas p { color: var(--tinta); font-weight: 500; }
+.hero__provas ul { display: grid; gap: 2px; margin-top: 4px; }
+.hero__provas li { display: flex; align-items: center; gap: 8px; }
+.hero__provas li::before { content: ''; flex: none; width: 14px; height: 2px; border-radius: 1px; background: var(--menta); }
+.hero__fotos .hero__foto { --x: 58%; }
+
+/* sobre: a história dela em poucas linhas */
+.sobre__texto { margin-top: calc(22 * var(--su)); max-width: 32em; color: var(--tinta-2); font-size: calc(18 * var(--su)); line-height: 1.6; text-wrap: pretty; }
+
+/* três formas: agora logo depois do Sobre; o diagnóstico vem embaixo */
+.diag { padding-block: calc(124 * var(--su)) calc(132 * var(--su)); }
+.sessao__n { background: var(--roxo); }
+.linhas__n { background: #efe7fc; color: var(--roxo); }
+.linhas__destaque p { color: rgb(255 255 255 / 0.8); }
+.passos li:last-child span { color: var(--tinta); }
+
+/* ---------- Meus resultados ---------- */
+.resultados { padding: 12px var(--borda); }
+.resultados .painel { padding-block: calc(96 * var(--su)); }
+.resultados .conteudo { padding-inline: calc(var(--lado) - var(--borda)); }
+.resultados__topo { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 40px; }
+.resultados__topo .apoio { max-width: 24em; }
+.resultados__grade { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: calc(20 * var(--su)); margin-top: calc(48 * var(--su)); }
+.caso { display: flex; flex-direction: column; padding: calc(26 * var(--su)); border-radius: calc(24 * var(--su)); background: var(--branco); }
+.caso__tag { display: inline-flex; align-items: center; gap: 8px; color: var(--roxo); font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+.caso__tag::before { content: ''; flex: none; width: 14px; height: 2px; border-radius: 1px; background: var(--roxo); }
+.caso h3 { margin-top: 10px; font-size: calc(24 * var(--su)); font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; text-wrap: balance; }
+.caso__txt { margin-top: 8px; color: var(--tinta-2); font-size: calc(16 * var(--su)); line-height: 1.5; text-wrap: pretty; }
+.caso__num { margin-top: calc(22 * var(--su)); font-size: calc(46 * var(--su)); font-weight: 600; line-height: 1; letter-spacing: -0.025em; white-space: nowrap; }
+.caso__num span[aria-hidden] { color: var(--menta); font-weight: 400; }
+.caso__print { margin-top: auto; padding-top: calc(24 * var(--su)); }
+.caso__print img { width: 100%; max-width: 560px; border: 1px solid var(--linha); border-radius: 14px; }
+.caso__print figcaption { margin-top: 8px; color: var(--tinta-3); font-size: 13px; }
+
+.comparador {
+  --pos: 50%;
+  position: relative;
+  margin-top: calc(20 * var(--su));
+  aspect-ratio: 1280 / 719;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--gelo-2);
+  cursor: ew-resize;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.comparador img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; -webkit-user-drag: none; }
+.comparador__antes { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+.comparador__linha { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 0 1px rgb(43 40 56 / 0.12); pointer-events: none; }
+.comparador__pega {
+  position: absolute;
+  top: 50%;
+  left: var(--pos);
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin: -23px 0 0 -23px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--acento);
+  box-shadow: 0 8px 20px -8px rgb(43 40 56 / 0.5);
+  cursor: ew-resize;
+  transition: transform 0.2s var(--macio);
+}
+.comparador__pega svg { width: 22px; height: 22px; }
+.comparador.is-arrasto .comparador__pega { transform: scale(1.08); }
+.comparador__pega:focus-visible { outline: 2px solid var(--acento); outline-offset: 3px; border-radius: 50%; }
+.comparador__rotulo { position: absolute; top: 12px; padding: 5px 12px; border-radius: 999px; background: rgb(255 255 255 / 0.92); font-size: 13px; font-weight: 600; pointer-events: none; }
+.comparador__rotulo--antes { left: 12px; }
+.comparador__rotulo--depois { right: 12px; }
+.caso__rodape { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-top: 14px; }
+.caso__dica { color: var(--tinta-2); font-size: 14px; }
+.trocas { display: flex; gap: 6px; }
+.troca { height: 40px; padding-inline: 16px; border: 1px solid var(--linha-forte); border-radius: 999px; font-size: 14px; font-weight: 500; transition: background-color 0.3s var(--macio), color 0.3s var(--macio), border-color 0.3s var(--macio), transform 0.2s var(--macio); }
+.troca.is-ativa { background: var(--acento); border-color: var(--acento); color: #fff; }
+.troca:active { transform: scale(0.95); }
+@media (hover: hover) { .troca:not(.is-ativa):hover { border-color: var(--tinta); } }
+
+.caso--estoque { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: calc(40 * var(--su)); align-items: center; }
+.par { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.par figure { display: grid; gap: 8px; }
+.par img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 14px; background: var(--gelo-2); }
+.par figcaption { color: var(--tinta-2); font-size: 14px; font-weight: 500; }
+
+/* contato: o campo que abre com "Outro"; o montador fica branco no bege */
+.montador { background: var(--branco); }
+.montador__outro { display: grid; gap: 8px; margin-top: 14px; }
+.montador__outro[hidden] { display: none; }
+.montador__outro label { color: var(--tinta-2); font-size: 14px; font-weight: 500; }
+.montador__outro input { height: 46px; padding: 0 14px; border: 1px solid var(--linha-forte); border-radius: 12px; background: var(--papel); color: var(--tinta); font: inherit; font-size: 16px; }
+.montador__outro input:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; border-radius: 12px; }
+
+@media (max-width: 1100px) {
+  .resultados__grade { grid-template-columns: minmax(0, 1fr); }
+  .caso--estoque { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+}
+@media (max-width: 760px) {
+  .sobre__texto { margin-top: 14px; font-size: 16px; }
+  .diag { padding-block: 72px 80px; }
+  .resultados .painel { padding-block: 60px 24px; }
+  .resultados__topo { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .resultados__grade { gap: 12px; margin-top: 28px; padding-inline: calc(var(--lado) - var(--borda) - 8px); }
+  .caso { padding: 18px 16px; border-radius: 22px; }
+  .caso h3 { font-size: 20px; }
+  .caso__txt { font-size: 15px; }
+  .caso__num { margin-top: 16px; font-size: clamp(30px, 9.4vw, 40px); }
+  .comparador { margin-top: 16px; border-radius: 14px; }
+  .troca { height: 44px; }
+  .par { gap: 10px; }
+  .par figcaption { font-size: 13px; }
+}
+@media (min-width: 1101px) { .caso--estoque .par { justify-self: end; width: 100%; max-width: 460px; } }
+@media (min-width: 761px) and (max-width: 1100px) { .caso--estoque .par { max-width: 520px; } }
+.caso__num .nw { white-space: nowrap; }
+@media (max-width: 760px) { .caso__num { white-space: normal; } }
+.comparador__rotulo { transition: opacity 0.25s var(--macio); }
+.comparador.sem-antes .comparador__rotulo--antes, .comparador.sem-depois .comparador__rotulo--depois { opacity: 0; }
+/* tablet: a escala de 1280 deixava o texto miúdo (10 px); aqui ele fica no mínimo legível */
+@media (min-width: 761px) and (max-width: 1100px) { :root { --su: 0.86px; } }
+.apoio { font-size: max(15px, calc(17 * var(--su))); }
+.caso h3 { font-size: max(19px, calc(24 * var(--su))); }
+.caso__txt, .sobre__texto { font-size: max(15px, calc(16 * var(--su))); }
+.caso__num { font-size: max(30px, calc(46 * var(--su))); }
