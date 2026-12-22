@@ -15,12 +15,6 @@ a{color:inherit}img{display:block;max-width:100%}.cx{max-width:1360px;margin:aut
 .bt:active,.op button:active{transform:scale(.97)}:focus-visible{outline:3px solid var(--lilas);outline-offset:3px}
 @media(hover:hover){.bt:hover{background:#fff;color:#2a0f4d}.op button:hover{border-color:var(--lilas)}}
 header.cx{max-width:none;display:flex;justify-content:space-between;align-items:center;padding-top:20px;padding-bottom:20px}header img{height:42px;width:auto}header .bt{min-height:46px;padding:0 20px;font-size:16px}
-/* capa: título de ponta a ponta com o símbolo no lugar do O (Profitize Kilo) */
-.capa.cx{padding-top:clamp(16px,2vw,28px)}.capa h1{font-size:min(14.7vw,207px);line-height:.86;letter-spacing:-.01em}.capa h1 span{display:block;white-space:nowrap}.capa h1 i{font-style:normal}
-.o{display:inline-block;height:.86em;width:auto;vertical-align:-.1em;margin:0 .015em}
-.capa .larga{width:100%;height:clamp(300px,44vw,620px);object-fit:cover;object-position:50% 22%;margin-top:clamp(28px,4vw,56px)}
-.baixo p{font-size:clamp(18px,1.45vw,21px);line-height:1.4;max-width:24em;margin-bottom:18px}.baixo p.hr{margin:14px 0 0;color:var(--a);font-size:16px}
-.nao{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(32px,6vw,96px)}.nao li{list-style:none;padding:24px 0;border-top:1px solid var(--fio)}.nao ul{padding:0}.nao p{color:var(--a);margin-top:6px}
 .fotos{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:14px;align-items:end}.fotos img{width:100%;height:clamp(300px,36vw,520px);object-fit:cover}.fotos img:nth-child(2){height:clamp(340px,42vw,610px)}
 .aula{background:var(--p)}.aula .cx{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(32px,6vw,96px)}.aula .cx>div:first-child p{color:var(--a);margin-top:18px;max-width:24em}
 fieldset{border:0;padding:0;margin-bottom:26px}legend{padding:0;font-weight:600;margin-bottom:12px}.op{display:flex;flex-wrap:wrap;gap:8px}
@@ -28,34 +22,50 @@ fieldset{border:0;padding:0;margin-bottom:26px}legend{padding:0;font-weight:600;
 .msg{border-left:4px solid var(--lilas);padding:4px 0 4px 18px;margin:0 0 22px;min-height:84px}
 .prova{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,5vw,80px);align-items:center}.prova strong{font:900 clamp(110px,17vw,250px)/.8 "Big Shoulders Display"}blockquote{font-size:clamp(24px,2.8vw,40px);line-height:1.25;font-weight:500}cite{display:block;font-style:normal;font-size:16px;color:var(--a);margin-top:14px}
 footer{border-top:1px solid var(--fio);padding:48px 0 100px}footer .cx{display:grid;grid-template-columns:auto 1fr 1fr auto;gap:36px;align-items:start}footer img{height:46px;width:auto}footer a:not(.bt){display:inline-flex;min-height:44px;align-items:center}footer b{display:block;font-weight:600}
-@media(max-width:800px){.capa h1 .q i{display:block}.capa .baixo{position:static;margin-top:22px}.capa .larga{height:400px}.nao,.aula .cx,.prova,footer .cx{grid-template-columns:1fr}.fotos{grid-template-columns:1fr 1fr}.fotos img,.fotos img:nth-child(2){height:250px}.fotos img:nth-child(2){grid-column:1/-1;grid-row:1;height:380px}header img{height:34px}}
+@media(max-width:800px){.aula .cx,.prova,footer .cx{grid-template-columns:1fr}.fotos{grid-template-columns:1fr 1fr}.fotos img,.fotos img:nth-child(2){height:250px}.fotos img:nth-child(2){grid-column:1/-1;grid-row:1;height:380px}header img{height:34px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 .abre{position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:#0d0813;pointer-events:none;animation:sobe .5s cubic-bezier(.7,0,.2,1) 1.05s forwards}.abre svg{width:min(78vw,620px);height:auto;overflow:visible}
 @keyframes sobe{to{transform:translateY(-101%);visibility:hidden}}@keyframes traco{to{stroke-dashoffset:0}}@keyframes enche{to{fill-opacity:1}}
 .abre text{fill-opacity:0;stroke-width:1;stroke-dasharray:420;stroke-dashoffset:420;animation:traco .8s ease-out forwards,enche .35s .6s ease-out forwards}
 .fixo{display:none}@media(max-width:800px){.fixo{display:flex;position:fixed;left:16px;right:16px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:50;transition:transform .25s,visibility .25s}.fixo.fora{transform:translateY(160%);visibility:hidden}.curto{display:none}}
 @media(prefers-reduced-motion:reduce){.abre{display:none}}
-.abre svg{animation:marca .75s cubic-bezier(.2,.7,.2,1) both}@keyframes marca{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}@media(min-width:801px){.aula .cx>div:first-child{position:sticky;top:90px;align-self:start}}.dica{color:var(--a);font-size:16px;margin-bottom:12px}
-.capa.cx{position:relative;max-width:none;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;column-gap:4vw;min-height:min(860px,calc(100svh - 118px));padding-top:0;padding-right:0;padding-bottom:0}
-.capa h1{grid-column:1;grid-row:2;font-size:min(13vw,20.5svh,205px);line-height:.87}.capa .baixo{position:static;grid-column:1;grid-row:3;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 28px;align-items:center;margin-top:clamp(20px,3.4svh,36px)}
-.capa .baixo p{margin:0;font-size:clamp(17px,1.35vw,20px)}.capa .baixo p.hr{grid-column:1/-1;margin-top:12px;font-size:16px;color:#cfc4dc}
-.capa .larga{grid-column:2;grid-row:1/-1;position:static;width:100%;height:100%;min-height:0;max-height:min(860px,calc(100svh - 118px));margin:0;object-fit:cover;object-position:50% 42%}
-@media(max-width:1100px){.capa .baixo{grid-template-columns:1fr;justify-items:start;gap:16px}.capa .baixo p.hr{margin-top:0}}
-@media(max-width:800px){.capa.cx{display:flex;flex-direction:column;min-height:0;padding-right:clamp(20px,3.4vw,48px)}.capa .larga{order:-1;height:35svh;min-height:250px;width:calc(100% + 40px);max-width:none;margin:0 -20px 22px;object-position:50% 22%}.capa h1{font-size:min(21.5vw,150px)}.capa .baixo{margin-top:18px}}
-@media(max-width:600px){.op{display:grid;grid-template-columns:1fr 1fr}.op button:nth-child(3):last-child{grid-column:1/-1}}</style></head><body>
+.abre svg{animation:marca .75s cubic-bezier(.2,.7,.2,1) both}@keyframes marca{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}.dica{color:var(--a);font-size:16px;margin-bottom:12px}
+@media(max-width:600px){.op{display:grid;grid-template-columns:1fr 1fr}.op button:nth-child(3):last-child{grid-column:1/-1}}
+/* o peso em 3D (Profitize Kilo), com a logo gravada: cada .vaga é um lugar onde ele pousa */
+:root{--peca:#4b1c8c;--peca-luz:#ffffff;--peca-contra:#c79bff;--peca-halo:.17}
+.peca{position:fixed;inset:0;width:100%;height:100%;z-index:20;pointer-events:none;opacity:0;transition:opacity .3s}.peca.on{opacity:1}
+.vaga{display:block;position:relative}.sem-peca .vaga--o{background:url(fotos/simbolo.png) center/contain no-repeat}
+header.cx{position:relative;z-index:30}
+.capa.cx{max-width:1520px;min-height:calc(100svh - 118px);display:grid;grid-template-rows:1fr auto;padding-top:clamp(8px,1.5vw,24px);padding-bottom:28px}
+.palco{display:grid;grid-template-columns:minmax(0,1fr);align-content:center}
+.capa h1{grid-area:1/1;font-size:min(15vw,48svh,230px);line-height:.9;letter-spacing:-.005em;white-space:nowrap}
+.capa h1 .l1{display:flex;justify-content:space-between}.capa h1 .l2{display:block}
+.vaga--o{display:inline-block;width:.86em;height:.86em;margin-left:.04em;vertical-align:-.075em}
+.baixo{grid-area:1/1;align-self:end;justify-self:end;width:min(410px,29vw);margin-bottom:1vw}.baixo p{font-size:clamp(17px,1.35vw,20px);line-height:1.45;margin-bottom:20px}
+.fatos{display:flex;gap:10px 34px;flex-wrap:wrap;font-size:16px;color:var(--a);padding:0;list-style:none}.fatos b{color:var(--t);font-weight:600}
+.nao{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(32px,7vw,120px);align-items:center}.nao ul{padding:0;margin-top:clamp(24px,3vw,44px)}.nao li{list-style:none;padding:22px 0;border-top:1px solid var(--fio)}.nao p{color:var(--a);margin-top:6px}
+.retrato{position:relative}.retrato img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}.vaga--kb{position:absolute;width:clamp(170px,19vw,290px);aspect-ratio:1;left:calc(clamp(170px,19vw,290px)*-.52);bottom:-5%}
+.vaga--ht{width:clamp(200px,24vw,360px);aspect-ratio:1;margin:clamp(10px,2vw,28px) 0 0}
+.nome{display:flex;align-items:center;justify-content:center;gap:1.2vw;padding-top:clamp(48px,7vw,110px);padding-bottom:clamp(20px,4vw,60px)}.nome img{height:auto}.nome .f{width:49.6%}.nome .w{width:22.5%}.vaga--fim{width:21%;aspect-ratio:1}
+@media(max-width:1000px) and (min-width:801px){.baixo{grid-area:auto;justify-self:start;width:min(480px,100%);margin-top:26px}}
+@media(max-width:800px){.capa.cx{min-height:calc(100svh - 150px);align-content:space-between;padding-bottom:22px}.palco{align-content:start}.capa h1{font-size:min(25vw,190px);line-height:.88}.capa h1 .l1{display:block}.capa h1 .l1 span{display:block}.baixo{grid-area:auto;justify-self:stretch;width:auto;margin:22px 0}.baixo .bt{width:100%}.fatos{gap:4px;flex-direction:column}
+.nao{grid-template-columns:1fr}.retrato{margin-right:0}.vaga--kb{left:auto;right:-10px;bottom:-34px;width:150px}.vaga--ht{position:absolute;right:0;top:-6px;width:120px;margin:0}.aula .cx>div:first-child{position:relative;padding-right:118px}.nome{padding-bottom:28px}}
+</style></head><body>
 <div class="abre" aria-hidden="true"><svg viewBox="0 0 302 361" style="width:120px"><image href="fotos/simbolo.png" width="302" height="361"/></svg></div>
 <div class="faixa">Prévia de proposta feita para a FITNOW · não é o site oficial</div>
 <header class="cx"><img src="fotos/marca.png" alt="FITNOW" width="1187" height="361"><a class="bt" href="#aula">Marcar aula<span class="curto">&nbsp;experimental</span></a></header>
-<main><div class="capa cx"><h1 aria-label="Ninguém treina sozinho"><span aria-hidden="true">Ninguém</span><span aria-hidden="true">treina</span><span aria-hidden="true">sozinh<img class="o" src="fotos/simbolo.png" alt=""></span></h1><div class="baixo"><p>Studio de treinamento personalizado em Maringá. Um personal fica com você do primeiro ao último exercício.</p><a class="bt" href="#aula">Marcar aula experimental</a><p class="hr">5,0 no Google, com 10 avaliações<br>Segunda a sexta, das 6h às 21h</p></div><img class="larga" src="fotos/kettlebell.jpg" alt="Personal da FITNOW acompanhando uma aluna com kettlebells" width="2000" height="2667" fetchpriority="high"></div>
-<section><div class="cx nao"><h2>Não é uma academia</h2><ul><li><h3>Alguém olhando o seu movimento</h3><p>O personal corrige a postura e ajusta a carga na hora.</p></li><li><h3>Treino feito para o seu corpo</h3><p>Seu objetivo, sua rotina e o que você já consegue fazer.</p></li></ul></div></section>
+<main><div class="capa cx"><div class="palco"><h1 aria-label="Ninguém treina sozinho"><span class="l1" aria-hidden="true"><span>Ninguém</span> <span>treina</span></span><span class="l2" aria-hidden="true">sozinh<span class="vaga vaga--o" data-vaga="capa" data-forma="anilha" data-pose="-9 17 0"></span></span></h1><div class="baixo"><p>Studio de treinamento personalizado em Maringá. Um personal fica com você do primeiro ao último exercício.</p><a class="bt" href="#aula">Marcar aula experimental</a></div></div><ul class="fatos"><li><b>5,0 no Google</b>, com 10 avaliações</li><li>Segunda a sexta, <b>das 6h às 21h</b></li></ul></div>
+<section><div class="cx nao"><div><h2>Não é uma academia</h2><ul><li><h3>Alguém olhando o seu movimento</h3><p>O personal corrige a postura e ajusta a carga na hora.</p></li><li><h3>Treino feito para o seu corpo</h3><p>Seu objetivo, sua rotina e o que você já consegue fazer.</p></li></ul></div><div class="retrato"><img src="fotos/kettlebell.jpg" alt="Personal da FITNOW acompanhando uma aluna com kettlebells" width="2000" height="2667" loading="lazy"><span class="vaga vaga--kb" data-vaga="kb" data-forma="kettlebell" aria-hidden="true"></span></div></div></section>
 <div class="cx fotos"><img src="fotos/polia.jpg" alt="Aluna treinando na polia com o personal ao lado" loading="lazy" style="object-position:62% 40%"><img src="fotos/halteres.jpg" alt="Personal acompanha uma aluna com halteres" loading="lazy" style="object-position:60% 25%"><img src="fotos/supino.jpg" alt="Personal dá apoio no supino" loading="lazy" style="object-position:55% 70%"></div>
-<section class="aula" id="aula" style="margin-top:clamp(64px,8vw,120px)"><div class="cx"><div><h2>Sua primeira aula</h2><p>Três toques e o pedido sai pronto. Quem nunca treinou começa daqui também.</p></div><div>
+<section class="aula" id="aula" style="margin-top:clamp(64px,8vw,120px)"><div class="cx"><div><h2>Sua primeira aula</h2><p>Três toques e o pedido sai pronto. Quem nunca treinou começa daqui também.</p><span class="vaga vaga--ht" data-vaga="aula" data-forma="halter" style="--foco:.45" aria-hidden="true"></span></div><div>
 <fieldset><legend>Como você está hoje?</legend><div class="op" data-g="n"><button data-v="Nunca treinei">Nunca treinei</button><button data-v="Parei faz tempo">Parei faz tempo</button><button data-v="Já treino">Já treino</button></div></fieldset>
 <fieldset><legend>O que você quer primeiro?</legend><div class="op" data-g="o"><button data-v="ter mais disposição">Disposição</button><button data-v="ganhar força">Força</button><button data-v="emagrecer">Emagrecer</button><button data-v="melhorar a postura">Postura</button></div></fieldset>
 <fieldset><legend>Que horário cabe no seu dia?</legend><div class="op" data-g="h"><button data-v="cedo, a partir das 6h">Cedo</button><button data-v="no meio do dia">Meio do dia</button><button data-v="à tarde">Tarde</button><button data-v="à noite, até as 21h">Noite</button></div></fieldset>
 <p class="dica">Toque nas opções e veja a mensagem se completar:</p><p class="msg" id="t" aria-live="polite"></p><a class="bt" id="z" href="https://wa.me/5544999667595">Marcar aula experimental</a></div></div></section>
 <section><div class="cx prova"><strong>5,0</strong><div><blockquote>“Profissionais super atenciosos. Atendimento personalizado.”</blockquote><cite>Ewerton Kaminski, avaliação no Google</cite></div></div></section></main>
+<div class="cx nome" role="img" aria-label="FITNOW"><img class="f" src="fotos/fitn.png" alt="" loading="lazy"><span class="vaga vaga--fim vaga--o2" data-vaga="fim" data-forma="anilha" data-pose="-6 14 0"></span><img class="w" src="fotos/w.png" alt="" loading="lazy"></div>
 <footer><div class="cx"><img src="fotos/marca.png" alt="FITNOW" width="1187" height="361" loading="lazy"><div><b>R. Ver. Basílio Sautchuk, 856</b>Novo Centro, Maringá<br><a href="https://www.google.com/maps/search/?api=1&query=FITNOW+Maring%C3%A1">Ver no mapa</a></div><div><a href="https://wa.me/5544999667595?text=Oi!%20Quero%20marcar%20uma%20aula%20experimental%20na%20FITNOW."><b>(44) 99966-7595</b></a><br><a href="https://www.instagram.com/fitnowmga/">@fitnowmga</a></div><a class="bt" href="#aula">Marcar aula experimental</a></div></footer>
+<canvas class="peca" aria-hidden="true"></canvas>
 <a class="bt fixo fora" href="#aula">Marcar aula experimental</a>
 <script>
 const e={n:"",o:"",h:""},$=s=>document.querySelector(s);
@@ -64,4 +74,357 @@ document.querySelectorAll("[data-g]").forEach(g=>{const bs=[...g.children],k=g.d
 
 const vis=new Set(),fx=$(".fixo"),io=new IntersectionObserver(l=>{l.forEach(x=>x.isIntersecting?vis.add(x.target):vis.delete(x.target));fx.classList.toggle("fora",vis.size>0)});
 document.querySelectorAll(".capa,#z,footer .bt,form,.form,#aula,#passo").forEach(x=>io.observe(x));
-</script></body></html>
+</script><script>(function(){let e=[`anilha`,`halter`,`kettlebell`,`saco`,`bola`,`cadeado`,`cronometro`];function t(e,t,n){let r=e.createShader(t);if(e.shaderSource(r,n),e.compileShader(r),!e.getShaderParameter(r,e.COMPILE_STATUS))throw Error(`shader: ${e.getShaderInfoLog(r)}`);return r}function n(e,{dprMax:n=2}={}){let r=e.getContext(`webgl2`,{alpha:!0,antialias:!1,premultipliedAlpha:!0,powerPreference:`high-performance`});if(!r)throw Error(`sem WebGL2`);let i=r.createProgram();if(r.attachShader(i,t(r,r.VERTEX_SHADER,`#version 300 es
+in vec2 aPos;
+void main() { gl_Position = vec4(aPos, 0.0, 1.0); }`)),r.attachShader(i,t(r,r.FRAGMENT_SHADER,`#version 300 es
+precision highp float;
+precision highp int;
+
+uniform vec2 uCentro;   // centro da peça em px do canvas (origem embaixo)
+uniform float uRaio;    // px por unidade do mundo (a peça tem raio ~1)
+uniform mat3 uRot;      // rotação da peça
+uniform ivec3 uForma;   // até três formas misturadas
+uniform vec3 uPeso;     // o peso de cada uma (somam 1)
+uniform float uTempo;
+uniform float uAgito;   // 0 parado, 1 no meio de uma troca: a borracha balança
+uniform vec3 uBase;     // cor do corpo
+uniform vec3 uLuz;      // cor das caixas de luz
+uniform vec3 uContra;   // cor da contraluz
+uniform vec4 uHalo;     // luz no fundo, atrás da peça (cor e força)
+uniform float uAlfa;
+uniform float uPassos;
+uniform sampler2D uLogo;
+uniform vec3 uTinta;
+out vec4 saida;
+
+
+float piramide(vec2 uv) { vec2 g = abs(fract(uv) - 0.5); return 1.0 - 2.0 * max(g.x, g.y); }
+float losango(vec2 uv) { return piramide(vec2(uv.x + uv.y, uv.x - uv.y)); }
+
+
+const float PI = 3.14159265;
+const float TAU = 6.2831853;
+
+float smin(float a, float b, float k) { float h = max(k - abs(a - b), 0.0) / k; return min(a, b) - h * h * k * 0.25; }
+float smax(float a, float b, float k) { return -smin(-a, -b, k); }
+mat2 gira(float a) { float c = cos(a), s = sin(a); return mat2(c, -s, s, c); }
+float caixa2(vec2 p, vec2 b, float r) { vec2 q = abs(p) - b + r; return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r; }
+float caixa3(vec3 p, vec3 b, float r) { vec3 q = abs(p) - b + r; return length(max(q, 0.0)) + min(max(q.x, max(q.y, q.z)), 0.0) - r; }
+// cilindro de bordas redondas: d2 = distância até o eixo, h = posição ao longo do eixo
+float cil(float d2, float h, float raio, float meia, float r) {
+  vec2 d = vec2(d2 - raio + r, abs(h) - meia + r);
+  return min(max(d.x, d.y), 0.0) + length(max(d, 0.0)) - r;
+}
+float capsula(vec3 p, vec3 a, vec3 b, float r) {
+  vec3 pa = p - a, ba = b - a;
+  float h = clamp(dot(pa, ba) / dot(ba, ba), 0.0, 1.0);
+  return length(pa - ba * h) - r;
+}
+// arco em volta do eixo x: raio ra, meia abertura (seno, cosseno) sc, meia espessura rb
+float arco(vec2 p, vec2 sc, float ra, float rb) {
+  p.y = abs(p.y);
+  return ((sc.y * p.y > sc.x * p.x) ? length(p - vec2(sc.y, sc.x) * ra) : abs(length(p) - ra)) - rb;
+}
+
+// ---- anilha: disco emborrachado com aro, cubo e três pegas vazadas -------------------------------------------
+float anilha(vec3 p) {
+  float r = length(p.xy);
+  vec2 q = vec2(r, p.z);
+  float disco = caixa2(q - vec2(0.56, 0.0), vec2(0.42, 0.072), 0.03);
+  float aro = caixa2(q - vec2(0.895, 0.0), vec2(0.105, 0.165), 0.08);
+  float cubo = caixa2(q, vec2(0.475, 0.135), 0.04); // centro cheio: a logo da FITNOW
+  float d = smin(smin(disco, aro, 0.07), cubo, 0.07);
+  // as três pegas: o ângulo dobrado em três e um rasgo em arco em cada terço
+  float a = atan(p.y, p.x);
+  float terco = TAU / 3.0;
+  float af = mod(a + terco * 0.5, terco) - terco * 0.5;
+  vec2 pl = vec2(cos(af), sin(af)) * r;
+  float pega = arco(pl, vec2(sin(0.46), cos(0.46)), 0.635, 0.062);
+  return smax(d, -pega, 0.05);
+}
+float relevoAnilha(vec3 p) {
+  float r = length(p.xy);
+  float a = atan(p.y, p.x);
+  // a face rebaixada, entre o cubo e o aro: losangos em espiral (ângulo × logaritmo do raio, células quadradas)
+  float face = smoothstep(0.50, 0.53, r) * smoothstep(0.775, 0.74, r) * smoothstep(0.045, 0.062, abs(p.z));
+  float h = face * losango(vec2(a, log(max(r, 0.05))) * (66.0 / TAU));
+  // a banda de rodagem do aro
+  float banda = smoothstep(0.972, 0.992, r) * smoothstep(0.10, 0.07, abs(p.z));
+  h += banda * losango(vec2(a * (96.0 / TAU), p.z / 0.0655));
+  return h;
+}
+
+// ---- halter sextavado ----------------------------------------------------------------------------------------
+float halter(vec3 p) {
+  vec3 q = vec3(abs(p.x) - 0.655, p.y, p.z);
+  vec2 s = abs(q.yz);
+  float hex = max(s.x * 0.8660254 + s.y * 0.5, s.y) - 0.43;
+  vec2 w = vec2(hex + 0.06, abs(q.x) - 0.27 + 0.06);
+  float cabeca = min(max(w.x, w.y), 0.0) + length(max(w, 0.0)) - 0.06;
+  float eixo = length(p.yz);
+  float pega = max(eixo - (0.098 + 0.022 * cos(p.x * PI / 0.42)), abs(p.x) - 0.6);
+  float colar = cil(eixo, abs(p.x) - 0.355, 0.165, 0.04, 0.02);
+  return smin(smin(cabeca, pega, 0.03), colar, 0.025);
+}
+float relevoHalter(vec3 p) {
+  float zona = smoothstep(0.30, 0.27, abs(p.x)) * smoothstep(0.17, 0.14, length(p.yz));
+  return zona * losango(vec2(atan(p.z, p.y) * (22.0 / TAU), p.x / 0.031));
+}
+
+// ---- kettlebell ----------------------------------------------------------------------------------------------
+float kettle(vec3 p) {
+  float corpo = length(p - vec3(0.0, -0.27, 0.0)) - 0.61;
+  corpo = smax(corpo, -(p.y + 0.80), 0.07);
+  corpo = smax(corpo, abs(p.z) - 0.55, 0.10);
+  vec3 a = p - vec3(0.0, 0.34, 0.0);
+  a.y -= clamp(a.y, -0.2, 0.1);
+  float alca = length(vec2(length(a.xy) - 0.33, a.z)) - 0.086;
+  return smin(corpo, alca, 0.13);
+}
+
+// ---- saco de pancada -----------------------------------------------------------------------------------------
+float saco(vec3 p) {
+  vec3 b = p - vec3(0.0, -0.25, 0.0);
+  float corpo = cil(length(b.xz), b.y, 0.37, 0.62, 0.13);
+  float costura = min(abs(b.y - 0.33), abs(b.y + 0.33));
+  corpo += 0.014 * smoothstep(0.035, 0.0, costura);
+  vec3 q = vec3(abs(p.x), p.y, abs(p.z));
+  float tira = capsula(q, vec3(0.215, 0.31, 0.215), vec3(0.02, 0.80, 0.02), 0.026);
+  vec3 e = p - vec3(0.0, 0.90, 0.0);
+  float elo = length(vec2(length(e.xy) - 0.082, e.z)) - 0.03;
+  return min(smin(corpo, tira, 0.04), elo);
+}
+
+// ---- bola de arremesso ---------------------------------------------------------------------------------------
+float bola(vec3 p) {
+  float d = length(p) - 0.80;
+  float gomo = min(min(abs(p.x), abs(p.y)), abs(p.z));
+  return d + 0.022 * smoothstep(0.045, 0.0, gomo);
+}
+float relevoBola(vec3 p) {
+  vec3 s = vec3(p.x < 0.0 ? -1.0 : 1.0, p.y < 0.0 ? -1.0 : 1.0, p.z < 0.0 ? -1.0 : 1.0);
+  vec3 c = s * 0.57735;
+  vec3 t1 = normalize(vec3(s.x, 0.0, -s.z));
+  vec3 t2 = cross(c, t1);
+  float gomo = min(min(abs(p.x), abs(p.y)), abs(p.z));
+  return smoothstep(0.06, 0.11, gomo) * losango(vec2(dot(p, t1), dot(p, t2)) / 0.075);
+}
+
+// ---- cadeado aberto ------------------------------------------------------------------------------------------
+float cadeado(vec3 p) {
+  float corpo = caixa3(p - vec3(0.0, -0.40, 0.0), vec3(0.54, 0.42, 0.21), 0.11);
+  // o buraco da chave, só na frente
+  vec2 k = p.xy - vec2(0.0, -0.36);
+  float chave = min(length(k) - 0.075, caixa2(k - vec2(0.0, -0.12), vec2(0.032, 0.10), 0.02));
+  corpo = smax(corpo, -max(chave, 0.15 - p.z), 0.02);
+  // a haste em U, levantada e girada em torno da perna direita
+  vec3 h = p - vec3(0.29, 0.0, 0.0);
+  h.xz = gira(0.72) * h.xz;
+  h.x += 0.29;
+  h.y -= 0.45;
+  float u = length(vec2(length(vec2(h.x, max(h.y, 0.0))) - 0.29, h.z)) - 0.078;
+  float corte = h.x > 0.0 ? -(h.y + 0.62) : -(h.y + 0.17);
+  u = smax(u, corte, 0.05);
+  return min(corpo, u);
+}
+
+// ---- cronômetro ----------------------------------------------------------------------------------------------
+float crono(vec3 p) {
+  vec3 c = p - vec3(0.0, -0.14, 0.0);
+  float r = length(c.xy);
+  float corpo = cil(r, c.z, 0.73, 0.165, 0.07);
+  // o mostrador rebaixado na frente
+  corpo = smax(corpo, -cil(r, c.z - 0.21, 0.60, 0.075, 0.02), 0.03);
+  // doze marcas das horas
+  float a = atan(c.y, c.x);
+  float doze = TAU / 12.0;
+  float af = mod(a + doze * 0.5, doze) - doze * 0.5;
+  vec3 m = vec3(cos(af) * r - 0.50, sin(af) * r, c.z - 0.135);
+  float marca = caixa3(m, vec3(0.055, 0.016, 0.02), 0.012);
+  // ponteiro e pino
+  vec3 f = c - vec3(0.0, 0.0, 0.14);
+  float ponteiro = capsula(f, vec3(-0.06, -0.08, 0.0), vec3(0.24, 0.34, 0.0), 0.026);
+  float pino = length(f * vec3(1.0, 1.0, 1.6)) - 0.07;
+  float d = min(corpo, min(marca, min(ponteiro, pino)));
+  // coroa em cima e os dois botões nos ombros
+  float coroa = cil(length(p.xz), p.y - 0.755, 0.125, 0.085, 0.03);
+  float pescoco = cil(length(p.xz), p.y - 0.63, 0.07, 0.07, 0.01);
+  vec3 o = vec3(abs(c.x), c.y, c.z);
+  o.xy = gira(0.66) * o.xy;
+  float botao = cil(length(o.xz), o.y - 0.80, 0.075, 0.075, 0.025);
+  return min(d, min(smin(coroa, pescoco, 0.02), botao));
+}
+float relevoCrono(vec3 p) {
+  float zona = smoothstep(0.68, 0.70, p.y) * smoothstep(0.84, 0.82, p.y) * smoothstep(0.10, 0.118, length(p.xz));
+  float u = atan(p.z, p.x) * (18.0 / TAU);
+  return zona * (1.0 - 2.0 * abs(fract(u) - 0.5));
+}
+
+float forma(int id, vec3 p) {
+  if (id == 0) return anilha(p);
+  if (id == 1) return halter(p);
+  if (id == 2) return kettle(p);
+  if (id == 3) return saco(p);
+  if (id == 4) return bola(p);
+  if (id == 5) return cadeado(p);
+  return crono(p);
+}
+float relevoDe(int id, vec3 p) {
+  if (id == 0) return relevoAnilha(p);
+  if (id == 1) return relevoHalter(p);
+  if (id == 4) return relevoBola(p);
+  if (id == 6) return relevoCrono(p);
+  return 0.0;
+}
+
+
+const float DIST = 7.0;   // câmera
+const float BORDA = 1.3;  // esfera que envolve qualquer forma
+
+float mapa(vec3 p) {
+  float d = uPeso.x * forma(uForma.x, p);
+  if (uPeso.y > 0.001) d += uPeso.y * forma(uForma.y, p);
+  if (uPeso.z > 0.001) d += uPeso.z * forma(uForma.z, p);
+  if (uAgito > 0.001) {
+    // no meio da troca a peça passa por uma bolha: a mistura com uma esfera arredonda as quinas das duas formas
+    d = mix(d, length(p) - 0.60, 0.52 * uAgito);
+    d += uAgito * 0.028 * sin(p.x * 4.1 + uTempo * 5.3) * sin(p.y * 3.7 - uTempo * 4.1) * sin(p.z * 4.6 + uTempo * 3.2);
+  }
+  return d;
+}
+float relevo(vec3 p) {
+  float h = uPeso.x * relevoDe(uForma.x, p);
+  if (uPeso.y > 0.001) h += uPeso.y * relevoDe(uForma.y, p);
+  if (uPeso.z > 0.001) h += uPeso.z * relevoDe(uForma.z, p);
+  return h;
+}
+vec3 normalDe(vec3 p) {
+  const vec2 e = vec2(1.0, -1.0) * 0.0014;
+  return normalize(e.xyy * mapa(p + e.xyy) + e.yyx * mapa(p + e.yyx) + e.yxy * mapa(p + e.yxy) + e.xxx * mapa(p + e.xxx));
+}
+float oclusao(vec3 p, vec3 n) {
+  float o = 0.0, s = 1.0;
+  for (int i = 1; i <= 4; i++) {
+    float h = 0.035 * float(i);
+    o += (h - mapa(p + n * h)) * s;
+    s *= 0.6;
+  }
+  return clamp(1.0 - 3.2 * o, 0.0, 1.0);
+}
+
+// O estúdio: caixas de luz em volta da peça, vistas só no reflexo. b = quanto a borda da caixa esfuma.
+float caixaLuz(vec2 p, vec2 c, vec2 m, float b) {
+  vec2 d = m - abs(p - c);
+  return smoothstep(-b, b, d.x) * smoothstep(-b, b, d.y);
+}
+vec3 estudio(vec3 r, float b) {
+  vec3 c = vec3(mix(0.003, 0.045, smoothstep(-0.5, 1.0, r.y)));
+  if (r.y > 0.03) {   // o teto: uma caixa grande e macia, um pouco à esquerda e à frente
+    vec2 q = r.xz / r.y;
+    c += uLuz * 6.4 * caixaLuz(q, vec2(-0.3, 0.3), vec2(1.1, 0.6), 0.16 + b);
+  }
+  if (r.z > 0.03) {   // na frente: uma janela alta à esquerda (nítida) e um rebatedor bem fraco
+    vec2 q = r.xy / r.z;
+    c += uLuz * 3.4 * caixaLuz(q, vec2(-0.6, 0.64), vec2(0.30, 0.27), b);
+    c += uLuz * 0.10 * caixaLuz(q, vec2(0.45, -0.05), vec2(0.7, 0.9), 0.5);
+  }
+  if (r.x < -0.03) {  // tira em pé à esquerda
+    vec2 q = r.zy / -r.x;
+    c += uLuz * 2.6 * caixaLuz(q, vec2(0.25, 0.15), vec2(0.12, 1.5), b);
+  }
+  if (r.x > 0.03) {   // tira fina à direita
+    vec2 q = r.zy / r.x;
+    c += uLuz * 1.7 * caixaLuz(q, vec2(-0.2, 0.0), vec2(0.06, 1.7), b);
+  }
+  if (r.z < -0.03) {  // contraluz: uma tira forte atrás à direita e uma fraca à esquerda, que desenham a borda
+    vec2 q = r.xy / -r.z;
+    c += uContra * 2.6 * caixaLuz(q, vec2(0.66, 0.15), vec2(0.30, 1.5), 0.10 + b);
+    c += uContra * 0.7 * caixaLuz(q, vec2(-0.7, 0.1), vec2(0.26, 1.3), 0.10 + b);
+  }
+  if (r.y < -0.03) {  // chão: um rebatedor fraco
+    vec2 q = r.xz / -r.y;
+    c += uLuz * 0.22 * caixaLuz(q, vec2(0.0, 0.2), vec2(1.4, 0.7), 0.5);
+  }
+  return c;
+}
+
+float ruido(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+
+void main() {
+  vec2 q = (gl_FragCoord.xy - uCentro) / uRaio;
+  // a luz no fundo, atrás da peça
+  float dq = dot(q, q);
+  vec3 halo = uHalo.rgb * uHalo.a * exp(-dq / 1.5);
+
+  vec3 ro = vec3(0.0, 0.0, DIST);
+  vec3 rd = normalize(vec3(q, -DIST));
+  // a esfera que envolve a peça
+  float bq = dot(ro, rd);
+  float cq = dot(ro, ro) - BORDA * BORDA;
+  float disc = bq * bq - cq;
+  float cobre = 0.0;
+  vec3 cor = vec3(0.0);
+  if (disc > 0.0) {
+    float raiz = sqrt(disc);
+    float t = -bq - raiz, fim = -bq + raiz;
+    mat3 inv = transpose(uRot);
+    vec3 o = inv * ro, d = inv * rd;
+    float px = 1.0 / (uRaio * DIST);   // o tamanho de um pixel, por unidade de distância
+    float menor = 1e9, tMenor = t;
+    bool bateu = false;
+    float passo = uAgito > 0.001 ? 0.8 : 0.95;
+    int limite = int(uPassos);
+    for (int i = 0; i < 96; i++) {
+      if (i >= limite) break;
+      float dist = mapa(o + d * t);
+      float rel = dist / t;
+      if (rel < menor) { menor = rel; tMenor = t; }
+      if (dist < 0.0006 * t) { bateu = true; break; }
+      t += dist * passo;
+      if (t > fim) break;
+    }
+    // borda lisa: o raio que passa raspando cobre uma parte do pixel
+    cobre = bateu ? 1.0 : 1.0 - smoothstep(0.0, 1.4, menor / px);
+    if (cobre > 0.002) {
+      vec3 p = o + d * (bateu ? t : tMenor);
+      vec3 n = normalDe(p);
+      // a recartilha inclina a normal (some quando a célula fica menor que uns pixels)
+      // (e também de raspão, onde viraria chuvisco)
+      float fino = smoothstep(55.0, 150.0, uRaio) * smoothstep(0.1, 0.42, dot(uRot * n, -rd));
+      if (fino > 0.0) {
+        const float e = 0.004;
+        float h0 = relevo(p);
+        if (h0 > 0.0005 || relevo(p + n.yzx * 0.01) > 0.0005) {
+          vec3 g = vec3(relevo(p + vec3(e, 0.0, 0.0)), relevo(p + vec3(0.0, e, 0.0)), relevo(p + vec3(0.0, 0.0, e))) - h0;
+          g /= e;
+          g -= n * dot(g, n);
+          n = normalize(n - g * 0.016 * fino);
+        }
+      }
+      float ao = oclusao(p, n);
+      vec3 N = normalize(uRot * n);
+      vec3 V = -rd;
+      vec3 R = reflect(rd, N);
+      float nv = clamp(dot(N, V), 0.0, 1.0);
+      float fres = 0.04 + 0.96 * pow(1.0 - nv, 5.0);
+      vec3 L = normalize(vec3(-0.45, 0.8, 0.55));
+      float dif = max(dot(N, L), 0.0);
+      // a logo pintada no centro da anilha, dos dois lados
+      float wa = uForma.x == 0 ? uPeso.x : uForma.y == 0 ? uPeso.y : uForma.z == 0 ? uPeso.z : 0.0;
+      vec2 lu = vec2(p.z > 0.0 ? p.x : -p.x, -p.y) / 0.92 + 0.5;
+      float logo = texture(uLogo, clamp(lu, 0.0, 1.0)).r * smoothstep(0.85, 1.0, wa) * smoothstep(0.10, 0.125, abs(p.z)) * step(length(p.xy), 0.47);
+      cor = mix(uBase * (0.45 + 2.3 * dif), uTinta * (0.62 + 0.4 * dif), logo) * ao;
+      // reflexo nítido (o verniz) e um reflexo largo por baixo (a borracha)
+      cor += estudio(R, 0.03) * fres * mix(0.3, 1.0, ao) * 1.35;
+      cor += estudio(R, 0.6) * 0.0045 * ao;
+      cor = cor / (1.0 + 0.55 * cor);
+      cor = pow(cor, vec3(1.0 / 2.2));
+    }
+  }
+  halo += (ruido(gl_FragCoord.xy) - 0.5) / 255.0 * step(0.0005, uHalo.a);
+  // a luz do fundo sai como branco com alfa (cor nunca maior que o alfa): somada com alfa zero, o Safari
+  // estourava as cores quando ela passava sobre um cartão claro
+  halo = max(halo, 0.0);
+  vec4 fundo = vec4(halo, max(halo.r, max(halo.g, halo.b)));
+  saida = mix(fundo, vec4(cor, 1.0), cobre) * uAlfa;
+}`)),r.linkProgram(i),!r.getProgramParameter(i,r.LINK_STATUS))throw Error(`programa: ${r.getProgramInfoLog(i)}`);r.useProgram(i);let a=r.createBuffer();r.bindBuffer(r.ARRAY_BUFFER,a),r.bufferData(r.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),r.STATIC_DRAW);let o=r.getAttribLocation(i,`aPos`);r.enableVertexAttribArray(o),r.vertexAttribPointer(o,2,r.FLOAT,!1,0,0);let s={};for(let e of[`uCentro`,`uRaio`,`uRot`,`uForma`,`uPeso`,`uTempo`,`uAgito`,`uBase`,`uLuz`,`uContra`,`uHalo`,`uAlfa`,`uPassos`,`uLogo`,`uTinta`])s[e]=r.getUniformLocation(i,e);let c=r.createTexture();r.bindTexture(r.TEXTURE_2D,c),r.texImage2D(r.TEXTURE_2D,0,r.RGBA,1,1,0,r.RGBA,r.UNSIGNED_BYTE,new Uint8Array([0,0,0,255]));let l=new Image;l.onload=()=>{r.bindTexture(r.TEXTURE_2D,c),r.texImage2D(r.TEXTURE_2D,0,r.RGBA,r.RGBA,r.UNSIGNED_BYTE,l),r.generateMipmap(r.TEXTURE_2D),r.texParameteri(r.TEXTURE_2D,r.TEXTURE_MIN_FILTER,r.LINEAR_MIPMAP_LINEAR)},l.src=`data:image/png;base64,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`,r.uniform1i(s.uLogo,0),r.uniform3f(s.uTinta,1,1,1),r.disable(r.DEPTH_TEST),r.clearColor(0,0,0,0);let u=0,d=0,f=1,p=1,m={base:[.0045,.0045,.005],luz:[1,1,1],contra:[1,1,1],halo:[1,1,1,0],passos:80};function h(t,i){u=t,d=i,f=Math.min(devicePixelRatio||1,n)*p;let a=Math.round(t*f),o=Math.round(i*f);(e.width!==a||e.height!==o)&&(e.width=a,e.height=o),r.viewport(0,0,a,o)}function g(t,n){r.disable(r.SCISSOR_TEST),r.clear(r.COLOR_BUFFER_BIT),r.enable(r.SCISSOR_TEST),r.uniform1f(s.uTempo,n),r.uniform3fv(s.uBase,m.base),r.uniform3fv(s.uLuz,m.luz),r.uniform3fv(s.uContra,m.contra),r.uniform4fv(s.uHalo,m.halo),r.uniform1f(s.uPassos,m.passos);for(let n of t){if(!(n.alfa>.003)||!(n.raio>1))continue;let t=n.x*f,i=(d-n.y)*f,a=n.raio*f,o=a*(m.halo[3]>5e-4?2.9:1.34)+2,c=Math.max(0,Math.floor(t-o)),l=Math.max(0,Math.floor(i-o)),u=Math.min(e.width,Math.ceil(t+o)),p=Math.min(e.height,Math.ceil(i+o));u<=c||p<=l||(r.scissor(c,l,u-c,p-l),r.uniform2f(s.uCentro,t,i),r.uniform1f(s.uRaio,a),r.uniformMatrix3fv(s.uRot,!1,n.rot),r.uniform3i(s.uForma,n.formas[0],n.formas[1],n.formas[2]),r.uniform3f(s.uPeso,n.pesos[0],n.pesos[1],n.pesos[2]),r.uniform1f(s.uAgito,n.agito||0),r.uniform1f(s.uAlfa,n.alfa),r.drawArrays(r.TRIANGLES,0,3))}}return{gl:r,medir:h,desenhar:g,material:m,definirQualidade(e){p=e,h(u,d)},get qualidade(){return p}}}let r={deEuler(e,t,n){let i=Math.PI/360,[a,o,s,c,l,u]=[Math.sin(e*i),Math.cos(e*i),Math.sin(t*i),Math.cos(t*i),Math.sin(n*i),Math.cos(n*i)],d=[0,0,l,u],f=[a,0,0,o],p=[0,s,0,c];return r.mul(p,r.mul(f,d))},mul(e,t){return[e[3]*t[0]+e[0]*t[3]+e[1]*t[2]-e[2]*t[1],e[3]*t[1]-e[0]*t[2]+e[1]*t[3]+e[2]*t[0],e[3]*t[2]+e[0]*t[1]-e[1]*t[0]+e[2]*t[3],e[3]*t[3]-e[0]*t[0]-e[1]*t[1]-e[2]*t[2]]},mistura(e,t,n){let r=e[0]*t[0]+e[1]*t[1]+e[2]*t[2]+e[3]*t[3]<0?-1:1,i=[e[0]+(t[0]*r-e[0])*n,e[1]+(t[1]*r-e[1])*n,e[2]+(t[2]*r-e[2])*n,e[3]+(t[3]*r-e[3])*n],a=Math.hypot(i[0],i[1],i[2],i[3])||1;return[i[0]/a,i[1]/a,i[2]/a,i[3]/a]},matriz(e,t=/* @__PURE__ */ new Float32Array(9)){let[n,r,i,a]=e;return t[0]=1-2*(r*r+i*i),t[1]=2*(n*r+i*a),t[2]=2*(n*i-r*a),t[3]=2*(n*r-i*a),t[4]=1-2*(n*n+i*i),t[5]=2*(r*i+n*a),t[6]=2*(n*i+r*a),t[7]=2*(r*i-n*a),t[8]=1-2*(n*n+r*r),t}},i=[r.deEuler(-14,24,0),r.deEuler(18,-32,24),r.deEuler(-8,28,-6),r.deEuler(-6,24,5),r.deEuler(24,32,12),r.deEuler(-6,-26,6),r.deEuler(-10,22,-8)],a=1.5,o=[.16,.84],s=(e,t=0,n=1)=>Math.min(n,Math.max(t,e)),c=e=>(e=s(e),e*e*e*(e*(e*6-15)+10));function l(e,t=null){let n=0,r=0;for(let i=e;i&&i!==t;i=i.offsetParent)n+=i.offsetLeft,r+=i.offsetTop;return[n,r]}function u(e,t){let n=/^#?([0-9a-f]{6})$/i.exec(e.trim());return n?[0,2,4].map(e=>(parseInt(n[1].slice(e,e+2),16)/255)**2.2):t}function d({canvas:t,reduzido:d=!1}){let f=matchMedia(`(max-width: 760px)`).matches,p=n(t,{dprMax:2});p.material.passos=f?64:80;let m=e.length,h=[],g=1,_=1,v=0,y=new Float32Array(m),b=new Float32Array(m),x=i[0].slice(),S=0,C=a,w=0,T=-1,E=-1,D=!1,O=0,k=0,A=0,j=0,M=0,N=0,P=0,F=1,I=!1,L=0,R=90,z={x:0,y:0,raio:0,rot:/* @__PURE__ */ new Float32Array(9),formas:[0,0,0],pesos:[1,0,0],agito:0,alfa:1},B=Array.from({length:m},(e,t)=>t);function V(){let e=getComputedStyle(document.documentElement);p.material.base=u(e.getPropertyValue(`--peca`),p.material.base),p.material.luz=u(e.getPropertyValue(`--peca-luz`),[1,1,1]),p.material.contra=u(e.getPropertyValue(`--peca-contra`),[1,1,1]),p.material.halo=[.62,.36,1,parseFloat(e.getPropertyValue(`--peca-halo`))||0]}function H(){innerWidth!==g&&(_=innerHeight),g=innerWidth,p.medir(t.clientWidth,t.clientHeight);let n=Math.max(0,document.documentElement.scrollHeight-innerHeight),a=[];for(let t of document.querySelectorAll(`[data-vaga]`)){let c=t.offsetWidth,u=t.offsetHeight;if(Math.min(c,u)<8)continue;let d=(t.dataset.formas||t.dataset.forma||e[0]).split(/\s+/).map(t=>Math.max(0,e.indexOf(t))),f=t.dataset.pose?r.deEuler(...t.dataset.pose.split(/\s+/).map(Number)):null,p=Math.min(c,u)/2,m=t.dataset.voo?t.dataset.voo.split(/\s+/).map(Number):o,h=t.hasAttribute(`data-preso`)&&t.closest(`[data-palco]`);if(h){let e=h.parentElement,[n,r]=l(t,h),o=l(e)[1],s=o+e.offsetHeight-h.offsetHeight,g=e=>(e<o?o-e:e>s?s-e:0)+r+u/2,_=(s-o)/d.length;d.forEach((e,t)=>a.push({x:n+c/2,yEm:g,raio:p,voo:m,forma:e,pose:f||i[e],S:o+(t+.5)*_}))}else{let[e,r]=l(t),o=r+u/2,h=parseFloat(getComputedStyle(t).getPropertyValue(`--foco`))||.5;a.push({x:e+c/2,yEm:e=>o-e,raio:p,voo:m,forma:d[0],pose:f||i[d[0]],S:s(o-_*h,0,n)})}}for(let e=1;e<a.length;e++)a[e].S<a[e-1].S+60&&(a[e].S=a[e-1].S+60);h=a,!I&&h.length&&(v=U(scrollY).perto,y.fill(0),y[h[v].forma]=1,x=h[v].pose.slice(),I=!0),v=Math.min(v,Math.max(0,h.length-1))}function U(e){let t=0;for(;t<h.length-2&&e>=h[t+1].S;)t++;let n=h[t],r=h[Math.min(t+1,h.length-1)],i=r===n?0:s((e-n.S)/(r.S-n.S));return{i:t,a:n,b:r,t:i,perto:i<.5||r===n?t:t+1}}addEventListener(`pointermove`,e=>{e.pointerType===`mouse`&&(T=e.clientX,E=e.clientY,D=!0)},{passive:!0}),document.documentElement.addEventListener(`pointerleave`,()=>{D=!1});function W(e,t){if(!h.length)return;let n=Math.min(.05,P?(e-P)/1e3:.016);P=e;let i=e/1e3,{i:o,a:l,b:u,t:f}=U(t),I=c((f-l.voo[0])/(l.voo[1]-l.voo[0])),V=l.yEm(t),H=u.yEm(t),W=l.x+(u.x-l.x)*I,G=V+(H-V)*I,K=l.raio+(u.raio-l.raio)*I,q;q=v===o?f>.51?o+1:o:v===o+1?f<.49?o:o+1:f<.5?o:o+1,q=Math.min(q,h.length-1),q!==v&&(h[q].forma!==h[v].forma&&(d||(S+=q>v?360:-360),C=l.x===u.x&&l.yEm===u.yEm?1.2:a),v=q);let J=h[v].forma,ee=d?1:n/C,te=0;for(let e=0;e<m;e++){let t=+(e===J)-y[e];y[e]+=Math.sign(t)*Math.min(Math.abs(t),ee),b[e]=c(y[e]),te+=b[e]}B.sort((e,t)=>b[t]-b[e]);let ne=b[B[0]]+b[B[1]]+b[B[2]]||1;for(let e=0;e<3;e++)z.formas[e]=B[e],z.pesos[e]=b[B[e]]/ne;z.agito=d?0:c(2*(1-z.pesos[0]));let Y=C/.95;x=r.mistura(x,h[v].pose,1-Math.exp(-n/(.3*Y))),S*=Math.exp(-n/(.5*Y)),w+=n/Y,Math.abs(S)<.02&&(S=0);let re=D?s((T-W)/g,-1,1):0,ie=D?s((E-G)/_,-1,1):0;A+=((re*20-O)*70-A*9)*n,O+=A*n,j+=((ie*14-k)*70-j*9)*n,k+=j*n;let ae=(t-N)/Math.max(n,.001);N=t,M+=(s(-ae/_*9,-15,15)-M)*(1-Math.exp(-n/.16));let X=0,Z=1;if(F<1){F=Math.min(1,F+n/1.5);let e=(1-(1-(1-F)**4))*g*.5;W+=e,X=-e/Math.max(K,1)*57.2958,Z=s(F*5)}let Q=d?[0,0]:[Math.sin(i*.41+1)*3.5,Math.sin(i*.55)*7],$=r.mul(x,r.deEuler(0,0,X));$=r.mul(r.deEuler(k+Q[0]+M,O+Q[1]+S,0),$),r.matriz($,z.rot),z.x=W,z.y=G,z.raio=K,z.alfa=Z;let oe=G<-K*3||G>_+K*3;p.desenhar(oe?[]:[z],w),--R<0?(L=L*.9+n*.1,L>.024&&p.qualidade>.56&&(p.definirQualidade(p.qualidade*.8),R=120,L=.016)):L=.016}return V(),{medir:H,quadro:W,entrar(){!d&&scrollY<20&&(F=0)},get paradas(){return h},peca:p}}let f=document.querySelector(`.peca`),p=document.documentElement,m=matchMedia(`(prefers-reduced-motion: reduce)`).matches,h=null;try{h=d({canvas:f,reduzido:m})}catch{p.classList.add(`sem-peca`)}if(h){let e=()=>h.medir();Promise.race([document.fonts.ready,new Promise(e=>setTimeout(e,1500))]).then(()=>{e();let t=()=>{h.entrar(),f.classList.add(`on`);let e=t=>{h.quadro(t,scrollY),requestAnimationFrame(e)};requestAnimationFrame(e)};m||scrollY>20?t():setTimeout(t,900)});let t=0,n=()=>{cancelAnimationFrame(t),t=requestAnimationFrame(e)};addEventListener(`resize`,n),new ResizeObserver(n).observe(document.body)}})();</script></body></html>
