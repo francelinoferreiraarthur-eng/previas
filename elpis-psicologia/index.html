@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="data:,"><meta name="robots" content="noindex"><title>Elpis · Consultório de Psicologia em Maringá</title>
+<meta name="description" content="Consultório de psicologia na Zona 01, em Maringá.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--t:#1f2f33;--t2:#4b5f63;--mar:#27545a;--papel:#fbf8f2;--fio:#dcd9ce}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 18px/1.6 "Nunito Sans",sans-serif;color:var(--t);background:var(--papel);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Lora,serif;font-weight:500;line-height:1.14;letter-spacing:-.015em;text-wrap:balance}h2{font-size:clamp(31px,4vw,50px)}h3{font-size:27px}
+a{color:inherit}img,svg{display:block}.cx{max-width:1120px;margin:auto;padding:0 24px}section{padding:clamp(64px,9vw,116px) 0}
+.faixa{background:var(--mar);color:#fff;text-align:center;font-size:14px;padding:7px 16px}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:14px;background:var(--mar);color:#fff;font:700 17px "Nunito Sans";text-decoration:none;transition:background .2s,transform .15s}.bt:active,.op button:active{transform:scale(.97)}
+:focus-visible{outline:3px solid #d98f5c;outline-offset:3px}@media(hover:hover){.bt:hover{background:#173a3f}.op button:hover{border-color:var(--mar)}}
+/* capa: paisagem em camadas (Profitize Colina), desenhada em SVG */
+.capa{position:relative;min-height:min(800px,calc(100svh - 36px));background:linear-gradient(#bfdcdf,#e6ebdf 46%,#f8e3c6 72%);overflow:hidden;padding-bottom:clamp(250px,34vh,330px)}
+.capa svg{position:absolute;left:0;bottom:-1px;width:100%;height:clamp(290px,46vh,430px)}
+.sobe{position:absolute;right:max(6vw,calc(50vw - 536px));bottom:120px;width:min(31vw,410px);height:auto;aspect-ratio:.74;object-fit:cover;object-position:50% 50%;border-radius:200px 200px 0 0}.topo{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;padding-top:20px}.nome{font:600 27px/1 Lora}.nome small{display:block;font:400 14px "Nunito Sans";margin-top:6px}
+.capa .tx{position:relative;z-index:1;padding-top:clamp(40px,8vh,84px)}.capa h1{font-size:clamp(39px,6vw,76px);max-width:9.2em}.capa p{font-size:20px;margin:18px 0 28px;max-width:27em}
+.passo{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(32px,6vw,84px);align-items:start}.passo p.i{color:var(--t2);margin-top:16px}
+fieldset{border:0;padding:0;margin-bottom:24px}legend,label{display:block;font-weight:700;padding:0;margin-bottom:10px}.op{display:flex;flex-wrap:wrap;gap:8px}
+input{width:100%;min-height:52px;border:1px solid #a9b4b1;border-radius:12px;background:#fff;padding:0 16px;font:400 18px "Nunito Sans";color:var(--t);margin-bottom:24px}
+.op button{min-height:46px;padding:0 17px;border-radius:12px;border:1px solid #bcc5c1;background:#fff;color:var(--t);font:600 16px "Nunito Sans";cursor:pointer;transition:background .2s,border-color .2s,transform .15s}.op button[aria-pressed=true]{background:var(--mar);border-color:var(--mar);color:#fff}
+.msg{background:#e3ece6;border-radius:16px;padding:18px 20px;margin-bottom:18px;min-height:96px}.nota{font-size:16px;color:var(--t2);margin-top:12px}
+.sala{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(32px,6vw,84px);align-items:center}.sala img{width:100%;aspect-ratio:1.25;object-fit:cover;border-radius:20px}.sala p{margin-top:16px;color:var(--t2)}.sala small{display:block;margin-top:8px;color:var(--t2);font-size:14px}.sala a:not(.bt){display:inline-flex;min-height:44px;align-items:center;margin-top:8px}
+summary{list-style:none;display:flex;justify-content:space-between;gap:16px}summary::-webkit-details-marker{display:none}summary:after{content:"+";font-size:26px;line-height:1;color:var(--mar)}details[open] summary:after{content:"–"}details{border-top:1px solid var(--fio)}details:last-child{border-bottom:1px solid var(--fio)}summary{cursor:pointer;padding:20px 0;font-weight:700;font-size:19px}details p{padding:0 0 22px;color:var(--t2);max-width:38em}
+footer{border-top:1px solid var(--fio);padding:52px 0 100px}footer .cx{display:grid;grid-template-columns:1fr 1.2fr auto;gap:32px;align-items:start}footer .cvv{grid-column:1/-1;border-top:1px solid var(--fio);padding-top:22px;font-size:16px}
+@media(max-width:800px){.passo,.sala,footer .cx{grid-template-columns:1fr}.topo .bt{min-height:44px;padding:0 16px;font-size:16px}.capa{padding-bottom:440px}.capa svg{height:210px}.sobe{width:250px;right:24px;bottom:60px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.abre{position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:#fbf8f2;pointer-events:none;animation:sobe .5s cubic-bezier(.7,0,.2,1) 1.05s forwards}.abre svg{width:min(78vw,620px);height:auto;overflow:visible}
+@keyframes sobe{to{transform:translateY(-101%);visibility:hidden}}@keyframes traco{to{stroke-dashoffset:0}}@keyframes enche{to{fill-opacity:1}}
+.abre text{fill-opacity:0;stroke-width:1;stroke-dasharray:420;stroke-dashoffset:420;animation:traco .8s ease-out forwards,enche .35s .6s ease-out forwards}
+.fixo{display:none}@media(max-width:800px){.fixo{display:flex;position:fixed;left:16px;right:16px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:50;transition:transform .25s,visibility .25s}.fixo.fora{transform:translateY(160%);visibility:hidden}.curto{display:none}}
+@media(prefers-reduced-motion:reduce){.abre{display:none}}
+</style></head><body>
+<div class="abre" aria-hidden="true"><svg viewBox="0 0 600 120"><text x="300" y="80" text-anchor="middle" font-family="Lora" font-size="66" fill="#27545a" stroke="#27545a">Elpis</text></svg></div>
+<div class="faixa">Prévia de proposta feita para a Elpis · não é o site oficial</div>
+<main><div class="capa"><img class="sobe" src="fotos/poltronas.jpg" alt="Duas poltronas claras em uma sala tranquila" width="1600" height="1150" fetchpriority="high"><svg viewBox="0 0 1440 430" preserveAspectRatio="none" aria-hidden="true"><path fill="#b7cdc9" d="M0 170C150 90 260 60 400 120S640 190 800 110s300-60 420 0 160 50 220 30v290H0z"/><path fill="#8bb0a8" d="M0 250C190 160 340 170 520 230s330 40 500-30 300-40 420 10v220H0z"/><path fill="#5b8a84" d="M0 300c220-60 420-20 640 20s480-20 800-70v180H0z"/><path fill="#27545a" d="M0 390c300-70 560-60 800-30s420 10 640-30v100H0z"/></svg>
+<div class="cx topo"><div class="nome">Elpis<small>Consultório de Psicologia</small></div><a class="bt" href="#passo">Marcar<span class="curto">&nbsp;primeira</span>&nbsp;conversa</a></div>
+<div class="cx tx"><h1>O primeiro passo pode ser uma mensagem.</h1><p>Psicologia na Zona 01, em Maringá. Você não precisa explicar tudo para começar.</p><a class="bt" href="#passo">Marcar primeira conversa</a></div></div>
+<section id="passo"><div class="cx passo"><div><h2>Não sabe o que escrever?</h2><p class="i">Escolha só o que quiser responder. O motivo da conversa fica entre você e a psicóloga.</p></div><div>
+<label for="n">Como quer ser chamado?</label><input id="n" maxlength="40" autocomplete="off" placeholder="Pode ser um apelido">
+<fieldset><legend>O atendimento é para</legend><div class="op" data-g="p"><button data-v="para mim">Mim</button><button data-v="para outra pessoa">Outra pessoa</button></div></fieldset>
+<fieldset><legend>Melhor período</legend><div class="op" data-g="h"><button data-v="de manhã">Manhã</button><button data-v="à tarde">Tarde</button><button data-v="no fim do dia">Fim do dia</button></div></fieldset>
+<p class="msg" id="t" aria-live="polite"></p><a class="bt" id="z" href="https://wa.me/5544991138242">Marcar pelo WhatsApp</a><p class="nota">Este site não guarda nada do que você escreveu.</p></div></div></section>
+<section><div class="cx sala"><div><img src="fotos/espera.jpg" alt="Sala de espera clara, com cadeiras brancas e plantas" loading="lazy"><small>Fotos ilustrativas</small></div><div><h2>No 7º andar, na Zona 01</h2><p>Centro Empresarial Evolution, sala 702. Rua Vereador Basílio Sautchuk, 856.</p><a href="https://www.google.com/maps/search/?api=1&query=Rua+Vereador+Bas%C3%ADlio+Sautchuk+856+Maring%C3%A1">Ver no mapa</a></div></div></section>
+<section style="padding-top:0"><div class="cx"><h2 style="margin-bottom:32px">Antes da primeira conversa</h2>
+<details><summary>Preciso saber o que dizer?</summary><p>Não. Você pode começar dizendo só isso, que não sabe por onde começar.</p></details>
+<details><summary>O que eu contar fica em sigilo?</summary><p>Sim. O sigilo é um dever da profissão. Se tiver dúvida sobre como ele funciona, pergunte logo na primeira conversa.</p></details>
+<details><summary>O que quer dizer Elpis?</summary><p>É uma palavra grega. Quer dizer esperança.</p></details></div></section></main>
+<footer><div class="cx"><div class="nome">Elpis<small>Consultório de Psicologia</small></div><div>(44) 99113-8242<br>R. Ver. Basílio Sautchuk, 856, sala 702 · Maringá</div><a class="bt" href="#passo">Marcar primeira conversa</a><p class="cvv">Este consultório não atende emergências. Em crise, ligue 188 (CVV), 24 horas e de graça.</p></div></footer>
+<a class="bt fixo fora" href="#passo">Marcar primeira conversa</a>
+<script>
+const e={p:"",h:""},$=s=>document.querySelector(s);
+function m(){const n=$("#n").value.trim();let t="Oi!"+(n?" Pode me chamar de "+n+".":"")+" Queria marcar uma primeira conversa"+(e.p?" "+e.p:"")+"."+(e.h?" Prefiro "+e.h+".":"")+" Quais horários vocês têm?";$("#t").textContent=t;$("#z").href="https://wa.me/5544991138242?text="+encodeURIComponent(t)}
+$("#n").oninput=m;document.querySelectorAll("[data-g]").forEach(g=>{const bs=[...g.children],k=g.dataset.g;bs.forEach(b=>{b.setAttribute("aria-pressed","false");b.onclick=()=>{const on=e[k]!==b.dataset.v;e[k]=on?b.dataset.v:"";bs.forEach(x=>x.setAttribute("aria-pressed",x===b&&on));m()}})});m();
+
+const vis=new Set(),fx=$(".fixo"),io=new IntersectionObserver(l=>{l.forEach(x=>x.isIntersecting?vis.add(x.target):vis.delete(x.target));fx.classList.toggle("fora",vis.size>0)});
+document.querySelectorAll(".capa .bt:not(.topo .bt),#z,footer .bt,form,.form,#aula,#passo").forEach(x=>io.observe(x));
+</script></body></html>
