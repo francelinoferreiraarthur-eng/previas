@@ -6,6 +6,7 @@ const DORES = {
   processos: 'o que mais pesa hoje é a rotina, que ainda depende de improviso',
   cardapio: 'o que mais pesa hoje é o cardápio, que não vende como deveria',
   dono: 'o que mais pesa hoje é que tudo ainda depende de mim',
+  implantacao: 'preciso de ajuda com a implantação: ainda não sei por onde começar',
 };
 
 const juntar = (itens) => (itens.length < 2 ? itens.join('') : `${itens.slice(0, -1).join(', ')} e ${itens.at(-1)}`);
@@ -42,12 +43,20 @@ export function montador() {
     nota.textContent = 'Abre o WhatsApp com a mensagem pronta.';
   }
 
+  const outro = form.querySelector('[data-outro]');
+  const campoOutro = outro && outro.querySelector('input');
   const mensagem = () => {
     const negocio = form.elements.negocio.value;
-    const dor = DORES[form.elements.dor.value];
+    const quem = negocio === 'abrir' ? 'Penso em abrir um negócio' : `Tenho ${negocio}`;
+    const escolha = form.elements.dor.value;
+    let dor = DORES[escolha];
+    if (escolha === 'outro') {
+      const texto = (campoOutro?.value || '').trim().replace(/[.!?]+$/, '');
+      dor = texto ? `queria falar sobre isto: ${texto}` : 'queria falar sobre o meu negócio';
+    }
     const sinais = [...document.querySelectorAll('[data-raiox] input:checked')].map((c) => c.value);
     const extra = sinais.length ? ` No cardápio: ${juntar(sinais)}.` : '';
-    return `Oi, Satie! Tenho ${negocio} e ${dor}.${extra} Podemos conversar?`;
+    return `Oi, Satie! ${quem} e ${dor}.${extra} Podemos conversar?`;
   };
   let espera;
   const atualizar = () => {
@@ -60,7 +69,16 @@ export function montador() {
     nota.classList.remove('is-ok');
     nota.textContent = zap ? 'Abre o WhatsApp com a mensagem pronta.' : notaPadrao;
   };
-  form.addEventListener('change', atualizar);
+  form.addEventListener('change', (e) => {
+    // "Outro" abre um campo para a pessoa escrever
+    if (outro && e.target.name === 'dor') {
+      outro.hidden = e.target.value !== 'outro';
+      if (!outro.hidden) campoOutro.focus({ preventScroll: true });
+    }
+    atualizar();
+  });
+  campoOutro?.addEventListener('input', atualizar);
+  campoOutro?.addEventListener('keydown', (e) => { if (e.key === 'Enter') e.preventDefault(); });
   // o raio-x rápido do diagnóstico: o que a pessoa marcar entra na mensagem
   const raiox = document.querySelector('[data-raiox]');
   if (raiox) {
