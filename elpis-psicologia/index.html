@@ -79,7 +79,7 @@ vec3 tr(vec3 a,vec3 b,vec3 c){return P<.5?mix(a,b,P*2.):mix(b,c,P*2.-1.);}
 void main(){vec2 u=gl_FragCoord.xy/S;float r=S.x/S.y;vec2 q=vec2(u.x*r,u.y);
 vec3 topo=tr(vec3(.045,.12,.16),vec3(.13,.33,.39),vec3(.45,.70,.75)),meio=tr(vec3(.16,.27,.32),vec3(.33,.46,.49),vec3(.78,.87,.85)),hor=tr(vec3(.72,.40,.31),vec3(.95,.62,.42),vec3(1.,.90,.74));
 float y=(u.y-.36)/.64;vec3 k=mix(hor,meio,smoothstep(0.,.42,y));k=mix(k,topo,smoothstep(.3,1.,y));
-vec2 s=vec2(X*r,mix(.37,.80,pow(P,1.6)));float d=length(q-s);
+vec2 s=vec2(X*r,mix(.29,.80,pow(P,1.25)));float d=length(q-s);
 k+=vec3(1.,.62,.34)*exp(-d*3.4)*mix(.42,.30,P)*(1.+.5*B);
 float st=step(.9972,h(floor(gl_FragCoord.xy/2.)*.7131+.37))*smoothstep(.55,.95,u.y)*(1.-smoothstep(.05,.3,P));k+=st*(.45+.35*sin(T*1.6+u.x*90.));
 float nu=fb(vec2(q.x*1.5+T*.014,u.y*5.2-T*.004));nu=smoothstep(.50,.80,nu)*smoothstep(.42,.6,u.y)*(1.-.35*u.y);
