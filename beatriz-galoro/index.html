@@ -46,7 +46,8 @@ footer{border-top:1px solid var(--fio);padding:52px 0 110px}.pe{display:grid;gri
 .abre text{fill-opacity:0;stroke-width:1;stroke-dasharray:420;stroke-dashoffset:420;animation:traco .8s ease-out forwards,enche .35s .6s ease-out forwards}
 .fixo{display:none}@media(max-width:800px){.fixo{display:flex;position:fixed;left:16px;right:16px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:50;transition:transform .25s,visibility .25s}.fixo.fora{transform:translateY(160%);visibility:hidden}.curto{display:none}}
 @media(prefers-reduced-motion:reduce){.abre{display:none}}
-.bt{gap:0}.tx p.nota5{font-size:16px;margin:16px 0 0}</style></head><body>
+.bt{gap:0}.tx p.nota5{font-size:16px;margin:16px 0 0}.anote{background:#eceddc}.anote .cx{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(32px,6vw,90px);align-items:center}.anote p{margin:16px 0 24px;color:var(--tinta2)}.papel{background:#fff;border-radius:24px;padding:clamp(26px,3.4vw,46px)}.papel h3{font-size:clamp(27px,2.6vw,36px)}.papel ul{list-style:none;padding:0;margin:20px 0 28px}.papel li{padding:15px 0;border-top:1px solid var(--fio)}
+@media(max-width:800px){.anote .cx{grid-template-columns:1fr}}</style></head><body>
 <div class="abre" aria-hidden="true"><svg viewBox="0 0 600 120"><text x="300" y="80" text-anchor="middle" font-family="Marcellus" font-size="66" fill="#363e21" stroke="#363e21">Beatriz Galoro</text></svg></div>
 <div class="faixa">Prévia de proposta feita para Beatriz Galoro · não é o site oficial</div>
 <main><div class="capa"><div class="card">
@@ -62,12 +63,13 @@ footer{border-top:1px solid var(--fio);padding:52px 0 110px}.pe{display:grid;gri
 <li><h3>Conversa com calma</h3><p>Sintomas, rotina, exames que você já tem e o que já tentou.</p></li>
 <li><h3>Investigação</h3><p>Avaliação completa para entender o que pode estar por trás dos sinais.</p></li>
 <li><h3>Plano que dá para seguir</h3><p>Cardápio personalizado, com o que cabe no seu dia.</p></li></ol></div></section>
+<section class="anote"><div class="cx"><div><h2>O que anotar antes da consulta</h2><p>Escolha um sinal e observe por alguns dias. Ajuda a Beatriz a entender o seu caso.</p><div class="op"><button class="pil" data-s="cansaço">Cansaço</button><button class="pil" data-s="inchaço">Inchaço</button><button class="pil" data-s="intestino desregulado">Intestino</button><button class="pil" data-s="dor nas articulações">Articulações</button><button class="pil" data-s="falta de concentração">Concentração</button></div></div><div class="papel" aria-live="polite"><h3 id="at"></h3><ul id="al"></ul><a class="bt" href="#consulta">Agendar consulta</a></div></div></section>
 <section class="gen"><div class="cx"><h2>Teste genético para ajustar o plano a você</h2><div><p>O teste mostra como o seu corpo tende a lidar com os alimentos. Ele complementa a consulta e não substitui diagnóstico médico.</p><a class="bt b" style="margin-top:22px" href="https://wa.me/5544997574427?text=Oi%2C%20Beatriz!%20Quero%20saber%20como%20funciona%20o%20teste%20gen%C3%A9tico.">Perguntar sobre o teste</a></div></div></section>
 <section class="form" id="consulta"><div class="cx"><div><h2>Sua primeira mensagem já sai pronta</h2><p style="margin-top:18px;color:var(--tinta2)">Escolha o que quiser contar. O resto fica para a consulta.</p></div><div>
 <fieldset><legend>Como prefere ser atendido?</legend><div class="op" data-g="modo"><button class="pil" data-v="presencial">No consultório</button><button class="pil" data-v="on-line">On-line</button></div></fieldset>
 <fieldset><legend>Melhor período</legend><div class="op" data-g="hora"><button class="pil" data-v="de manhã">Manhã</button><button class="pil" data-v="à tarde">Tarde</button><button class="pil" data-v="no fim da tarde">Fim da tarde</button></div></fieldset>
 <div class="msg" aria-live="polite"><small>Sua mensagem</small><span id="t"></span></div><a class="bt" id="z" href="https://wa.me/5544997574427">Agendar pelo WhatsApp</a><span class="nota" style="margin-top:12px">Nada é enviado antes de você tocar em enviar no WhatsApp.</span></div></div></section>
-<section><div class="cx prova"><strong>5,0</strong><div><blockquote>“Passa um cardápio que você consegue acompanhar.”</blockquote><cite>Érica Ferreira, no Google · 26 avaliações</cite></div></div></section></main>
+<section><div class="cx prova"><strong>5,0</strong><div><blockquote>“Passa um cardápio que você consegue acompanhar.”</blockquote><cite>Érica Ferreira, avaliação no Google</cite></div></div></section></main>
 <footer><div class="cx pe"><div><b>Centro Empresarial Evolution, sala 704</b>R. Ver. Basílio Sautchuk, 856 · Zona 01, Maringá<br><a href="https://www.google.com/maps/search/?api=1&query=Beatriz+Galoro+Nutricionista+Maring%C3%A1">Ver no mapa</a></div><div><b>(44) 99757-4427</b><a href="https://www.instagram.com/beatrizgaloro/">@beatrizgaloro</a></div><a class="bt" href="#consulta">Agendar<span class="curto">&nbsp;consulta</span></a></div></footer>
 <a class="bt fixo fora" href="#consulta">Agendar consulta</a>
 <script>
@@ -75,9 +77,12 @@ const F={"cansaço":"Quando o cansaço é frequente, vale olhar alimentação, s
 const e={s:"",modo:"",hora:""},$=s=>document.querySelector(s);
 function m(){let t="Oi, Beatriz! Quero agendar uma consulta"+(e.modo?" "+e.modo:"")+".";if(e.s)t+=" O que mais me incomoda hoje é "+e.s+".";if(e.hora)t+=" Para mim é melhor "+e.hora+".";$("#t").textContent=t;$("#z").href="https://wa.me/5544997574427?text="+encodeURIComponent(t)}
 function liga(bs,k,a,f){bs.forEach(b=>{b.setAttribute("aria-pressed","false");b.onclick=()=>{const on=e[k]!==b.dataset[a];e[k]=on?b.dataset[a]:"";bs.forEach(x=>x.setAttribute("aria-pressed",x===b&&on));f&&f();m()}})}
-liga([...document.querySelectorAll("[data-s]")],"s","s",()=>$(".frase").textContent=F[e.s]||"Toque em um sinal. Ele já entra na sua mensagem de agendamento.");
+const A={"cansaço":["Cansaço",["Em que hora do dia ele pesa mais","Como você dormiu na noite anterior","O que comeu antes de sentir"]],"inchaço":["Inchaço",["Quanto tempo depois de comer aparece","Os alimentos daquela refeição","Se melhora ou piora ao longo do dia"]],"intestino desregulado":["Intestino",["Quantas vezes por dia ou por semana","Se há dor, gases ou urgência","O que mudou na sua rotina"]],"dor nas articulações":["Articulações",["Quais articulações e em que horário","Quanto tempo dura ao acordar","Remédios e exames que você já tem"]],"falta de concentração":["Concentração",["Em que momento do dia acontece","Café, água e refeições até ali","Como está o seu sono"]]};
+const ss=[...document.querySelectorAll("[data-s]")];
+function sinal(){ss.forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===e.s));$(".frase").textContent=F[e.s]||"Toque em um sinal. Ele já entra na sua mensagem de agendamento.";const a=A[e.s]||A["inchaço"];$("#at").textContent=a[0];$("#al").innerHTML=a[1].map(x=>"<li>"+x+"</li>").join("");m()}
+ss.forEach(b=>b.onclick=()=>{e.s=e.s===b.dataset.s?"":b.dataset.s;sinal()});sinal();
 document.querySelectorAll("[data-g]").forEach(g=>liga([...g.children],g.dataset.g,"v"));m();
 
 const vis=new Set(),fx=$(".fixo"),io=new IntersectionObserver(l=>{l.forEach(x=>x.isIntersecting?vis.add(x.target):vis.delete(x.target));fx.classList.toggle("fora",vis.size>0)});
-document.querySelectorAll(".capa .bt:not(.topo .bt),#z,footer .bt,form,.form,#aula,#passo").forEach(x=>io.observe(x));
+document.querySelectorAll(".capa .bt:not(.topo .bt),#z,footer .bt,form,.form,#aula,#passo,.gen .bt,.papel .bt").forEach(x=>io.observe(x));
 </script></body></html>
