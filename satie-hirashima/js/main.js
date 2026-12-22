@@ -9,6 +9,7 @@ import { scrollbar } from './motion/scrollbar.js';
 import { montador } from './motion/montador.js';
 import { abertura } from './motion/abertura.js';
 import { fixo } from './motion/fixo.js';
+import { comparador } from './motion/comparador.js';
 
 const html = document.documentElement;
 const reduzido = html.classList.contains('reduzido');
@@ -18,6 +19,7 @@ const lenis = criarScroll({ reduzido });
 hero({ reduzido });
 trilho({ reduzido });
 montador();
+comparador({ reduzido });
 barra();
 fixo();
 scrollbar({ lenis });
