@@ -9,7 +9,6 @@ const DORES = {
   implantacao: 'preciso de ajuda com a implantação: ainda não sei por onde começar',
 };
 
-const juntar = (itens) => (itens.length < 2 ? itens.join('') : `${itens.slice(0, -1).join(', ')} e ${itens.at(-1)}`);
 
 async function copiar(texto) {
   try {
@@ -55,7 +54,7 @@ export function montador() {
       dor = texto ? `queria falar sobre isto: ${texto}` : 'queria falar sobre o meu negócio';
     }
     const sinais = [...document.querySelectorAll('[data-raiox] input:checked')].map((c) => c.value);
-    const extra = sinais.length ? ` No cardápio: ${juntar(sinais)}.` : '';
+    const extra = sinais.length ? ` Hoje acontece isto: ${sinais.join('; ')}.` : '';
     return `Oi, Satie! ${quem} e ${dor}.${extra} Podemos conversar?`;
   };
   let espera;
