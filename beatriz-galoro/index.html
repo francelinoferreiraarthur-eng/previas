@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="data:,"><meta name="robots" content="noindex"><title>Beatriz Galoro · Nutricionista em Maringá</title>
+<meta name="description" content="Nutrição integrativa para inflamação e doenças autoimunes. Consultório na Zona 01, em Maringá, e atendimento on-line.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Marcellus&display=swap" rel="stylesheet">
+<style>
+:root{--papel:#fbfaf5;--gelo:#f0efe4;--tinta:#262b1c;--tinta2:#555b47;--oliva:#5c6638;--escuro:#363e21;--claro:#dfe3c4;--fio:#d9d8c6}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 18px/1.55 Jost,sans-serif;color:var(--tinta);background:var(--papel);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Marcellus,serif;font-weight:400;line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,54px)}a{color:inherit}img{display:block;max-width:100%}
+.faixa{background:var(--escuro);color:#fff;text-align:center;font-size:14px;padding:7px 16px}
+.cx{max-width:1180px;margin:auto;padding:0 24px}section{padding:clamp(64px,9vw,120px) 0}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:99px;background:var(--oliva);color:#fff;font:500 17px Jost,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:background .2s,transform .15s}
+.bt.b{background:#fff;color:var(--tinta)}.bt:active,.pil:active{transform:scale(.97)}
+:focus-visible{outline:3px solid #a9b56c;outline-offset:3px}
+@media(hover:hover){.bt:hover{background:var(--escuro)}.bt.b:hover{background:var(--claro)}.pil:hover{border-color:var(--oliva)}}
+/* capa: card de foto (Profitize Prudente) */
+.capa{padding:12px}.card{position:relative;overflow:hidden;border-radius:28px;background:#6d7447;color:#fff;min-height:min(780px,calc(100svh - 58px));display:grid;grid-template-rows:auto 1fr auto;padding:22px clamp(22px,4vw,60px) 26px}
+.card>img{position:absolute;right:0;top:0;height:100%;width:62%;object-fit:cover;object-position:50% 20%;-webkit-mask:linear-gradient(90deg,transparent,#000 34%);mask:linear-gradient(90deg,transparent,#000 34%)}
+.card:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(54,62,33,.82),rgba(54,62,33,.5) 42%,transparent 68%),linear-gradient(0deg,rgba(54,62,33,.72),transparent 34%)}
+.card>div{position:relative;z-index:1}.topo{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.nome{font:400 23px Marcellus,serif;line-height:1.1}.nome small{display:block;font:400 14px Jost;opacity:.9;margin-top:3px}
+.tx{align-self:center;max-width:580px;padding:36px 0}.tx h1{font-size:clamp(40px,5.6vw,74px)}.tx p{margin:20px 0 28px;font-size:19px;max-width:29em}
+.sinais{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.sinais b{font-weight:500;width:100%;font-size:16px}
+.pil{min-height:44px;padding:0 18px;border-radius:99px;font:500 16px Jost;cursor:pointer;border:1px solid var(--fio);background:#fff;color:var(--tinta);transition:background .2s,border-color .2s,transform .15s}
+.sinais .pil{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.42);color:#fff}
+.pil[aria-pressed=true]{background:var(--oliva);border-color:var(--oliva);color:#fff}.sinais .pil[aria-pressed=true]{background:#fff;color:var(--tinta);border-color:#fff}
+.frase{width:100%;min-height:3.1em;margin-top:12px;font-size:17px}
+.duas{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(32px,6vw,90px);align-items:center}
+.duas img{height:auto;border-radius:24px;width:100%;aspect-ratio:1.4;object-fit:cover;object-position:50% 15%}.duas p{margin-top:18px;color:var(--tinta2);max-width:34em}
+ol{list-style:none;padding:0;margin-top:44px;border-top:1px solid var(--fio)}ol li{display:grid;grid-template-columns:1fr 1.4fr;gap:24px;padding:26px 0;border-bottom:1px solid var(--fio)}ol h3{font-size:27px}ol p{color:var(--tinta2)}
+.gen{background:var(--escuro);color:#fff}.gen .cx{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end}.gen p{color:#e6e8d6}
+.form{background:var(--gelo)}.form .cx{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(32px,6vw,80px);align-items:start}
+fieldset{border:0;padding:0;margin-bottom:24px}legend{font-weight:500;padding:0;margin-bottom:10px}.op{display:flex;flex-wrap:wrap;gap:8px}
+.msg{background:#fff;border-radius:20px 20px 20px 4px;padding:18px 20px;margin:0 0 16px;min-height:112px}.msg small,.nota{display:block;color:var(--tinta2);font-size:15px}
+.prova{display:flex;gap:clamp(28px,6vw,80px);align-items:center}.prova strong{font:400 clamp(72px,10vw,128px)/1 Marcellus;color:var(--oliva)}blockquote{font:400 clamp(25px,3vw,36px)/1.25 Marcellus}cite{display:block;font:400 16px Jost;color:var(--tinta2);margin-top:14px}
+footer{border-top:1px solid var(--fio);padding:52px 0 110px}.pe{display:grid;grid-template-columns:1.3fr 1fr auto;gap:32px;align-items:start}.pe a{display:inline-flex;align-items:center;min-height:44px}.pe .bt{color:#fff}.pe b{font-weight:500;display:block}
+@media(max-width:800px){.card{display:flex;flex-direction:column;min-height:0;padding:20px 20px 24px}.card>img{position:relative;order:1;width:calc(100% + 40px);max-width:none;height:330px;margin:14px -20px -70px;object-position:50% 10%;-webkit-mask:linear-gradient(#000 60%,transparent);mask:linear-gradient(#000 60%,transparent)}
+.card:after{background:linear-gradient(0deg,rgba(54,62,33,.92) 42%,transparent 72%)}.topo{order:0}.tx{order:2;padding:20px 0 24px}.sinais{order:3}.tx p{font-size:18px;margin:14px 0 20px}
+.topo .bt{min-height:44px;padding:0 18px}.duas,.gen .cx,.form .cx,.pe{grid-template-columns:1fr}ol li{grid-template-columns:1fr;gap:8px}.prova{flex-direction:column;align-items:flex-start;gap:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.abre{position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:#fbfaf5;pointer-events:none;animation:sobe .5s cubic-bezier(.7,0,.2,1) 1.05s forwards}.abre svg{width:min(78vw,620px);height:auto;overflow:visible}
+@keyframes sobe{to{transform:translateY(-101%);visibility:hidden}}@keyframes traco{to{stroke-dashoffset:0}}@keyframes enche{to{fill-opacity:1}}
+.abre text{fill-opacity:0;stroke-width:1;stroke-dasharray:420;stroke-dashoffset:420;animation:traco .8s ease-out forwards,enche .35s .6s ease-out forwards}
+.fixo{display:none}@media(max-width:800px){.fixo{display:flex;position:fixed;left:16px;right:16px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:50;transition:transform .25s,visibility .25s}.fixo.fora{transform:translateY(160%);visibility:hidden}.curto{display:none}}
+@media(prefers-reduced-motion:reduce){.abre{display:none}}
+.bt{gap:0}.tx p.nota5{font-size:16px;margin:16px 0 0}</style></head><body>
+<div class="abre" aria-hidden="true"><svg viewBox="0 0 600 120"><text x="300" y="80" text-anchor="middle" font-family="Marcellus" font-size="66" fill="#363e21" stroke="#363e21">Beatriz Galoro</text></svg></div>
+<div class="faixa">Prévia de proposta feita para Beatriz Galoro · não é o site oficial</div>
+<main><div class="capa"><div class="card">
+<img src="fotos/beatriz.jpg" alt="Beatriz Galoro, nutricionista" width="1391" height="1391" fetchpriority="high">
+<div class="topo"><div class="nome">Beatriz Galoro<small>Nutricionista em Maringá</small></div><a class="bt b" href="#consulta">Agendar<span class="curto">&nbsp;consulta</span></a></div>
+<div class="tx"><h1>Seu corpo avisa. A gente investiga a causa.</h1><p>Nutrição integrativa para quem convive com inflamação ou doença autoimune.</p><a class="bt b" href="#consulta">Agendar consulta</a><p class="nota5">5,0 no Google, com 26 avaliações</p></div>
+<div class="sinais"><b>O que mais te incomoda hoje?</b>
+<button class="pil" data-s="cansaço">Cansaço</button><button class="pil" data-s="inchaço">Inchaço</button><button class="pil" data-s="intestino desregulado">Intestino</button><button class="pil" data-s="dor nas articulações">Articulações</button><button class="pil" data-s="falta de concentração">Concentração</button>
+<p class="frase" aria-live="polite">Toque em um sinal. Ele já entra na sua mensagem de agendamento.</p></div>
+</div></div>
+<section><div class="cx duas"><img src="fotos/beatriz-sentada.jpg" alt="Beatriz Galoro sorrindo, sentada em uma poltrona" width="1080" height="690" loading="lazy"><div><h2>Há mais de 6 anos investigando a raiz do problema.</h2><p>Beatriz trabalha com inflamação, doenças autoimunes e nutrição genética. A conversa começa pela sua história, e o plano é feito para a sua rotina.</p></div></div>
+<div class="cx" style="margin-top:clamp(56px,8vw,100px)"><h2>Como é a consulta</h2><ol>
+<li><h3>Conversa com calma</h3><p>Sintomas, rotina, exames que você já tem e o que já tentou.</p></li>
+<li><h3>Investigação</h3><p>Avaliação completa para entender o que pode estar por trás dos sinais.</p></li>
+<li><h3>Plano que dá para seguir</h3><p>Cardápio personalizado, com o que cabe no seu dia.</p></li></ol></div></section>
+<section class="gen"><div class="cx"><h2>Teste genético para ajustar o plano a você</h2><div><p>O teste mostra como o seu corpo tende a lidar com os alimentos. Ele complementa a consulta e não substitui diagnóstico médico.</p><a class="bt b" style="margin-top:22px" href="https://wa.me/5544997574427?text=Oi%2C%20Beatriz!%20Quero%20saber%20como%20funciona%20o%20teste%20gen%C3%A9tico.">Perguntar sobre o teste</a></div></div></section>
+<section class="form" id="consulta"><div class="cx"><div><h2>Sua primeira mensagem já sai pronta</h2><p style="margin-top:18px;color:var(--tinta2)">Escolha o que quiser contar. O resto fica para a consulta.</p></div><div>
+<fieldset><legend>Como prefere ser atendido?</legend><div class="op" data-g="modo"><button class="pil" data-v="presencial">No consultório</button><button class="pil" data-v="on-line">On-line</button></div></fieldset>
+<fieldset><legend>Melhor período</legend><div class="op" data-g="hora"><button class="pil" data-v="de manhã">Manhã</button><button class="pil" data-v="à tarde">Tarde</button><button class="pil" data-v="no fim da tarde">Fim da tarde</button></div></fieldset>
+<div class="msg" aria-live="polite"><small>Sua mensagem</small><span id="t"></span></div><a class="bt" id="z" href="https://wa.me/5544997574427">Agendar pelo WhatsApp</a><span class="nota" style="margin-top:12px">Nada é enviado antes de você tocar em enviar no WhatsApp.</span></div></div></section>
+<section><div class="cx prova"><strong>5,0</strong><div><blockquote>“Passa um cardápio que você consegue acompanhar.”</blockquote><cite>Érica Ferreira, no Google · 26 avaliações</cite></div></div></section></main>
+<footer><div class="cx pe"><div><b>Centro Empresarial Evolution, sala 704</b>R. Ver. Basílio Sautchuk, 856 · Zona 01, Maringá<br><a href="https://www.google.com/maps/search/?api=1&query=Beatriz+Galoro+Nutricionista+Maring%C3%A1">Ver no mapa</a></div><div><b>(44) 99757-4427</b><a href="https://www.instagram.com/beatrizgaloro/">@beatrizgaloro</a></div><a class="bt" href="#consulta">Agendar<span class="curto">&nbsp;consulta</span></a></div></footer>
+<a class="bt fixo fora" href="#consulta">Agendar consulta</a>
+<script>
+const F={"cansaço":"Quando o cansaço é frequente, vale olhar alimentação, sono e exames juntos.","inchaço":"Barriga inchada todo dia merece atenção, principalmente quando já virou rotina.","intestino desregulado":"Gases, prisão de ventre ou urgência podem ter causas diferentes. A consulta ajuda a separar.","dor nas articulações":"Dor que vai e volta pede investigação junto com o seu médico.","falta de concentração":"Cabeça esquecida também entra na conversa sobre alimentação."};
+const e={s:"",modo:"",hora:""},$=s=>document.querySelector(s);
+function m(){let t="Oi, Beatriz! Quero agendar uma consulta"+(e.modo?" "+e.modo:"")+".";if(e.s)t+=" O que mais me incomoda hoje é "+e.s+".";if(e.hora)t+=" Para mim é melhor "+e.hora+".";$("#t").textContent=t;$("#z").href="https://wa.me/5544997574427?text="+encodeURIComponent(t)}
+function liga(bs,k,a,f){bs.forEach(b=>{b.setAttribute("aria-pressed","false");b.onclick=()=>{const on=e[k]!==b.dataset[a];e[k]=on?b.dataset[a]:"";bs.forEach(x=>x.setAttribute("aria-pressed",x===b&&on));f&&f();m()}})}
+liga([...document.querySelectorAll("[data-s]")],"s","s",()=>$(".frase").textContent=F[e.s]||"Toque em um sinal. Ele já entra na sua mensagem de agendamento.");
+document.querySelectorAll("[data-g]").forEach(g=>liga([...g.children],g.dataset.g,"v"));m();
+
+const vis=new Set(),fx=$(".fixo"),io=new IntersectionObserver(l=>{l.forEach(x=>x.isIntersecting?vis.add(x.target):vis.delete(x.target));fx.classList.toggle("fora",vis.size>0)});
+document.querySelectorAll(".capa .bt:not(.topo .bt),#z,footer .bt,form,.form,#aula,#passo").forEach(x=>io.observe(x));
+</script></body></html>
