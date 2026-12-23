@@ -1378,3 +1378,9 @@ mark {
   .svc-lista > div { padding: 28px 24px; }
   .svc-fim__grade { grid-template-columns: minmax(0, 1fr) auto; column-gap: 32px; }
 }
+.plataforma__figura figcaption span { display: block; margin-top: 2px; font-size: 13px; font-weight: 400; }
+/* Modo 360: a tela do sistema inteira, sem corte */
+.svc-capa--tela { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: calc(56 * var(--su)); }
+.svc-capa--tela img { aspect-ratio: 1300 / 690; }
+@media (max-width: 1100px) { .svc-capa--tela { grid-template-columns: minmax(0, 1fr); row-gap: 28px; } }
+@media (max-width: 760px) { .svc-capa--tela img { aspect-ratio: 1300 / 690; } }
