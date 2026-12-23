@@ -278,7 +278,7 @@ ol, ul { list-style: none; }
 }
 
 /* ---------- abertura ---------- */
-/* O nome se desenha em traço no azul da MODO 360°, enche, a linha menta entra e a cortina sobe (~2,2 s). Só aparece
+/* O nome se desenha em traço no azul da MODO 360° sobre o bege, enche, a linha de baixo entra e a cortina sobe (~2,2 s). Só aparece
    com a classe .com-abertura, que o <head> põe uma vez por sessão e nunca com movimento reduzido. */
 .abertura { display: none; }
 .com-abertura .abertura {
@@ -289,7 +289,7 @@ ol, ul { list-style: none; }
   place-content: center;
   justify-items: center;
   gap: 14px;
-  background: var(--acento);
+  background: var(--gelo); /* bege: a Satie não quis o azul na abertura (23/12/2026) */
   clip-path: inset(0 0 0 0);
   animation: cortina 0.75s var(--vai-volta) 1.55s forwards;
 }
@@ -300,14 +300,14 @@ ol, ul { list-style: none; }
   font-weight: 650;
   letter-spacing: -0.03em;
   fill: transparent;
-  stroke: #fbfaf8;
+  stroke: var(--acento);
   stroke-width: 1.1;
   stroke-dasharray: 260;
   stroke-dashoffset: 260;
   animation: traco 1.05s cubic-bezier(0.45, 0, 0.2, 1) 0.1s forwards, enche 0.4s ease 0.85s forwards;
 }
 .abertura__sub {
-  color: var(--menta);
+  color: var(--tinta-2);
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.2em;
@@ -317,7 +317,7 @@ ol, ul { list-style: none; }
   animation: aparece 0.45s var(--macio) 0.9s forwards;
 }
 @keyframes traco { to { stroke-dashoffset: 0; } }
-@keyframes enche { to { fill: #fbfaf8; stroke-width: 0; } }
+@keyframes enche { to { fill: var(--acento); stroke-width: 0; } }
 @keyframes aparece { to { opacity: 1; transform: none; } }
 @keyframes cortina { to { clip-path: inset(0 0 100% 0); } }
 @media (max-width: 760px) { .abertura__sub { font-size: 10.5px; letter-spacing: 0.16em; } }
